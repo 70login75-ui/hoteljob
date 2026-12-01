@@ -131,8 +131,9 @@ a{color:inherit}
 }
 .tabbar .inner{display:flex;width:100%;max-width:480px}
 .tab{
-  flex:1;background:none;border:0;color:#BDB8AD;font-size:13px;
-  min-height:var(--tab-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  flex:1;min-width:0;background:none;border:0;color:#BDB8AD;font-size:12px;
+  min-height:var(--tab-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  white-space:nowrap;padding:0 2px;
 }
 .tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 .tab[aria-selected="true"]{color:#D8B368;font-weight:500}
@@ -234,6 +235,49 @@ a{color:inherit}
   text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* community */
+.seg{display:flex;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 16px 8px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:44px;font-size:14px;color:#5A5852}
+.seg button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
+.board-desc{margin:0 18px 8px;color:var(--muted);font-size:12.5px;line-height:1.5;word-break:keep-all}
+.board-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 10px}
+.board-head span{color:var(--muted);font-size:12.5px}
+.post{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:0 16px 10px;padding:14px;position:relative}
+.post .meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.post .tagboard{background:var(--gold-light);border:1px solid #E8D9B9;color:#7A5B21;border-radius:5px;padding:2px 7px;font-size:11.5px}
+.post h4{margin:7px 0 0;font-size:15.5px;font-family:"Noto Serif KR",serif;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.post .snippet{margin:6px 0 0;font-size:13px;color:#4C4943;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.post .cmt{margin:8px 0 0;color:#A9863F;font-size:12px}
+.post button.stretch{pointer-events:auto}
+.post > *{position:relative;z-index:2;pointer-events:none}
+.post button.stretch{position:absolute;inset:0;width:100%;background:none;border:0;border-radius:12px;z-index:1}
+.post button.stretch:focus-visible{outline-offset:-5px}
+.thread{padding:4px 16px 16px}
+.thread-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;position:relative;overflow:hidden}
+.thread-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.thread-card h2{margin:10px 0 8px;font-size:19px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.thread-card .meta{display:flex;gap:8px;color:var(--muted);font-size:12.5px;flex-wrap:wrap;align-items:center}
+.thread-card .body{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.75;color:#35322D}
+.thread-foot{display:flex;gap:8px;margin-top:14px;border-top:1px solid #EFE9DC;padding-top:12px}
+.thread-foot .btn-line{flex:1;min-height:44px}
+.cmts{margin:14px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 12px}
+.cmts h3{margin:12px 0 4px;font-size:14px}
+.comment{padding:11px 0;border-bottom:1px solid #F2EDE2;position:relative}
+.comment:last-child{border-bottom:0}
+.comment .meta{display:flex;gap:8px;color:var(--muted);font-size:12px;align-items:center}
+.comment .body{margin:4px 0 0;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.comment .del{position:absolute;right:0;top:9px;background:none;border:0;color:#9A958C;font-size:12px;min-height:32px;padding:0 4px}
+.cmt-empty{padding:14px 0 6px;color:var(--muted);font-size:13px}
+.cmt-form{position:sticky;bottom:0;background:var(--ivory);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.cmt-form input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
+.cmt-form button{flex:none;min-height:46px;padding:0 16px;border-radius:10px;border:0;background:var(--charcoal);color:#fff;font-size:14px}
+.compose-body{padding:16px}
+.compose-body .field{margin-bottom:14px}
+.anon-row{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:13.5px;color:#4C4943}
+.anon-row input{width:18px;height:18px;min-height:0;margin:0}
+@media (max-width:360px){
+  .tab{font-size:11px}
+}
 @media (prefers-reduced-motion: reduce){
   .sheet{transition:none}
   .toast{transition:none}
@@ -364,6 +408,27 @@ a{color:inherit}
     </form>
   </section>
 
+  <!-- 커뮤니티 -->
+  <section id="view-community" class="view" hidden aria-labelledby="communityTitle">
+    <div class="page-head" style="padding-bottom:0">
+      <p class="kicker">COMMUNITY</p>
+      <h2 id="communityTitle">커뮤니티</h2>
+      <p>사업자와 종사자가 따로 모여 이야기하는 공간입니다.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="게시판 선택">
+      <button type="button" role="tab" data-board="business" aria-selected="true" aria-controls="boardPanel" id="tab-business">사업자</button>
+      <button type="button" role="tab" data-board="staff" aria-selected="false" aria-controls="boardPanel" id="tab-staff">종사자</button>
+    </div>
+    <p class="board-desc" id="boardDesc">업주·지배인·운영자끼리 구인, 운영, 비품, 관리 노하우를 나눕니다.</p>
+    <div class="board-head">
+      <span id="cCount">글 0개</span>
+      <button id="writeBtn" class="btn-dark" type="button" style="padding:0 16px;min-height:42px;font-size:13.5px">글 쓰기</button>
+    </div>
+    <div id="boardPanel" role="tabpanel" aria-labelledby="tab-business">
+      <div id="cPosts" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- 내 정보 -->
   <section id="view-me" class="view" hidden aria-labelledby="meTitle">
     <div class="page-head" style="padding-bottom:0">
@@ -412,6 +477,10 @@ a{color:inherit}
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7" stroke-linecap="round"/></svg>
       공고등록
     </button>
+    <button class="tab" type="button" data-tab="community" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-10.7 6.8L5 20l1.3-4A7.5 7.5 0 1 1 20 12z" stroke-linejoin="round"/></svg>
+      커뮤니티
+    </button>
     <button class="tab" type="button" data-tab="me" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg>
       내 정보
@@ -431,6 +500,37 @@ a{color:inherit}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="sheet" id="compose" role="dialog" aria-modal="true" aria-labelledby="composeTitle" aria-hidden="true">
+  <div class="sheet-hd">
+    <button type="button" id="composeClose" aria-label="글쓰기 닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="title" id="composeTitle">커뮤니티 글쓰기</span>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <form class="compose-body" id="composeForm" novalidate>
+      <p class="note" style="padding:0;margin:0 0 12px">게시판: <b id="composeBoardLabel" style="color:#7A5B21">사업자</b> · 등록하면 바로 게시됩니다.</p>
+      <div class="field" id="cf-title">
+        <label for="cTitle">제목</label>
+        <input id="cTitle" type="text" placeholder="예: 야간 당번 구할 때 이렇게 합니다" aria-describedby="ce-title">
+        <p class="err" id="ce-title" role="alert">제목을 2자 이상 적어 주세요.</p>
+      </div>
+      <div class="field" id="cf-nick">
+        <label for="cNick">닉네임</label>
+        <input id="cNick" type="text" placeholder="예: 순천 업주" aria-describedby="ce-nick">
+        <p class="err" id="ce-nick" role="alert">닉네임을 적거나 익명을 선택해 주세요.</p>
+      </div>
+      <label class="anon-row" for="cAnon"><input id="cAnon" type="checkbox"> 익명으로 올리기 (닉네임 대신 ‘익명’으로 표시)</label>
+      <div class="field" id="cf-body">
+        <label for="cBody">본문</label>
+        <textarea id="cBody" placeholder="현장 이야기, 노하우, 질문을 자유롭게 적어 주세요." style="min-height:180px" aria-describedby="ce-body"></textarea>
+        <p class="err" id="ce-body" role="alert">본문을 5자 이상 적어 주세요.</p>
+      </div>
+      <button class="btn-gold" type="submit" id="cSubmit">등록하기</button>
+    </form>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -439,6 +539,8 @@ a{color:inherit}
   var FB_API_KEY = "AIzaSyDLVIaCoVXMJY8EoWcm-uqLKwo-81ySbRI";
   var LS_POSTS = "hoteljob_posts_v1";
   var LS_SAVED = "hoteljob_saved_v1";
+  var LS_CPOSTS = "hoteljob_cposts_v1";
+  var LS_CCOMMENTS = "hoteljob_ccomments_v1";
   var LS_DEVICE = "hoteljob_device_v1";
   var LS_USER = "hoteljob_user_v1";
   var REGIONS = ["전남","전북","경남","수도권"];
@@ -447,7 +549,8 @@ a{color:inherit}
   var state = {
     region:"전체", pos:"전체", q:"",
     posts:[], saved:[], deviceId:"", user:null,
-    remote:"pending", detailId:null, reveal:{}
+    remote:"pending", detailId:null, reveal:{},
+    board:"business", cposts:[], comments:{}, threadId:null
   };
 
   function $(id){ return document.getElementById(id); }
@@ -514,6 +617,10 @@ a{color:inherit}
     state.posts = posts.filter(function(p){ return p && p.id; });
     var saved = readJSON(LS_SAVED, []);
     state.saved = Array.isArray(saved) ? saved : [];
+    var cp = readJSON(LS_CPOSTS, []);
+    state.cposts = Array.isArray(cp) ? cp.filter(function(p){ return p && p.id; }) : [];
+    var cc = readJSON(LS_CCOMMENTS, {});
+    state.comments = (cc && typeof cc === "object" && !Array.isArray(cc)) ? cc : {};
     state.deviceId = readJSON(LS_DEVICE, "");
     if(!state.deviceId){ state.deviceId = uid("dev"); writeJSON(LS_DEVICE, state.deviceId); }
     state.user = readJSON(LS_USER, null);
@@ -521,6 +628,8 @@ a{color:inherit}
   function saveLocal(){
     writeJSON(LS_POSTS, state.posts);
     writeJSON(LS_SAVED, state.saved);
+    writeJSON(LS_CPOSTS, state.cposts);
+    writeJSON(LS_CCOMMENTS, state.comments);
   }
   function myId(){ return state.user && state.user.uid ? state.user.uid : state.deviceId; }
 
@@ -578,10 +687,41 @@ a{color:inherit}
     if(changed) saveLocal();
   }
 
+  function mergeCPosts(remote){
+    var byId = {};
+    state.cposts.forEach(function(p){ byId[p.id] = p; });
+    remote.forEach(function(rp){
+      var local = byId[rp.id];
+      if(!local){ byId[rp.id] = Object.assign({}, rp, {pending:false}); return; }
+      if(!local.pending) byId[rp.id] = Object.assign({}, rp, {pending:false});
+    });
+    state.cposts = Object.keys(byId).map(function(k){ return byId[k]; });
+  }
+  function mergeComments(remote){
+    if(!remote || typeof remote !== "object") return;
+    Object.keys(remote).forEach(function(pid){
+      var obj = remote[pid] || {};
+      var list = Object.keys(obj).map(function(k){
+        var c = obj[k] || {}; c.id = c.id || k; return c;
+      }).filter(function(c){ return c.id && c.body; });
+      var local = state.comments[pid] || [];
+      var byId = {};
+      local.forEach(function(c){ byId[c.id] = c; });
+      list.forEach(function(c){ if(!byId[c.id] || !byId[c.id].pending) byId[c.id] = Object.assign({}, c, {pending:false}); });
+      state.comments[pid] = Object.keys(byId).map(function(k){ return byId[k]; });
+    });
+  }
   function syncRemote(){
-    return fbGet("/posts").then(function(obj){
+    return Promise.all([
+      fbGet("/posts"),
+      fbGet("/community/posts").catch(function(){ return null; }),
+      fbGet("/community/comments").catch(function(){ return null; })
+    ]).then(function(res){
       state.remote = "ok";
-      mergePosts(remotePosts(obj));
+      mergePosts(remotePosts(res[0]));
+      if(res[1]) mergeCPosts(remotePosts(res[1]));
+      if(res[2]) mergeComments(res[2]);
+      saveLocal();
       pushPending();
       renderAll();
     }).catch(function(e){
@@ -594,6 +734,12 @@ a{color:inherit}
     state.posts.filter(function(p){ return p.pending; }).forEach(function(p){
       var copy = Object.assign({}, p); delete copy.pending;
       fbPut("/posts/" + encodeURIComponent(p.id), copy).then(function(){
+        p.pending = false; saveLocal();
+      }).catch(function(){});
+    });
+    state.cposts.filter(function(p){ return p.pending; }).forEach(function(p){
+      var copy = Object.assign({}, p); delete copy.pending;
+      fbPut("/community/posts/" + encodeURIComponent(p.id), copy).then(function(){
         p.pending = false; saveLocal();
       }).catch(function(){});
     });
@@ -611,6 +757,63 @@ a{color:inherit}
   function isMine(p){
     if(p.sample || !p.authorId) return false;
     return p.authorId === myId() || p.authorId === state.deviceId;
+  }
+
+  /* ---------- 커뮤니티 샘플 ---------- */
+  var COMMUNITY_SEEDS = [
+    { id:"cs-b1", sample:true, board:"business", title:"야간 당번 구할 때 이렇게 쓰니 지원자가 늘더라",
+      nick:"순천 업주", body:"공고에 ‘격일 당번, 기숙사 1인실, 월 320’만 적으면 연락이 드문더라.\n\n요즘은 ① 실제 근무 시간표 ② 쉬는 날 ③ 기숙사 사진 ④ 첫 달 같이 근무하는 사람이 누구인지를 적어서 올린다. 이렇게 바꾸고 나서 지원 문자가 하루 두세 통은 온다.\n\n여러분은 공고에 뭘 꼭 넣는 편인가요?",
+      createdAt:"2026-12-01T10:12:00+09:00" },
+    { id:"cs-b2", sample:true, board:"business", title:"린넨 업체 단가 어디가 괜찮나요? (여수/순천)",
+      nick:"여수 모텔 지배인", body:"객실 30실 정도 되는데 린넨 업체를 바꿀까 고민 중이다. 지금은 장당 단가가 조금 높은 것 같아서 여수·순천 쪽에 괜찮은 업체 있으면 소개 부탁한다.\n\n수거·배송 요일이랑 최소 수량도 같이 알려주시면 감사하겠습니다.",
+      createdAt:"2026-11-30T19:40:00+09:00" },
+    { id:"cs-b3", sample:true, board:"business", title:"관광 특수 끝나고 인력 어떻게들 하세요?",
+      nick:"광양 호텔 운영자", body:"성수기에는 부부팀으로 돌리다가 비수기에는 당번만 남기는데, 매번 뽑고 내보내기가 쉽지 않네요.\n\n비수기에도 남아서 같이 일할 사람은 어떻게 잡아두시는지 궁금합니다.",
+      createdAt:"2026-11-29T09:05:00+09:00" },
+    { id:"cs-s1", sample:true, board:"staff", title:"당번 첫 달 후기 — 괜찮았던 점과 힘든 점",
+      nick:"익명", body:"지방 모텔 당번으로 들어와서 한 달 했다.\n\n괜찮았던 점: 기숙사가 생각보다 깔끔했고, 손님 적은 날은 진짜 편하다.\n힘든 점: 새벽 3~4시 체크인 몰릴 때 혼자라 정신없고, 다음 날 하루가 통째로 날아간다.\n\n초보가 격일 당번 들어갈 거면 첫 달은 체력만 믿지 말고 교대 방법을 꼭 물어보세요.",
+      createdAt:"2026-12-01T08:02:00+09:00" },
+    { id:"cs-s2", sample:true, board:"staff", title:"룸메이드 초보인데 하루 객실 몇 개 하세요?",
+      nick:"진주 룸메", body:"퇴사한 사람 자리라 급하게 들어갔는데 하루 18~20실 정도 친다. 처음엔 12실도 벅차더니 이제는 익숙해졌다.\n\n다른 숙소는 하루에 몇 실 정도가 보통인가요? 숙식은 안 주는 곳이라 점심은 늘 도시락 싸다닙니다.",
+      createdAt:"2026-11-30T13:20:00+09:00" },
+    { id:"cs-s3", sample:true, board:"staff", title:"부부팀 지원할 때 꼭 확인해야 하는 것",
+      nick:"경남 부부팀", body:"부부팀으로 두 곳 다녀봤다. 급여 합산 금액만 보고 가면 나중에 싸우는 경우 많다.\n\n① 사택이 방 하나인지 두 개인지 ② 부부가 같은 층에서 일하는지 ③ 휴무가 같이 주어지는지 이 세 개는 꼭 물어보세요.",
+      createdAt:"2026-11-28T20:15:00+09:00" }
+  ];
+  var COMMENT_SEEDS = {
+    "cs-b1":[
+      { id:"cc-1", nick:"전주 한옥 업주", body:"기숙사 사진이 진짜 효과 크죠. 저도 넣고 나서 연락이 달라졌습니다.", createdAt:"2026-12-01T11:30:00+09:00", sample:true },
+      { id:"cc-2", nick:"익명", body:"첫 달 같이 근무하는 사람 이야기는 처음 보네요. 좋은 방법인 것 같습니다.", createdAt:"2026-12-01T12:45:00+09:00", sample:true }
+    ],
+    "cs-s1":[
+      { id:"cc-3", nick:"순천 당번", body:"새벽 체크인 진짜 공감합니다. 교대 시간 꼭 물어봐야 해요.", createdAt:"2026-12-01T09:20:00+09:00", sample:true }
+    ]
+  };
+  function allCPosts(){ return COMMUNITY_SEEDS.concat(state.cposts); }
+  function findCPost(id){
+    var list = allCPosts();
+    for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
+    return null;
+  }
+  function commentsOf(id){
+    var seeds = COMMENT_SEEDS[id] || [];
+    var mine = state.comments[id] || [];
+    return seeds.concat(mine);
+  }
+  function isMyCPost(p){
+    if(p.sample || !p.authorId) return false;
+    return p.authorId === myId() || p.authorId === state.deviceId;
+  }
+  function ago(iso){
+    var t = Date.parse(iso || "");
+    if(!t) return "";
+    var diff = Date.now() - t;
+    if(diff < 60000) return "방금 전";
+    if(diff < 3600000) return Math.floor(diff/60000) + "분 전";
+    if(diff < 86400000) return Math.floor(diff/3600000) + "시간 전";
+    if(diff < 86400000*7) return Math.floor(diff/86400000) + "일 전";
+    var d = new Date(t + 9*3600*1000);
+    return d.toISOString().slice(5,10).replace("-", ".");
   }
 
   /* ---------- 목록 렌더 ---------- */
@@ -703,10 +906,192 @@ a{color:inherit}
       ? "서버와 동기화되었습니다."
       : (state.remote === "denied" ? "서버 저장 권한이 없어 이 기기에 저장 중입니다." : "오프라인 상태입니다. 이 기기에 저장됩니다.");
   }
-  function renderAll(){ renderList(); renderMe(); }
+  var BOARD_DESC = {
+    business: "업주·지배인·운영자끼리 구인, 운영, 비품, 관리 노하우를 나눕니다.",
+    staff: "당번·캐셔·룸메이드·부부팀 현장 종사자들의 근무 후기와 팁, 익명 수다 공간입니다."
+  };
+  function boardLabel(b){ return b === "business" ? "사업자" : "종사자"; }
+
+  function renderCommunity(){
+    $("boardDesc").textContent = BOARD_DESC[state.board];
+    document.querySelectorAll(".seg button").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-board") === state.board ? "true" : "false");
+    });
+    $("boardPanel").setAttribute("aria-labelledby", state.board === "business" ? "tab-business" : "tab-staff");
+    var list = allCPosts().filter(function(p){ return p.board === state.board; }).sort(function(a,b){
+      return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
+    });
+    $("cCount").textContent = "글 " + list.length + "개";
+    if(!list.length){
+      $("cPosts").innerHTML = '<div class="empty"><b>아직 글이 없습니다</b>이 게시판의 첫 글을 남겨 보세요.</div>';
+      return;
+    }
+    $("cPosts").innerHTML = list.map(function(p){
+      var cm = commentsOf(p.id).length;
+      return '<article class="post" data-cid="'+esc(p.id)+'">' +
+        '<button class="stretch" type="button" data-thread="'+esc(p.id)+'" aria-label="'+esc(p.title)+' 글 열기"></button>' +
+        '<div class="meta"><span class="tagboard">'+boardLabel(p.board)+'</span><span>'+esc(p.nick||"익명")+'</span><span>'+esc(ago(p.createdAt))+'</span>'+(p.sample?'<span>샘플</span>':'')+'</div>' +
+        '<h4>'+esc(p.title)+'</h4>' +
+        '<p class="snippet">'+esc(p.body)+'</p>' +
+        (cm ? '<p class="cmt">댓글 '+cm+'</p>' : '') +
+      '</article>';
+    }).join("");
+  }
+
+  function openThread(id){
+    var p = findCPost(id);
+    if(!p) return;
+    state.threadId = id;
+    $("sheetTitle").textContent = boardLabel(p.board) + " 게시판 · 글 상세";
+    renderThread();
+    openSheet();
+  }
+  function renderThread(){
+    var p = findCPost(state.threadId);
+    if(!p) return;
+    var cs = commentsOf(p.id).slice().sort(function(a,b){
+      return (Date.parse(a.createdAt||0)||0) - (Date.parse(b.createdAt||0)||0);
+    });
+    var cmtHtml = cs.length ? cs.map(function(c){
+      var mine = !c.sample && (c.authorId === myId() || c.authorId === state.deviceId);
+      return '<div class="comment">' +
+        '<div class="meta"><span>'+esc(c.nick||"익명")+'</span><span>'+esc(ago(c.createdAt))+'</span></div>' +
+        '<p class="body">'+esc(c.body)+'</p>' +
+        (mine ? '<button class="del" type="button" data-cmt-del="'+esc(p.id)+'|'+esc(c.id)+'">삭제</button>' : '') +
+      '</div>';
+    }).join("") : '<p class="cmt-empty">아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.</p>';
+
+    $("sheetBody").innerHTML = '' +
+      '<div class="thread">' +
+        '<div class="thread-card">' +
+          '<div class="meta"><span class="tagboard">'+boardLabel(p.board)+'</span><span>'+esc(p.nick||"익명")+'</span><span>'+esc(ago(p.createdAt))+'</span>'+(p.sample?'<span>샘플</span>':'')+'</div>' +
+          '<h2>'+esc(p.title)+'</h2>' +
+          '<p class="body">'+esc(p.body)+'</p>' +
+          '<div class="thread-foot">' +
+            '<button class="btn-line" type="button" id="threadBack">목록으로</button>' +
+            (isMyCPost(p) ? '<button class="btn-line" type="button" data-cpost-del="'+esc(p.id)+'" style="color:#8C3325">내 글 삭제</button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="cmts"><h3>댓글 '+cs.length+'</h3>'+cmtHtml+'</div>' +
+      '</div>' +
+      '<div class="cmt-form">' +
+        '<label class="sr-only" for="cmtInput">댓글 입력</label>' +
+        '<input id="cmtInput" type="text" maxlength="400" placeholder="댓글을 남겨 보세요" autocomplete="off">' +
+        '<button type="button" id="cmtSend">등록</button>' +
+      '</div>';
+    $("threadBack").addEventListener("click", closeDetail);
+    $("cmtSend").addEventListener("click", sendComment);
+    $("cmtInput").addEventListener("keydown", function(e){ if(e.key === "Enter") sendComment(); });
+  }
+  function sendComment(){
+    var p = findCPost(state.threadId);
+    if(!p) return;
+    var inp = $("cmtInput");
+    var body = (inp.value || "").trim();
+    if(!body){ toast("댓글 내용을 입력해 주세요."); inp.focus(); return; }
+    var c = {
+      id: uid("c"), postId: p.id, body: body,
+      nick: state.user && state.user.name ? state.user.name : "익명",
+      authorId: myId(), createdAt: new Date().toISOString(), pending: true
+    };
+    if(!state.comments[p.id]) state.comments[p.id] = [];
+    state.comments[p.id].push(c);
+    saveLocal();
+    renderThread();
+    renderCommunity();
+    var box = $("cmtInput"); if(box) box.focus();
+    toast("댓글을 등록했습니다.");
+    if(state.remote === "ok"){
+      var copy = {id:c.id, postId:c.postId, body:c.body, nick:c.nick, authorId:c.authorId, createdAt:c.createdAt};
+      fbPut("/community/comments/" + encodeURIComponent(p.id) + "/" + encodeURIComponent(c.id), copy).then(function(){
+        c.pending = false; saveLocal();
+      }).catch(function(){ c.pending = true; saveLocal(); });
+    }
+  }
+  function openCompose(){
+    $("composeBoardLabel").textContent = boardLabel(state.board) + " 게시판";
+    $("composeTitle").textContent = boardLabel(state.board) + " 게시판 글쓰기";
+    $("cTitle").value = "";
+    $("cBody").value = "";
+    $("cNick").value = state.user && state.user.name ? state.user.name : "";
+    $("cAnon").checked = false;
+    $("cNick").disabled = false;
+    ["cf-title","cf-nick","cf-body"].forEach(function(id){ $(id).classList.remove("bad"); });
+    var sheet = $("compose");
+    lastFocus = document.activeElement;
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    $("composeClose").focus();
+  }
+  function closeCompose(){
+    var sheet = $("compose");
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if(state.threadId) return;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function submitCompose(e){
+    e.preventDefault();
+    var title = $("cTitle").value.trim();
+    var body = $("cBody").value.trim();
+    var anon = $("cAnon").checked;
+    var nick = $("cNick").value.trim();
+    var bad = false;
+    if(title.length < 2){ $("cf-title").classList.add("bad"); bad = true; } else $("cf-title").classList.remove("bad");
+    if(body.length < 5){ $("cf-body").classList.add("bad"); bad = true; } else $("cf-body").classList.remove("bad");
+    if(!anon && !nick){ $("cf-nick").classList.add("bad"); bad = true; } else $("cf-nick").classList.remove("bad");
+    if(bad){ var f = $("cf-title.bad") || document.querySelector(".compose-body .bad input, .compose-body .bad textarea"); toast("제목·닉네임·본문을 확인해 주세요."); return; }
+    var post = {
+      id: uid("cp"), board: state.board, title: title, body: body,
+      nick: anon ? "익명" : nick,
+      authorId: myId(), createdAt: new Date().toISOString(), pending: true
+    };
+    state.cposts.unshift(post);
+    saveLocal();
+    renderCommunity();
+    closeCompose();
+    toast("글을 등록했습니다.");
+    window.scrollTo(0, 0);
+    if(state.remote === "ok"){
+      var copy = Object.assign({}, post); delete copy.pending;
+      fbPut("/community/posts/" + encodeURIComponent(post.id), copy).then(function(){
+        post.pending = false; saveLocal();
+      }).catch(function(){ post.pending = true; saveLocal(); });
+    }
+  }
+  function deleteCPost(id){
+    var p = findCPost(id);
+    if(!p || !isMyCPost(p)) return;
+    if(!confirm("'" + p.title + "' 글을 삭제할까요? 댓글도 함께 사라집니다.")) return;
+    var cmtIds = (state.comments[id] || []).map(function(c){ return c.id; });
+    state.cposts = state.cposts.filter(function(x){ return x.id !== id; });
+    delete state.comments[id];
+    saveLocal();
+    if(state.detailId === id) closeDetail(); else if(state.threadId === id) closeDetail();
+    renderAll();
+    toast("글을 삭제했습니다.");
+    if(state.remote === "ok"){
+      fbDelete("/community/posts/" + encodeURIComponent(id)).catch(function(){});
+      cmtIds.forEach(function(cid){
+        fbDelete("/community/comments/" + encodeURIComponent(id) + "/" + encodeURIComponent(cid)).catch(function(){});
+      });
+    }
+  }
+
+  function renderAll(){ renderList(); renderMe(); renderCommunity(); }
 
   /* ---------- 상세 시트 ---------- */
   var lastFocus = null;
+  function openSheet(){
+    var sheet = $("sheet");
+    lastFocus = document.activeElement;
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    $("sheetClose").focus();
+  }
   function openDetail(id, apply){
     var p = findPost(id);
     if(!p) return;
@@ -736,11 +1121,8 @@ a{color:inherit}
       '<div class="detail-body"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p></div>' +
       '<div style="height:28px"></div>';
     var sheet = $("sheet");
-    lastFocus = document.activeElement;
-    sheet.classList.add("open");
-    sheet.setAttribute("aria-hidden","false");
-    document.body.style.overflow = "hidden";
-    $("sheetClose").focus();
+    $("sheetTitle").textContent = "포지션 상세 · 무료 공고등록";
+    openSheet();
     $("applyBtn").addEventListener("click", function(){
       if(!state.reveal[p.id]){
         state.reveal[p.id] = true;
@@ -767,12 +1149,13 @@ a{color:inherit}
     sheet.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
     state.detailId = null;
+    state.threadId = null;
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   /* ---------- 탭 ---------- */
   function setTab(name){
-    ["list","post","me"].forEach(function(t){
+    ["list","post","community","me"].forEach(function(t){
       var v = $("view-" + t);
       if(v) v.hidden = (t !== name);
       var btn = document.querySelector('.tab[data-tab="'+t+'"]');
@@ -872,8 +1255,30 @@ a{color:inherit}
       b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); });
     });
     document.addEventListener("click", function(e){
-      var t = e.target.closest("[data-open],[data-save],[data-toggle],[data-del],[data-unsave]");
+      var t = e.target.closest("[data-open],[data-save],[data-toggle],[data-del],[data-unsave],[data-thread],[data-cpost-del],[data-cmt-del]");
       if(!t) return;
+      if(t.hasAttribute("data-thread")){
+        openThread(t.getAttribute("data-thread"));
+        return;
+      }
+      if(t.hasAttribute("data-cpost-del")){
+        deleteCPost(t.getAttribute("data-cpost-del"));
+        return;
+      }
+      if(t.hasAttribute("data-cmt-del")){
+        var pair = t.getAttribute("data-cmt-del").split("|");
+        var pid = pair[0], cid = pair[1];
+        if(!confirm("이 댓글을 삭제할까요?")) return;
+        state.comments[pid] = (state.comments[pid] || []).filter(function(c){ return c.id !== cid; });
+        saveLocal();
+        renderThread();
+        renderCommunity();
+        toast("댓글을 삭제했습니다.");
+        if(state.remote === "ok"){
+          fbDelete("/community/comments/" + encodeURIComponent(pid) + "/" + encodeURIComponent(cid)).catch(function(){});
+        }
+        return;
+      }
       if(t.hasAttribute("data-open")){
         var el = t.closest(".card");
         if(el) el.blur();
@@ -926,9 +1331,24 @@ a{color:inherit}
       }
     });
     $("postForm").addEventListener("submit", submitPost);
+    document.querySelectorAll(".seg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.board = b.getAttribute("data-board");
+        renderCommunity();
+      });
+    });
+    $("writeBtn").addEventListener("click", openCompose);
+    $("composeClose").addEventListener("click", closeCompose);
+    $("composeForm").addEventListener("submit", submitCompose);
+    $("cAnon").addEventListener("change", function(){
+      $("cNick").disabled = this.checked;
+      if(this.checked) $("cf-nick").classList.remove("bad");
+    });
     $("sheetClose").addEventListener("click", closeDetail);
     document.addEventListener("keydown", function(e){
-      if(e.key === "Escape" && state.detailId) closeDetail();
+      if(e.key !== "Escape") return;
+      if($("compose").classList.contains("open")){ closeCompose(); return; }
+      if(state.detailId || state.threadId) closeDetail();
     });
     $("loginBtn").addEventListener("click", function(){
       if(state.user && state.user.uid){ setTab("me"); } else { googleLogin(); }
@@ -942,7 +1362,7 @@ a{color:inherit}
     });
     window.addEventListener("hashchange", function(){
       var h = location.hash.replace("#","");
-      if(h === "post" || h === "me" || h === "list") setTab(h);
+      if(h === "post" || h === "me" || h === "list" || h === "community") setTab(h);
     });
   }
 
@@ -1009,7 +1429,7 @@ a{color:inherit}
     loadLocal();
     bind();
     var h = location.hash.replace("#","");
-    if(h === "post" || h === "me") setTab(h); else setTab("list");
+    if(h === "post" || h === "me" || h === "community") setTab(h); else setTab("list");
     renderAll();
     syncRemote();
     if("serviceWorker" in navigator){
