@@ -819,7 +819,7 @@ a{color:inherit}
 
   /* ---------- 목록 렌더 ---------- */
   function matches(p){
-    if(p.closed && !isMine(p)) return false;
+    if(p.closed) return false;
     if(state.region !== "전체" && p.region !== state.region) return false;
     if(state.pos !== "전체" && p.position !== state.pos) return false;
     if(state.q){
@@ -845,7 +845,7 @@ a{color:inherit}
   }
   function renderList(){
     var list = allPosts().filter(matches).sort(function(a,b){
-      if(!!a.sample !== !!b.sample) return a.sample ? -1 : 1;
+      if(!!a.sample !== !!b.sample) return a.sample ? 1 : -1;
       return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
     });
     var box = $("cards");
