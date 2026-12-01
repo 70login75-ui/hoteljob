@@ -1,0 +1,26 @@
+{
+  "name": "호텔잡 · 숙박업 구인구직",
+  "short_name": "호텔잡",
+  "description": "호텔·모텔·펜션 구인구직. 당번, 캐셔, 룸메이드, 부부팀 채용공고 무료 등록과 간편지원.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#18181B",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

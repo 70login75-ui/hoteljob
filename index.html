@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호텔잡 · 숙박업 구인구직</title>
+<meta name="description" content="호텔·모텔·펜션 구인구직. 전남·전북·경남·수도권 당번, 캐셔, 룸메이드, 부부팀 채용공고를 무료로 등록하고 간편지원하세요.">
+<meta name="theme-color" content="#18181B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charcoal:#18181B;
+  --gold:#B88E44;
+  --gold-light:#F5EFE4;
+  --ivory:#FAF7F2;
+  --white:#FFFFFF;
+  --ink:#18181B;
+  --muted:#64615B;
+  --line:#E6DEC8;
+  --danger:#A03A2B;
+  --radius:16px;
+  --tab-h:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 12px);
+}
+h1,h2,h3,.serif{font-family:"Noto Serif KR",Georgia,serif}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid #8A6A2F;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:480px;margin:0 auto}
+
+/* header */
+.hd{
+  background:var(--charcoal);color:#fff;
+  padding:18px 18px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:2px solid var(--gold);
+  position:sticky;top:0;z-index:30;
+}
+.hd .kicker{margin:0 0 2px;font-size:10.5px;letter-spacing:.22em;color:#D9C08C;font-weight:500}
+.hd h1{margin:0;font-size:26px;font-weight:600;letter-spacing:.01em;line-height:1.15}
+.hd-btn{
+  background:transparent;color:#fff;border:1px solid var(--gold);
+  border-radius:10px;padding:9px 13px;font-size:13px;min-height:44px;
+  display:inline-flex;align-items:center;gap:7px;max-width:52%;
+}
+.hd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-btn.on{border-color:#6f6a5f;color:#E9E4D8}
+.gicon{width:16px;height:16px;flex:none}
+
+/* search + chips */
+.controls{padding:14px 16px 4px}
+.search{position:relative}
+.search input{
+  width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;
+  background:var(--white);color:var(--ink);min-height:48px;
+}
+.search input::placeholder{color:#8C8880}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;background:var(--white);border:1px solid var(--line);color:#4C4943;
+  border-radius:9px;padding:0 14px;min-height:44px;font-size:14px;
+  display:inline-flex;align-items:center;
+}
+.chip[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff;font-weight:500}
+.chips.second{padding-top:8px}
+
+/* list */
+.section-head{
+  padding:16px 18px 4px;color:#A9863F;font-size:11px;letter-spacing:.14em;font-weight:500;
+}
+.cards{padding:8px 16px 8px;display:grid;gap:12px}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px 14px;position:relative;overflow:hidden;
+}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.card button.stretch{position:absolute;inset:0;width:100%;background:none;border:0;border-radius:var(--radius);z-index:1}
+.card button.stretch:focus-visible{outline-offset:-5px}
+.card > *{position:relative;z-index:2;pointer-events:none}
+.card button.stretch{pointer-events:auto}
+.card .actions{pointer-events:auto}
+.badges{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.badge-loc{
+  background:var(--gold-light);border:1px solid #E8D9B9;color:#7A5B21;
+  border-radius:6px;padding:4px 9px;font-size:12.5px;font-weight:500;
+}
+.badge-stay{background:#F1F2F4;color:#5A5852;border-radius:6px;padding:4px 9px;font-size:12px;flex:none}
+.card h3{margin:11px 0 2px;font-size:19px;font-weight:600;line-height:1.35}
+.card .summary{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.card .foot{
+  margin-top:12px;padding-top:11px;border-top:1px solid #EFE9DC;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.pay{font-size:17.5px;font-weight:600;font-family:"Noto Serif KR",serif}
+.pay small{font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
+.btn-dark{
+  background:var(--charcoal);color:#fff;border:0;border-radius:9px;
+  padding:11px 18px;font-size:14px;font-weight:500;min-height:44px;
+}
+.btn-gold{background:var(--gold);color:#fff;border:0;border-radius:10px;padding:15px;width:100%;font-size:15.5px;font-weight:700;min-height:52px}
+.btn-line{background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:14.5px;min-height:48px}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{display:block;color:var(--ink);font-family:"Noto Serif KR",serif;font-size:16px;margin-bottom:6px}
+.note{padding:0 18px 10px;color:#8A857B;font-size:12px}
+
+/* bottom tabs */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--charcoal);
+  display:flex;justify-content:center;
+  padding-bottom:env(safe-area-inset-bottom);
+  border-top:1px solid #2A2A2E;
+}
+.tabbar .inner{display:flex;width:100%;max-width:480px}
+.tab{
+  flex:1;background:none;border:0;color:#BDB8AD;font-size:13px;
+  min-height:var(--tab-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tab[aria-selected="true"]{color:#D8B368;font-weight:500}
+
+/* views */
+.view[hidden]{display:none}
+.view{padding-bottom:16px}
+.page-head{padding:18px 18px 2px}
+.page-head .kicker{margin:0 0 4px;color:#A9863F;font-size:11px;letter-spacing:.14em}
+.page-head h2{margin:0;font-size:22px;font-weight:600}
+.page-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+
+/* form */
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin:14px 16px;padding:16px}
+.panel h3{margin:0 0 14px;font-size:16px;font-weight:600}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13.5px;font-weight:500;margin-bottom:7px}
+.field .hint{font-size:12px;color:#8A857B;font-weight:400;margin-left:6px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--ivory);border:1px solid var(--line);border-radius:10px;
+  padding:13px 13px;color:var(--ink);min-height:48px;
+}
+.field textarea{min-height:140px;resize:vertical;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:#9A958C}
+.field .err{display:none;color:var(--danger);font-size:12.5px;margin-top:6px}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--danger)}
+.field.bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radios label{
+  display:inline-flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);
+  border-radius:9px;padding:0 12px;min-height:44px;font-size:14px;margin:0;cursor:pointer;
+}
+.radios input{width:auto;min-height:0;margin:0}
+.form-foot{padding:4px 16px 20px}
+.form-foot .note{margin:10px 2px 0;padding:0;text-align:center}
+
+/* my page */
+.mycard{background:var(--charcoal);color:#fff;border-radius:var(--radius);margin:14px 16px;padding:18px}
+.mycard .kicker{margin:0 0 6px;color:#D9C08C;font-size:10.5px;letter-spacing:.2em}
+.mycard h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.mycard p{margin:0 0 14px;color:#C8C3B8;font-size:13px;line-height:1.55}
+.mycard .btn-line{width:100%;background:#fff;border-color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.mycard .btn-line .gicon{width:18px;height:18px}
+.mycard .sub{margin:10px 0 0;font-size:12px;color:#A9A49A;text-align:center}
+.signin{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.mini{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 16px 10px}
+.mini .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mini h4{margin:0;font-size:15.5px;font-weight:600;font-family:"Noto Serif KR",serif}
+.mini .meta{color:var(--muted);font-size:12.5px;margin-top:3px}
+.mini .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mini .row button{min-height:40px;padding:0 12px;font-size:13px;border-radius:8px}
+.mini .open{flex:1;min-height:40px;border:1px solid var(--line);background:var(--white);border-radius:8px;font-size:13px}
+.closed-tag{background:#F4E7E4;color:#8C3325;border-radius:5px;font-size:11.5px;padding:3px 7px;flex:none}
+.list-head{display:flex;justify-content:space-between;align-items:baseline;padding:18px 18px 8px}
+.list-head h3{margin:0;font-size:15px}
+.list-head span{font-size:12.5px;color:var(--muted)}
+
+/* detail sheet */
+.sheet{
+  position:fixed;inset:0;z-index:60;background:var(--ivory);
+  display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .28s ease;
+  visibility:hidden;
+}
+.sheet.open{transform:translateY(0);visibility:visible}
+.sheet-hd{
+  background:var(--charcoal);color:#fff;display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-bottom:2px solid var(--gold);flex:none;
+}
+.sheet-hd button{
+  background:none;border:0;color:#fff;display:flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 4px;font-size:14.5px;
+}
+.sheet-hd .title{font-size:14px;color:#E7E2D6}
+.sheet-body{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.detail-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin:16px;padding:16px;position:relative;overflow:hidden}
+.detail-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.detail-card h2{margin:12px 0 2px;font-size:22px;font-weight:600;line-height:1.35}
+.detail-card .payline{margin:2px 0 0;color:#A9863F;font-size:22px;font-weight:600;font-family:"Noto Serif KR",serif}
+.rows{margin:14px 0 0;border-top:1px solid #EFE9DC;padding-top:12px}
+.rows div{display:flex;gap:12px;padding:5px 0;font-size:14px}
+.rows dt{width:74px;flex:none;color:var(--muted)}
+.rows dd{margin:0;flex:1;overflow-wrap:anywhere}
+.contact-hidden{color:var(--muted);letter-spacing:.02em}
+.cta{display:flex;gap:10px;margin-top:16px}
+.cta .btn-line{flex:1}
+.cta .btn-dark{flex:1.15}
+.cta.single .btn-dark{flex:1}
+.detail-body{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin:0 16px 16px;padding:18px 16px}
+.detail-body h3{margin:0 0 10px;font-size:15px}
+.detail-body .text{white-space:pre-wrap;overflow-wrap:anywhere;color:#35322D;font-size:14.5px;line-height:1.75}
+.saved-on{background:var(--gold-light);border-color:#DFCB9F;color:#7A5B21}
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--tab-h) + 22px);transform:translate(-50%,14px);
+  background:#26262A;color:#fff;border-radius:10px;padding:12px 16px;font-size:13.5px;
+  max-width:calc(100% - 40px);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  .sheet{transition:none}
+  .toast{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%">
+    <div>
+      <p class="kicker">HOTEL JOB</p>
+      <h1>호텔잡</h1>
+    </div>
+    <button id="loginBtn" class="hd-btn" type="button">
+      <svg class="gicon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.3 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.1 6.6-10.2 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.5-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-7.9 2.4-6.4 0-11.7-3.8-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      <span id="loginLabel">Google 로그인</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 채용목록 -->
+  <section id="view-list" class="view" aria-labelledby="listTitle">
+    <h2 id="listTitle" class="sr-only">채용목록</h2>
+    <div class="controls">
+      <div class="search">
+        <label class="sr-only" for="q">지역, 숙소명, 포지션 검색</label>
+        <input id="q" type="search" autocomplete="off" placeholder="지역, 호텔명, 포지션 검색 (예: 순천 당번)">
+      </div>
+      <div class="chips" id="regionChips" role="group" aria-label="지역 필터">
+        <button class="chip" type="button" data-region="전체" aria-pressed="true">전체 지역</button>
+        <button class="chip" type="button" data-region="전남" aria-pressed="false">전남</button>
+        <button class="chip" type="button" data-region="전북" aria-pressed="false">전북</button>
+        <button class="chip" type="button" data-region="경남" aria-pressed="false">경남</button>
+        <button class="chip" type="button" data-region="수도권" aria-pressed="false">수도권</button>
+      </div>
+      <div class="chips second" id="posChips" role="group" aria-label="포지션 필터">
+        <button class="chip" type="button" data-pos="전체" aria-pressed="true">전체 포지션</button>
+        <button class="chip" type="button" data-pos="당번" aria-pressed="false">당번</button>
+        <button class="chip" type="button" data-pos="캐셔" aria-pressed="false">캐셔</button>
+        <button class="chip" type="button" data-pos="룸메이드" aria-pressed="false">룸메이드</button>
+        <button class="chip" type="button" data-prev="부부팀" aria-pressed="false">부부팀</button>
+      </div>
+    </div>
+    <p class="section-head" id="listCount">CURATED POSITIONS · 추천 채용</p>
+    <div class="cards" id="cards" aria-live="polite"></div>
+  </section>
+
+  <!-- 공고등록 -->
+  <section id="view-post" class="view" hidden aria-labelledby="postTitle">
+    <div class="page-head">
+      <p class="kicker">CONCIERGE DESK</p>
+      <h2 id="postTitle">공고 등록</h2>
+      <p>숙박업 채용공고를 무료로 올려 보세요. 등록 즉시 목록에 노출됩니다.</p>
+    </div>
+    <form id="postForm" novalidate>
+      <div class="panel">
+        <h3>기본 정보</h3>
+        <div class="field" id="f-hotel">
+          <label for="hotel">호텔·숙소명</label>
+          <input id="hotel" name="hotel" type="text" placeholder="예: 순천 ○○호텔" autocomplete="organization" aria-describedby="e-hotel">
+          <p class="err" id="e-hotel" role="alert">숙소명을 입력해 주세요.</p>
+        </div>
+        <div class="two">
+          <div class="field" id="f-region">
+            <label for="region">지역</label>
+            <select id="region" name="region" aria-describedby="e-region">
+              <option value="">선택</option>
+              <option>전남</option><option>전북</option><option>경남</option><option>수도권</option>
+            </select>
+            <p class="err" id="e-region" role="alert">지역을 골라 주세요.</p>
+          </div>
+          <div class="field" id="f-area">
+            <label for="area">상세 지역<span class="hint">선택</span></label>
+            <input id="area" name="area" type="text" placeholder="예: 순천">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field" id="f-position">
+            <label for="position">포지션</label>
+            <select id="position" name="position" aria-describedby="e-position">
+              <option value="">선택</option>
+              <option>당번</option><option>캐셔</option><option>룸메이드</option><option>부부팀</option>
+            </select>
+            <p class="err" id="e-position" role="alert">포지션을 골라 주세요.</p>
+          </div>
+          <div class="field" id="f-stay">
+            <label for="stay">숙식</label>
+            <select id="stay" name="stay">
+              <option>숙식제공</option><option>중식제공</option><option>사택제공</option><option>미제공</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>근무 조건</h3>
+        <div class="field" id="f-pay">
+          <label for="pay">급여 조건</label>
+          <input id="pay" name="pay" type="text" placeholder="예: 월 320만 원" aria-describedby="e-pay">
+          <p class="err" id="e-pay" role="alert">급여 조건을 입력해 주세요.</p>
+        </div>
+        <div class="field" id="f-work">
+          <label for="work">근무 조건<span class="hint">숙식·교대·경력</span></label>
+          <input id="work" name="work" type="text" placeholder="예: 격일 당번, 기숙사 제공, 초보 가능">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>상세 내용 · 담당자</h3>
+        <div class="field" id="f-detail">
+          <label for="detail">상세내용</label>
+          <textarea id="detail" name="detail" placeholder="업무 내용, 근무 시간, 교대 방식, 지원 자격, 복리후생 등 지원자가 궁금해할 내용을 자세히 적어 주세요." aria-describedby="e-detail"></textarea>
+          <p class="err" id="e-detail" role="alert">상세내용을 10자 이상 적어 주세요.</p>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">담당자 연락처</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" aria-describedby="e-phone">
+          <p class="err" id="e-phone" role="alert">연락처를 숫자로 정확히 입력해 주세요.</p>
+        </div>
+        <p class="note" style="padding:0">연락처는 간편지원을 누른 지원자에게만 공개됩니다.</p>
+      </div>
+
+      <div class="form-foot">
+        <button class="btn-gold" type="submit" id="submitBtn">무료 공고 등록하기</button>
+        <p class="note">유료 결제 없이 누구나 등록할 수 있습니다.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- 내 정보 -->
+  <section id="view-me" class="view" hidden aria-labelledby="meTitle">
+    <div class="page-head" style="padding-bottom:0">
+      <p class="kicker">MY CONCIERGE</p>
+      <h2 id="meTitle">내 정보</h2>
+    </div>
+    <div class="mycard" id="meCard">
+      <p class="kicker">ACCOUNT</p>
+      <div id="meSignedOut">
+        <h3>Google로 간편하게 시작하세요</h3>
+        <p>로그인하면 다른 기기에서도 내 공고와 관심 저장을 그대로 관리할 수 있습니다. 로그인 없이도 기기에 저장해 이용할 수 있습니다.</p>
+        <button class="btn-line" id="meLoginBtn" type="button">
+          <svg class="gicon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.3 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.1 6.6-10.2 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.6 14.6 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.5-5.9l-7.6-5.9c-2.1 1.4-4.8 2.4-7.9 2.4-6.4 0-11.7-3.8-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          Google 로그인
+        </button>
+        <p class="sub">로그인 없이도 공고 등록·저장이 가능합니다.</p>
+      </div>
+      <div id="meSignedIn" hidden>
+        <div class="signin">
+          <div class="avatar" id="meAvatar">호</div>
+          <div>
+            <h3 id="meName" style="margin:0">호텔잡 사용자</h3>
+            <p id="meEmail" style="margin:2px 0 0;color:#C8C3B8;font-size:12.5px"></p>
+          </div>
+        </div>
+        <button class="btn-line" id="logoutBtn" type="button">로그아웃</button>
+        <p class="sub" id="meSync">서버와 동기화되었습니다.</p>
+      </div>
+    </div>
+
+    <div class="list-head"><h3>내가 올린 공고</h3><span id="myCount">0건</span></div>
+    <div id="myPosts"></div>
+
+    <div class="list-head"><h3>관심 저장한 공고</h3><span id="savedCount">0건</span></div>
+    <div id="savedPosts"></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <div class="inner">
+    <button class="tab" type="button" data-tab="list" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+      채용목록
+    </button>
+    <button class="tab" type="button" data-tab="post" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7" stroke-linecap="round"/></svg>
+      공고등록
+    </button>
+    <button class="tab" type="button" data-tab="me" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg>
+      내 정보
+    </button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-hd">
+    <button type="button" id="sheetClose" aria-label="상세 닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="title" id="sheetTitle">포지션 상세 · 무료 공고등록</span>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
+  var FB_ROOT = "/hoteljob";
+  var FB_API_KEY = "AIzaSyDLVIaCoVXMJY8EoWcm-uqLKwo-81ySbRI";
+  var LS_POSTS = "hoteljob_posts_v1";
+  var LS_SAVED = "hoteljob_saved_v1";
+  var LS_DEVICE = "hoteljob_device_v1";
+  var LS_USER = "hoteljob_user_v1";
+  var REGIONS = ["전남","전북","경남","수도권"];
+  var POSITIONS = ["당번","캐셔","룸메이드","부부팀"];
+
+  var state = {
+    region:"전체", pos:"전체", q:"",
+    posts:[], saved:[], deviceId:"", user:null,
+    remote:"pending", detailId:null, reveal:{}
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function uid(prefix){ return (prefix||"p") + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function readJSON(key, fallback){
+    try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+  }
+  function writeJSON(key, v){
+    try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){}
+  }
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  function maskPhone(p){
+    var d = String(p||"").replace(/[^0-9]/g,"");
+    if(d.length < 7) return "연락처 비공개";
+    return d.slice(0,3) + "-****-" + d.slice(-4);
+  }
+  function fmtPhone(p){
+    var d = String(p||"").replace(/[^0-9]/g,"");
+    if(d.length === 11) return d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);
+    if(d.length === 10) return d.slice(0,3)+"-"+d.slice(3,6)+"-"+d.slice(6);
+    return d;
+  }
+  function safePhone(p){ return String(p||"").replace(/[^0-9+]/g,""); }
+
+  /* ---------- 샘플 공고 ---------- */
+  var SAMPLES = [
+    { id:"sample-1", sample:true, hotel:"순천 스테이 부티크호텔", region:"전남", area:"순천", position:"당번",
+      pay:"월 320만 원", work:"격일 당번 · 기숙사 제공 · 경력무관", stay:"숙식제공",
+      summary:"격일 당번 · 기숙사 제공 · 경력무관",
+      detail:"순천 시내 부티크호텔에서 함께 일할 야간 당번을 모집합니다.\n\n· 근무형태: 격일 당번 (24시간 교대 후 휴무)\n· 업무: 체크인·체크아웃 응대, 야간 순찰, 간단 정산\n· 급여: 월 320만 원 (식대 포함)\n· 숙소: 1인실 기숙사 제공, 식사 지원\n· 자격: 경력무관, 초보 가능 / 성실하고 책임감 있는 분\n\n문의는 간편지원 후 전화·문자로 연락 주세요.", phone:"010-3552-4810", createdAt:"2026-12-01T09:20:00+09:00" },
+    { id:"sample-2", sample:true, hotel:"진주 리버 호텔", region:"경남", area:"진주", position:"룸메이드",
+      pay:"월 260만 원", work:"주간 객실관리 · 주 6일 · 1년 이상", stay:"중식제공",
+      summary:"주간 객실관리 · 주 6일 · 1년 이상",
+      detail:"진주 리버 호텔 객실팀에서 룸메이드를 모집합니다.\n\n· 근무형태: 주간 근무(09:00~18:00), 주 6일\n· 업무: 객실 청소·정리, 린넨 교체, 비품 보충\n· 급여: 월 260만 원 + 중식 제공\n· 자격: 경력 1년 이상 우대, 장기 근무 가능한 분\n· 복리후생: 명절 선물, 연차\n\n숙소는 제공되지 않으며 진주 거주자를 우선합니다.", phone:"010-2748-6631", createdAt:"2026-11-30T14:05:00+09:00" },
+    { id:"sample-3", sample:true, hotel:"광양 파크 레지던스", region:"전남", area:"광양", position:"부부팀",
+      pay:"월 520만 원", work:"객실+레스토랑 부부팀 · 사택 제공", stay:"사택제공",
+      summary:"객실+레스토랑 부부팀 · 사택 제공",
+      detail:"광양 파크 레지던스에서 부부팀(2인)을 모집합니다.\n\n· 근무형태: 부부 각각 객실관리 / 레스토랑 홀 담당\n· 급여: 부부 합산 월 520만 원\n· 숙소: 사택 제공 (2인용, 가구 완비)\n· 근무일: 주 6일, 오전 근무\n· 자격: 부부 지원 가능, 경력무관\n\n장기 근무 가능한 부부팀을 찾습니다.", phone:"010-8315-2290", createdAt:"2026-11-29T11:40:00+09:00" },
+    { id:"sample-4", sample:true, hotel:"전주 한옥 스테이", region:"전북", area:"전주", position:"캐셔",
+      pay:"월 240만 원", work:"프론트 캐셔 · 주 5일 · 초보 가능", stay:"미제공",
+      summary:"프론트 캐셔 · 주 5일 · 초보 가능",
+      detail:"전주 한옥 스테이 프론트에서 캐셔 업무를 담당할 직원을 모집합니다.\n\n· 근무형태: 주 5일 (09:00~18:00), 주말 근무 포함\n· 업무: 예약 접수, 체크인·체크아웃 정산, 고객 응대\n· 급여: 월 240만 원\n· 자격: 초보 가능, 밝고 친절한 분\n\n한옥 스테이 분위기에서 함께 일하실 분을 모십니다.", phone:"010-6642-1187", createdAt:"2026-11-28T16:10:00+09:00" },
+    { id:"sample-5", sample:true, hotel:"인천 에어포트 호텔", region:"수도권", area:"인천", position:"당번",
+      pay:"월 350만 원", work:"야간 당번 · 주 6일 · 숙소 제공", stay:"숙식제공",
+      summary:"야간 당번 · 주 6일 · 숙소 제공",
+      detail:"인천공항 인근 에어포트 호텔에서 야간 당번을 모집합니다.\n\n· 근무형태: 야간 전담(22:00~08:00), 주 6일\n· 업무: 야간 체크인, 고객 안내, 비상 상황 대응\n· 급여: 월 350만 원\n· 숙소: 1인실 기숙사, 식사 제공\n· 자격: 경력무관, 야간 근무 가능한 분\n\n공항 셔틀 운행이 있어 교통이 편리합니다.", phone:"010-9973-2045", createdAt:"2026-11-27T10:30:00+09:00" }
+  ];
+
+  /* ---------- 저장소 (Firebase + localStorage 폴백) ---------- */
+  function loadLocal(){
+    var posts = readJSON(LS_POSTS, []);
+    if(!Array.isArray(posts)) posts = [];
+    state.posts = posts.filter(function(p){ return p && p.id; });
+    var saved = readJSON(LS_SAVED, []);
+    state.saved = Array.isArray(saved) ? saved : [];
+    state.deviceId = readJSON(LS_DEVICE, "");
+    if(!state.deviceId){ state.deviceId = uid("dev"); writeJSON(LS_DEVICE, state.deviceId); }
+    state.user = readJSON(LS_USER, null);
+  }
+  function saveLocal(){
+    writeJSON(LS_POSTS, state.posts);
+    writeJSON(LS_SAVED, state.saved);
+  }
+  function myId(){ return state.user && state.user.uid ? state.user.uid : state.deviceId; }
+
+  function fbUrl(path){
+    return FB_DB + FB_ROOT + path + ".json";
+  }
+  function fbGet(path){
+    return fetch(fbUrl(path), {cache:"no-store"}).then(function(r){
+      if(r.status === 401 || r.status === 403) throw new Error("denied");
+      if(!r.ok) throw new Error("http" + r.status);
+      return r.json();
+    });
+  }
+  function fbPut(path, body){
+    return fetch(fbUrl(path), {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)})
+      .then(function(r){
+        if(r.status === 401 || r.status === 403) throw new Error("denied");
+        if(!r.ok) throw new Error("http" + r.status);
+        return r.json();
+      });
+  }
+  function fbPatch(path, body){
+    return fetch(fbUrl(path), {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)})
+      .then(function(r){ if(!r.ok) throw new Error("http" + r.status); return r.json(); });
+  }
+  function fbDelete(path){
+    return fetch(fbUrl(path), {method:"DELETE"})
+      .then(function(r){ if(!r.ok) throw new Error("http" + r.status); return true; });
+  }
+
+  function remotePosts(obj){
+    if(!obj || typeof obj !== "object") return [];
+    return Object.keys(obj).map(function(k){
+      var p = obj[k] || {};
+      p.id = p.id || k;
+      return p;
+    }).filter(function(p){ return p.id && p.hotel; });
+  }
+
+  function mergePosts(remote){
+    var byId = {};
+    state.posts.forEach(function(p){ byId[p.id] = p; });
+    var changed = false;
+    remote.forEach(function(rp){
+      var local = byId[rp.id];
+      if(!local){ byId[rp.id] = Object.assign({}, rp, {pending:false}); changed = true; return; }
+      var lt = Date.parse(local.updatedAt || local.createdAt || 0) || 0;
+      var rt = Date.parse(rp.updatedAt || rp.createdAt || 0) || 0;
+      if(rt >= lt && !local.pending){
+        byId[rp.id] = Object.assign({}, rp, {pending:false});
+        changed = true;
+      }
+    });
+    state.posts = Object.keys(byId).map(function(k){ return byId[k]; });
+    if(changed) saveLocal();
+  }
+
+  function syncRemote(){
+    return fbGet("/posts").then(function(obj){
+      state.remote = "ok";
+      mergePosts(remotePosts(obj));
+      pushPending();
+      renderAll();
+    }).catch(function(e){
+      state.remote = (e && e.message === "denied") ? "denied" : "offline";
+      renderAll();
+    });
+  }
+  function pushPending(){
+    if(state.remote !== "ok") return;
+    state.posts.filter(function(p){ return p.pending; }).forEach(function(p){
+      var copy = Object.assign({}, p); delete copy.pending;
+      fbPut("/posts/" + encodeURIComponent(p.id), copy).then(function(){
+        p.pending = false; saveLocal();
+      }).catch(function(){});
+    });
+  }
+
+  function allPosts(){
+    var mine = state.posts.slice();
+    return SAMPLES.concat(mine);
+  }
+  function findPost(id){
+    var list = allPosts();
+    for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
+    return null;
+  }
+  function isMine(p){
+    if(p.sample || !p.authorId) return false;
+    return p.authorId === myId() || p.authorId === state.deviceId;
+  }
+
+  /* ---------- 목록 렌더 ---------- */
+  function matches(p){
+    if(p.closed && !isMine(p)) return false;
+    if(state.region !== "전체" && p.region !== state.region) return false;
+    if(state.pos !== "전체" && p.position !== state.pos) return false;
+    if(state.q){
+      var hay = [p.hotel, p.region, p.area, p.position, p.work, p.pay, p.detail].join(" ").toLowerCase();
+      if(hay.indexOf(state.q) < 0) return false;
+    }
+    return true;
+  }
+  function cardHTML(p){
+    var loc = [p.region, p.area].filter(Boolean).join(" ") + " · " + p.position;
+    var payHtml = esc(p.pay || "급여 협의");
+    return '' +
+      '<article class="card" data-id="'+esc(p.id)+'">' +
+        '<button class="stretch" type="button" data-open="'+esc(p.id)+'" aria-label="'+esc(p.hotel)+' 공고 상세 보기"></button>' +
+        '<div class="badges"><span class="badge-loc">'+esc(loc)+'</span>' +
+          (p.stay ? '<span class="badge-stay">'+esc(p.stay)+'</span>' : '') + '</div>' +
+        '<h3>'+esc(p.hotel)+(p.sample ? ' <span style="font-size:12px;color:#8A857B;font-weight:400">(샘플)</span>' : '')+'</h3>' +
+        '<p class="summary">'+esc(p.summary || p.work || "")+'</p>' +
+        '<div class="foot"><p class="pay" style="margin:0">'+payHtml+'</p>' +
+          '<div class="actions"><button class="btn-dark" type="button" data-open="'+esc(p.id)+'" data-apply="1">간편지원</button></div>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderList(){
+    var list = allPosts().filter(matches).sort(function(a,b){
+      if(!!a.sample !== !!b.sample) return a.sample ? -1 : 1;
+      return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
+    });
+    var box = $("cards");
+    if(!list.length){
+      box.innerHTML = '<div class="empty"><b>조건에 맞는 공고가 없습니다</b>검색어나 필터를 바꿔 보시거나, 첫 공고를 직접 등록해 보세요.</div>';
+    } else {
+      box.innerHTML = list.map(cardHTML).join("");
+    }
+    var total = list.length;
+    $("listCount").textContent = "CURATED POSITIONS · 추천 채용" + (total ? " · " + total + "건" : "");
+  }
+
+  /* ---------- 내 정보 ---------- */
+  function miniHTML(p, opts){
+    opts = opts || {};
+    var loc = [p.region, p.area].filter(Boolean).join(" ") + " · " + p.position;
+    var actions = '';
+    if(opts.manage){
+      actions = '<div class="row">' +
+        '<button class="open" type="button" data-open="'+esc(p.id)+'">공고 보기</button>' +
+        '<button class="btn-line" type="button" data-toggle="'+esc(p.id)+'" style="min-height:40px;padding:0 12px;font-size:13px">'+(p.closed ? '마감 해제' : '마감하기')+'</button>' +
+        '<button class="btn-line" type="button" data-del="'+esc(p.id)+'" style="min-height:40px;padding:0 12px;font-size:13px;color:#8C3325">삭제</button>' +
+      '</div>';
+    } else {
+      actions = '<div class="row">' +
+        '<button class="open" type="button" data-open="'+esc(p.id)+'">공고 보기</button>' +
+        '<button class="btn-line" type="button" data-unsave="'+esc(p.id)+'" style="min-height:40px;padding:0 12px;font-size:13px">저장 해제</button>' +
+      '</div>';
+    }
+    return '<div class="mini">' +
+      '<div class="top"><div><h4>'+esc(p.hotel)+'</h4><p class="meta">'+esc(loc)+' · '+esc(p.pay||"급여 협의")+'</p></div>' +
+      (p.closed ? '<span class="closed-tag">마감</span>' : '') + '</div>' + actions + '</div>';
+  }
+  function renderMe(){
+    var signed = !!(state.user && state.user.uid);
+    $("meSignedOut").hidden = signed;
+    $("meSignedIn").hidden = !signed;
+    if(signed){
+      $("meName").textContent = state.user.name || "호텔잡 사용자";
+      $("meEmail").textContent = state.user.email || "";
+      $("meAvatar").textContent = (state.user.name || "호").trim().charAt(0);
+      $("loginLabel").textContent = (state.user.name || "내 정보");
+    } else {
+      $("loginLabel").textContent = "Google 로그인";
+    }
+    var mine = state.posts.filter(isMine).sort(function(a,b){
+      return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
+    });
+    $("myCount").textContent = mine.length + "건";
+    $("myPosts").innerHTML = mine.length
+      ? mine.map(function(p){ return miniHTML(p, {manage:true}); }).join("")
+      : '<div class="empty" style="padding:26px 20px"><b>아직 올린 공고가 없습니다</b>공고등록 탭에서 첫 공고를 무료로 올려 보세요.</div>';
+    var saved = state.saved.map(findPost).filter(Boolean);
+    $("savedCount").textContent = saved.length + "건";
+    $("savedPosts").innerHTML = saved.length
+      ? saved.map(function(p){ return miniHTML(p, {manage:false}); }).join("")
+      : '<div class="empty" style="padding:26px 20px"><b>관심 저장한 공고가 없습니다</b>공고 상세에서 관심 저장을 눌러 두면 여기에 모입니다.</div>';
+    $("meSync").textContent = state.remote === "ok"
+      ? "서버와 동기화되었습니다."
+      : (state.remote === "denied" ? "서버 저장 권한이 없어 이 기기에 저장 중입니다." : "오프라인 상태입니다. 이 기기에 저장됩니다.");
+  }
+  function renderAll(){ renderList(); renderMe(); }
+
+  /* ---------- 상세 시트 ---------- */
+  var lastFocus = null;
+  function openDetail(id, apply){
+    var p = findPost(id);
+    if(!p) return;
+    state.detailId = id;
+    if(apply) state.reveal[id] = true;
+    var revealed = !!state.reveal[id];
+    var saved = state.saved.indexOf(id) >= 0;
+    var loc = [p.region, p.area].filter(Boolean).join(" ") + " · " + p.position;
+    var phoneShown = revealed ? esc(fmtPhone(p.phone)) : '<span class="contact-hidden">' + esc(maskPhone(p.phone)) + ' (간편지원 시 공개)</span>';
+    $("sheetBody").innerHTML = '' +
+      '<div class="detail-card">' +
+        '<div class="badges"><span class="badge-loc">'+esc(loc)+'</span><span class="badge-stay">'+esc(p.stay||"숙식 협의")+'</span></div>' +
+        '<h2>'+esc(p.hotel)+'</h2>' +
+        (p.sample ? '<p style="margin:0;color:#8A857B;font-size:12.5px">샘플 공고입니다 · 실제 지원 대상이 아닙니다</p>' : '') +
+        '<p class="payline">'+esc(p.pay||"급여 협의")+'</p>' +
+        '<dl class="rows">' +
+          '<div><dt>근무형태</dt><dd>'+esc(p.work||"협의")+'</dd></div>' +
+          '<div><dt>숙식여부</dt><dd>'+esc(p.stay||"협의")+'</dd></div>' +
+          '<div><dt>경력조건</dt><dd>'+esc(p.career || careerOf(p.work))+'</dd></div>' +
+          '<div><dt>담당자</dt><dd id="phoneCell">'+phoneShown+'</dd></div>' +
+        '</dl>' +
+        '<div class="cta">' +
+          '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+(saved?'관심 저장됨':'관심 저장')+'</button>' +
+          '<button class="btn-dark" type="button" id="applyBtn">'+(revealed?'전화·문자 지원':'간편지원')+'</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-body"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p></div>' +
+      '<div style="height:28px"></div>';
+    var sheet = $("sheet");
+    lastFocus = document.activeElement;
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    $("sheetClose").focus();
+    $("applyBtn").addEventListener("click", function(){
+      if(!state.reveal[p.id]){
+        state.reveal[p.id] = true;
+        $("phoneCell").innerHTML = esc(fmtPhone(p.phone));
+        this.textContent = "전화·문자 지원";
+        toast("연락처를 공개했습니다. 전화 또는 문자로 지원하세요.");
+        setTimeout(function(){ openDetail(p.id, false); }, 500);
+        return;
+      }
+      var tel = safePhone(p.phone);
+      var sms = "sms:" + tel + "?body=" + encodeURIComponent("[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.");
+      location.href = sms;
+    });
+  }
+  function careerOf(work){
+    var w = String(work||"");
+    if(/경력무관|초보/.test(w)) return "경력무관 (초보 가능)";
+    if(/1년|2년|3년/.test(w)) return (w.match(/\d년[^·,]*/)||["경력 우대"])[0];
+    return "경력무관";
+  }
+  function closeDetail(){
+    var sheet = $("sheet");
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    state.detailId = null;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ---------- 탭 ---------- */
+  function setTab(name){
+    ["list","post","me"].forEach(function(t){
+      var v = $("view-" + t);
+      if(v) v.hidden = (t !== name);
+      var btn = document.querySelector('.tab[data-tab="'+t+'"]');
+      if(btn) btn.setAttribute("aria-selected", t === name ? "true" : "false");
+    });
+    window.scrollTo(0, 0);
+    if(location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  }
+
+  /* ---------- 등록 ---------- */
+  function fieldError(fieldId, on){
+    var f = $(fieldId);
+    if(f) f.classList.toggle("bad", !!on);
+  }
+  function validateForm(data){
+    var bad = [];
+    if(!data.hotel){ fieldError("f-hotel", true); bad.push("hotel"); } else fieldError("f-hotel", false);
+    if(!data.region){ fieldError("f-region", true); bad.push("region"); } else fieldError("f-region", false);
+    if(!data.position){ fieldError("f-position", true); bad.push("position"); } else fieldError("f-position", false);
+    if(!data.pay){ fieldError("f-pay", true); bad.push("pay"); } else fieldError("f-pay", false);
+    if(!data.detail || data.detail.length < 10){ fieldError("f-detail", true); bad.push("detail"); } else fieldError("f-detail", false);
+    var d = data.phone.replace(/[^0-9]/g,"");
+    if(d.length < 9 || d.length > 11){ fieldError("f-phone", true); bad.push("phone"); } else fieldError("f-phone", false);
+    return bad;
+  }
+  function submitPost(e){
+    e.preventDefault();
+    var data = {
+      hotel: $("hotel").value.trim(),
+      region: $("region").value,
+      area: $("area").value.trim(),
+      position: $("position").value,
+      stay: $("stay").value,
+      pay: $("pay").value.trim(),
+      work: $("work").value.trim(),
+      detail: $("detail").value.trim(),
+      phone: $("phone").value.trim()
+    };
+    var bad = validateForm(data);
+    if(bad.length){
+      var f = $("f-" + bad[0]);
+      if(f){ f.scrollIntoView({block:"center", behavior:"smooth"}); var inp = f.querySelector("input,select,textarea"); if(inp) inp.focus(); }
+      toast("입력하지 않았거나 형식이 맞지 않는 항목이 있습니다.");
+      return;
+    }
+    var now = new Date().toISOString();
+    var post = {
+      id: uid("hj"),
+      hotel: data.hotel, region: data.region, area: data.area || "",
+      position: data.position, stay: data.stay, pay: data.pay,
+      work: data.work || (data.stay + " · " + data.position),
+      summary: data.work || (data.stay + " · " + data.position),
+      detail: data.detail, phone: data.phone.replace(/[^0-9]/g,""),
+      authorId: myId(), authorName: state.user ? state.user.name : "기기 사용자",
+      createdAt: now, updatedAt: now, closed: false, pending: true
+    };
+    state.posts.unshift(post);
+    saveLocal();
+    renderAll();
+    $("postForm").reset();
+    var btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "등록 중...";
+    var finish = function(ok){
+      btn.disabled = false; btn.textContent = "무료 공고 등록하기";
+      toast(ok ? "공고가 등록되었습니다." : "공고를 등록했습니다. 서버 연결 대기 중이라 이 기기에 저장했습니다.");
+      setTab("list");
+      window.scrollTo({top:0});
+    };
+    if(state.remote === "ok"){
+      var copy = Object.assign({}, post); delete copy.pending;
+      fbPut("/posts/" + encodeURIComponent(post.id), copy).then(function(){
+        post.pending = false; saveLocal(); finish(true);
+      }).catch(function(){ finish(false); });
+    } else {
+      finish(false);
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind(){
+    $("q").addEventListener("input", function(e){ state.q = e.target.value.trim().toLowerCase(); renderList(); });
+    document.querySelectorAll("#regionChips .chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.region = b.getAttribute("data-region");
+        document.querySelectorAll("#regionChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderList();
+      });
+    });
+    document.querySelectorAll("#posChips .chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.pos = b.getAttribute("data-pos") || b.getAttribute("data-prev");
+        document.querySelectorAll("#posChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderList();
+      });
+    });
+    document.querySelectorAll(".tab").forEach(function(b){
+      b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); });
+    });
+    document.addEventListener("click", function(e){
+      var t = e.target.closest("[data-open],[data-save],[data-toggle],[data-del],[data-unsave]");
+      if(!t) return;
+      if(t.hasAttribute("data-open")){
+        var el = t.closest(".card");
+        if(el) el.blur();
+        openDetail(t.getAttribute("data-open"), t.hasAttribute("data-apply"));
+        return;
+      }
+      if(t.hasAttribute("data-save")){
+        var id = t.getAttribute("data-save");
+        var i = state.saved.indexOf(id);
+        if(i >= 0){ state.saved.splice(i,1); t.classList.remove("saved-on"); t.textContent = "관심 저장"; t.setAttribute("aria-pressed","false"); toast("관심 저장을 해제했습니다."); }
+        else { state.saved.push(id); t.classList.add("saved-on"); t.textContent = "관심 저장됨"; t.setAttribute("aria-pressed","true"); toast("관심 저장했습니다. 내 정보에서 모아 볼 수 있습니다."); }
+        saveLocal(); renderMe();
+        return;
+      }
+      if(t.hasAttribute("data-toggle")){
+        var pid = t.getAttribute("data-toggle");
+        var post = state.posts.filter(function(p){ return p.id === pid; })[0];
+        if(!post) return;
+        var next = !post.closed;
+        post.closed = next;
+        post.updatedAt = new Date().toISOString();
+        saveLocal();
+        if(state.remote === "ok" && !post.pending){
+          fbPatch("/posts/" + encodeURIComponent(pid), {closed: next, updatedAt: post.updatedAt}).catch(function(){ post.pending = true; saveLocal(); });
+        }
+        renderAll();
+        if(state.detailId === pid) openDetail(pid, false);
+        toast(next ? "공고를 마감했습니다. 목록에서 내려갑니다." : "마감을 해제했습니다. 다시 목록에 노출됩니다.");
+        return;
+      }
+      if(t.hasAttribute("data-del")){
+        var did = t.getAttribute("data-del");
+        var target = state.posts.filter(function(p){ return p.id === did; })[0];
+        if(!target) return;
+        if(!confirm("이 공고를 삭제할까요? 삭제하면 되돌릴 수 없습니다.")) return;
+        state.posts = state.posts.filter(function(p){ return p.id !== did; });
+        state.saved = state.saved.filter(function(s){ return s !== did; });
+        saveLocal();
+        if(state.remote === "ok"){ fbDelete("/posts/" + encodeURIComponent(did)).catch(function(){}); }
+        if(state.detailId === did) closeDetail();
+        renderAll();
+        toast("공고를 삭제했습니다.");
+        return;
+      }
+      if(t.hasAttribute("data-unsave")){
+        var sid = t.getAttribute("data-unsave");
+        state.saved = state.saved.filter(function(s){ return s !== sid; });
+        saveLocal(); renderAll();
+        toast("관심 저장을 해제했습니다.");
+      }
+    });
+    $("postForm").addEventListener("submit", submitPost);
+    $("sheetClose").addEventListener("click", closeDetail);
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && state.detailId) closeDetail();
+    });
+    $("loginBtn").addEventListener("click", function(){
+      if(state.user && state.user.uid){ setTab("me"); } else { googleLogin(); }
+    });
+    $("meLoginBtn").addEventListener("click", googleLogin);
+    $("logoutBtn").addEventListener("click", function(){
+      try{ localStorage.removeItem(LS_USER); }catch(e){}
+      state.user = null;
+      renderAll();
+      toast("로그아웃했습니다. 이 기기 저장 모드로 계속 이용할 수 있습니다.");
+    });
+    window.addEventListener("hashchange", function(){
+      var h = location.hash.replace("#","");
+      if(h === "post" || h === "me" || h === "list") setTab(h);
+    });
+  }
+
+  /* ---------- Google 로그인 ---------- */
+  var firebaseReady = false;
+  function loadFirebase(){
+    return new Promise(function(resolve){
+      if(window.firebase && window.firebase.auth){ resolve(true); return; }
+      var s1 = document.createElement("script");
+      s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+      s1.onload = function(){
+        var s2 = document.createElement("script");
+        s2.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js";
+        s2.onload = function(){
+          try{
+            if(!window.firebase.apps.length){
+              window.firebase.initializeApp({
+                apiKey: FB_API_KEY,
+                authDomain: "tonghap-calc.firebaseapp.com",
+                databaseURL: FB_DB,
+                projectId: "tonghap-calc"
+              });
+            }
+            firebaseReady = true;
+            resolve(true);
+          }catch(e){ resolve(false); }
+        };
+        s2.onerror = function(){ resolve(false); };
+        document.head.appendChild(s2);
+      };
+      s1.onerror = function(){ resolve(false); };
+      document.head.appendChild(s1);
+    });
+  }
+  function googleLogin(){
+    var btn = $("meLoginBtn");
+    if(btn){ btn.disabled = true; }
+    toast("Google 로그인 창을 여는 중입니다...");
+    loadFirebase().then(function(ok){
+      if(!ok){ if(btn) btn.disabled = false; toast("로그인 모듈을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+      var provider = new window.firebase.auth.GoogleAuthProvider();
+      window.firebase.auth().signInWithPopup(provider).then(function(res){
+        var u = res.user;
+        state.user = { uid: u.uid, name: u.displayName || "", email: u.email || "", photo: u.photoURL || "" };
+        writeJSON(LS_USER, state.user);
+        renderAll();
+        setTab("me");
+        toast((state.user.name || "Google") + "님, 로그인되었습니다.");
+        syncRemote();
+      }).catch(function(err){
+        var code = (err && err.code) || "";
+        var msg = "Google 로그인을 완료하지 못했습니다.";
+        if(code === "auth/operation-not-allowed") msg = "Google 로그인이 아직 설정되지 않았습니다. 기기 저장으로 계속 이용해 주세요.";
+        else if(code === "auth/unauthorized-domain") msg = "이 주소는 로그인 허용 도메인에 없습니다. 기기 저장으로 계속 이용해 주세요.";
+        else if(code === "auth/popup-closed-by-user") msg = "로그인 창을 닫았습니다.";
+        else if(code === "auth/popup-blocked") msg = "팝업이 차단되었습니다. 브라우저 설정을 확인해 주세요.";
+        toast(msg);
+      }).finally(function(){ if(btn) btn.disabled = false; });
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  function boot(){
+    loadLocal();
+    bind();
+    var h = location.hash.replace("#","");
+    if(h === "post" || h === "me") setTab(h); else setTab("list");
+    renderAll();
+    syncRemote();
+    if("serviceWorker" in navigator){
+      window.addEventListener("load", function(){
+        navigator.serviceWorker.register("sw.js").catch(function(){});
+      });
+    }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
