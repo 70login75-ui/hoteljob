@@ -240,6 +240,14 @@ a{color:inherit}
 .seg{display:flex;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 16px 8px;gap:4px}
 .seg button{flex:1;border:0;background:none;border-radius:9px;min-height:44px;font-size:14px;color:#5A5852}
 .seg button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
+/* switch: 채용공고↔인재정보, 구인공고↔구직 글 */
+.switch{display:flex;background:var(--gold-light);border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 16px 2px;gap:4px}
+.switch button{flex:1;border:0;background:none;border-radius:9px;min-height:46px;font-size:13.5px;color:#5A5852;font-weight:500;padding:0 6px;line-height:1.25}
+.switch button[aria-selected="true"]{background:var(--charcoal);color:#D8B368;font-weight:600}
+.card .badge-loc{max-width:67%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .pay small{font-size:11.5px;font-weight:400;color:var(--muted);margin-left:4px}
+.backup-note{margin:10px 0 0;padding:0;color:#8A857B;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+@media (max-width:360px){ .switch button{font-size:12.5px} }
 .board-desc{margin:0 18px 8px;color:var(--muted);font-size:12.5px;line-height:1.5;word-break:keep-all}
 .board-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 10px}
 .board-head span{color:var(--muted);font-size:12.5px}
@@ -300,9 +308,14 @@ a{color:inherit}
 </header>
 
 <main class="wrap">
-  <!-- 채용목록 -->
+  <!-- 채용·인재 -->
   <section id="view-list" class="view" aria-labelledby="listTitle">
-    <h2 id="listTitle" class="sr-only">채용목록</h2>
+    <h2 id="listTitle" class="sr-only">채용·인재</h2>
+    <div class="switch" role="tablist" aria-label="채용공고와 인재정보 전환">
+      <button type="button" role="tab" data-lmode="jobs" aria-selected="true">채용공고 (사장님)</button>
+      <button type="button" role="tab" data-lmode="seekers" aria-selected="false">인재정보 (구직자)</button>
+    </div>
+    <div id="jobPane">
     <div class="controls">
       <div class="search">
         <label class="sr-only" for="q">지역, 숙소명, 포지션 검색</label>
@@ -325,10 +338,41 @@ a{color:inherit}
     </div>
     <p class="section-head" id="listCount">CURATED POSITIONS · 추천 채용</p>
     <div class="cards" id="cards" aria-live="polite"></div>
+    </div><!-- /jobPane -->
+
+    <div id="seekerPane" hidden>
+      <div class="controls">
+        <div class="search">
+          <label class="sr-only" for="sq">지역, 희망 직무, 경력 검색</label>
+          <input id="sq" type="search" autocomplete="off" placeholder="지역, 희망 직무, 경력 검색 (예: 순천 당번)">
+        </div>
+        <div class="chips" id="sRegionChips" role="group" aria-label="인재 지역 필터">
+          <button class="chip" type="button" data-sregion="전체" aria-pressed="true">전체 지역</button>
+          <button class="chip" type="button" data-sregion="전남" aria-pressed="false">전남</button>
+          <button class="chip" type="button" data-sregion="전북" aria-pressed="false">전북</button>
+          <button class="chip" type="button" data-sregion="경남" aria-pressed="false">경남</button>
+          <button class="chip" type="button" data-sregion="수도권" aria-pressed="false">수도권</button>
+        </div>
+        <div class="chips second" id="sPosChips" role="group" aria-label="인재 직무 필터">
+          <button class="chip" type="button" data-spos="전체" aria-pressed="true">전체 직무</button>
+          <button class="chip" type="button" data-spos="당번" aria-pressed="false">당번</button>
+          <button class="chip" type="button" data-spos="캐셔" aria-pressed="false">캐셔</button>
+          <button class="chip" type="button" data-spos="룸메이드" aria-pressed="false">룸메이드</button>
+          <button class="chip" type="button" data-spos="부부팀" aria-pressed="false">부부팀</button>
+        </div>
+      </div>
+      <p class="section-head" id="seekerCount">TALENT POOL · 인재정보</p>
+      <div class="cards" id="seekerCards" aria-live="polite"></div>
+    </div>
   </section>
 
-  <!-- 공고등록 -->
+  <!-- 글 올리기 -->
   <section id="view-post" class="view" hidden aria-labelledby="postTitle">
+    <div class="switch" role="tablist" aria-label="구인공고와 구직 글 선택">
+      <button type="button" role="tab" data-pmode="jobs" aria-selected="true">구인공고 올리기</button>
+      <button type="button" role="tab" data-pmode="seekers" aria-selected="false">구직 글 올리기</button>
+    </div>
+    <div id="jobPostPane">
     <div class="page-head">
       <p class="kicker">CONCIERGE DESK</p>
       <h2 id="postTitle">공고 등록</h2>
@@ -407,6 +451,68 @@ a{color:inherit}
         <p class="note">유료 결제 없이 누구나 등록할 수 있습니다.</p>
       </div>
     </form>
+    </div><!-- /jobPostPane -->
+
+    <div id="seekerPostPane" hidden>
+      <form id="seekerForm" novalidate>
+        <div class="panel">
+          <div class="field" id="sf-title">
+            <label for="sTitle">제목 / 한 줄 소개</label>
+            <input id="sTitle" type="text" placeholder="예: 30대 남 · 순천 당번 경력 3년 (즉시 출근)" aria-describedby="se-title">
+            <p class="err" id="se-title" role="alert">제목을 2자 이상 적어 주세요.</p>
+          </div>
+          <div class="two">
+            <div class="field" id="sf-region">
+              <label for="sRegion">희망 지역</label>
+              <input id="sRegion" type="text" placeholder="예: 전남 (순천·광양)" aria-describedby="se-region">
+              <p class="err" id="se-region" role="alert">희망 지역을 적어 주세요.</p>
+            </div>
+            <div class="field" id="sf-position">
+              <label for="sPosition">희망 직무</label>
+              <select id="sPosition" aria-describedby="se-position">
+                <option value="">선택</option>
+                <option>당번</option><option>캐셔</option><option>룸메이드</option><option>부부팀</option>
+              </select>
+              <p class="err" id="se-position" role="alert">희망 직무를 골라 주세요.</p>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field" id="sf-career">
+              <label for="sCareer">경력</label>
+              <input id="sCareer" type="text" placeholder="예: 3년 이상">
+            </div>
+            <div class="field" id="sf-stay">
+              <label for="sStay">숙식 조건</label>
+              <select id="sStay">
+                <option>숙식 희망</option><option>숙소만 희망</option><option>식사만 희망</option><option>출퇴근</option><option>협의 가능</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field" id="sf-pay">
+              <label for="sPay">희망 급여</label>
+              <input id="sPay" type="text" placeholder="예: 월 310만 원 이상" aria-describedby="se-pay">
+              <p class="err" id="se-pay" role="alert">희망 급여를 적어 주세요.</p>
+            </div>
+            <div class="field" id="sf-phone">
+              <label for="sPhone">연락처</label>
+              <input id="sPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" aria-describedby="se-phone">
+              <p class="err" id="se-phone" role="alert">연락처를 숫자로 정확히 입력해 주세요.</p>
+            </div>
+          </div>
+          <div class="field" id="sf-detail">
+            <label for="sDetail">자기소개 · 상세내용</label>
+            <textarea id="sDetail" placeholder="어떤 일을 할 수 있는지, 근무 가능한 시간, 희망하는 숙소 분위기 등을 자세히 적어 주세요. 첫 줄이 목록 요약으로 보입니다." aria-describedby="se-detail"></textarea>
+            <p class="err" id="se-detail" role="alert">자기소개를 10자 이상 적어 주세요.</p>
+          </div>
+          <p class="note" style="padding:0">연락처는 상세에서 ‘연락처 보기’를 누른 사장님에게만 공개됩니다.</p>
+        </div>
+        <div class="form-foot">
+          <button class="btn-gold" type="submit" id="seekerSubmitBtn">구직 글 등록하기</button>
+          <p class="note">등록한 구직 글은 내 정보에서 언제든 마감·삭제할 수 있습니다.</p>
+        </div>
+      </form>
+    </div>
   </section>
 
   <!-- 커뮤니티 -->
@@ -460,11 +566,27 @@ a{color:inherit}
       </div>
     </div>
 
+    <div class="list-head"><h3>Google Drive 백업</h3><span>JSON</span></div>
+    <div class="panel" style="margin-top:0">
+      <p class="note" style="padding:0;margin:0 0 12px">내가 올린 공고·구직 글·관심 목록을 JSON 파일 하나로 저장합니다. 내려받은 파일을 Google Drive 앱으로 옶겨 보관하거나, 새 기기에서 그대로 복원할 수 있습니다.</p>
+      <button class="btn-dark" id="backupExport" type="button" style="width:100%;margin-bottom:9px">Google Drive 백업 내보내기 (JSON)</button>
+      <button class="btn-line" id="backupShare" type="button" style="width:100%;margin-bottom:9px" hidden>Google Drive 앱으로 바로 보내기</button>
+      <button class="btn-line" id="backupImport" type="button" style="width:100%">백업 불러오기</button>
+      <input id="backupFile" type="file" accept="application/json,.json" hidden>
+      <p class="backup-note" id="backupNote"></p>
+    </div>
+
     <div class="list-head"><h3>내가 올린 공고</h3><span id="myCount">0건</span></div>
     <div id="myPosts"></div>
 
+    <div class="list-head"><h3>내가 올린 구직 글</h3><span id="mySeekerCount">0건</span></div>
+    <div id="mySeekers"></div>
+
     <div class="list-head"><h3>관심 저장한 공고</h3><span id="savedCount">0건</span></div>
     <div id="savedPosts"></div>
+
+    <div class="list-head"><h3>관심 저장한 인재</h3><span id="savedSeekerCount">0건</span></div>
+    <div id="savedSeekers"></div>
   </section>
 </main>
 
@@ -472,11 +594,11 @@ a{color:inherit}
   <div class="inner">
     <button class="tab" type="button" data-tab="list" aria-selected="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
-      채용목록
+      채용·인재
     </button>
     <button class="tab" type="button" data-tab="post" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7" stroke-linecap="round"/></svg>
-      공고등록
+      글 올리기
     </button>
     <button class="tab" type="button" data-tab="community" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-10.7 6.8L5 20l1.3-4A7.5 7.5 0 1 1 20 12z" stroke-linejoin="round"/></svg>
@@ -542,6 +664,8 @@ a{color:inherit}
   var LS_SAVED = "hoteljob_saved_v1";
   var LS_CPOSTS = "hoteljob_cposts_v1";
   var LS_CCOMMENTS = "hoteljob_ccomments_v1";
+  var LS_SEEKERS = "hoteljob_seekers_v1";
+  var LS_SSAVED = "hoteljob_sseekers_v1";
   var LS_DEVICE = "hoteljob_device_v1";
   var LS_USER = "hoteljob_user_v1";
   var REGIONS = ["전남","전북","경남","수도권"];
@@ -549,7 +673,10 @@ a{color:inherit}
 
   var state = {
     region:"전체", pos:"전체", q:"",
+    sregion:"전체", spos:"전체", sq:"", sreveal:{},
+    lmode:"jobs", pmode:"jobs",
     posts:[], saved:[], deviceId:"", user:null,
+    seekers:[], ssaved:[],
     remote:"pending", detailId:null, reveal:{},
     board:"business", cposts:[], comments:{}, threadId:null
   };
@@ -622,6 +749,10 @@ a{color:inherit}
     state.cposts = Array.isArray(cp) ? cp.filter(function(p){ return p && p.id; }) : [];
     var cc = readJSON(LS_CCOMMENTS, {});
     state.comments = (cc && typeof cc === "object" && !Array.isArray(cc)) ? cc : {};
+    var sk = readJSON(LS_SEEKERS, []);
+    state.seekers = Array.isArray(sk) ? sk.filter(function(p){ return p && p.id; }) : [];
+    var ss = readJSON(LS_SSAVED, []);
+    state.ssaved = Array.isArray(ss) ? ss : [];
     state.deviceId = readJSON(LS_DEVICE, "");
     if(!state.deviceId){ state.deviceId = uid("dev"); writeJSON(LS_DEVICE, state.deviceId); }
     state.user = readJSON(LS_USER, null);
@@ -631,6 +762,8 @@ a{color:inherit}
     writeJSON(LS_SAVED, state.saved);
     writeJSON(LS_CPOSTS, state.cposts);
     writeJSON(LS_CCOMMENTS, state.comments);
+    writeJSON(LS_SEEKERS, state.seekers);
+    writeJSON(LS_SSAVED, state.ssaved);
   }
   function myId(){ return state.user && state.user.uid ? state.user.uid : state.deviceId; }
 
@@ -698,6 +831,18 @@ a{color:inherit}
     });
     state.cposts = Object.keys(byId).map(function(k){ return byId[k]; });
   }
+  function mergeSeekers(remote){
+    var byId = {};
+    state.seekers.forEach(function(p){ byId[p.id] = p; });
+    remote.forEach(function(rp){
+      var local = byId[rp.id];
+      if(!local){ byId[rp.id] = Object.assign({}, rp, {pending:false}); return; }
+      var lt = Date.parse(local.updatedAt || local.createdAt || 0) || 0;
+      var rt = Date.parse(rp.updatedAt || rp.createdAt || 0) || 0;
+      if(rt >= lt && !local.pending) byId[rp.id] = Object.assign({}, rp, {pending:false});
+    });
+    state.seekers = Object.keys(byId).map(function(k){ return byId[k]; });
+  }
   function mergeComments(remote){
     if(!remote || typeof remote !== "object") return;
     Object.keys(remote).forEach(function(pid){
@@ -716,12 +861,14 @@ a{color:inherit}
     return Promise.all([
       fbGet("/posts"),
       fbGet("/community/posts").catch(function(){ return null; }),
-      fbGet("/community/comments").catch(function(){ return null; })
+      fbGet("/community/comments").catch(function(){ return null; }),
+      fbGet("/seekers").catch(function(){ return null; })
     ]).then(function(res){
       state.remote = "ok";
       mergePosts(remotePosts(res[0]));
       if(res[1]) mergeCPosts(remotePosts(res[1]));
       if(res[2]) mergeComments(res[2]);
+      if(res[3]) mergeSeekers(remotePosts(res[3]));
       saveLocal();
       pushPending();
       renderAll();
@@ -741,6 +888,12 @@ a{color:inherit}
     state.cposts.filter(function(p){ return p.pending; }).forEach(function(p){
       var copy = Object.assign({}, p); delete copy.pending;
       fbPut("/community/posts/" + encodeURIComponent(p.id), copy).then(function(){
+        p.pending = false; saveLocal();
+      }).catch(function(){});
+    });
+    state.seekers.filter(function(p){ return p.pending; }).forEach(function(p){
+      var copy = Object.assign({}, p); delete copy.pending;
+      fbPut("/seekers/" + encodeURIComponent(p.id), copy).then(function(){
         p.pending = false; saveLocal();
       }).catch(function(){});
     });
@@ -815,6 +968,149 @@ a{color:inherit}
     if(diff < 86400000*7) return Math.floor(diff/86400000) + "일 전";
     var d = new Date(t + 9*3600*1000);
     return d.toISOString().slice(5,10).replace("-", ".");
+  }
+
+  /* ---------- 인재정보(구직자) ---------- */
+  var SEEKER_SAMPLES = [
+    { id:"seeker-sample-1", sample:true, title:"30대 남 · 경력 3년 당번", region:"전남", area:"순천·여수", regionRaw:"전남 순천·여수",
+      position:"당번", career:"3년 이상", stay:"숙식 희망", pay:"희망 월 310만+",
+      summary:"격일·야간 가능 · OTA/예약관리 능숙 · 즉시 출근",
+      detail:"30대 남성, 숙박업 당번 경력 3년입니다.\n\n· 근무 형태: 격일 당번, 야간 가능\n· 가능한 일: 체크인·체크아웃, OTA 예약관리, 야간 정산\n· 희망 근무지: 순천·여수\n· 희망 급여: 월 310만 원 이상\n· 숙식: 숙식 제공되는 곳 희망\n\n12월부터 바로 출근 가능합니다. 연락 주시면 자세히 말씀드리겠습니다.",
+      phone:"010-2745-8831", createdAt:"2026-12-02T08:10:00+09:00" },
+    { id:"seeker-sample-2", sample:true, title:"40대 부부팀 · 5년 경력", region:"전남", area:"경남", regionRaw:"전남·경남",
+      position:"부부팀", career:"5년", stay:"사택 희망", pay:"희망 합 550만+",
+      summary:"객실관리+프론트 일할 가능 · 비흡연 · 장기근무",
+      detail:"40대 부부입니다. 숙박업 부부팀으로 5년 근무했습니다.\n\n· 남편: 객실관리·시설 점검·야간 당번 가능\n· 아내: 프론트·조식 서빙 가능\n· 희망 근무지: 전남·경남\n· 희망 급여: 부부 합산 월 550만 원 이상\n· 숙식: 사택(방 2개) 희망\n\n비흡연이고 장기 근무를 원합니다. 서로 배려하며 일할 수 있는 숙소면 좋겠습니다.",
+      phone:"010-6628-3374", createdAt:"2026-12-01T17:40:00+09:00" },
+    { id:"seeker-sample-3", sample:true, title:"20대 여 · 프론트/캐셔 2년", region:"전북", area:"전주", regionRaw:"전북 전주",
+      position:"캐셔", career:"2년", stay:"출퇴근", pay:"희망 월 260만+",
+      summary:"주간 교대 희망 · CS·배달/비품 정산 가능",
+      detail:"20대 여성, 호텔 프론트·캐셔 경력 2년입니다.\n\n· 근무 형태: 주간 교대 희망 (야간 지양)\n· 가능한 일: 체크인·정산, 전화 응대, 배달·비품 정산, OTA 관리\n· 희망 근무지: 전주 시내\n· 희망 급여: 월 260만 원 이상\n· 출퇴근 가능 (숙소 불필요)\n\n밝고 꼼꼼한 편이고, 손님 응대를 좋아합니다.",
+      phone:"010-5183-9026", createdAt:"2026-11-30T15:20:00+09:00" }
+  ];
+  function allSeekers(){ return SEEKER_SAMPLES.concat(state.seekers); }
+  function findSeeker(id){
+    var list = allSeekers();
+    for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
+    return null;
+  }
+  function isMySeeker(p){
+    if(p.sample || !p.authorId) return false;
+    return p.authorId === myId() || p.authorId === state.deviceId;
+  }
+  function parseRegion(v){
+    var s = String(v||"").trim();
+    var token = "";
+    ["전남","전북","경남","수도권"].forEach(function(t){ if(!token && s.indexOf(t) >= 0) token = t; });
+    var area = s;
+    if(token) area = s.replace(token, "").replace(/[()\uff08\uff09]/g, "").replace(/^[\s·,\-\/]+|[\s·,\-\/]+$/g, "").trim();
+    return {region:token, area:area, raw:s};
+  }
+  function seekerHay(p){
+    return [p.title, p.regionRaw, p.region, p.area, p.position, p.career, p.stay, p.pay, p.detail, p.summary].join(" ").toLowerCase();
+  }
+  function matchesSeeker(p){
+    if(p.closed) return false;
+    if(state.sregion !== "전체"){
+      if(p.region !== state.sregion && String(p.regionRaw||"").indexOf(state.sregion) < 0) return false;
+    }
+    if(state.spos !== "전체" && p.position !== state.spos) return false;
+    if(state.sq && seekerHay(p).indexOf(state.sq) < 0) return false;
+    return true;
+  }
+  function seekerLoc(p){
+    var base = p.regionRaw || [p.region, p.area].filter(Boolean).join(" ");
+    return [base, p.position].filter(Boolean).join(" · ");
+  }
+  function seekerSummary(p){
+    if(p.summary) return p.summary;
+    var first = String(p.detail||"").split("\n").filter(function(l){ return l.trim(); })[0] || "";
+    return first.length > 60 ? first.slice(0,60) + "…" : first;
+  }
+  function seekerCardHTML(p){
+    return '' +
+      '<article class="card" data-sid="'+esc(p.id)+'">' +
+        '<button class="stretch" type="button" data-seeker="'+esc(p.id)+'" aria-label="'+esc(p.title)+' 인재 상세 보기"></button>' +
+        '<div class="badges"><span class="badge-loc">'+esc(seekerLoc(p))+'</span>' +
+          (p.stay ? '<span class="badge-stay">'+esc(p.stay)+'</span>' : '') + '</div>' +
+        '<h3>'+esc(p.title)+(p.sample ? ' <span style="font-size:12px;color:#8A857B;font-weight:400">(샘플)</span>' : '')+'</h3>' +
+        '<p class="summary">'+esc(seekerSummary(p))+'</p>' +
+        '<div class="foot"><p class="pay" style="margin:0">'+esc(p.pay||"급여 협의")+'</p>' +
+          '<div class="actions"><button class="btn-dark" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">상세·연락처</button></div>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderSeekers(){
+    var list = allSeekers().filter(matchesSeeker).sort(function(a,b){
+      if(!!a.sample !== !!b.sample) return a.sample ? 1 : -1;
+      return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
+    });
+    var box = $("seekerCards");
+    if(!box) return;
+    box.innerHTML = list.length
+      ? list.map(seekerCardHTML).join("")
+      : '<div class="empty"><b>조건에 맞는 인재가 없습니다</b>검색어나 필터를 바꾸거나, 글 올리기에서 첫 구직 글을 남겨 보세요.</div>';
+    $("seekerCount").textContent = "TALENT POOL · 인재정보" + (list.length ? " · " + list.length + "건" : "");
+  }
+  function openSeekerDetail(id, contact){
+    var p = findSeeker(id);
+    if(!p) return;
+    state.detailId = id;
+    if(contact) state.sreveal[id] = true;
+    var revealed = !!state.sreveal[id];
+    var saved = state.ssaved.indexOf(id) >= 0;
+    var phoneShown = revealed ? esc(fmtPhone(p.phone)) : '<span class="contact-hidden">' + esc(maskPhone(p.phone)) + ' (연락처 보기 시 공개)</span>';
+    $("sheetBody").innerHTML = '' +
+      '<div class="detail-card">' +
+        '<div class="badges"><span class="badge-loc">'+esc(seekerLoc(p))+'</span><span class="badge-stay">'+esc(p.stay||"숙식 협의")+'</span></div>' +
+        '<h2>'+esc(p.title)+'</h2>' +
+        (p.sample ? '<p style="margin:0;color:#8A857B;font-size:12.5px">샘플 인재입니다 · 실제 연락 대상이 아닙니다</p>' : '') +
+        '<p class="payline">'+esc(p.pay||"급여 협의")+'</p>' +
+        '<dl class="rows">' +
+          '<div><dt>경력</dt><dd>'+esc(p.career||"경력 협의")+'</dd></div>' +
+          '<div><dt>숙식 조건</dt><dd>'+esc(p.stay||"협의")+'</dd></div>' +
+          '<div><dt>희망 급여</dt><dd>'+esc(p.pay||"협의")+'</dd></div>' +
+          '<div><dt>연락처</dt><dd id="sPhoneCell">'+phoneShown+'</dd></div>' +
+        '</dl>' +
+        '<div class="cta">' +
+          '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+(saved?'관심 저장됨':'관심 저장')+'</button>' +
+          '<button class="btn-dark" type="button" id="sContactBtn">'+(revealed?'전화·문자 연락':'연락처 보기')+'</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="detail-body"><h3>자기소개 · 상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p></div>' +
+      '<div style="height:28px"></div>';
+    $("sheetTitle").textContent = "인재 상세 · 인재정보";
+    openSheet();
+    $("sContactBtn").addEventListener("click", function(){
+      if(!state.sreveal[p.id]){
+        state.sreveal[p.id] = true;
+        $("sPhoneCell").innerHTML = esc(fmtPhone(p.phone));
+        this.textContent = "전화·문자 연락";
+        toast("연락처를 공개했습니다. 전화 또는 문자로 연락하세요.");
+        setTimeout(function(){ openSeekerDetail(p.id, false); }, 500);
+        return;
+      }
+      var tel = safePhone(p.phone);
+      var sms = "sms:" + tel + "?body=" + encodeURIComponent("[호텔잡] 인재정보 보고 연락드립니다. " + p.position + " 자리 있습니다.");
+      location.href = sms;
+    });
+  }
+  function miniSeekerHTML(p, opts){
+    opts = opts || {};
+    var meta = seekerLoc(p) + " · " + (p.career || "경력 협의");
+    var actions = opts.manage
+      ? '<div class="row">' +
+          '<button class="open" type="button" data-seeker="'+esc(p.id)+'">구직 글 보기</button>' +
+          '<button class="btn-line" type="button" data-stoggle="'+esc(p.id)+'" style="min-height:40px;padding:0 12px;font-size:13px">'+(p.closed ? '마감 해제' : '마감하기')+'</button>' +
+          '<button class="btn-line" type="button" data-sdel="'+esc(p.id)+'" style="min-height:40px;padding:0 12px;font-size:13px;color:#8C3325">삭제</button>' +
+        '</div>'
+      : '<div class="row">' +
+          '<button class="open" type="button" data-seeker="'+esc(p.id)+'">구직 글 보기</button>' +
+          '<button class="btn-line" type="button" data-sunsave="'+esc(p.id)+'" style="min-height:40px;padding:0 12px;font-size:13px">저장 해제</button>' +
+        '</div>';
+    return '<div class="mini">' +
+      '<div class="top"><div><h4>'+esc(p.title)+'</h4><p class="meta">'+esc(meta)+'</p></div>' +
+      (p.closed ? '<span class="closed-tag">마감</span>' : '') + '</div>' + actions + '</div>';
   }
 
   /* ---------- 목록 렌더 ---------- */
@@ -903,6 +1199,18 @@ a{color:inherit}
     $("savedPosts").innerHTML = saved.length
       ? saved.map(function(p){ return miniHTML(p, {manage:false}); }).join("")
       : '<div class="empty" style="padding:26px 20px"><b>관심 저장한 공고가 없습니다</b>공고 상세에서 관심 저장을 눌러 두면 여기에 모입니다.</div>';
+    var mySk = state.seekers.filter(isMySeeker).sort(function(a,b){
+      return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
+    });
+    $("mySeekerCount").textContent = mySk.length + "건";
+    $("mySeekers").innerHTML = mySk.length
+      ? mySk.map(function(p){ return miniSeekerHTML(p, {manage:true}); }).join("")
+      : '<div class="empty" style="padding:26px 20px"><b>아직 올린 구직 글이 없습니다</b>글 올리기 탭의 ‘구직 글 올리기’에서 첫 글을 남겨 보세요.</div>';
+    var savedSk = state.ssaved.map(findSeeker).filter(Boolean);
+    $("savedSeekerCount").textContent = savedSk.length + "건";
+    $("savedSeekers").innerHTML = savedSk.length
+      ? savedSk.map(function(p){ return miniSeekerHTML(p, {manage:false}); }).join("")
+      : '<div class="empty" style="padding:26px 20px"><b>관심 저장한 인재가 없습니다</b>인재정보 상세에서 관심 저장을 눌러 두면 여기에 모입니다.</div>';
     $("meSync").textContent = state.remote === "ok"
       ? "서버와 동기화되었습니다."
       : (state.remote === "denied" ? "서버 저장 권한이 없어 이 기기에 저장 중입니다." : "오프라인 상태입니다. 이 기기에 저장됩니다.");
@@ -1081,7 +1389,25 @@ a{color:inherit}
     }
   }
 
-  function renderAll(){ renderList(); renderMe(); renderCommunity(); }
+  function renderAll(){ renderList(); renderMe(); renderCommunity(); renderSeekers(); }
+
+  /* ---------- 전환 탭 ---------- */
+  function setLmode(mode){
+    state.lmode = (mode === "seekers") ? "seekers" : "jobs";
+    $("jobPane").hidden = state.lmode !== "jobs";
+    $("seekerPane").hidden = state.lmode !== "seekers";
+    document.querySelectorAll(".switch [data-lmode]").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-lmode") === state.lmode ? "true" : "false");
+    });
+  }
+  function setPmode(mode){
+    state.pmode = (mode === "seekers") ? "seekers" : "jobs";
+    $("jobPostPane").hidden = state.pmode !== "jobs";
+    $("seekerPostPane").hidden = state.pmode !== "seekers";
+    document.querySelectorAll(".switch [data-pmode]").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-pmode") === state.pmode ? "true" : "false");
+    });
+  }
 
   /* ---------- 상세 시트 ---------- */
   var lastFocus = null;
@@ -1235,9 +1561,187 @@ a{color:inherit}
     }
   }
 
+  /* ---------- 구직 글 등록 ---------- */
+  function validateSeeker(data){
+    var bad = [];
+    if(!data.title || data.title.length < 2){ fieldError("sf-title", true); bad.push("sf-title"); } else fieldError("sf-title", false);
+    if(!data.regionRaw){ fieldError("sf-region", true); bad.push("sf-region"); } else fieldError("sf-region", false);
+    if(!data.position){ fieldError("sf-position", true); bad.push("sf-position"); } else fieldError("sf-position", false);
+    if(!data.pay){ fieldError("sf-pay", true); bad.push("sf-pay"); } else fieldError("sf-pay", false);
+    if(!data.detail || data.detail.length < 10){ fieldError("sf-detail", true); bad.push("sf-detail"); } else fieldError("sf-detail", false);
+    var d = String(data.phone||"").replace(/[^0-9]/g,"");
+    if(d.length < 9 || d.length > 11){ fieldError("sf-phone", true); bad.push("sf-phone"); } else fieldError("sf-phone", false);
+    return bad;
+  }
+  function submitSeeker(e){
+    e.preventDefault();
+    var data = {
+      title: $("sTitle").value.trim(),
+      regionRaw: $("sRegion").value.trim(),
+      position: $("sPosition").value,
+      career: $("sCareer").value.trim(),
+      stay: $("sStay").value,
+      pay: $("sPay").value.trim(),
+      phone: $("sPhone").value.trim(),
+      detail: $("sDetail").value.trim()
+    };
+    var bad = validateSeeker(data);
+    if(bad.length){
+      var f = $(bad[0]);
+      if(f){ f.scrollIntoView({block:"center", behavior:"smooth"}); var inp = f.querySelector("input,select,textarea"); if(inp) inp.focus(); }
+      toast("입력하지 않았거나 형식이 맞지 않는 항목이 있습니다.");
+      return;
+    }
+    var rg = parseRegion(data.regionRaw);
+    var now = new Date().toISOString();
+    var seeker = {
+      id: uid("sk"),
+      title: data.title,
+      region: rg.region, area: rg.area, regionRaw: data.regionRaw,
+      position: data.position, career: data.career || "경력 협의",
+      stay: data.stay, pay: data.pay,
+      summary: (function(){ var l = data.detail.split("\n").filter(function(x){ return x.trim(); })[0] || ""; return l.length > 60 ? l.slice(0,60) + "…" : l; })(),
+      detail: data.detail, phone: data.phone.replace(/[^0-9]/g,""),
+      authorId: myId(), authorName: state.user ? state.user.name : "기기 사용자",
+      createdAt: now, updatedAt: now, closed: false, pending: true
+    };
+    state.seekers.unshift(seeker);
+    saveLocal();
+    renderAll();
+    $("seekerForm").reset();
+    var btn = $("seekerSubmitBtn");
+    btn.disabled = true; btn.textContent = "등록 중...";
+    var finish = function(ok){
+      btn.disabled = false; btn.textContent = "구직 글 등록하기";
+      toast(ok ? "구직 글이 등록되었습니다. 인재정보에 노출됩니다." : "구직 글을 등록했습니다. 서버 연결 대기 중이라 이 기기에 저장했습니다.");
+      setLmode("seekers");
+      setTab("list");
+      window.scrollTo({top:0});
+    };
+    if(state.remote === "ok"){
+      var copy = Object.assign({}, seeker); delete copy.pending;
+      fbPut("/seekers/" + encodeURIComponent(seeker.id), copy).then(function(){
+        seeker.pending = false; saveLocal(); finish(true);
+      }).catch(function(){ finish(false); });
+    } else {
+      finish(false);
+    }
+  }
+
+  /* ---------- Google Drive 백업 (JSON) ---------- */
+  function buildBackup(){
+    return {
+      app: "호텔잡", kind: "hoteljob-backup", version: 2,
+      exportedAt: new Date().toISOString(),
+      deviceId: state.deviceId, user: state.user,
+      posts: state.posts, seekers: state.seekers,
+      communityPosts: state.cposts, comments: state.comments,
+      savedPosts: state.saved, savedSeekers: state.ssaved
+    };
+  }
+  function backupFilename(){
+    var iso = new Date(Date.now() + 9*3600*1000).toISOString().slice(0,16).replace(/[-:T]/g,"");
+    return "hoteljob-backup-" + iso + ".json";
+  }
+  function backupBlob(){ return new Blob([JSON.stringify(buildBackup(), null, 2)], {type:"application/json"}); }
+  function backupCounts(){
+    return "공고 " + state.posts.length + "건 · 구직 글 " + state.seekers.length + "건 · 관심 저장 " + (state.saved.length + state.ssaved.length) + "건";
+  }
+  function exportBackup(){
+    var name = backupFilename();
+    try{
+      var url = URL.createObjectURL(backupBlob());
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    }catch(err){ toast("백업 파일을 만들지 못했습니다."); return; }
+    $("backupNote").textContent = name + " 파일을 내려받았습니다 (" + backupCounts() + "). 기기 다운로드 폴더에서 Google Drive 앱으로 옮겨 보관하세요.";
+    toast("백업 파일을 내려받았습니다.");
+  }
+  function shareBackup(){
+    try{
+      var f = new File([backupBlob()], backupFilename(), {type:"application/json"});
+      if(!navigator.canShare || !navigator.canShare({files:[f]})){ toast("이 브라우저는 파일 공유를 지원하지 않습니다. 내보내기 버튼을 이용해 주세요."); return; }
+      navigator.share({files:[f], title:"호텔잡 백업", text:"호텔잡 백업 파일"}).then(function(){
+        $("backupNote").textContent = "공유 창에서 Google Drive를 골라 저장하면 드라이브에 바로 보관됩니다. (" + backupCounts() + ")";
+      }).catch(function(){});
+    }catch(err){ toast("공유를 열지 못했습니다. 내보내기 버튼을 이용해 주세요."); }
+  }
+  function importBackupFile(file){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var obj = null;
+      try{ obj = JSON.parse(String(reader.result || "")); }catch(err){ toast("JSON 파일을 읽지 못했습니다."); return; }
+      if(!obj || (!Array.isArray(obj.posts) && !Array.isArray(obj.seekers))){ toast("호텔잡 백업 파일이 아닙니다."); return; }
+      var pc = (obj.posts || []).length, sc = (obj.seekers || []).length;
+      if(!confirm("백업 파일의 공고 " + pc + "건 · 구직 글 " + sc + "건을 이 기기에 합칠까요? 기존 데이터는 지워지지 않습니다.")) return;
+      var addedP = 0, addedS = 0;
+      var pIds = {}; state.posts.forEach(function(p){ pIds[p.id] = true; });
+      (obj.posts || []).forEach(function(p){
+        if(!p || !p.id || pIds[p.id]) return;
+        pIds[p.id] = true;
+        var c = Object.assign({}, p); c.pending = true; state.posts.unshift(c); addedP++;
+      });
+      var sIds = {}; state.seekers.forEach(function(p){ sIds[p.id] = true; });
+      (obj.seekers || []).forEach(function(p){
+        if(!p || !p.id || sIds[p.id]) return;
+        sIds[p.id] = true;
+        var c = Object.assign({}, p); c.pending = true; state.seekers.unshift(c); addedS++;
+      });
+      (Array.isArray(obj.savedPosts) ? obj.savedPosts : []).forEach(function(id){
+        if(state.saved.indexOf(id) < 0) state.saved.push(id);
+      });
+      (Array.isArray(obj.savedSeekers) ? obj.savedSeekers : []).forEach(function(id){
+        if(state.ssaved.indexOf(id) < 0) state.ssaved.push(id);
+      });
+      if(Array.isArray(obj.communityPosts)){
+        var cIds = {}; state.cposts.forEach(function(p){ cIds[p.id] = true; });
+        obj.communityPosts.forEach(function(p){ if(p && p.id && !cIds[p.id]){ cIds[p.id] = true; var c = Object.assign({}, p); c.pending = true; state.cposts.unshift(c); } });
+      }
+      if(obj.comments && typeof obj.comments === "object"){
+        Object.keys(obj.comments).forEach(function(pid){
+          var list = Array.isArray(obj.comments[pid]) ? obj.comments[pid] : [];
+          if(!state.comments[pid]) state.comments[pid] = [];
+          var have = {}; state.comments[pid].forEach(function(c){ have[c.id] = true; });
+          list.forEach(function(c){ if(c && c.id && !have[c.id]){ have[c.id] = true; state.comments[pid].push(Object.assign({}, c, {pending:true})); } });
+        });
+      }
+      saveLocal();
+      renderAll();
+      pushPending();
+      $("backupNote").textContent = "백업에서 공고 " + addedP + "건 · 구직 글 " + addedS + "건을 불러왔습니다.";
+      toast("백업을 불러왔습니다.");
+    };
+    reader.onerror = function(){ toast("백업 파일을 읽지 못했습니다."); };
+    reader.readAsText(file);
+  }
+
   /* ---------- 이벤트 ---------- */
   function bind(){
     $("q").addEventListener("input", function(e){ state.q = e.target.value.trim().toLowerCase(); renderList(); });
+    $("sq").addEventListener("input", function(e){ state.sq = e.target.value.trim().toLowerCase(); renderSeekers(); });
+    document.querySelectorAll(".switch [data-lmode]").forEach(function(b){
+      b.addEventListener("click", function(){ setLmode(b.getAttribute("data-lmode")); window.scrollTo(0,0); });
+    });
+    document.querySelectorAll(".switch [data-pmode]").forEach(function(b){
+      b.addEventListener("click", function(){ setPmode(b.getAttribute("data-pmode")); window.scrollTo(0,0); });
+    });
+    document.querySelectorAll("#sRegionChips .chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.sregion = b.getAttribute("data-sregion");
+        document.querySelectorAll("#sRegionChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderSeekers();
+      });
+    });
+    document.querySelectorAll("#sPosChips .chip").forEach(function(b){
+      b.addEventListener("click", function(){
+        state.spos = b.getAttribute("data-spos");
+        document.querySelectorAll("#sPosChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderSeekers();
+      });
+    });
     document.querySelectorAll("#regionChips .chip").forEach(function(b){
       b.addEventListener("click", function(){
         state.region = b.getAttribute("data-region");
@@ -1256,8 +1760,57 @@ a{color:inherit}
       b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); });
     });
     document.addEventListener("click", function(e){
-      var t = e.target.closest("[data-open],[data-save],[data-toggle],[data-del],[data-unsave],[data-thread],[data-cpost-del],[data-cmt-del]");
+      var t = e.target.closest("[data-open],[data-save],[data-toggle],[data-del],[data-unsave],[data-thread],[data-cpost-del],[data-cmt-del],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave]");
       if(!t) return;
+      if(t.hasAttribute("data-seeker")){
+        openSeekerDetail(t.getAttribute("data-seeker"), t.hasAttribute("data-sc"));
+        return;
+      }
+      if(t.hasAttribute("data-ssave")){
+        var ssid0 = t.getAttribute("data-ssave");
+        var si = state.ssaved.indexOf(ssid0);
+        if(si >= 0){ state.ssaved.splice(si,1); t.classList.remove("saved-on"); t.textContent = "관심 저장"; t.setAttribute("aria-pressed","false"); toast("관심 저장을 해제했습니다."); }
+        else { state.ssaved.push(ssid0); t.classList.add("saved-on"); t.textContent = "관심 저장됨"; t.setAttribute("aria-pressed","true"); toast("인재를 관심 저장했습니다. 내 정보에서 모아 볼 수 있습니다."); }
+        saveLocal(); renderMe();
+        return;
+      }
+      if(t.hasAttribute("data-stoggle")){
+        var stid = t.getAttribute("data-stoggle");
+        var skp = state.seekers.filter(function(p){ return p.id === stid; })[0];
+        if(!skp) return;
+        var snext = !skp.closed;
+        skp.closed = snext;
+        skp.updatedAt = new Date().toISOString();
+        saveLocal();
+        if(state.remote === "ok" && !skp.pending){
+          fbPatch("/seekers/" + encodeURIComponent(stid), {closed: snext, updatedAt: skp.updatedAt}).catch(function(){ skp.pending = true; saveLocal(); });
+        }
+        renderAll();
+        if(state.detailId === stid) openSeekerDetail(stid, false);
+        toast(snext ? "구직 글을 마감했습니다. 인재정보에서 내려갑니다." : "마감을 해제했습니다. 다시 인재정보에 노출됩니다.");
+        return;
+      }
+      if(t.hasAttribute("data-sdel")){
+        var sdid = t.getAttribute("data-sdel");
+        var skt = state.seekers.filter(function(p){ return p.id === sdid; })[0];
+        if(!skt || !isMySeeker(skt)) return;
+        if(!confirm("이 구직 글을 삭제할까요? 삭제하면 되돌릴 수 없습니다.")) return;
+        state.seekers = state.seekers.filter(function(p){ return p.id !== sdid; });
+        state.ssaved = state.ssaved.filter(function(s){ return s !== sdid; });
+        saveLocal();
+        if(state.remote === "ok"){ fbDelete("/seekers/" + encodeURIComponent(sdid)).catch(function(){}); }
+        if(state.detailId === sdid) closeDetail();
+        renderAll();
+        toast("구직 글을 삭제했습니다.");
+        return;
+      }
+      if(t.hasAttribute("data-sunsave")){
+        var ssid = t.getAttribute("data-sunsave");
+        state.ssaved = state.ssaved.filter(function(s){ return s !== ssid; });
+        saveLocal(); renderAll();
+        toast("관심 저장을 해제했습니다.");
+        return;
+      }
       if(t.hasAttribute("data-thread")){
         openThread(t.getAttribute("data-thread"));
         return;
@@ -1332,6 +1885,19 @@ a{color:inherit}
       }
     });
     $("postForm").addEventListener("submit", submitPost);
+    $("seekerForm").addEventListener("submit", submitSeeker);
+    $("backupExport").addEventListener("click", exportBackup);
+    $("backupShare").addEventListener("click", shareBackup);
+    $("backupImport").addEventListener("click", function(){ $("backupFile").click(); });
+    $("backupFile").addEventListener("change", function(e){
+      var f = e.target.files && e.target.files[0];
+      importBackupFile(f);
+      e.target.value = "";
+    });
+    try{
+      var tst = new File([new Blob(["{}"])], "t.json", {type:"application/json"});
+      if(navigator.canShare && navigator.canShare({files:[tst]})) $("backupShare").hidden = false;
+    }catch(err){}
     document.querySelectorAll(".seg button").forEach(function(b){
       b.addEventListener("click", function(){
         state.board = b.getAttribute("data-board");
@@ -1429,6 +1995,8 @@ a{color:inherit}
   function boot(){
     loadLocal();
     bind();
+    setLmode("jobs");
+    setPmode("jobs");
     var h = location.hash.replace("#","");
     if(h === "post" || h === "me" || h === "community") setTab(h); else setTab("list");
     renderAll();
