@@ -1763,7 +1763,7 @@ a{color:inherit}
       var t = e.target.closest("[data-open],[data-save],[data-toggle],[data-del],[data-unsave],[data-thread],[data-cpost-del],[data-cmt-del],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave]");
       if(!t) return;
       if(t.hasAttribute("data-seeker")){
-        openSeekerDetail(t.getAttribute("data-seeker"), t.hasAttribute("data-sc"));
+        openSeekerDetail(t.getAttribute("data-seeker"), false);
         return;
       }
       if(t.hasAttribute("data-ssave")){
