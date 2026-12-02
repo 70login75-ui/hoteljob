@@ -1404,6 +1404,7 @@ a{color:inherit}
     state.pmode = (mode === "seekers") ? "seekers" : "jobs";
     $("jobPostPane").hidden = state.pmode !== "jobs";
     $("seekerPostPane").hidden = state.pmode !== "seekers";
+    $("view-post").removeAttribute("aria-labelledby");
     $("view-post").setAttribute("aria-label", state.pmode === "jobs" ? "구인공고 올리기" : "구직 글 올리기");
     document.querySelectorAll(".switch [data-pmode]").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-pmode") === state.pmode ? "true" : "false");
