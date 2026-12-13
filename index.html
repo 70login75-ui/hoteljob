@@ -613,6 +613,59 @@ table.spec td .contact-hidden{font-size:13px}
   .cmt-form{padding-bottom:10px}
   body.modal-open::after{content:"";position:fixed;inset:0;background:rgba(32,36,44,.34);z-index:55}
 }
+
+/* ---------- v2.4 휴대폰 번호 · 관리자 ---------- */
+.admin-entry{margin:22px 16px 26px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--white);text-align:center}
+.admin-entry-btn{width:100%;min-height:46px;border-radius:12px;border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320;font-weight:700;font-size:14.5px}
+.admin-entry-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.5}
+
+.admin{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(32,36,44,.6)}
+.admin.open{display:flex}
+.admin-card{width:100%;max-width:920px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--ivory);border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.42);overflow:hidden}
+.admin-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--charcoal);color:#fff;padding:15px 18px 13px;border-bottom:2px solid var(--gold)}
+.admin-hd .kicker{margin:0 0 3px;font-size:10px;letter-spacing:.2em;color:#D9C08C}
+.admin-hd h2{margin:0;font-size:20px;font-weight:600;color:#fff}
+.admin-hd-btns{display:flex;align-items:center;gap:8px;flex:none}
+.admin-mini{min-height:36px;padding:0 11px;border-radius:9px;border:1px solid #5A6272;background:#39404D;color:#F0EBDF;font-size:12.5px}
+.admin-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 16px 0}
+.admin-sum .sbox:last-child{grid-column:1 / -1}
+.admin-sum .sbox{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.admin-sum .sbox b{display:block;font-family:"Noto Serif KR",serif;font-size:19px;color:#8F6B26;line-height:1.25}
+.admin-sum .sbox span{font-size:11.5px;color:#7A766D;display:block;overflow-wrap:anywhere}
+.admin-tabs{margin:12px 16px 0}
+.admin-tabs button{min-height:40px;font-size:13.5px}
+.admin-body{padding:10px 16px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
+.admin-note{margin:8px 0;font-size:11.5px;color:#8A857B;line-height:1.5}
+.admin-search input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:14px;color:var(--ink)}
+.admin-switch{display:flex;gap:4px;padding:4px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.admin-switch button{flex:1;min-height:38px;border:0;border-radius:9px;background:none;font-size:13px;color:#5A5852;padding:0 4px}
+.admin-switch button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
+.admin-pane[hidden]{display:none}
+.arow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.arow-main{min-width:0;flex:1 1 auto}
+.arow-t{margin:0;font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.arow-s{margin:4px 0 0;font-size:11.5px;color:#7A766D;line-height:1.5;overflow-wrap:anywhere}
+.arow-btns{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:46%}
+.arow-btns button{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;color:#3C3933;font-weight:600;white-space:nowrap}
+.arow-btns button.danger{border-color:#E4CFCA;background:#F4E7E4;color:#8C3325}
+.arow-btns button.gold{border-color:#D9C08C;background:var(--gold-light);color:#6E5320}
+.tag-susp{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:#F4E7E4;color:#8C3325;border:1px solid #E4CFCA;font-size:10.5px;font-weight:700}
+.admin-empty{margin:0;padding:24px 10px;text-align:center;color:#8A857B;font-size:13px;background:var(--white);border:1px dashed var(--line);border-radius:12px}
+.admin-logout{margin:14px 0 0;text-align:center}
+.admin-logout button{border:0;background:none;color:#8A857B;font-size:12px;text-decoration:underline;min-height:36px}
+.admin-gate-note{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.admin-gate-card .field{margin-bottom:11px}
+@media (min-width:720px){
+  .admin{padding:24px}
+  .admin-card{max-height:calc(100vh - 48px)}
+  .admin-sum{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .admin-sum .sbox:last-child{grid-column:auto}
+  .arow-btns{max-width:none}
+}
+@media (max-width:380px){
+  .arow{flex-wrap:wrap}
+  .arow-btns{max-width:none;width:100%;justify-content:flex-start}
+}
 </style>
 </head>
 <body>
@@ -1174,9 +1227,9 @@ table.spec td .contact-hidden{font-size:13px}
             <p class="err" id="ae-nick" role="alert">닉네임을 2~12자로 적어 주세요.</p>
           </div>
           <div class="field" id="aef-phone" style="margin-bottom:0">
-            <label for="acctPhoneInput">연락처<span class="hint">선택</span></label>
+            <label for="acctPhoneInput">휴대폰 번호<span class="hint">필수</span></label>
             <input id="acctPhoneInput" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" aria-describedby="ae-phone">
-            <p class="err" id="ae-phone" role="alert">연락처를 숫자로 정확히 입력해 주세요. (9~11자리)</p>
+            <p class="err" id="ae-phone" role="alert">휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
           </div>
           <div class="acct-btns">
             <button class="btn-gold" type="submit">저장</button>
@@ -1231,6 +1284,11 @@ table.spec td .contact-hidden{font-size:13px}
 
     <div class="list-head"><h3>관심 저장한 인재</h3><span id="savedSeekerCount">0건</span></div>
     <div id="savedSeekers"></div>
+
+    <div class="admin-entry">
+      <button class="admin-entry-btn" id="adminOpen" type="button">👑 관리자 모드</button>
+      <p class="admin-entry-note">관리자 비밀번호로 회원·게시글을 관리합니다.</p>
+    </div>
   </section>
 </main>
 
@@ -1324,9 +1382,10 @@ table.spec td .contact-hidden{font-size:13px}
           <p class="err" role="alert">닉네임을 2~12자로 적어 주세요.</p>
         </div>
         <div class="field" id="jf-phone">
-          <label for="jnPhone">연락처<span class="hint">선택</span></label>
+          <label for="jnPhone">휴대폰 번호<span class="hint">필수</span></label>
           <input id="jnPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
-          <p class="err" role="alert">연락처를 숫자로 정확히 입력해 주세요. (9~11자리)</p>
+          <span class="subhint" id="jnPhoneState">가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.</span>
+          <p class="err" role="alert">휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
         </div>
         <div class="field full" id="jf-role">
           <span class="lbl">회원 구분</span>
@@ -1339,6 +1398,72 @@ table.spec td .contact-hidden{font-size:13px}
         <button class="btn-gold" id="jnSubmit" type="submit">가입하기</button>
         <p class="auth-switch">이미 계정이 있나요? <button type="button" data-authmode="login">로그인</button></p>
       </form>
+    </div>
+  </div>
+</div>
+
+<div class="auth" id="adminGate" role="dialog" aria-modal="true" aria-labelledby="adminGateTitle" aria-hidden="true">
+  <div class="auth-card admin-gate-card">
+    <div class="auth-hd">
+      <div>
+        <p class="kicker">OWNER · ADMIN</p>
+        <h2 id="adminGateTitle">👑 관리자 모드</h2>
+      </div>
+      <button class="auth-x" id="adminGateClose" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="auth-body">
+      <p class="admin-gate-note">관리자 비밀번호를 입력하면 회원 관리·게시글 관리 화면이 열립니다.</p>
+      <form id="adminGateForm" novalidate>
+        <div class="field" id="agf-pin">
+          <label for="adminPin">관리자 비밀번호</label>
+          <input id="adminPin" type="password" inputmode="numeric" autocomplete="off" placeholder="관리자 비밀번호">
+        </div>
+        <p class="auth-err" id="adminGateErr" role="alert" hidden></p>
+        <button class="btn-gold" id="adminGateSubmit" type="submit" style="width:100%">관리자로 들어가기</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="admin" id="adminSheet" role="dialog" aria-modal="true" aria-labelledby="adminTitle" aria-hidden="true">
+  <div class="admin-card">
+    <div class="admin-hd">
+      <div>
+        <p class="kicker">OWNER · ADMIN</p>
+        <h2 id="adminTitle">👑 관리자</h2>
+      </div>
+      <div class="admin-hd-btns">
+        <button class="admin-mini" id="adminReload" type="button">새로고침</button>
+        <button class="auth-x" id="adminClose" type="button" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="admin-sum" id="adminSum"></div>
+    <div class="auth-tabs admin-tabs" role="tablist" aria-label="관리 항목">
+      <button type="button" role="tab" data-admintab="members" aria-selected="true">회원 관리</button>
+      <button type="button" role="tab" data-admintab="posts" aria-selected="false">게시글 관리</button>
+    </div>
+    <div class="admin-body">
+      <section class="admin-pane" id="adminPaneMembers">
+        <div class="admin-search">
+          <input id="adminSearch" type="search" placeholder="아이디 · 닉네임 · 전화번호 검색" autocomplete="off">
+        </div>
+        <p class="admin-note" id="adminMemberNote"></p>
+        <div id="adminMemberList"></div>
+      </section>
+      <section class="admin-pane" id="adminPanePosts" hidden>
+        <div class="admin-switch" role="group" aria-label="게시글 종류">
+          <button type="button" data-adminpost="jobs" aria-selected="true">채용공고</button>
+          <button type="button" data-adminpost="seekers" aria-selected="false">인재정보</button>
+          <button type="button" data-adminpost="community" aria-selected="false">커뮤니티</button>
+        </div>
+        <p class="admin-note" id="adminPostNote"></p>
+        <div id="adminPostList"></div>
+      </section>
+      <p class="admin-logout"><button type="button" id="adminSignOut">관리자 모드 종료</button></p>
     </div>
   </div>
 </div>
@@ -2722,7 +2847,7 @@ table.spec td .contact-hidden{font-size:13px}
   function submitPost(e){
     e.preventDefault();
     if(jobSubmitting) return;
-    if(!state.session){ requireLogin("post"); return; }
+    if(!requireLogin("post")) return;
     var data = readJobForm();
     var bad = validateJob(data);
     if(bad.length){
@@ -2823,7 +2948,7 @@ table.spec td .contact-hidden{font-size:13px}
   function startEditJob(id){
     var p = findPost(id);
     if(!p || !isMine(p)) return;
-    if(!state.session){ requireLogin("post"); return; }
+    if(!requireLogin("post")) return;
     state.editingJob = id;
     fillJobForm(p);
     $("editBarJob").hidden = false;
@@ -2902,7 +3027,7 @@ table.spec td .contact-hidden{font-size:13px}
   function submitSeeker(e){
     e.preventDefault();
     if(seekerSubmitting) return;
-    if(!state.session){ requireLogin("post"); return; }
+    if(!requireLogin("post")) return;
     var data = readSeekerForm();
     var bad = validateSeeker(data);
     if(bad.length){
@@ -2993,7 +3118,7 @@ table.spec td .contact-hidden{font-size:13px}
   function startEditSeeker(id){
     var p = findSeeker(id);
     if(!p || !isMySeeker(p)) return;
-    if(!state.session){ requireLogin("post"); return; }
+    if(!requireLogin("post")) return;
     state.editingSeeker = id;
     fillSeekerForm(p);
     $("editBarSeeker").hidden = false;
@@ -3045,6 +3170,7 @@ table.spec td .contact-hidden{font-size:13px}
   function validNick(v){ var s = String(v||"").trim(); return s.length >= 2 && s.length <= 12; }
   function validPw(v){ return String(v||"").length >= 6; }
   function badPhone(p){ var d = digits(p); return d.length > 0 && (d.length < 9 || d.length > 11); }
+  function validPhone(p){ return /^0\d{9,10}$/.test(digits(p)); }
 
   function localUsers(){
     var o = readJSON(LS_LOCAL_USERS, {});
@@ -3055,6 +3181,64 @@ table.spec td .contact-hidden{font-size:13px}
     var all = localUsers();
     all[String(u.userIdLower||"").toLowerCase()] = u;
     writeJSON(LS_LOCAL_USERS, all);
+  }
+  function dropLocalUser(uidv){
+    var all = localUsers(), changed = false;
+    Object.keys(all).forEach(function(k){
+      if(all[k] && all[k].uid === uidv){ delete all[k]; changed = true; }
+    });
+    if(changed) writeJSON(LS_LOCAL_USERS, all);
+  }
+
+  /* ---------- v2.4 휴대폰 번호 색인 (중복 가입 방지) ---------- */
+  function phoneOwnerLocal(d, exceptUid){
+    var all = localUsers(), hit = null;
+    Object.keys(all).forEach(function(k){
+      var u = all[k];
+      if(!u || digits(u.phone) !== d) return;
+      if(exceptUid && u.uid === exceptUid) return;
+      hit = u;
+    });
+    return hit;
+  }
+  function phoneRefUid(ref){
+    return (ref && typeof ref === "string") ? ref : (ref && ref.uid ? ref.uid : "");
+  }
+  /* 번호를 이미 쓰는 계정이 있으면 그 계정을 돌려준다. 없으면 null. */
+  function findPhoneOwner(phone, exceptUid){
+    var d = digits(phone);
+    if(!d) return Promise.resolve(null);
+    var local = phoneOwnerLocal(d, exceptUid);
+    var asLocal = function(){
+      return local ? {uid: local.uid, userId: local.userId || "", local: true} : null;
+    };
+    if(state.remote === "denied") return Promise.resolve(asLocal());
+    return fbGet("/phoneindex/" + encodeURIComponent(d)).then(function(ref){
+      var owner = phoneRefUid(ref);
+      if(owner && owner !== exceptUid) return {uid: owner, userId: "", local: false};
+      return asLocal();
+    }).catch(function(){ return asLocal(); });
+  }
+  /* 새 번호를 내 계정으로 등록하고, 예전 번호가 내 것이면 색인에서 지운다. 실패해도 가입·수정은 막지 않는다. */
+  function reindexPhone(oldPhone, newPhone, uidv){
+    var o = digits(oldPhone), n = digits(newPhone), jobs = [];
+    if(n && n !== o){
+      jobs.push(fbPut("/phoneindex/" + encodeURIComponent(n), uidv).catch(function(){}));
+    }
+    if(o && o !== n){
+      jobs.push(fbGet("/phoneindex/" + encodeURIComponent(o)).then(function(ref){
+        if(phoneRefUid(ref) === uidv) return fbDelete("/phoneindex/" + encodeURIComponent(o));
+      }).catch(function(){}));
+    }
+    return Promise.all(jobs);
+  }
+  /* 예전 계정(번호 색인 없이 가입)이 로그인할 때 색인을 한 번 채워 둔다. 남의 번호는 건드리지 않는다. */
+  function ensurePhoneIndex(phone, uidv){
+    var d = digits(phone);
+    if(!d) return Promise.resolve();
+    return fbGet("/phoneindex/" + encodeURIComponent(d)).then(function(ref){
+      if(!phoneRefUid(ref)) return fbPut("/phoneindex/" + encodeURIComponent(d), uidv);
+    }).catch(function(){});
   }
   function loadSession(){
     var s = readJSON(LS_SESSION, null);
@@ -3089,14 +3273,19 @@ table.spec td .contact-hidden{font-size:13px}
       if(!u.salt || !u.pwHash) throw new Error("nouser");
       return hashPassword(pw, u.salt).then(function(h){
         if(h !== u.pwHash) throw new Error("badpw");
+        if(u.suspended) throw new Error("suspended");
         return u;
       });
     });
   }
   function createAccount(data){
     var idl = String(data.userId||"").toLowerCase();
+    var phoneDigits = digits(data.phone);
     return findAccount(idl).then(function(found){
       if(found) throw new Error("taken");
+      return findPhoneOwner(phoneDigits);
+    }).then(function(owner){
+      if(owner) throw new Error("phonetaken");
       if(!hasCrypto()) throw new Error("nocrypto");
       var salt = makeSalt();
       return hashPassword(data.pw, salt).then(function(h){
@@ -3113,6 +3302,8 @@ table.spec td .contact-hidden{font-size:13px}
           usersWritten = true;
           return fbPut("/userindex/" + encodeURIComponent(idl), rec.uid);
         }).then(function(){
+          return reindexPhone("", phoneDigits, rec.uid);
+        }).then(function(){
           return {user: rec, local: false};
         }).catch(function(err){
           if(usersWritten) fbDelete("/users/" + encodeURIComponent(rec.uid)).catch(function(){});
@@ -3126,6 +3317,13 @@ table.spec td .contact-hidden{font-size:13px}
     var s = state.session;
     if(!s) return Promise.reject(new Error("nosession"));
     var now = new Date().toISOString();
+    var oldPhone = digits(s.phone);
+    var newPhone = patch.phone != null ? digits(patch.phone) : oldPhone;
+    var guard = (newPhone && newPhone !== oldPhone)
+      ? findPhoneOwner(newPhone, s.uid).then(function(owner){
+          if(owner) throw new Error("phonetaken");
+        })
+      : Promise.resolve();
     var apply = function(u){
       u = Object.assign({}, u || {});
       if(patch.nick) u.nick = patch.nick;
@@ -3141,16 +3339,20 @@ table.spec td .contact-hidden{font-size:13px}
         return {user: u, local: true};
       });
     };
-    if(s.local || state.remote === "denied") return keepLocal();
-    return fbGet("/users/" + encodeURIComponent(s.uid)).then(function(u){
-      if(!u) throw new Error("nouser");
-      var next = apply(u);
-      return fbPatch("/users/" + encodeURIComponent(s.uid), {nick: next.nick, phone: next.phone, updatedAt: now}).then(function(){
-        return {user: next, local: false};
+    return guard.then(function(){
+      if(s.local || state.remote === "denied") return keepLocal();
+      return fbGet("/users/" + encodeURIComponent(s.uid)).then(function(u){
+        if(!u) throw new Error("nouser");
+        var next = apply(u);
+        return fbPatch("/users/" + encodeURIComponent(s.uid), {nick: next.nick, phone: next.phone, updatedAt: now}).then(function(){
+          return reindexPhone(oldPhone, newPhone, s.uid);
+        }).then(function(){
+          return {user: next, local: false};
+        });
+      }).catch(function(err){
+        if(err && err.message === "denied") markDenied(err);
+        return keepLocal();
       });
-    }).catch(function(err){
-      if(err && err.message === "denied") markDenied(err);
-      return keepLocal();
     });
   }
   function adoptDeviceData(){
@@ -3163,13 +3365,15 @@ table.spec td .contact-hidden{font-size:13px}
   function startSession(u, localOnly, nextTab){
     state.session = {
       uid: u.uid, userId: u.userId, userIdLower: u.userIdLower, nick: u.nick,
-      role: u.role || "사장님", phone: u.phone || "", local: !!localOnly, at: new Date().toISOString()
+      role: u.role || "사장님", phone: u.phone || "", suspended: !!u.suspended,
+      local: !!localOnly, at: new Date().toISOString()
     };
     writeJSON(LS_SESSION, state.session);
     adoptDeviceData();
     loadUserBuckets();
     renderAll();
     syncAccountData();
+    if(!localOnly && u.phone && state.remote !== "denied") ensurePhoneIndex(u.phone, u.uid);
     setTab(nextTab || "me");
     window.scrollTo(0, 0);
   }
@@ -3289,6 +3493,8 @@ table.spec td .contact-hidden{font-size:13px}
       } else if(code === "nouser"){
         $("lf-id").classList.add("bad");
         showAuthErr("lgErr", "등록된 아이디가 없습니다. 아이디를 확인하거나 회원가입해 주세요.");
+      } else if(code === "suspended"){
+        showAuthErr("lgErr", "관리자에 의해 이용이 정지된 계정이에요. 호텔잡 관리자에게 문의해 주세요.");
       } else if(code === "nocrypto"){
         showAuthErr("lgErr", "이 브라우저에서는 보안 저장소를 쓸 수 없습니다. https 주소에서 다시 시도해 주세요.");
       } else {
@@ -3326,6 +3532,47 @@ table.spec td .contact-hidden{font-size:13px}
       return false;
     });
   }
+  function joinPhoneErr(msg){
+    var p = $("jf-phone") ? $("jf-phone").querySelector(".err") : null;
+    if(p) p.textContent = msg || "휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)";
+  }
+  function checkJoinPhone(){
+    var d = digits($("jnPhone").value);
+    var st = $("jnPhoneState");
+    if(!d){
+      st.textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
+      st.className = "subhint";
+      joinPhoneErr(null);
+      $("jf-phone").classList.remove("bad");
+      return Promise.resolve(false);
+    }
+    if(!validPhone(d)){
+      st.textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
+      st.className = "subhint";
+      $("jf-phone").classList.add("bad");
+      return Promise.resolve(false);
+    }
+    st.textContent = "확인 중...";
+    st.className = "subhint";
+    return findPhoneOwner(d).then(function(owner){
+      if(owner){
+        st.textContent = "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.";
+        st.className = "subhint badhint";
+        joinPhoneErr(null);
+        $("jf-phone").classList.remove("bad");
+        return false;
+      }
+      st.textContent = "가입에 사용할 수 있는 번호입니다.";
+      st.className = "subhint okhint";
+      joinPhoneErr(null);
+      $("jf-phone").classList.remove("bad");
+      return true;
+    }).catch(function(){
+      st.textContent = "전화번호를 확인하지 못했습니다. 다시 시도해 주세요.";
+      st.className = "subhint badhint";
+      return false;
+    });
+  }
   function submitJoin(e){
     e.preventDefault();
     hideAuthErr();
@@ -3342,11 +3589,14 @@ table.spec td .contact-hidden{font-size:13px}
     setBad("jf-pw2", !pw2 || pw2 !== pw); if(!pw2 || pw2 !== pw) bad.push("jf-pw2");
     setBad("jf-nick", !validNick(nick)); if(!validNick(nick)) bad.push("jf-nick");
     setBad("jf-role", AUTH_ROLES.indexOf(role) < 0); if(AUTH_ROLES.indexOf(role) < 0) bad.push("jf-role");
-    setBad("jf-phone", badPhone(phone)); if(badPhone(phone)) bad.push("jf-phone");
+    setBad("jf-phone", !validPhone(phone)); if(!validPhone(phone)) bad.push("jf-phone");
+    joinPhoneErr(null);
     if(bad.length){
       showAuthErr("jnErr", (pw && pw2 && pw !== pw2)
         ? "비밀번호 확인이 일치하지 않습니다."
-        : "입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 항목을 확인해 주세요.");
+        : (bad.length === 1 && bad[0] === "jf-phone")
+          ? "휴대폰 번호를 010-0000-0000 형식으로 정확히 입력해 주세요."
+          : "입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 항목을 확인해 주세요.");
       focusField(bad[0]);
       return;
     }
@@ -3364,6 +3614,9 @@ table.spec td .contact-hidden{font-size:13px}
       $("joinForm").reset();
       $("jnIdState").textContent = "영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.";
       $("jnIdState").className = "subhint";
+      $("jnPhoneState").textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
+      $("jnPhoneState").className = "subhint";
+      joinPhoneErr(null);
       startSession(res.user, res.local, next);
       toast(res.local
         ? nick + "님, 이 기기에 가입했습니다. 서버에 저장되지 않아 이 기기에서만 로그인됩니다."
@@ -3373,6 +3626,12 @@ table.spec td .contact-hidden{font-size:13px}
       if(code === "taken"){
         $("jf-id").classList.add("bad");
         showAuthErr("jnErr", "이미 쓰고 있는 아이디입니다. 다른 아이디를 입력해 주세요.");
+      } else if(code === "phonetaken"){
+        joinPhoneErr(null);
+        $("jf-phone").classList.remove("bad");
+        $("jnPhoneState").textContent = "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.";
+        $("jnPhoneState").className = "subhint badhint";
+        showAuthErr("jnErr", "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.");
       } else if(code === "nocrypto"){
         showAuthErr("jnErr", "이 브라우저에서는 보안 저장소를 쓸 수 없습니다. https 주소에서 다시 시도해 주세요.");
       } else {
@@ -3387,7 +3646,8 @@ table.spec td .contact-hidden{font-size:13px}
     if(!state.session) return;
     var nick = $("acctNickInput").value.trim();
     var phone = digits($("acctPhoneInput").value);
-    var badNick = !validNick(nick), badPh = badPhone(phone);
+    var badNick = !validNick(nick), badPh = !validPhone(phone);
+    $("aef-phone").querySelector(".err").textContent = "휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)";
     $("aef-nick").classList.toggle("bad", badNick);
     $("aef-phone").classList.toggle("bad", badPh);
     if(badNick || badPh) return;
@@ -3402,13 +3662,26 @@ table.spec td .contact-hidden{font-size:13px}
       renderAll();
       $("acctEditForm").hidden = true;
       toast(res.local ? "내 정보를 이 기기에 저장했습니다. 서버에는 반영하지 못했습니다." : "내 정보를 수정했습니다.");
-    }).catch(function(){
+    }).catch(function(err){
+      if(err && err.message === "phonetaken"){
+        $("aef-phone").classList.add("bad");
+        $("aef-phone").querySelector(".err").textContent = "이미 가입된 전화번호예요. 다른 번호를 입력해 주세요.";
+        toast("이미 가입된 전화번호예요. 다른 번호를 입력해 주세요.");
+        return;
+      }
       toast("내 정보를 저장하지 못했습니다.");
     }).then(function(){
       if(btn){ btn.disabled = false; btn.textContent = "저장"; }
     });
   }
+  function isSuspendedSession(){
+    return !!(state.session && state.session.suspended);
+  }
   function requireLogin(next){
+    if(isSuspendedSession()){
+      toast("관리자에 의해 이용이 정지된 계정이에요.");
+      return false;
+    }
     if(state.session) return true;
     toast("회원가입 후 로그인하면 글을 등록할 수 있습니다.");
     openAuth("login", next || "post");
@@ -3439,7 +3712,9 @@ table.spec td .contact-hidden{font-size:13px}
       $("acctRole").textContent = s.role || "회원";
       $("acctRole").className = "role-badge " + (s.role === "구직자" ? "seeker" : "owner");
       $("acctId").textContent = "@" + s.userId;
-      $("acctPhoneLine").textContent = s.phone ? "연락처 " + fmtPhone(s.phone) : "연락처 미등록 · 내 정보 수정에서 추가할 수 있습니다.";
+      $("acctPhoneLine").textContent = s.phone
+        ? "휴대폰 " + fmtPhone(s.phone)
+        : "휴대폰 미등록 · 내 정보 수정에서 추가할 수 있습니다.";
       $("acctSyncNote").textContent = s.local
         ? "이 기기에만 저장된 계정입니다. 서버 저장이 열리면 다른 기기에서도 같은 아이디로 로그인할 수 있습니다."
         : "같은 아이디로 로그인하면 다른 기기에서도 내 공고·지원 내역·관심 저장을 볼 수 있습니다.";
@@ -3453,6 +3728,308 @@ table.spec td .contact-hidden{font-size:13px}
     var gate = $("authGate"), box = $("postBox");
     if(gate) gate.hidden = !!s;
     if(box) box.hidden = !s;
+  }
+
+  /* ---------- v2.4 관리자 모드 (회원·게시글 관리) ---------- */
+  var ADMIN_HASH = "2605c56a96d607bb9085bba5f8950d2cab0a650d21d2c78b1cd89507fc57184c";
+  var ADMIN_KEY = "hoteljob_admin_v1";
+  var adminState = { tab: "members", mode: "jobs", q: "", data: null, loading: false, loaded: false };
+
+  function isAdminOn(){
+    try{ return sessionStorage.getItem(ADMIN_KEY) === "1"; }catch(e){ return false; }
+  }
+  function setAdminOn(on){
+    try{ if(on) sessionStorage.setItem(ADMIN_KEY, "1"); else sessionStorage.removeItem(ADMIN_KEY); }catch(e){}
+  }
+  function hashPlain(txt){
+    if(!hasCrypto()) return Promise.reject(new Error("nocrypto"));
+    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(function(buf){ return toHex(buf); });
+  }
+  function openAdminGate(){
+    $("adminPin").value = "";
+    $("adminGateErr").hidden = true;
+    $("adminGate").classList.add("open");
+    $("adminGate").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ try{ $("adminPin").focus({preventScroll:true}); }catch(e){} }, 120);
+  }
+  function closeAdminGate(){
+    $("adminGate").classList.remove("open");
+    $("adminGate").setAttribute("aria-hidden", "true");
+    if(!$("adminSheet").classList.contains("open")) document.body.style.overflow = "";
+  }
+  function submitAdminGate(e){
+    e.preventDefault();
+    var pin = $("adminPin").value.trim();
+    var err = $("adminGateErr");
+    err.hidden = true;
+    if(!pin){ err.textContent = "관리자 비밀번호를 입력해 주세요."; err.hidden = false; return; }
+    var btn = $("adminGateSubmit");
+    btn.disabled = true; btn.textContent = "확인 중...";
+    hashPlain(pin).then(function(h){
+      if(h !== ADMIN_HASH){
+        err.textContent = "관리자 비밀번호가 맞지 않습니다.";
+        err.hidden = false;
+        return;
+      }
+      setAdminOn(true);
+      closeAdminGate();
+      openAdmin();
+    }).catch(function(){
+      err.textContent = "이 브라우저에서는 확인할 수 없습니다. https 주소에서 다시 시도해 주세요.";
+      err.hidden = false;
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "관리자로 들어가기";
+    });
+  }
+  function openAdmin(){
+    var el = $("adminSheet");
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setAdminTab(adminState.tab || "members");
+    setAdminPostMode(adminState.mode || "jobs");
+    loadAdminData();
+  }
+  function closeAdmin(){
+    $("adminSheet").classList.remove("open");
+    $("adminSheet").setAttribute("aria-hidden", "true");
+    if(!$("adminGate").classList.contains("open")) document.body.style.overflow = "";
+    renderAll();
+  }
+  function setAdminTab(tab){
+    adminState.tab = tab === "posts" ? "posts" : "members";
+    $("adminPaneMembers").hidden = adminState.tab !== "members";
+    $("adminPanePosts").hidden = adminState.tab !== "posts";
+    document.querySelectorAll(".admin-tabs [data-admintab]").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-admintab") === adminState.tab ? "true" : "false");
+    });
+    renderAdmin();
+  }
+  function setAdminPostMode(mode){
+    adminState.mode = (mode === "seekers" || mode === "community") ? mode : "jobs";
+    document.querySelectorAll("[data-adminpost]").forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-adminpost") === adminState.mode ? "true" : "false");
+    });
+  }
+  function loadAdminData(){
+    if(!isAdminOn()) return Promise.resolve();
+    adminState.loading = true;
+    $("adminMemberNote").textContent = "회원 목록을 불러오는 중...";
+    $("adminPostNote").textContent = "게시글을 불러오는 중...";
+    if(!adminState.loaded) renderAdmin();
+    var grab = function(path){
+      return fbGet(path).then(function(v){ return v || {}; }).catch(function(){ return null; });
+    };
+    return Promise.all([grab("/users"), grab("/posts"), grab("/seekers"), grab("/community/posts")])
+      .then(function(res){
+        var failed = res.every(function(r){ return r === null; });
+        adminState.data = { users: res[0] || {}, posts: res[1] || {}, seekers: res[2] || {}, cposts: res[3] || {} };
+        adminState.loading = false;
+        adminState.loaded = !failed;
+        $("adminMemberNote").textContent = failed
+          ? "서버에 연결하지 못했습니다. 잠시 후 [새로고침]을 눌러 주세요."
+          : "서버에 저장된 회원만 표시됩니다. 정지하면 로그인과 글 올리기가 막힙니다.";
+        $("adminPostNote").textContent = failed
+          ? "서버에 연결하지 못했습니다. 잠시 후 [새로고침]을 눌러 주세요."
+          : "서버에 저장된 글만 표시됩니다. 삭제는 되돌릴 수 없습니다.";
+        renderAdmin();
+      });
+  }
+  function adminUserList(){
+    var o = (adminState.data && adminState.data.users) || {}, out = [];
+    Object.keys(o).forEach(function(k){
+      var u = o[k];
+      if(!u || typeof u !== "object" || !u.userId) return;
+      u = Object.assign({}, u);
+      u.uid = u.uid || k;
+      out.push(u);
+    });
+    out.sort(function(a,b){ return String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
+    return out;
+  }
+  function adminListOf(key){
+    var o = (adminState.data && adminState.data[key]) || {}, out = [];
+    Object.keys(o).forEach(function(k){
+      var p = o[k];
+      if(!p || typeof p !== "object") return;
+      p = Object.assign({}, p);
+      p.id = p.id || k;
+      out.push(p);
+    });
+    out.sort(function(a,b){ return String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
+    return out;
+  }
+  function adminPostItems(){
+    if(adminState.mode === "seekers") return adminListOf("seekers");
+    if(adminState.mode === "community") return adminListOf("cposts");
+    return adminListOf("posts");
+  }
+  function koDate(iso){
+    var t = Date.parse(iso || "");
+    if(!t) return "-";
+    return new Date(t + 9*3600*1000).toISOString().slice(0,10);
+  }
+  function renderAdmin(){
+    if(!$("adminSum")) return;
+    var users = adminUserList();
+    var suspended = users.filter(function(u){ return u.suspended; }).length;
+    var posts = adminListOf("posts"), seekers = adminListOf("seekers"), cposts = adminListOf("cposts");
+    var box = function(n, label){ return '<div class="sbox"><b>' + n + '</b><span>' + label + '</span></div>'; };
+    $("adminSum").innerHTML =
+      box(users.length - suspended, "정상 회원") + box(suspended, "정지 회원") +
+      box(posts.length, "채용공고") + box(seekers.length, "인재정보") + box(cposts.length, "커뮤니티 글");
+    renderAdminMembers(users);
+    renderAdminPosts();
+  }
+  function renderAdminMembers(users){
+    var list = $("adminMemberList");
+    if(!list) return;
+    if(!adminState.loaded){
+      list.innerHTML = '<p class="admin-empty">' + (adminState.loading ? "불러오는 중..." : "표시할 회원이 없습니다.") + '</p>';
+      return;
+    }
+    users = users || adminUserList();
+    var q = String(adminState.q || "").trim().toLowerCase();
+    var qd = digits(q);
+    var rows = users.filter(function(u){
+      if(!q) return true;
+      if(String(u.userId || "").toLowerCase().indexOf(q) >= 0) return true;
+      if(String(u.nick || "").toLowerCase().indexOf(q) >= 0) return true;
+      return qd !== "" && digits(u.phone).indexOf(qd) >= 0;
+    });
+    if(!rows.length){
+      list.innerHTML = '<p class="admin-empty">' + (q ? "검색 결과가 없습니다." : "서버에 등록된 회원이 없습니다.") + '</p>';
+      return;
+    }
+    list.innerHTML = rows.map(function(u){
+      var role = u.role === "구직자" ? "seeker" : "owner";
+      return '<div class="arow">' +
+        '<div class="arow-main">' +
+          '<p class="arow-t">' + esc(u.nick || "(닉네임 없음)") +
+            '<span class="role-badge sm ' + role + '">' + esc(u.role || "회원") + '</span>' +
+            (u.suspended ? '<span class="tag-susp">정지</span>' : '') +
+          '</p>' +
+          '<p class="arow-s">@' + esc(u.userId || "-") + ' · ' + (u.phone ? esc(fmtPhone(u.phone)) : "번호 없음") +
+            ' · ' + koDate(u.createdAt) + ' 가입</p>' +
+        '</div>' +
+        '<div class="arow-btns">' +
+          '<button type="button" data-susp="' + esc(u.uid) + '">' + (u.suspended ? "정지 해제" : "정지") + '</button>' +
+          '<button type="button" class="danger" data-deluser="' + esc(u.uid) + '">삭제</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+  function renderAdminPosts(){
+    var list = $("adminPostList");
+    if(!list) return;
+    if(!adminState.loaded){
+      list.innerHTML = '<p class="admin-empty">' + (adminState.loading ? "불러오는 중..." : "표시할 글이 없습니다.") + '</p>';
+      return;
+    }
+    var items = adminPostItems();
+    if(!items.length){
+      list.innerHTML = '<p class="admin-empty">' +
+        (adminState.mode === "jobs" ? "서버에 등록된 채용공고가 없습니다."
+          : adminState.mode === "seekers" ? "서버에 등록된 인재정보가 없습니다."
+          : "서버에 등록된 커뮤니티 글이 없습니다.") + '</p>';
+      return;
+    }
+    list.innerHTML = items.map(function(p){
+      var title, meta;
+      if(adminState.mode === "jobs"){
+        title = p.hotel ? (p.hotel + " · " + (p.position || "채용")) : (p.title || "채용공고");
+        meta = [p.region, p.area, p.pay, koDate(p.createdAt), p.closed ? "마감" : "모집중"].filter(Boolean).join(" · ");
+      } else if(adminState.mode === "seekers"){
+        title = p.title || "인재정보";
+        meta = [p.regionRaw, p.position, p.pay, koDate(p.createdAt)].filter(Boolean).join(" · ");
+      } else {
+        title = p.title || "커뮤니티 글";
+        meta = [p.board === "staff" ? "종사자" : (p.board === "business" ? "사업자" : ""), p.topic, p.createdAt ? koDate(p.createdAt) : ""].filter(Boolean).join(" · ");
+      }
+      var btns = "";
+      if(adminState.mode === "jobs"){
+        btns += '<button type="button" class="gold" data-closed="' + esc(p.id) + '">' + (p.closed ? "모집중으로" : "마감으로") + '</button>';
+      }
+      btns += '<button type="button" class="danger" data-delpost="' + esc(p.id) + '">삭제</button>';
+      return '<div class="arow">' +
+        '<div class="arow-main"><p class="arow-t">' + esc(title) + '</p><p class="arow-s">' + esc(meta) + '</p></div>' +
+        '<div class="arow-btns">' + btns + '</div>' +
+      '</div>';
+    }).join("");
+  }
+  function adminFindUser(uidv){
+    return adminUserList().filter(function(u){ return u.uid === uidv; })[0] || null;
+  }
+  function adminSetUserRecord(uidv, patch){
+    var o = adminState.data && adminState.data.users;
+    if(o && o[uidv] && typeof o[uidv] === "object") Object.assign(o[uidv], patch);
+    var lu = localUsers();
+    Object.keys(lu).forEach(function(k){ if(lu[k] && lu[k].uid === uidv) Object.assign(lu[k], patch); });
+    writeJSON(LS_LOCAL_USERS, lu);
+  }
+  function adminToggleSuspend(uidv){
+    var u = adminFindUser(uidv);
+    if(!u) return;
+    var next = !u.suspended;
+    if(next && !confirm((u.nick || u.userId) + " 회원의 이용을 정지할까요?\n정지하면 로그인과 글 올리기가 막힙니다.")) return;
+    var now = new Date().toISOString();
+    fbPatch("/users/" + encodeURIComponent(uidv), {suspended: next, suspendedAt: next ? now : null, updatedAt: now})
+      .then(function(){
+        adminSetUserRecord(uidv, {suspended: next});
+        if(state.session && state.session.uid === uidv){
+          state.session.suspended = next;
+          writeJSON(LS_SESSION, state.session);
+          renderAuth();
+        }
+        renderAdmin();
+        toast(next ? (u.nick || u.userId) + " 회원을 정지했습니다." : (u.nick || u.userId) + " 회원의 정지를 해제했습니다.");
+      }).catch(function(){ toast("회원 상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요."); });
+  }
+  function adminDeleteUser(uidv){
+    var u = adminFindUser(uidv);
+    if(!u) return;
+    if(!confirm((u.nick || u.userId) + " 회원을 삭제할까요?\n계정과 아이디·전화번호 연결이 모두 지워지고 되돌릴 수 없습니다.")) return;
+    var jobs = [fbDelete("/users/" + encodeURIComponent(uidv))];
+    var idl = String(u.userIdLower || u.userId || "").toLowerCase();
+    if(idl) jobs.push(fbDelete("/userindex/" + encodeURIComponent(idl)));
+    var ph = digits(u.phone);
+    if(ph) jobs.push(fbDelete("/phoneindex/" + encodeURIComponent(ph)));
+    Promise.all(jobs.map(function(p){ return p.catch(function(){ return null; }); })).then(function(){
+      if(adminState.data && adminState.data.users) delete adminState.data.users[uidv];
+      dropLocalUser(uidv);
+      if(state.session && state.session.uid === uidv) endSession();
+      renderAdmin();
+      toast((u.nick || u.userId) + " 회원을 삭제했습니다.");
+    });
+  }
+  function adminToggleClosed(id){
+    var p = adminListOf("posts").filter(function(x){ return x.id === id; })[0];
+    if(!p) return;
+    var next = !p.closed, now = new Date().toISOString();
+    fbPatch("/posts/" + encodeURIComponent(id), {closed: next, updatedAt: now}).then(function(){
+      if(adminState.data && adminState.data.posts && adminState.data.posts[id]) adminState.data.posts[id].closed = next;
+      var local = state.posts.filter(function(x){ return x.id === id; })[0];
+      if(local){ local.closed = next; local.updatedAt = now; saveLocal(); }
+      renderAdmin();
+      toast(next ? "공고를 마감했습니다." : "공고를 모집중으로 바꿨습니다.");
+    }).catch(function(){ toast("공고 상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요."); });
+  }
+  function adminDeletePost(id){
+    var path = adminState.mode === "seekers" ? "/seekers/" : adminState.mode === "community" ? "/community/posts/" : "/posts/";
+    var key = adminState.mode === "seekers" ? "seekers" : adminState.mode === "community" ? "cposts" : "posts";
+    var label = adminState.mode === "seekers" ? "인재정보" : adminState.mode === "community" ? "커뮤니티 글" : "채용공고";
+    if(!confirm(label + "을(를) 삭제할까요? 되돌릴 수 없습니다.")) return;
+    fbDelete(path + encodeURIComponent(id)).then(function(){
+      if(adminState.data && adminState.data[key]) delete adminState.data[key][id];
+      if(key === "posts") state.posts = state.posts.filter(function(x){ return x.id !== id; });
+      if(key === "seekers") state.seekers = state.seekers.filter(function(x){ return x.id !== id; });
+      if(key === "cposts") state.cposts = state.cposts.filter(function(x){ return x.id !== id; });
+      saveLocal();
+      renderAll();
+      renderAdmin();
+      toast(label + "을(를) 삭제했습니다.");
+    }).catch(function(){ toast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요."); });
   }
 
   /* ---------- 백업 ---------- */
@@ -3883,6 +4460,13 @@ table.spec td .contact-hidden{font-size:13px}
     $("jnPhone").addEventListener("blur", function(){
       var d = digits(this.value);
       if(d.length === 10 || d.length === 11) this.value = fmtPhone(d);
+      if(d.length) checkJoinPhone();
+    });
+    $("jnPhone").addEventListener("input", function(){
+      var st = $("jnPhoneState");
+      st.textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
+      st.className = "subhint";
+      joinPhoneErr(null);
     });
     [["lgId","lf-id"],["lgPw","lf-pw"],["jnId","jf-id"],["jnPw","jf-pw"],["jnPw2","jf-pw2"],["jnNick","jf-nick"],["jnPhone","jf-phone"],["acctNickInput","aef-nick"],["acctPhoneInput","aef-phone"]].forEach(function(pair){
       var inp = $(pair[0]);
@@ -3915,6 +4499,52 @@ table.spec td .contact-hidden{font-size:13px}
       renderAuth();
     });
     $("acctEditForm").addEventListener("submit", submitAcctEdit);
+
+    $("adminOpen").addEventListener("click", function(){
+      if(isAdminOn()) openAdmin(); else openAdminGate();
+    });
+    $("adminGateForm").addEventListener("submit", submitAdminGate);
+    $("adminGateClose").addEventListener("click", closeAdminGate);
+    $("adminGate").addEventListener("click", function(e){ if(e.target === this) closeAdminGate(); });
+    $("adminClose").addEventListener("click", closeAdmin);
+    $("adminSheet").addEventListener("click", function(e){ if(e.target === this) closeAdmin(); });
+    $("adminReload").addEventListener("click", function(){
+      adminState.q = "";
+      $("adminSearch").value = "";
+      loadAdminData();
+    });
+    $("adminSearch").addEventListener("input", function(){
+      adminState.q = this.value;
+      renderAdminMembers();
+    });
+    document.querySelectorAll(".admin-tabs [data-admintab]").forEach(function(b){
+      b.addEventListener("click", function(){ setAdminTab(b.getAttribute("data-admintab")); });
+    });
+    document.querySelectorAll("[data-adminpost]").forEach(function(b){
+      b.addEventListener("click", function(){
+        setAdminPostMode(b.getAttribute("data-adminpost"));
+        renderAdminPosts();
+      });
+    });
+    $("adminMemberList").addEventListener("click", function(e){
+      var s = e.target.closest("[data-susp]");
+      if(s){ adminToggleSuspend(s.getAttribute("data-susp")); return; }
+      var d = e.target.closest("[data-deluser]");
+      if(d) adminDeleteUser(d.getAttribute("data-deluser"));
+    });
+    $("adminPostList").addEventListener("click", function(e){
+      var c = e.target.closest("[data-closed]");
+      if(c){ adminToggleClosed(c.getAttribute("data-closed")); return; }
+      var d = e.target.closest("[data-delpost]");
+      if(d) adminDeletePost(d.getAttribute("data-delpost"));
+    });
+    $("adminSignOut").addEventListener("click", function(){
+      setAdminOn(false);
+      adminState.loaded = false;
+      adminState.data = null;
+      closeAdmin();
+      toast("관리자 모드를 종료했습니다.");
+    });
     $("deviceCopy").addEventListener("click", function(){
       copyText(state.deviceId, "기기 코드를 복사했습니다. 안전한 곳에 보관하세요.");
     });
@@ -3944,6 +4574,8 @@ table.spec td .contact-hidden{font-size:13px}
     $("sheetClose").addEventListener("click", closeDetail);
     document.addEventListener("keydown", function(e){
       if(e.key !== "Escape") return;
+      if($("adminGate").classList.contains("open")){ closeAdminGate(); return; }
+      if($("adminSheet").classList.contains("open")){ closeAdmin(); return; }
       if($("authSheet").classList.contains("open")){ closeAuth(); return; }
       if($("compose").classList.contains("open")){ closeCompose(); return; }
       if(state.detailId || state.threadId) closeDetail();
