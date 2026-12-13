@@ -410,8 +410,39 @@ a{color:inherit}
 .anon-row{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;font-size:13.5px;color:#4C4943}
 .anon-row input{width:18px;height:18px;min-height:0;margin:0}
 
+/* 기업 공고 상세 — 호텔업 상세 구인내역 구성 */
+.dt-hero{background:var(--charcoal);color:#fff;border-bottom:2px solid var(--gold);padding:16px 18px 18px}
+.dt-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dt-hero .dt-loc{font-size:12px;color:#D9C08C;font-weight:500;letter-spacing:.02em;overflow-wrap:anywhere}
+.dt-hero .tagrow{margin-top:0;justify-content:flex-end;flex:none}
+.dt-hero h2{margin:9px 0 0;font-size:21px;font-weight:600;line-height:1.4;font-family:"Noto Serif KR",serif;overflow-wrap:anywhere}
+.dt-hero .dt-hotel{margin:7px 0 0;font-size:13.5px;color:#DCD6C8;overflow-wrap:anywhere}
+.dt-sample{margin:0;padding:9px 18px;background:var(--gold-light);border-bottom:1px solid var(--line);color:#6E5320;font-size:12.5px;text-align:center}
+.dt-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin:14px 16px 0;padding:16px}
+.dt-hero + .dt-card,.dt-sample + .dt-card{margin-top:16px}
+.dt-card h3{margin:0 0 12px;font-size:15px;font-weight:600;position:relative;padding-left:11px}
+.dt-card h3::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;background:var(--gold);border-radius:2px}
+.dt-card .dt-h-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dt-card .dt-h-row h3{margin:0}
+.dt-reg{color:var(--muted);font-size:11.5px;text-align:right;margin-left:auto}
+table.spec{width:100%;border-collapse:collapse;border-top:1.5px solid var(--charcoal);table-layout:fixed}
+table.spec th{width:88px;text-align:left;font-weight:500;font-size:12.5px;color:#6B675F;background:#FBF8F2;border-bottom:1px solid #EFE9DC;border-right:1px solid #EFE9DC;padding:9px 8px;vertical-align:top;word-break:keep-all}
+table.spec td{border-bottom:1px solid #EFE9DC;padding:9px 10px;font-size:13.5px;color:#2E2B27;overflow-wrap:anywhere;vertical-align:top}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+table.spec td.pay{font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:600;color:#8F6B26}
+.dt-card .cta{margin-top:16px}
+table.spec td .contact-hidden{font-size:13px}
+.maprow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.mapbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;text-decoration:none;color:#3C3933;flex:1 1 96px;min-width:0;text-align:center}
+.mapbtn.kakao{border-color:#E7CE5A;background:#FEE500;color:#3A1D1D;font-weight:600}
+.dt-card .text{white-space:pre-wrap;overflow-wrap:anywhere;color:#35322D;font-size:14.5px;line-height:1.75;margin:0}
+.dt-note{margin:14px 16px 0;padding:11px 13px;background:var(--gold-light);border:1px solid #E3D3AE;border-radius:12px;color:#6E5320;font-size:12.5px;line-height:1.6}
+.dt-source{margin:10px 18px 0;color:#8A857B;font-size:11.5px;line-height:1.6}
+.panel h3 .hint{font-size:12px;color:#8A857B;font-weight:400;margin-left:8px}
+
 @media (max-width:360px){
   .tab{font-size:11px}
+  table.spec th{width:76px;font-size:12px}
   .switch button{font-size:12.5px}
   .cbtn{font-size:12px}
 }
@@ -692,6 +723,103 @@ a{color:inherit}
             <label for="work">근무 조건 메모<span class="hint">선택</span></label>
             <input id="work" name="work" type="text" placeholder="예: 격일 당번, 기숙사 1인실, 주 6일">
           </div>
+        </div>
+
+        <div class="panel wide">
+          <h3>모집 요강<span class="hint">선택 입력 · 비우면 ‘협의’로 표시</span></h3>
+          <div class="two">
+            <div class="field">
+              <label for="manager">담당자<span class="hint">선택</span></label>
+              <input id="manager" name="manager" type="text" placeholder="예: 김실장">
+            </div>
+            <div class="field">
+              <label for="headcount">모집인원<span class="hint">선택</span></label>
+              <input id="headcount" name="headcount" type="text" placeholder="예: 1명, 2명(부부)">
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">근무지 주소<span class="hint">선택</span></label>
+            <input id="address" name="address" type="text" placeholder="예: 전남 순천시 중앙로 12">
+            <span class="subhint">비우면 지역(도·시)으로 표시하고, 주소를 적으면 상세의 지도 버튼이 그 주소로 연결됩니다.</span>
+          </div>
+          <div class="field">
+            <label for="transport">교통편의<span class="hint">선택</span></label>
+            <input id="transport" name="transport" type="text" placeholder="예: 순천역에서 차량 10분, 시내버스 5번">
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="rooms">객실수<span class="hint">선택</span></label>
+              <input id="rooms" name="rooms" type="text" placeholder="예: 42개">
+            </div>
+            <div class="field">
+              <label for="hours">근무시간<span class="hint">선택</span></label>
+              <input id="hours" name="hours" type="text" placeholder="예: 20:00~10:00">
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="breakTime">휴게시간<span class="hint">선택</span></label>
+              <input id="breakTime" name="breakTime" type="text" placeholder="예: 4시간">
+            </div>
+            <div class="field">
+              <label for="duties">담당업무<span class="hint">선택</span></label>
+              <input id="duties" name="duties" type="text" placeholder="예: 데스크 / 주차 / 점검">
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="education">학력조건<span class="hint">선택</span></label>
+              <select id="education" name="education">
+                <option value="">선택</option>
+                <option>학력무관</option>
+                <option>고졸 이상</option>
+                <option>전문대졸 이상</option>
+                <option>대졸 이상</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="career">경력 조건<span class="hint">선택</span></label>
+              <select id="career" name="career">
+                <option value="">선택</option>
+                <option>경력무관</option>
+                <option>1년 이상</option>
+                <option>2년 이상</option>
+                <option>3년 이상</option>
+                <option>5년 이상</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="preferred">우대조건<span class="hint">선택</span></label>
+              <input id="preferred" name="preferred" type="text" placeholder="예: 운전면허, 장기근무">
+            </div>
+            <div class="field">
+              <label for="language">외국어<span class="hint">선택</span></label>
+              <select id="language" name="language">
+                <option value="">선택</option>
+                <option>무관</option>
+                <option>기초 회화</option>
+                <option>일상 회화</option>
+                <option>능숙</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="benefits">복리후생<span class="hint">선택</span></label>
+            <input id="benefits" name="benefits" type="text" placeholder="예: 4대보험, 퇴직금, 식사 제공">
+          </div>
+          <div class="field">
+            <label for="applyMethod">접수방법<span class="hint">선택</span></label>
+            <select id="applyMethod" name="applyMethod">
+              <option value="">선택</option>
+              <option>간편지원 · 전화·문자</option>
+              <option>전화 연락</option>
+              <option>문자 연락</option>
+              <option>방문 면접</option>
+            </select>
+          </div>
+          <p class="note" style="padding:0;margin:0">모두 비워 두어도 상세 화면은 항목별로 채워집니다. 경력 조건을 비우면 위 ‘초보 가능’ 체크에 맞춰 표시됩니다.</p>
         </div>
 
         <div class="panel wide">
@@ -1159,49 +1287,73 @@ a{color:inherit}
       work:"격일 당번 · 기숙사 1인실 · 주 6일",
       summary:"격일 당번 · 기숙사 1인실 · 주 6일",
       detail:"순천 시내 부티크호텔에서 함께 일할 야간 당번을 모집합니다.\n\n· 근무형태: 격일 당번 (24시간 교대 후 휴무)\n· 업무: 체크인·체크아웃 응대, 야간 순찰, 간단 정산\n· 급여: 월 320만 원 (식대 포함)\n· 숙소: 1인실 기숙사 제공, 식사 지원\n· 자격: 경력무관, 초보 가능 / 성실하고 책임감 있는 분\n\n문의는 간편지원 후 전화·문자로 연락 주세요.",
-      phone:"010-3552-4810", createdAt:"2026-12-01T09:20:00+09:00" },
+      phone:"010-3552-4810", manager:"김 실장", address:"전남 순천시 중앙로 12", transport:"순천역에서 차량 10분 · 시내버스 5번", rooms:"42개",
+      hours:"20:00~10:00 (격일)", duties:"체크인·체크아웃 응대, 야간 순찰, 간단 정산", breakTime:"야간 4시간",
+      benefits:"국민연금, 건강보험, 퇴직금, 기숙사 1인실, 식사 제공", education:"학력무관", career:"경력무관", preferred:"장기 근무 가능자",
+      language:"무관", headcount:"1명", applyMethod:"간편지원 · 전화·문자", createdAt:"2026-12-01T09:20:00+09:00" },
     { id:"sample-2", sample:true, hotel:"진주 리버 호텔", title:"객실관리 룸메이드 구합니다", type:"호텔", region:"경남", area:"진주", position:"룸메이드",
       workType:"주간", stay:"중식제공", pay:"월 260만 원", urgent:false, beginner:false,
       work:"주간 객실관리 · 주 6일 · 경력 1년 이상",
       summary:"주간 객실관리 · 주 6일 · 경력 1년 이상",
       detail:"진주 리버 호텔 객실팀에서 룸메이드를 모집합니다.\n\n· 근무형태: 주간 근무(09:00~18:00), 주 6일\n· 업무: 객실 청소·정리, 린넨 교체, 비품 보충\n· 급여: 월 260만 원 + 중식 제공\n· 자격: 경력 1년 이상 우대, 장기 근무 가능한 분\n· 복리후생: 명절 선물, 연차\n\n숙소는 제공되지 않으며 진주 거주자를 우선합니다.",
-      phone:"010-2748-6631", createdAt:"2026-11-30T14:05:00+09:00" },
+      phone:"010-2748-6631", manager:"박 실장", address:"경남 진주시 진주대로 840", transport:"진주역에서 차량 12분", rooms:"58개",
+      hours:"09:00~18:00", duties:"객실 청소·정리, 린넨 교체, 비품 보충", breakTime:"점심 1시간",
+      benefits:"중식 제공, 명절 선물, 연차", education:"학력무관", career:"1년 이상", preferred:"객실관리 경력자",
+      language:"무관", headcount:"1명", applyMethod:"전화 연락", createdAt:"2026-11-30T14:05:00+09:00" },
     { id:"sample-3", sample:true, hotel:"광양 파크 레지던스", title:"객실+레스토랑 부부팀 모집합니다", type:"호텔", region:"전남", area:"광양", position:"부부팀",
       workType:"상주", stay:"사택제공", pay:"월 520만 원 (부부 합산)", urgent:false, beginner:true,
       work:"객실+레스토랑 부부팀 · 사택 제공",
       summary:"객실+레스토랑 부부팀 · 사택 제공",
       detail:"광양 파크 레지던스에서 부부팀(2인)을 모집합니다.\n\n· 근무형태: 부부 각각 객실관리 / 레스토랑 홀 담당\n· 급여: 부부 합산 월 520만 원\n· 숙소: 사택 제공 (2인용, 가구 완비)\n· 근무일: 주 6일, 오전 근무\n· 자격: 부부 지원 가능, 경력무관\n\n장기 근무 가능한 부부팀을 찾습니다.",
-      phone:"010-8315-2290", createdAt:"2026-11-29T11:40:00+09:00" },
+      phone:"010-8315-2290", manager:"이 지배인", address:"전남 광양시 항만대로 30", transport:"광양시외버스터미널에서 차량 8분", rooms:"36개",
+      hours:"07:00~16:00", duties:"객실관리(남)·레스토랑 홀(여)", breakTime:"점심 1시간",
+      benefits:"사택 제공(가구 완비), 식사 제공", education:"학력무관", career:"경력무관", preferred:"부부 지원",
+      language:"무관", headcount:"2명(부부)", applyMethod:"전화 연락", createdAt:"2026-11-29T11:40:00+09:00" },
     { id:"sample-4", sample:true, hotel:"전주 한옥 스테이", title:"프론트 캐셔 구합니다", type:"게스트하우스", region:"전북", area:"전주", position:"캐셔",
       workType:"주간", stay:"미제공", pay:"월 240만 원", urgent:false, beginner:true,
       work:"프론트 캐셔 · 주 5일 · 초보 가능",
       summary:"프론트 캐셔 · 주 5일 · 초보 가능",
       detail:"전주 한옥 스테이 프론트에서 캐셔 업무를 담당할 직원을 모집합니다.\n\n· 근무형태: 주 5일 (09:00~18:00), 주말 근무 포함\n· 업무: 예약 접수, 체크인·체크아웃 정산, 고객 응대\n· 급여: 월 240만 원\n· 자격: 초보 가능, 밝고 친절한 분\n\n한옥 스테이 분위기에서 함께 일하실 분을 모십니다.",
-      phone:"010-6642-1187", createdAt:"2026-11-28T16:10:00+09:00" },
+      phone:"010-6642-1187", manager:"최 실장", address:"전북 전주시 완산구 은행로 20", transport:"전주역에서 버스 15분 · 한옥마을 도보 5분", rooms:"18개",
+      hours:"09:00~18:00", duties:"예약 접수, 체크인·체크아웃 정산, 고객 응대", breakTime:"점심 1시간",
+      benefits:"중식 제공, 주 5일 근무", education:"고졸 이상", career:"경력무관", preferred:"서비스직 경험자",
+      language:"기초 회화", headcount:"1명", applyMethod:"간편지원 · 전화·문자", createdAt:"2026-11-28T16:10:00+09:00" },
     { id:"sample-5", sample:true, hotel:"인천 에어포트 호텔", title:"야간 전담 당번 모집합니다", type:"호텔", region:"수도권", area:"인천", position:"당번",
       workType:"야간", stay:"숙식제공", pay:"월 350만 원", urgent:false, beginner:true,
       work:"야간 전담 · 주 6일 · 숙소 제공",
       summary:"야간 전담 · 주 6일 · 숙소 제공",
       detail:"인천공항 인근 에어포트 호텔에서 야간 당번을 모집합니다.\n\n· 근무형태: 야간 전담(22:00~08:00), 주 6일\n· 업무: 야간 체크인, 고객 안내, 비상 상황 대응\n· 급여: 월 350만 원\n· 숙소: 1인실 기숙사, 식사 제공\n· 자격: 경력무관, 야간 근무 가능한 분\n\n공항 셔틀 운행이 있어 교통이 편리합니다.",
-      phone:"010-9973-2045", createdAt:"2026-11-27T10:30:00+09:00" },
+      phone:"010-9973-2045", manager:"정 실장", address:"인천 중구 공항로 210", transport:"공항 셔틀 운행 · 인천공항 1터미널 10분", rooms:"120개",
+      hours:"22:00~08:00", duties:"야간 체크인, 고객 안내, 비상 상황 대응", breakTime:"야간 3시간",
+      benefits:"4대보험, 기숙사 1인실, 식사 제공", education:"학력무관", career:"경력무관", preferred:"야간 근무 가능자",
+      language:"일상 회화", headcount:"1명", applyMethod:"전화 연락", createdAt:"2026-11-27T10:30:00+09:00" },
     { id:"sample-6", sample:true, hotel:"여수 오션 모텔", title:"청소·당번 1명 구합니다", type:"모텔", region:"전남", area:"여수", position:"당번",
       workType:"격일", stay:"숙식제공", pay:"월 300만 원", urgent:true, beginner:true,
       work:"급구 · 격일 당번 · 바로 출근 가능자",
       summary:"급구 · 격일 당번 · 바로 출근 가능자",
       detail:"여수 오션 모텔에서 이번 주 안에 들어올 야간 당번을 급히 찾습니다.\n\n· 근무형태: 격일 당번 (저녁 8시 ~ 다음날 오전 10시)\n· 업무: 체크인·체크아웃, 야간 응대, 아침 정산\n· 급여: 월 300만 원\n· 숙소: 숙식 제공 (2인실 사용)\n· 자격: 경력무관, 초보 가능, 바로 출근 가능한 분\n\n급한 자리라 연락 주시면 당일 면접 가능합니다.",
-      phone:"010-4821-7730", createdAt:"2026-12-14T00:40:00+09:00" },
+      phone:"010-4821-7730", manager:"한 사장", address:"전남 여수시 여문로 55", transport:"여수엑스포역에서 차량 6분", rooms:"30개",
+      hours:"20:00~10:00 (격일)", duties:"체크인·체크아웃, 야간 응대, 아침 정산", breakTime:"야간 4시간",
+      benefits:"숙식 제공(2인실), 당일 면접 가능", education:"학력무관", career:"경력무관", preferred:"즉시 출근 가능자",
+      language:"무관", headcount:"1명", applyMethod:"전화 연락", createdAt:"2026-12-14T00:40:00+09:00" },
     { id:"sample-7", sample:true, hotel:"가평 숲속 펜션", title:"겨울 성수기 단기 룸메이드 모집", type:"펜션", region:"수도권", area:"가평", position:"룸메이드",
       workType:"단기/알바", stay:"숙식제공", pay:"월 250만 원", urgent:false, beginner:true,
       work:"겨울 성수기 단기 · 2개월 · 숙식 제공",
       summary:"겨울 성수기 단기 · 2개월 · 숙식 제공",
       detail:"가평 숲속 펜션에서 겨울 성수기 2개월 단기로 함께 일할 분을 찾습니다.\n\n· 근무형태: 주 5일, 10:00~17:00 (단기 12월~2월)\n· 업무: 객실 정리, 조식 준비 보조, 비품 정리\n· 급여: 월 250만 원\n· 숙소: 숙식 제공 (직원 방)\n· 자격: 경력무관, 초보 가능\n\n차량이 없어도 펜션까지 픽업 가능합니다.",
-      phone:"010-2231-6084", createdAt:"2026-12-01T18:15:00+09:00" },
+      phone:"010-2231-6084", manager:"오 실장", address:"경기 가평군 상면 수목원로 100", transport:"가평역에서 픽업 가능", rooms:"12개",
+      hours:"10:00~17:00", duties:"객실 정리, 조식 준비 보조, 비품 정리", breakTime:"1시간",
+      benefits:"숙식 제공(직원 방), 픽업 지원", education:"학력무관", career:"경력무관", preferred:"2개월 근무 가능자",
+      language:"무관", headcount:"1명", applyMethod:"간편지원 · 전화·문자", createdAt:"2026-12-01T18:15:00+09:00" },
     { id:"sample-8", sample:true, closed:true, hotel:"순천 시티 모텔", title:"교대 캐셔 모집합니다", type:"모텔", region:"전남", area:"순천", position:"캐셔",
       workType:"교대", stay:"중식제공", pay:"월 245만 원", urgent:false, beginner:true,
       work:"교대 캐셔 · 마감된 공고",
       summary:"교대 캐셔 · 마감된 공고",
       detail:"순천 시티 모텔 교대 캐셔 모집이 마감되었습니다.\n\n· 근무형태: 2교대\n· 업무: 프론트 응대, 정산\n· 급여: 월 245만 원 + 중식\n\n다음 모집 때 다시 올리겠습니다.",
-      phone:"010-5518-3342", createdAt:"2026-11-25T13:00:00+09:00" }
+      phone:"010-5518-3342", manager:"서 실장", address:"전남 순천시 팔마로 20", transport:"순천역 도보 10분", rooms:"24개",
+      hours:"2교대", duties:"프론트 응대, 정산", breakTime:"교대 시 1시간",
+      benefits:"중식 제공", education:"학력무관", career:"경력무관", preferred:"없음",
+      language:"무관", headcount:"1명", applyMethod:"전화 연락", createdAt:"2026-11-25T13:00:00+09:00" }
   ];
 
   /* ---------- 커뮤니티 샘플 ---------- */
@@ -1544,7 +1696,8 @@ a{color:inherit}
   }
   function jobHay(p){
     var loc = jobLoc(p);
-    return [p.hotel,p.title,p.type,p.region,loc.sido,loc.sigungu,p.area,p.position,p.workType,p.stay,p.pay,p.work,p.detail,p.summary].join(" ").toLowerCase();
+    return [p.hotel,p.title,p.type,p.region,loc.sido,loc.sigungu,p.area,p.position,p.workType,p.stay,p.pay,p.work,p.detail,p.summary,
+      p.manager,p.address,p.transport,p.duties,p.benefits,p.preferred,p.hours].join(" ").toLowerCase();
   }
   function jobMatches(p){
     if(state.hideClosed && p.closed) return false;
@@ -2039,6 +2192,48 @@ a{color:inherit}
       '</div>' +
     '</div>';
   }
+  function fmtDateDot(iso){
+    var t = Date.parse(iso || "");
+    if(!t) return "";
+    var s = new Date(t + 9*3600*1000).toISOString();
+    return s.slice(0,10);
+  }
+  /* 호텔업 상세 구인내역 구성: 항목명 표 */
+  function specTable(rows){
+    var html = '<table class="spec"><tbody>';
+    rows.forEach(function(r){
+      if(!r) return;
+      html += '<tr><th scope="row">' + esc(r[0]) + '</th><td' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + r[1] + '</td></tr>';
+    });
+    return html + '</tbody></table>';
+  }
+  function mapButtons(addr){
+    var q = encodeURIComponent(addr || "");
+    return '<div class="maprow">' +
+      '<a class="mapbtn kakao" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" title="카카오맵에서 위치 보기">카카오맵</a>' +
+      '<a class="mapbtn" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener" title="네이버지도에서 위치 보기">네이버지도</a>' +
+    '</div>';
+  }
+  function jobSpec(p){
+    var loc = jobLoc(p);
+    var pick = function(v, d){ var s = String(v||"").trim(); return s || d; };
+    return {
+      addr: pick(p.address, loc.label),
+      manager: pick(p.manager, "미기재"),
+      transport: pick(p.transport, "협의"),
+      rooms: pick(p.rooms, "협의"),
+      hours: pick(p.hours, "협의"),
+      duties: pick(p.duties, "협의"),
+      breakTime: pick(p.breakTime, "협의"),
+      benefits: pick(p.benefits, "협의"),
+      applyMethod: pick(p.applyMethod, "간편지원 · 전화·문자"),
+      education: pick(p.education, "학력무관"),
+      career: pick(p.career, p.beginner ? "경력무관 · 초보 가능" : "경력자 우대"),
+      preferred: pick(p.preferred, "없음"),
+      language: pick(p.language, "무관"),
+      headcount: pick(p.headcount, "협의")
+    };
+  }
   function openDetail(id, apply){
     var p = findPost(id);
     if(!p) return;
@@ -2054,32 +2249,71 @@ a{color:inherit}
     var phoneShown = revealed
       ? esc(fmtPhone(p.phone))
       : '<span class="contact-hidden">'+esc(maskPhone(p.phone))+' (간편지원 시 공개)</span>';
+    var sp = jobSpec(p);
+    var regLine = "등록 " + (fmtDateDot(p.createdAt) || "-");
+    var modDot = fmtDateDot(p.updatedAt);
+    if(modDot && modDot !== fmtDateDot(p.createdAt)) regLine += " · 수정 " + modDot;
     $("sheetBody").innerHTML = '' +
-      '<div class="detail-card">' +
-        '<div class="badges"><span class="badge-loc">'+esc(jobLoc(p).label+" · "+p.position)+'</span>' +
-          '<span class="tagrow">'+(p.urgent?'<span class="tag gold">급구</span>':'')+(p.closed?'<span class="tag closed">마감</span>':'')+'</span></div>' +
-        '<h2>'+esc(p.hotel)+'</h2>' +
-        (p.title ? '<p class="detail-sub">'+esc(p.title)+'</p>' : '') +
-        (p.sample ? '<p style="margin:0;color:#8A857B;font-size:12.5px">샘플 공고입니다 · 실제 지원 대상이 아닙니다</p>' : '') +
-        '<p class="payline">'+esc(p.pay||"급여 협의")+'</p>' +
-        '<dl class="rows">' +
-          '<div><dt>업소 유형</dt><dd>'+esc(p.type||"숙박업")+'</dd></div>' +
-          '<div><dt>근무 형태</dt><dd>'+esc(p.workType||"협의")+'</dd></div>' +
-          '<div><dt>숙식 여부</dt><dd>'+esc(p.stay||"협의")+'</dd></div>' +
-          '<div><dt>경력 조건</dt><dd>'+(p.beginner?"초보 가능 · 경력무관":"경력자 우대")+'</dd></div>' +
-          '<div><dt>모집 상태</dt><dd>'+(p.closed?"마감":"모집중")+(p.urgent?" · 급구":"")+'</dd></div>' +
-          '<div><dt>담당자</dt><dd>'+phoneShown+'</dd></div>' +
-        '</dl>' +
+      '<div class="dt-hero">' +
+        '<div class="dt-hero-top">' +
+          '<span class="dt-loc">'+esc(jobLoc(p).label+" · "+p.position)+'</span>' +
+          '<span class="tagrow">'+(p.urgent?'<span class="tag gold">급구</span>':'')+(p.closed?'<span class="tag closed">마감</span>':'')+(applied?'<span class="tag applied">지원함</span>':'')+'</span>' +
+        '</div>' +
+        '<h2>'+esc(p.title || p.hotel)+'</h2>' +
+        '<p class="dt-hotel">'+esc(p.hotel)+(p.type?' · '+esc(p.type):'')+'</p>' +
+      '</div>' +
+      (p.sample ? '<p class="dt-sample">샘플 공고입니다 · 실제 지원 대상이 아닙니다</p>' : '') +
+      '<section class="dt-card">' +
+        '<h3>업체 정보</h3>' +
+        specTable([
+          ["담당자", esc(sp.manager)],
+          ["연락처", phoneShown],
+          ["근무지", esc(sp.addr)],
+          ["교통편의", esc(sp.transport)],
+          ["객실수", esc(sp.rooms)]
+        ]) +
         '<div class="cta">' +
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+(saved?'관심 저장됨':'관심 저장')+'</button>' +
           '<button class="btn-dark" type="button" id="applyBtn">'+(applied?'지원 완료 · 연락처':(revealed?'연락처 보기':'간편지원'))+'</button>' +
         '</div>' +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.", p.sample) : '') +
         (applied && applyRec ? '<p class="applied-at">'+esc(fmtDateTime(applyRec.at))+' 간편지원했습니다 · 내 정보 &gt; 내 지원 내역</p>' : '') +
-      '</div>' +
-      '<div class="detail-body"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p></div>' +
+      '</section>' +
+      '<section class="dt-card">' +
+        '<div class="dt-h-row"><h3>근무 조건</h3><span class="dt-reg">'+esc(regLine)+'</span></div>' +
+        specTable([
+          ["급여", esc(p.pay||"급여 협의"), "pay"],
+          ["근무시간", esc(sp.hours)],
+          ["근무형태", esc(p.workType||"협의")],
+          ["인력구분", esc(p.position||"협의")],
+          ["담당업무", esc(sp.duties)],
+          ["휴게시간", esc(sp.breakTime)],
+          ["숙식지원", esc(p.stay||"협의")],
+          ["복리후생", esc(sp.benefits)]
+        ]) +
+      '</section>' +
+      '<section class="dt-card">' +
+        '<h3>모집 조건</h3>' +
+        specTable([
+          ["접수방법", esc(sp.applyMethod)],
+          ["학력조건", esc(sp.education)],
+          ["경력", esc(sp.career)],
+          ["우대조건", esc(sp.preferred)],
+          ["외국어", esc(sp.language)],
+          ["모집인원", esc(sp.headcount)]
+        ]) +
+      '</section>' +
+      '<section class="dt-card"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p></section>' +
+      '<section class="dt-card"><h3>업체위치</h3>' +
+        specTable([
+          ["연락처", phoneShown],
+          ["업체위치", esc(sp.addr) + mapButtons(sp.addr)]
+        ]) +
+      '</section>' +
+      '<p class="dt-note">전화 연락 시 “호텔잡 공고 보고 연락드렸습니다”라고 말씀하시면 문의가 쉽습니다.</p>' +
+      (p.sample ? '' : '<p class="dt-source">본 정보는 '+esc(p.hotel)+'에서 제공한 내용이며, 호텔잡은 기재된 내용의 오류에 대해 책임을 지지 않습니다.</p>') +
       '<div style="height:28px"></div>';
-    $("sheetTitle").textContent = "포지션 상세 · 무료 공고등록";
+    $("sheetTitle").textContent = "채용정보 상세 · 호텔잡";
     openSheet();
     $("applyBtn").addEventListener("click", function(){
       if(!revealed){
@@ -2190,7 +2424,21 @@ a{color:inherit}
       urgent: $("urgent").checked,
       beginner: $("beginner").checked,
       detail: $("detail").value.trim(),
-      phone: digits($("phone").value)
+      phone: digits($("phone").value),
+      manager: $("manager").value.trim(),
+      address: $("address").value.trim(),
+      transport: $("transport").value.trim(),
+      rooms: $("rooms").value.trim(),
+      hours: $("hours").value.trim(),
+      duties: $("duties").value.trim(),
+      breakTime: $("breakTime").value.trim(),
+      benefits: $("benefits").value.trim(),
+      education: $("education").value,
+      career: $("career").value,
+      preferred: $("preferred").value.trim(),
+      language: $("language").value,
+      headcount: $("headcount").value.trim(),
+      applyMethod: $("applyMethod").value
     };
   }
   function submitPost(e){
@@ -2219,6 +2467,10 @@ a{color:inherit}
       urgent: data.urgent, beginner: data.beginner,
       work: data.work, summary: data.work || firstLine(data.detail),
       detail: data.detail, phone: data.phone,
+      manager: data.manager, address: data.address, transport: data.transport, rooms: data.rooms,
+      hours: data.hours, duties: data.duties, breakTime: data.breakTime, benefits: data.benefits,
+      education: data.education, career: data.career, preferred: data.preferred,
+      language: data.language, headcount: data.headcount, applyMethod: data.applyMethod,
       authorId: old ? old.authorId : myId(),
       authorName: "기기 사용자",
       createdAt: old ? old.createdAt : now,
@@ -2273,6 +2525,20 @@ a{color:inherit}
     $("beginner").checked = !!p.beginner;
     $("detail").value = p.detail || "";
     $("phone").value = fmtPhone(p.phone);
+    $("manager").value = p.manager || "";
+    $("address").value = p.address || "";
+    $("transport").value = p.transport || "";
+    $("rooms").value = p.rooms || "";
+    $("hours").value = p.hours || "";
+    $("duties").value = p.duties || "";
+    $("breakTime").value = p.breakTime || "";
+    $("benefits").value = p.benefits || "";
+    $("education").value = p.education || "";
+    $("career").value = p.career || "";
+    $("preferred").value = p.preferred || "";
+    $("language").value = p.language || "";
+    $("headcount").value = p.headcount || "";
+    $("applyMethod").value = p.applyMethod || "";
     clearErrors(["f-hotel","f-type","f-region","f-position","f-workType","f-pay","f-detail","f-phone"]);
   }
   function startEditJob(id){
