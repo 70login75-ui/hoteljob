@@ -549,6 +549,9 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 #seekerCards .sc-xl .sc-top .pay{order:2;margin-left:auto;max-width:42%;text-align:right}
 #seekerCards .sc-xl h3{flex:1 1 100%;order:3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32;overflow-wrap:anywhere}
 #seekerCards .sc-xl .sc-tags{white-space:normal;display:block;overflow:visible;text-overflow:clip;line-height:1.4}
+/* v2.15: 상세 모달에서 내 글을 바로 고치는 '✏️ 수정' 줄(관심 저장·간편지원 줄 아래) */
+.cta.mine{margin-top:10px}
+.cta.mine .btn-line{flex:1;color:#8F6B26;border-color:#E3D3AE;background:#FBF6EA}
 .maprow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 .mapbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;text-decoration:none;color:#3C3933;flex:1 1 96px;min-width:0;text-align:center}
 .mapbtn.kakao{border-color:#E7CE5A;background:#FEE500;color:#3A1D1D;font-weight:600}
@@ -2568,6 +2571,7 @@ window.HJ_LEGAL = {
   var LS_APPLIES = "hoteljob_applies_v1";
   var LS_SESSION = "hoteljob_session_v1";
   var LS_LOCAL_USERS = "hoteljob_local_users_v1";
+  var LS_TESTMINE = "hj_test_mine_v1";   /* v2.15: 이 기기에서 🧪 시험 등록한 글 id — 로그인 없이도 본인 글로 인식 */
   var AUTH_ROLES = ["business", "staff"];
   /* v2.5 회원 구분: 저장값은 business(사업자) / staff(구직자). 예전 계정의 한글 값도 함께 인식한다. */
   function roleKind(r){
@@ -3038,6 +3042,42 @@ window.HJ_LEGAL = {
     if(state.session && (authorId === "u:" + state.session.uid || authorId === state.session.uid)) return true;
     return false;
   }
+  /* ---------- v2.15: 🧪 시험 등록(admin-test) 글도 등록한 본인이 고친다 ----------
+     · 👑 관리자 창의 '시험 등록'은 회원가입 없이 글을 올리므로 작성자가 admin-test 로만 남는다.
+       그래서 올린 사람이 자기 글을 못 고치던 문제를, 글 id 를 이 기기(hj_test_mine_v1)에 남겨 해결한다.
+     · 이미 올라가 있는 admin-test 글(authorId === "admin-test")도 본인 글로 본다(레거시 호환).
+     · 실제 회원 글(기기 id·u:uid)의 소유 판별(ownsAuthor)은 그대로 둔다. */
+  function isTestAuthor(aid){
+    return !!aid && (aid === "admin-test" || aid.indexOf("admin-test:") === 0);
+  }
+  function testMineIds(){
+    var v = readJSON(LS_TESTMINE, []);
+    if(!Array.isArray(v)) return [];
+    return v.filter(function(x){ return typeof x === "string" && !!x; });
+  }
+  function markTestMine(id){
+    if(!id) return;
+    var v = testMineIds();
+    if(v.indexOf(id) < 0){ v.push(id); writeJSON(LS_TESTMINE, v); }
+  }
+  function unmarkTestMine(id){
+    writeJSON(LS_TESTMINE, testMineIds().filter(function(x){ return x !== id; }));
+  }
+  function isTestMine(p){
+    if(!p || !p.id) return false;
+    return isTestAuthor(p.authorId) || testMineIds().indexOf(p.id) >= 0;
+  }
+  /* 비로그인이라도 이 기기에 시험 등록 글이 있으면(또는 시험 등록 중이면) 내 정보의 내 글 칸을 연다 */
+  function hasMyTestPost(){
+    return !!state.adminTest || testMineIds().length > 0;
+  }
+  /* 지금 수정 중인 글이 비로그인 시험 등록 글인가 — 글 올리기 탭의 로그인 안내를 거두고 폼을 보여 준다 */
+  function guestTestEditing(){
+    if(state.session) return false;
+    if(state.editingJob && isTestMine(findPost(state.editingJob) || {})) return true;
+    if(state.editingSeeker && isTestMine(findSeeker(state.editingSeeker) || {})) return true;
+    return false;
+  }
   function myNick(){ return state.session ? state.session.nick : "익명"; }
   function loadUserBuckets(){
     var saved = readJSON(bucketKey(LS_SAVED), []);
@@ -3190,7 +3230,9 @@ window.HJ_LEGAL = {
     return null;
   }
   function isMine(p){
-    if(p.sample || !p.authorId) return false;
+    if(p.sample) return false;
+    if(isTestMine(p)) return true;          /* v2.15: 🧪 시험 등록 글은 등록한 나(이 기기)의 글 */
+    if(!p.authorId) return false;
     return ownsAuthor(p.authorId);
   }
   function allSeekers(){ return SEEKER_SAMPLES.map(normalizeSeeker).concat(state.seekers); }
@@ -3200,7 +3242,9 @@ window.HJ_LEGAL = {
     return null;
   }
   function isMySeeker(p){
-    if(p.sample || !p.authorId) return false;
+    if(p.sample) return false;
+    if(isTestMine(p)) return true;          /* v2.15: 🧪 시험 등록 이력서도 등록한 나의 글 */
+    if(!p.authorId) return false;
     return ownsAuthor(p.authorId);
   }
   function allCPosts(){ return COMMUNITY_SEEDS.concat(state.cposts); }
@@ -4565,7 +4609,7 @@ window.HJ_LEGAL = {
   function menuGoSection(id){
     var needLogin = ME_MEMBER_SECS.indexOf(id) >= 0;
     menuRun(function(){
-      if(needLogin && !state.session){ openAuth("login", id === "mySeekersSec" ? "mySeekers" : "me"); return; }
+      if(needLogin && !state.session && !hasMyTestPost()){ openAuth("login", id === "mySeekersSec" ? "mySeekers" : "me"); return; }
       meSectionUI(id);
     });
   }
@@ -4819,6 +4863,12 @@ window.HJ_LEGAL = {
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function closeDetail(){ navLayerClose("detail", closeDetailUI); }
+  /* v2.15: 상세(모달)의 '✏️ 수정' — 상세를 닫고 글 올리기 탭의 수정 폼을 바로 연다 */
+  function editFromDetail(kind, id){
+    closeDetail();
+    if(kind === "seeker") startEditSeeker(id);
+    else startEditJob(id);
+  }
   function contactBoxHTML(phone, smsBody, sample){
     var tel = safePhone(phone);
     if(sample){
@@ -4924,6 +4974,7 @@ window.HJ_LEGAL = {
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
           '<button class="btn-dark" type="button" id="applyBtn">'+esc(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply")))+'</button>' +
         '</div>' +
+        (isMine(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditJob">✏️ 수정</button></div>' : '') +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.", p.sample) : '') +
         (applied && applyRec ? '<p class="applied-at">'+esc(dtf("dtAppliedAt", { time: fmtDateTime(applyRec.at) }))+'</p>' : '') +
       '</section>' +
@@ -4982,6 +5033,8 @@ window.HJ_LEGAL = {
       var box = $("contactBox");
       if(box) box.scrollIntoView({block:"center"});
     });
+    var dj = $("dtEditJob");
+    if(dj) dj.addEventListener("click", function(){ editFromDetail("job", p.id); });
     return true;
   }
   function openDetail(id, apply){
@@ -5207,6 +5260,7 @@ window.HJ_LEGAL = {
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
           '<button class="btn-dark" type="button" id="sContactBtn">'+esc(revealed?dt("dtViewContactAgain"):dt("dtViewContact"))+'</button>' +
         '</div>' +
+        (isMySeeker(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditSeeker">✏️ 수정</button></div>' : '') +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] 구직정보 보고 연락드립니다. " + p.position + " 자리 있습니다.", p.sample) : '') +
       '</div>' +
       '<div class="detail-body"><h3>'+esc(dt("sqAbout"))+'</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p>' +
@@ -5230,6 +5284,8 @@ window.HJ_LEGAL = {
       var box = $("contactBox");
       if(box) box.scrollIntoView({block:"center"});
     });
+    var ds = $("dtEditSeeker");
+    if(ds) ds.addEventListener("click", function(){ editFromDetail("seeker", p.id); });
     return true;
   }
   function openSeekerDetail(id, contact){
@@ -5299,7 +5355,11 @@ window.HJ_LEGAL = {
   function submitPost(e){
     e.preventDefault();
     if(jobSubmitting) return;
-    if(!requireLogin("post")) return;
+    var editingId = state.editingJob;
+    var old = null;
+    if(editingId) old = state.posts.filter(function(x){ return x.id === editingId; })[0] || null;
+    /* v2.15: 수정 중인 글이 🧪 시험 등록 글(admin-test)이면 로그인창 없이 그대로 저장한다 */
+    if(!(old && isTestMine(old)) && !requireLogin("post")) return;
     var data = readJobForm();
     var bad = validateJob(data);
     if(bad.length){
@@ -5307,9 +5367,6 @@ window.HJ_LEGAL = {
       toast("입력하지 않았거나 형식이 맞지 않는 항목이 있습니다.");
       return;
     }
-    var editingId = state.editingJob;
-    var old = null;
-    if(editingId) old = state.posts.filter(function(x){ return x.id === editingId; })[0] || null;
     jobSubmitting = true;
     var btn = $("submitBtn");
     btn.disabled = true;
@@ -5334,6 +5391,8 @@ window.HJ_LEGAL = {
       closed: old ? !!old.closed : false,
       pending: true
     };
+    /* v2.15: 🧪 시험 등록으로 올린 글(또는 그 글의 수정)은 이 기기의 '내 글' 목록에 남긴다 */
+    if(state.adminTest || isTestMine(post)) markTestMine(post.id);
     if(old){
       var idx = state.posts.indexOf(old);
       if(idx >= 0) state.posts[idx] = post;
@@ -5400,8 +5459,10 @@ window.HJ_LEGAL = {
   function startEditJob(id){
     var p = findPost(id);
     if(!p || !isMine(p)) return;
-    if(!requireLogin("post")) return;
+    /* v2.15: 🧪 시험 등록 글은 로그인하지 않아도 본인이 바로 고친다 */
+    if(!isTestMine(p) && !requireLogin("post")) return;
     state.editingJob = id;
+    renderAuth();   /* 비로그인 시험 글 수정이면 로그인 안내 대신 글 올리기 폼을 보여 준다 */
     fillJobForm(p);
     $("editBarJob").hidden = false;
     $("editBarJobText").textContent = "‘" + p.hotel + "’ 공고를 수정 중입니다.";
@@ -5416,6 +5477,7 @@ window.HJ_LEGAL = {
   }
   function resetJobEditUI(){
     state.editingJob = null;
+    renderAuth();   /* v2.15: 수정 모드를 마치면 비로그인은 다시 로그인 안내로 */
     $("editBarJob").hidden = true;
     $("postTitle").textContent = "공고 등록";
     $("postSub").textContent = "숙박업 채용공고를 무료로 올려 보세요. 등록 즉시 목록에 노출됩니다.";
@@ -5482,7 +5544,11 @@ window.HJ_LEGAL = {
   function submitSeeker(e){
     e.preventDefault();
     if(seekerSubmitting) return;
-    if(!requireLogin("post")) return;
+    var editingId = state.editingSeeker;
+    var old = null;
+    if(editingId) old = state.seekers.filter(function(x){ return x.id === editingId; })[0] || null;
+    /* v2.15: 수정 중인 이력서가 🧪 시험 등록 글이면 로그인창 없이 저장한다 */
+    if(!(old && isTestMine(old)) && !requireLogin("post")) return;
     var data = readSeekerForm();
     var bad = validateSeeker(data);
     if(bad.length){
@@ -5490,9 +5556,6 @@ window.HJ_LEGAL = {
       toast("입력하지 않았거나 형식이 맞지 않는 항목이 있습니다.");
       return;
     }
-    var editingId = state.editingSeeker;
-    var old = null;
-    if(editingId) old = state.seekers.filter(function(x){ return x.id === editingId; })[0] || null;
     seekerSubmitting = true;
     var btn = $("seekerSubmitBtn");
     btn.disabled = true;
@@ -5524,6 +5587,8 @@ window.HJ_LEGAL = {
       closed: old ? !!old.closed : false,
       pending: true
     };
+    /* v2.15: 🧪 시험 등록 이력서도 이 기기의 '내 글' 목록에 남긴다 */
+    if(state.adminTest || isTestMine(seeker)) markTestMine(seeker.id);
     if(old){
       var idx = state.seekers.indexOf(old);
       if(idx >= 0) state.seekers[idx] = seeker;
@@ -5581,8 +5646,10 @@ window.HJ_LEGAL = {
   function startEditSeeker(id){
     var p = findSeeker(id);
     if(!p || !isMySeeker(p)) return;
-    if(!requireLogin("post")) return;
+    /* v2.15: 🧪 시험 등록 이력서도 로그인 없이 본인이 고친다 */
+    if(!isTestMine(p) && !requireLogin("post")) return;
     state.editingSeeker = id;
+    renderAuth();
     fillSeekerForm(p);
     $("editBarSeeker").hidden = false;
     $("editBarSeekerText").textContent = "‘" + p.title + "’ 이력서를 수정 중입니다.";
@@ -5596,6 +5663,7 @@ window.HJ_LEGAL = {
   }
   function resetSeekerEditUI(){
     state.editingSeeker = null;
+    renderAuth();
     $("editBarSeeker").hidden = true;
     $("seekerPostTitle").textContent = "이력서(구직 글) 등록";
     $("seekerSubmitBtn").textContent = "이력서 등록하기";
@@ -6562,7 +6630,7 @@ window.HJ_LEGAL = {
      로그인이 끝나면 authNext("post")로 원래 글 올리기 화면이 이어진다. */
   /* v2.7: 비로그인 상태에서 내 정보를 누르면 로그인창을 먼저 연다(로그인하면 내 정보로 이어진다). */
   function meEntry(){
-    if(state.session) return true;
+    if(state.session || hasMyTestPost()) return true;   /* v2.15: 시험 등록 글이 있으면 로그인 없이 내 정보 */
     openAuth("login", "me");
     return false;
   }
@@ -6610,7 +6678,7 @@ window.HJ_LEGAL = {
     var mc = $("meAcctCard"), am = $("acctMember"), vm = $("view-me");
     if(mc) mc.hidden = !s;
     if(am) am.hidden = !s;
-    if(vm) vm.classList.toggle("guest", !s);
+    if(vm) vm.classList.toggle("guest", !s && !hasMyTestPost());
     if(s){
       $("acctAvatar").textContent = String(s.nick || "?").slice(0,1);
       $("acctNick").textContent = s.nick;
@@ -6638,7 +6706,8 @@ window.HJ_LEGAL = {
       closeNickChangeForm();
     }
     var gate = $("authGate"), box = $("postBox");
-    var testMode = !!state.adminTest;
+    /* v2.15: 🧪 시험 등록 중이거나 비로그인으로 시험 등록 글을 고치는 중이면 로그인 안내 대신 폼 */
+    var testMode = !!state.adminTest || guestTestEditing();
     if(gate) gate.hidden = !!s || testMode;
     if(box) box.hidden = !s && !testMode;
   }
@@ -8025,6 +8094,7 @@ window.HJ_LEGAL = {
         if(!confirm("이 구직 글을 삭제할까요? 삭제하면 되돌릴 수 없습니다.")) return;
         state.seekers = state.seekers.filter(function(p){ return p.id !== sdid; });
         state.ssaved = state.ssaved.filter(function(s){ return s !== sdid; });
+        unmarkTestMine(sdid);   /* v2.15: 지운 시험 글 id 는 '내 글' 목록에서 뺀다 */
         saveLocal();
         if(state.remote === "ok"){ fbDelete("/seekers/" + encodeURIComponent(sdid)).catch(function(){}); }
         if(state.detailId === sdid) closeDetail();
@@ -8081,6 +8151,7 @@ window.HJ_LEGAL = {
         if(!confirm("이 공고를 삭제할까요? 삭제하면 되돌릴 수 없습니다.")) return;
         state.posts = state.posts.filter(function(p){ return p.id !== did; });
         state.saved = state.saved.filter(function(s){ return s !== did; });
+        unmarkTestMine(did);   /* v2.15: 지운 시험 글 id 는 '내 글' 목록에서 뺀다 */
         saveLocal();
         if(state.remote === "ok"){ fbDelete("/posts/" + encodeURIComponent(did)).catch(function(){}); }
         if(state.detailId === did) closeDetail();
