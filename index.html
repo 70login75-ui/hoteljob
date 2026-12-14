@@ -185,8 +185,9 @@ a{color:inherit}
 .mini .jump-btn[disabled]{border-color:var(--line);background:var(--ivory);color:#A9A49A;font-weight:500}
 .mini .jump-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.45}
 .mini .jump-note b{color:#7A5B21;font-weight:600}
-.detail-body .xlate{display:flex;width:100%;align-items:center;justify-content:center;margin-top:14px;text-decoration:none;color:#6E5320;font-weight:600;font-size:13.5px;border-color:#D9C08C;background:var(--gold-light)}
-.xlate-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.5;text-align:center}
+.detail-body .xlate,.dt-card .xlate{display:flex;width:100%;height:auto;min-height:46px;align-items:center;justify-content:center;margin-top:14px;padding:10px 12px;text-decoration:none;color:#6E5320;font-weight:600;font-size:13.5px;line-height:1.45;white-space:normal;text-align:center;overflow-wrap:anywhere;border-color:#D9C08C;background:var(--gold-light)}
+.xlate-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.6;text-align:center;overflow-wrap:anywhere;word-break:break-word}
+.dt-card .xlate-note{margin-top:8px}
 @media (max-width:360px){
   .adv-f select{font-size:11px;padding:0 12px 0 5px}
   .adv-f>span{font-size:9px}
@@ -703,6 +704,7 @@ table.spec td .contact-hidden{font-size:13px}
   #seekerForm{max-width:900px;margin:0;padding:0 32px}
   #seekerForm .panel{margin:14px 0 16px}
   .edit-bar{margin:14px 24px 0}
+  .admin-test-bar{margin:14px 24px 0}
   #myPosts,#mySeekers,#savedPosts,#savedSeekers,#applies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:0 8px}
   #myPosts .mini,#mySeekers .mini,#savedPosts .mini,#savedSeekers .mini,#applies .mini{margin:0 8px 10px}
   #cPosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:0 8px}
@@ -745,6 +747,17 @@ table.spec td .contact-hidden{font-size:13px}
 .admin-sum .sbox span{font-size:11.5px;color:#7A766D;display:block;overflow-wrap:anywhere}
 .admin-tabs{margin:12px 16px 0}
 .admin-tabs button{min-height:40px;font-size:13.5px}
+/* v2.11: 관리자 시험 등록(회원가입·로그인 없이 구인·구직 글 올리기) */
+.admin-test{margin:12px 16px 0;padding:10px 12px;background:#FFF9EC;border:1px solid #E8D4A6;border-radius:12px}
+.admin-test-lab{margin:0 0 8px;font-size:12.5px;font-weight:600;color:#7A5B21;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.admin-test-lab span{font-weight:400;color:#8A857B;font-size:11.5px}
+.admin-test-btns{display:flex;gap:8px;flex-wrap:wrap}
+.admin-test-btns button{flex:1 1 170px;min-height:42px;border-radius:10px;border:1px solid #C9A65C;background:#fff;color:#6B4E12;font-size:13px;font-weight:600;padding:0 10px}
+.admin-test-btns button:hover{background:#F6EBD2}
+.admin-test-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 16px 0;padding:10px 12px;border-radius:12px;border:1px solid #C9A65C;background:#FFF6E2;color:#6B4E12;font-size:12.5px;line-height:1.45}
+.admin-test-bar b{font-weight:700}
+.admin-test-bar button{flex:none;min-height:34px;padding:0 11px;border-radius:8px;border:1px solid #D8C39A;background:#fff;color:#7A5B21;font-size:12px;font-weight:600}
+.admin-test-bar[hidden]{display:none}
 .admin-body{padding:10px 16px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
 .admin-note{margin:8px 0;font-size:11.5px;color:#8A857B;line-height:1.5}
 .admin-search input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:14px;color:var(--ink)}
@@ -1229,6 +1242,10 @@ body.legal-page .tabbar{display:none}
 
   <!-- 글 올리기 -->
   <section id="view-post" class="view" hidden aria-label="글 올리기">
+    <div id="adminTestBar" class="admin-test-bar" hidden>
+      <span>🧪 <b>관리자 시험 등록 중</b> · 작성자는 관리자(테스트)로 기록됩니다.</span>
+      <button type="button" id="adminTestOff">시험 등록 끄기</button>
+    </div>
     <div class="gate" id="authGate" hidden>
       <p class="kicker">MEMBERS ONLY · 글 등록</p>
       <h2 id="gateTitle">회원가입 후 로그인하면 글을 등록할 수 있어요</h2>
@@ -2150,6 +2167,13 @@ body.legal-page .tabbar{display:none}
       </div>
     </div>
     <div class="admin-sum" id="adminSum"></div>
+    <div class="admin-test" id="adminTest">
+      <p class="admin-test-lab">🧪 시험 등록 <span>회원가입·로그인 없이 글 올리기 폼에서 바로 등록합니다</span></p>
+      <div class="admin-test-btns">
+        <button type="button" id="adminTestJob">+ 시험 구인 공고 올리기</button>
+        <button type="button" id="adminTestSeeker">+ 시험 구직 글 올리기</button>
+      </div>
+    </div>
     <div class="auth-tabs admin-tabs" role="tablist" aria-label="관리 항목">
       <button type="button" role="tab" data-admintab="members" aria-selected="true">회원 관리</button>
       <button type="button" role="tab" data-admintab="posts" aria-selected="false">게시글 관리</button>
@@ -2568,6 +2592,7 @@ window.HJ_LEGAL = {
     detailId: null, threadId: null, editCPost: null,
     searchOpen: false,
     editingJob: null, editingSeeker: null,
+    adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
     reveal: {}, sreveal: {}
   };
 
@@ -4098,6 +4123,7 @@ window.HJ_LEGAL = {
     });
   }
   function setTabUI(name){
+    if(name !== "post" && state.adminTest) clearAdminTest(true);
     if(document.body.classList.contains("legal-page")){
       document.body.classList.remove("legal-page");
       var lv = $("view-legal");
@@ -4664,7 +4690,10 @@ window.HJ_LEGAL = {
           ["모집인원", esc(sp.headcount)]
         ]) +
       '</section>' +
-      '<section class="dt-card"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p></section>' +
+      '<section class="dt-card"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p>' +
+        '<a class="btn-line xlate" id="jobXlateBtn" href="'+esc(translateJobUrl(p))+'" target="_blank" rel="noopener" data-i18n="xlateJob">🌐 번역 보기</a>' +
+        '<p class="xlate-note" data-i18n="xlateJobNote">누르면 Google 번역이 새 탭에서 열립니다. 공고 제목과 상세내용을 번역합니다.</p>' +
+      '</section>' +
       '<section class="dt-card"><h3>업체위치</h3>' +
         specTable([
           ["연락처", phoneShown],
@@ -4676,6 +4705,7 @@ window.HJ_LEGAL = {
       '<div style="height:28px"></div>';
     $("sheetTitle").textContent = "채용정보 상세 · 호텔잡";
     openSheet();
+    applyLang();   /* 상세의 번역 버튼 문구도 현재 화면 언어로 */
     $("applyBtn").addEventListener("click", function(){
       if(!revealed){
         state.reveal[p.id] = true;
@@ -4695,32 +4725,89 @@ window.HJ_LEGAL = {
   function openDetail(id, apply){
     if(openDetailUI(id, apply)) navLayerOpen({ k:"detail", kind:"job", id:id, apply: !!apply });
   }
-  /* ---------- v2.10 번역: 글의 원문 언어를 알아내 Google 번역 sl 에 넣는다 ----------
-     · 저장된 lang(화면 언어)이 있으면 그대로, 없으면(기존 글) 제목+본문 문자로 판별한다.
+  /* ---------- v2.11 번역: 자기소개란에 적힌 언어로 원문 언어를 정한다 ----------
+     · 1순위 자기소개(p.detail) 글자 → 2순위 제목(p.title) 글자 → 마지막 저장된 화면 언어(p.lang).
+       화면 언어(한국어·영어·태국어…)와 상관없이 자기소개에 적은 언어가 sl= 로 들어간다.
+     · 한국어로 적은 자기소개는 auto(Google 자동 판단) — 화면 언어가 외국어여도 마찬가지.
      · Google 번역 코드는 zh→zh-CN, fil→tl 로 바꿔 준다.
-     · 한글이나 판별 불가 자료는 auto 로 두어 Google이 판단하게 한다. */
+     · detectLangText() 는 언어 코드 또는 "ko"(한국어), ""(비었거나 판별 불가)를 돌려준다. */
   var GT_CODE = { zh: "zh-CN", fil: "tl", en: "en", th: "th", mn: "mn", vi: "vi", uz: "uz", ru: "ru", kk: "kk", ko: "ko" };
-  function detectLang(p){
-    var t = String((p.title || "") + " " + (p.summary || "") + " " + (p.detail || ""));
+  var UZ_APOS = /[og][\u02BB\u02BC\u02C8\u2018\u2019']/i;
+  var UZ_STRONG = ["yosh", "yoshli", "erkak", "ayol", "maosh", "hudud", "tajriba", "vazifa", "vazifalar",
+    "koreys", "oyiga", "nonushta", "mehmonxona", "ishchi", "vizasi", "kelishiladi", "boshlang",
+    "darhol", "tozalash", "yordamchisi", "ishlash"];
+  var UZ_WEAK = ["ish", "yordam", "tili", "tilida", "va", "bilan", "uchun", "ham"];
+  var TL_STRONG = ["mga", "naman", "ako", "kuwarto", "trabaho", "maglinis", "marunong", "gusto",
+    "sahod", "baguhan", "karanasan", "gawain", "po", "nga", "linis", "oras", "araw", "taon", "paglilinis"];
+  var TL_WEAK = ["ng", "sa", "ang", "hindi", "oo", "si", "ni", "ko", "mo", "ka", "yung", "ito", "iyan",
+    "kami", "kayo", "sila", "bahay", "pera"];
+  function countRe(t, re){ var m = t.match(re); return m ? m.length : 0; }
+  function wordHits(t, words){
+    var hits = 0;
+    for(var i = 0; i < words.length; i++){
+      if(new RegExp("(^|[^a-z\\u00C0-\\u024F])" + words[i] + "($|[^a-z\\u00C0-\\u024F])", "i").test(t)) hits++;
+    }
+    return hits;
+  }
+  function detectLangText(text){
+    var t = String(text || "").trim();
     if(!t) return "";
-    if(/[\u0E00-\u0E7F]/.test(t)) return "th";
-    if(/[\u4E00-\u9FFF]/.test(t)) return "zh";
-    if(/[\u0400-\u04FF]/.test(t)){
+    var hangul = countRe(t, /[\u3131-\u318E\uAC00-\uD7A3]/g);
+    var han = countRe(t, /[\u4E00-\u9FFF\u3400-\u4DBF]/g);
+    var thai = countRe(t, /[\u0E00-\u0E7F]/g);
+    var cyr = countRe(t, /[\u0400-\u04FF]/g);
+    var latin = countRe(t, /[A-Za-z\u00C0-\u024F]/g);
+    /* 한글이 가장 많은 글자면 한국어 원문 (영문 약어가 섞여도 한글이 우세하면 한국어) */
+    if(hangul && hangul >= han && hangul >= thai && hangul >= cyr && hangul >= latin) return "ko";
+    if(thai) return "th";                                   /* 태국 문자 */
+    if(han) return "zh";                                    /* 한자 → zh-CN */
+    if(cyr){                                                /* 키릴 문자 */
       if(/[\u04D8\u04D9\u049A\u049B\u0492\u0493\u04A2\u04A3\u04B0\u04B1\u04BA\u04BB\u0406\u0456]/.test(t)) return "kk";
       if(/[\u04E8\u04E9\u04AE\u04AF]/.test(t)) return "mn";
       return "ru";
     }
-    if(/[\u0103\u0111\u01A1\u01B0\u1EA0-\u1EF9]|\u00E2|\u00EA|\u00F4/i.test(t)) return "vi";
-    if(/[\u3131-\u318E\uAC00-\uD7A3]/.test(t)) return "";   /* 한국어 원문은 auto */
+    if(/[\u0103\u0111\u01A1\u01B0\u1EA0-\u1EF9\u00E2\u00EA\u00F4]/i.test(t)) return "vi";   /* 베트남 성조·특수문자 */
+    if(latin){
+      var uzS = wordHits(t, UZ_STRONG), uzW = wordHits(t, UZ_WEAK);
+      if(UZ_APOS.test(t) || uzS >= 1 || uzW >= 2) return "uz";        /* 우즈베키스탄어 */
+      var tlS = wordHits(t, TL_STRONG), tlW = wordHits(t, TL_WEAK);
+      if(tlS >= 1 && tlS + tlW >= 2) return "fil";                    /* 필리핀/타갈로그 */
+      return "en";                                                    /* 그 밖의 라틴 문자 = 영어 */
+    }
     return "";
   }
   function sourceLangOf(p){
-    var c = p.lang && GT_CODE[p.lang] ? GT_CODE[p.lang] : GT_CODE[detectLang(p)];
-    return c || "auto";
+    var d = detectLangText(p.detail || "");
+    if(d === "ko") return "auto";
+    if(d) return GT_CODE[d] || "auto";
+    var ti = detectLangText(p.title || "");
+    if(ti === "ko") return "auto";
+    if(ti) return GT_CODE[ti] || "auto";
+    if(p.lang && GT_CODE[p.lang] && p.lang !== "ko") return GT_CODE[p.lang];
+    return "auto";
   }
   function translateUrl(p){
     return "https://translate.google.com/?sl=" + encodeURIComponent(sourceLangOf(p)) +
       "&tl=ko&text=" + encodeURIComponent((p.title || "") + "\n\n" + (p.detail || ""));
+  }
+  /* v2.11: 구인 공고 상세 번역 — 화면 언어가 외국어면 그 언어로, 한국어 화면이면 한국어로(한국어 공고는 영어로)
+     · sl: 공고 제목·상세내용 글자로 판별(한국어 공고 sl=ko, 외국어 공고 sl=그 언어)
+     · tl: 화면 언어(한국어면 ko, 외국어면 그 언어). sl=tl 이면 반대 언어로 보낸다. */
+  function jobSourceLang(p){
+    var d = detectLangText(p.detail || "");
+    if(d) return d;
+    return detectLangText((p.title || "") + " " + (p.hotel || "")) || "";
+  }
+  function translateJobUrl(p){
+    var src = jobSourceLang(p);
+    var ui = (state.lang && I18N[state.lang]) ? state.lang : "";
+    var sl = src ? (GT_CODE[src] || "ko") : "ko";
+    var tl = ui ? (GT_CODE[ui] || "ko") : "ko";
+    if(!src || src === "ko"){ sl = "ko"; if(!ui) tl = "en"; }   /* 한국어 공고 + 한국어 화면 → 영어로 */
+    if(sl === tl) tl = (sl === "en") ? "ko" : "en";
+    return "https://translate.google.com/?sl=" + encodeURIComponent(sl) +
+      "&tl=" + encodeURIComponent(tl) +
+      "&text=" + encodeURIComponent((p.title || p.hotel || "") + "\n\n" + (p.detail || ""));
   }
   function openSeekerDetailUI(id, contact){
     var p = findSeeker(id);
@@ -4874,8 +4961,8 @@ window.HJ_LEGAL = {
       hours: data.hours, duties: data.duties, breakTime: data.breakTime, benefits: data.benefits,
       education: data.education, career: data.career, preferred: data.preferred,
       language: data.language, headcount: data.headcount, applyMethod: data.applyMethod,
-      authorId: old ? old.authorId : myId(),
-      authorName: old ? (old.authorName || myNick()) : myNick(),
+      authorId: old ? old.authorId : (state.adminTest ? "admin-test" : myId()),
+      authorName: old ? (old.authorName || myNick()) : (state.adminTest ? "관리자(테스트)" : myNick()),
       createdAt: old ? old.createdAt : now,
       updatedAt: now,
       closed: old ? !!old.closed : false,
@@ -5064,8 +5151,8 @@ window.HJ_LEGAL = {
       detail: data.detail, phone: data.phone,
       /* v2.10: 화면 언어를 함께 저장 — 번역 버튼이 원문 언어(sl)를 바로 잡는다 */
       lang: (state.lang && state.lang !== "ko" && I18N[state.lang]) ? state.lang : (old ? (old.lang || "") : ""),
-      authorId: old ? old.authorId : myId(),
-      authorName: old ? (old.authorName || myNick()) : myNick(),
+      authorId: old ? old.authorId : (state.adminTest ? "admin-test" : myId()),
+      authorName: old ? (old.authorName || myNick()) : (state.adminTest ? "관리자(테스트)" : myNick()),
       createdAt: old ? old.createdAt : now,
       updatedAt: now,
       closed: old ? !!old.closed : false,
@@ -6116,6 +6203,7 @@ window.HJ_LEGAL = {
 
   function postEntry(pmode){
     if(pmode) setPmode(pmode);
+    if(state.adminTest) return true;      /* v2.11: 관리자 시험 등록 — 로그인 없이 글 올리기 */
     if(state.session){
       if(isSuspendedSession()){ toast("관리자에 의해 이용이 정지된 계정이에요."); return false; }
       return true;
@@ -6124,6 +6212,7 @@ window.HJ_LEGAL = {
     return false;
   }
   function requireLogin(next){
+    if(state.adminTest) return true;      /* v2.11: 관리자 시험 등록 모드 — 로그인 없이 등록 */
     if(isSuspendedSession()){
       toast("관리자에 의해 이용이 정지된 계정이에요.");
       return false;
@@ -6183,8 +6272,9 @@ window.HJ_LEGAL = {
       closeNickChangeForm();
     }
     var gate = $("authGate"), box = $("postBox");
-    if(gate) gate.hidden = !!s;
-    if(box) box.hidden = !s;
+    var testMode = !!state.adminTest;
+    if(gate) gate.hidden = !!s || testMode;
+    if(box) box.hidden = !s && !testMode;
   }
 
   /* ---------- v2.4 관리자 모드 (회원·게시글 관리) ---------- */
@@ -6271,6 +6361,39 @@ window.HJ_LEGAL = {
     renderAll();
   }
   function closeAdmin(){ navLayerClose("admin", closeAdminUI); }
+  /* ---------- v2.11: 관리자 시험 등록 (회원가입·로그인 없이 구인·구직 글 올리기) ----------
+     · 👑 관리자 창의 두 버튼으로 들어온다. 폼은 일반 글 올리기와 같고, 작성자만 admin-test 로 기록된다.
+     · 목록에 바로 노출되어 번역·점프를 실제처럼 시험할 수 있고, 게시글 관리에서 바로 삭제한다.
+     · 등록을 마치거나(다른 탭으로 이동) '시험 등록 끄기'를 누르면 관리자 작성 권한이 해제된다. */
+  function renderAdminTestBar(){
+    var bar = $("adminTestBar");
+    if(!bar) return;
+    bar.hidden = !state.adminTest;
+    if(state.adminTest){
+      var sp = bar.querySelector("span");
+      if(sp) sp.innerHTML = "🧪 <b>관리자 시험 등록 중</b> · " +
+        (state.adminTest === "seekers" ? "구직 글" : "구인 공고") + " · 작성자는 관리자(테스트)로 기록됩니다.";
+    }
+  }
+  function setAdminTest(mode){
+    state.adminTest = mode === "seekers" ? "seekers" : "jobs";
+    /* 히스토리를 건드리지 않고 관리자 창만 닫는다(뒤로가기가 글 올리기 탭을 덮지 않게) */
+    NAV.layers = NAV.layers.filter(function(x){ return x.k !== "admin" && x.k !== "adminGate"; });
+    if($("adminSheet").classList.contains("open")) closeAdminUI();
+    if($("adminGate").classList.contains("open")) closeAdminGateUI();
+    renderAuth();
+    setTab("post");
+    setPmode(state.adminTest);
+    renderAdminTestBar();
+    toast("관리자 시험 등록 · " + (state.adminTest === "seekers" ? "구직" : "구인") + " 글을 회원가입 없이 바로 올릴 수 있습니다.");
+  }
+  function clearAdminTest(quiet){
+    if(!state.adminTest) return;
+    state.adminTest = "";
+    renderAdminTestBar();
+    renderAuth();
+    if(!quiet) toast("관리자 시험 등록을 마쳤습니다.");
+  }
   function setAdminTab(tab){
     adminState.tab = tab === "posts" ? "posts" : "members";
     $("adminPaneMembers").hidden = adminState.tab !== "members";
@@ -6633,6 +6756,7 @@ window.HJ_LEGAL = {
       advCareer:"경력", advWork:"근무형태", advNat:"국적", advPos:"직종", advAge:"연령", advGender:"성별",
       advNow:"즉시 출근 가능만", advReset:"초기화",
       xlate:"🌐 한국어로 번역 보기",
+      xlateJob:"🌐 번역 보기", xlateJobNote:"누르면 Google 번역이 새 탭에서 열립니다. 공고 제목과 상세내용을 번역합니다.",
       rqAdd:"+ 이력서 등록", rqManage:"이력서 관리", rqJump:"🚀 이력서 점프", jumpPost:"🚀 등록글 점프",
       aLogin:"로그인", aJoin:"회원가입", aId:"아이디", aPw:"비밀번호", aPw2:"비밀번호 확인", aNick:"닉네임",
       aPhone:"휴대폰 번호", aPhoneReq:"필수", aRole:"회원 구분", aRoleHint:"필수 · 커뮤니티 글쓰기 게시판이 정해집니다",
@@ -6663,6 +6787,7 @@ window.HJ_LEGAL = {
       advCareer:"Experience", advWork:"Work type", advNat:"Nationality", advPos:"Position", advAge:"Age", advGender:"Gender",
       advNow:"Available immediately only", advReset:"Reset",
       xlate:"🌐 Translate into Korean",
+      xlateJob:"🌐 Translate this job", xlateJobNote:"Opens Google Translate in a new tab with this job's title and details.",
       rqAdd:"+ Add resume", rqManage:"Manage resumes", rqJump:"🚀 Bump resume", jumpPost:"🚀 Jump post",
       aLogin:"Log in", aJoin:"Sign up", aId:"ID", aPw:"Password", aPw2:"Confirm password", aNick:"Nickname",
       aPhone:"Mobile number", aPhoneReq:"required", aRole:"Member type", aRoleHint:"required · sets where you can post",
@@ -6694,6 +6819,7 @@ window.HJ_LEGAL = {
       advCareer:"经历", advWork:"工作形式", advNat:"国籍", advPos:"职位", advAge:"年龄", advGender:"性别",
       advNow:"仅可立即上班", advReset:"重置",
       xlate:"🌐 翻译成韩语查看",
+      xlateJob:"🌐 翻译此招聘", xlateJobNote:"在新标签页中用谷歌翻译打开职位标题和详细内容。",
       rqAdd:"+ 登记简历", rqManage:"简历管理", rqJump:"🚀 简历置顶", jumpPost:"🚀 帖子置顶",
       aLogin:"登录", aJoin:"注册", aId:"账号", aPw:"密码", aPw2:"确认密码", aNick:"昵称",
       aPhone:"手机号码", aPhoneReq:"必填", aRole:"会员类型", aRoleHint:"必填 · 决定可以在哪个版块发帖",
@@ -6725,6 +6851,7 @@ window.HJ_LEGAL = {
       advCareer:"Kinh nghiệm", advWork:"Hình thức", advNat:"Quốc tịch", advPos:"Vị trí", advAge:"Tuổi", advGender:"Giới tính",
       advNow:"Chỉ người đi làm ngay", advReset:"Đặt lại",
       xlate:"🌐 Xem bản dịch tiếng Hàn",
+      xlateJob:"🌐 Dịch tin tuyển dụng", xlateJobNote:"Mở Google Dịch ở tab mới với tiêu đề và nội dung tin tuyển dụng.",
       rqAdd:"+ Đăng hồ sơ", rqManage:"Quản lý hồ sơ", rqJump:"🚀 Đẩy hồ sơ", jumpPost:"🚀 Đẩy bài",
       aLogin:"Đăng nhập", aJoin:"Đăng ký", aId:"Tài khoản", aPw:"Mật khẩu", aPw2:"Nhập lại mật khẩu", aNick:"Biệt danh",
       aPhone:"Số điện thoại", aPhoneReq:"bắt buộc", aRole:"Loại thành viên", aRoleHint:"bắt buộc · quyết định bảng bạn có thể đăng bài",
@@ -6756,6 +6883,7 @@ window.HJ_LEGAL = {
       advCareer:"ประสบการณ์", advWork:"รูปแบบงาน", advNat:"สัญชาติ", advPos:"ตำแหน่ง", advAge:"อายุ", advGender:"เพศ",
       advNow:"เฉพาะเริ่มงานทันที", advReset:"รีเซ็ต",
       xlate:"🌐 ดูคำแปลภาษาเกาหลี",
+      xlateJob:"🌐 แปลประกาศงาน", xlateJobNote:"เปิด Google แปลภาษาในแท็บใหม่พร้อมชื่อและรายละเอียดประกาศ",
       rqAdd:"+ ลงประวัติ", rqManage:"จัดการประวัติ", rqJump:"🚀 ดันประวัติ", jumpPost:"🚀 ดันประกาศ",
       aLogin:"เข้าสู่ระบบ", aJoin:"สมัครสมาชิก", aId:"ไอดี", aPw:"รหัสผ่าน", aPw2:"ยืนยันรหัสผ่าน", aNick:"ชื่อเรียก",
       aPhone:"เบอร์มือถือ", aPhoneReq:"จำเป็น", aRole:"ประเภทสมาชิก", aRoleHint:"จำเป็น · กำหนดกระดานที่โพสต์ได้",
@@ -6787,6 +6915,7 @@ window.HJ_LEGAL = {
       advCareer:"Туршлага", advWork:"Ажлын хэлбэр", advNat:"Иргэншил", advPos:"Албан тушаал", advAge:"Нас", advGender:"Хүйс",
       advNow:"Зөвхөн шууд ажилд орох", advReset:"Цэвэрлэх",
       xlate:"🌐 Солонгос хэлээр орчуулан харах",
+      xlateJob:"🌐 Ажлын зарыг орчуулах", xlateJobNote:"Ажлын гарчиг, дэлгэрэнгүйг Google Орчуулагчаар шинэ табд нээнэ.",
       rqAdd:"+ Анкет нэмэх", rqManage:"Анкет удирдах", rqJump:"🚀 Анкет дээшлүүлэх", jumpPost:"🚀 Зар дээшлүүлэх",
       aLogin:"Нэвтрэх", aJoin:"Бүртгүүлэх", aId:"Хэрэглэгчийн нэр", aPw:"Нууц үг", aPw2:"Нууц үг давтах", aNick:"Хоч нэр",
       aPhone:"Гар утасны дугаар", aPhoneReq:"заавал", aRole:"Гишүүний төрөл", aRoleHint:"заавал · аль самбарт бичихээ шийднэ",
@@ -6818,6 +6947,7 @@ window.HJ_LEGAL = {
       advCareer:"Tajriba", advWork:"Ish shakli", advNat:"Fuqarolik", advPos:"Lavozim", advAge:"Yosh", advGender:"Jins",
       advNow:"Faqat darhol ishga chiqadiganlar", advReset:"Tozalash",
       xlate:"🌐 Koreys tilida tarjima ko'rish",
+      xlateJob:"🌐 E'lonni tarjima qilish", xlateJobNote:"E'lon sarlavhasi va tafsilotini Google Tarjimon yangi oynada ochadi.",
       rqAdd:"+ Rezyume qo'shish", rqManage:"Rezyumeni boshqarish", rqJump:"🚀 Rezyumeni ko'tarish", jumpPost:"🚀 E'lonni ko'tarish",
       aLogin:"Kirish", aJoin:"Ro'yxatdan o'tish", aId:"Login", aPw:"Parol", aPw2:"Parolni tasdiqlash", aNick:"Taxallus",
       aPhone:"Telefon raqami", aPhoneReq:"majburiy", aRole:"A'zolik turi", aRoleHint:"majburiy · qaysi bo'limga yozishingizni belgilaydi",
@@ -6849,6 +6979,7 @@ window.HJ_LEGAL = {
       advCareer:"Опыт", advWork:"Формат", advNat:"Гражданство", advPos:"Должность", advAge:"Возраст", advGender:"Пол",
       advNow:"Только с готовностью выйти сразу", advReset:"Сбросить",
       xlate:"🌐 Посмотреть перевод на корейский",
+      xlateJob:"🌐 Перевести вакансию", xlateJobNote:"Откроет Google Перевод в новой вкладке с заголовком и описанием вакансии.",
       rqAdd:"+ Добавить резюме", rqManage:"Мои резюме", rqJump:"🚀 Поднять резюме", jumpPost:"🚀 Поднять пост",
       aLogin:"Вход", aJoin:"Регистрация", aId:"Логин", aPw:"Пароль", aPw2:"Подтверждение пароля", aNick:"Никнейм",
       aPhone:"Номер телефона", aPhoneReq:"обязательно", aRole:"Тип участника", aRoleHint:"обязательно · определяет, на какой доске можно писать",
@@ -6880,6 +7011,7 @@ window.HJ_LEGAL = {
       advCareer:"Karanasan", advWork:"Uri ng trabaho", advNat:"Nasyonalidad", advPos:"Posisyon", advAge:"Edad", advGender:"Kasarian",
       advNow:"Agad makakapagsimula lang", advReset:"I-reset",
       xlate:"🌐 Tingnan ang salin sa Korean",
+      xlateJob:"🌐 Isalin ang trabahong ito", xlateJobNote:"Bubuksan ang Google Translate sa bagong tab kasama ang pamagat at detalye ng trabaho.",
       rqAdd:"+ Magdagdag ng resume", rqManage:"Pamahalaan ang resume", rqJump:"🚀 Iangat ang resume", jumpPost:"🚀 Iangat ang post",
       aLogin:"Mag-login", aJoin:"Mag-sign up", aId:"ID", aPw:"Password", aPw2:"Kumpirmahin ang password", aNick:"Palayaw",
       aPhone:"Numero ng cellphone", aPhoneReq:"kailangan", aRole:"Uri ng miyembro", aRoleHint:"kailangan · ito ang nagtatakda ng board na mapa-postan mo",
@@ -6911,6 +7043,7 @@ window.HJ_LEGAL = {
       advCareer:"Тәжірибе", advWork:"Жұмыс түрі", advNat:"Азаматтық", advPos:"Лауазым", advAge:"Жас", advGender:"Жыныс",
       advNow:"Тек дереу шыға алатындар", advReset:"Тазалау",
       xlate:"🌐 Корей тіліндегі аударманы көру",
+      xlateJob:"🌐 Хабарландыруды аудару", xlateJobNote:"Хабарландыру тақырыбы мен мәтінін Google Аудармашы жаңа қойындыда ашады.",
       rqAdd:"+ Түйіндеме қосу", rqManage:"Түйіндемені басқару", rqJump:"🚀 Түйіндемені көтеру", jumpPost:"🚀 Хабарландыруды көтеру",
       aLogin:"Кіру", aJoin:"Тіркелу", aId:"Логин", aPw:"Құпия сөз", aPw2:"Құпия сөзді растау", aNick:"Лақап ат",
       aPhone:"Ұялы телефон нөмірі", aPhoneReq:"міндетті", aRole:"Мүше түрі", aRoleHint:"міндетті · қай тақтаға жазатыныңызды анықтайды",
@@ -7472,6 +7605,9 @@ window.HJ_LEGAL = {
     $("adminGateClose").addEventListener("click", closeAdminGate);
     $("adminGate").addEventListener("click", function(e){ if(e.target === this) closeAdminGate(); });
     $("adminClose").addEventListener("click", closeAdmin);
+    $("adminTestJob").addEventListener("click", function(){ setAdminTest("jobs"); });
+    $("adminTestSeeker").addEventListener("click", function(){ setAdminTest("seekers"); });
+    $("adminTestOff").addEventListener("click", function(){ clearAdminTest(false); setTab("list"); });
     $("adminSheet").addEventListener("click", function(e){ if(e.target === this) closeAdmin(); });
     $("adminReload").addEventListener("click", function(){
       adminState.q = "";
