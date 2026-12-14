@@ -535,6 +535,12 @@ table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
 table.spec td.pay{font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:600;color:#8F6B26}
 .dt-card .cta{margin-top:16px}
 table.spec td .contact-hidden{font-size:13px}
+/* v2.13: 자동 번역된 칸은 title 속성에 한국어 원문을 남긴다(화면 장식은 그대로) */
+@keyframes xlFadeIn{from{opacity:.3}to{opacity:1}}
+#cards .xl-swap{animation:xlFadeIn .28s ease-out}
+/* v2.13: 외국어 화면에서는 번역문이 길어지므로 카드 조건 줄을 2줄까지 보여 준다(한국어는 기존 1줄) */
+html:not([lang="ko"]) #cards .jc-meta{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .maprow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 .mapbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;text-decoration:none;color:#3C3933;flex:1 1 96px;min-width:0;text-align:center}
 .mapbtn.kakao{border-color:#E7CE5A;background:#FEE500;color:#3A1D1D;font-weight:600}
@@ -2614,7 +2620,8 @@ window.HJ_LEGAL = {
     editingJob: null, editingSeeker: null,
     adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
     reveal: {}, sreveal: {},
-    xlateCache: {}   /* v2.12: 자동 인앱 번역 결과 캐시 — 키: 글 id + "_" + 도착 언어 */
+    xlateCache: {}   /* v2.12: 자동 인앱 번역 결과 캐시 — 키: 글 id + "_" + 도착 언어 */,
+    listXlateCache: {}   /* v2.13: 메인 목록 카드 번역 캐시 — listXlateCache[도착 언어][글 id] = {hotel, title, loc} */
   };
 
   function $(id){ return document.getElementById(id); }
@@ -3506,24 +3513,108 @@ window.HJ_LEGAL = {
     var saved = state.saved.indexOf(p.id) >= 0;
     var title = p.title || p.summary || firstLine(p.detail) || "채용 공고";
     var marks = "";
-    if(p.urgent) marks += '<span class="jc-urgent">급구</span>';
-    if(p.closed) marks += '<span class="jc-closed">마감</span>';
-    if(applied) marks += '<span class="jc-applied">지원완료</span>';
+    if(p.urgent) marks += '<span class="jc-urgent">'+esc(dt("dtUrgent"))+'</span>';
+    if(p.closed) marks += '<span class="jc-closed">'+esc(dt("dtClosed"))+'</span>';
+    if(applied) marks += '<span class="jc-applied">'+esc(dt("dtAppliedDone"))+'</span>';
     var date = dateLabel(p.createdAt);
     var career = p.beginner ? "경력무관" : (p.career || "경력자 우대");
-    var locLine = loc.label + (p.sample ? " · 샘플" : "");
+    /* v2.13: 업체명·공고 제목·지역은 자동 번역 캐시에서(없으면 원문이 먼저 보인다) */
+    var locLine = cardText(p, "loc", loc.label) + (p.sample ? " · " + dt("vSample") : "");
+    var payLine = cardPay(p);
     return '<article class="job-card" data-id="'+esc(p.id)+'">' +
-      '<button class="stretch" type="button" data-open="'+esc(p.id)+'" aria-label="'+esc(p.hotel)+" "+esc(title)+' 상세 보기"></button>' +
-      '<div class="jc-top"><span class="jc-name">'+esc(p.hotel)+'</span>' +
+      '<button class="stretch" type="button" data-open="'+esc(p.id)+'" aria-label="'+esc(cardText(p, "hotel", p.hotel))+" "+esc(cardText(p, "title", title))+' 상세 보기"></button>' +
+      '<div class="jc-top"><span class="jc-name">'+esc(cardText(p, "hotel", p.hotel))+'</span>' +
         (date ? '<span class="jc-date'+(date === "TODAY" ? "" : " plain")+'">'+esc(date)+'</span>' : '') + '</div>' +
-      '<div class="jc-titlerow"><p class="jc-title">'+marks+esc(title)+'</p></div>' +
+      '<div class="jc-titlerow"><p class="jc-title">'+marks+'<span class="jc-t">'+esc(cardText(p, "title", title))+'</span></p></div>' +
       '<div class="jc-foot"><p class="jc-meta">' +
         '<span class="jc-loc">'+esc(locLine)+'</span><span class="sep">·</span>' +
-        '<b>'+esc(p.position || "직책 협의")+'</b><span class="sep">·</span>' +
-        '<span class="pay">'+esc(payText(p.pay))+'</span><span class="sep">·</span>' +
-        '<span>'+esc(career)+'</span></p></div>' +
+        '<b>'+esc(xlateVal(p.position || "직책 협의"))+'</b><span class="sep">·</span>' +
+        '<span class="pay">'+esc(payLine)+'</span><span class="sep">·</span>' +
+        '<span class="jc-career">'+esc(xlateVal(career))+'</span></p></div>' +
       '<button class="jc-fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'" aria-label="'+esc(p.hotel)+' 관심 저장">'+(saved?"★":"☆")+'</button>' +
     '</article>';
+  }
+  /* v2.13: 메인 목록 카드 번역 ------------------------------------------------------
+     · 업체명·공고 제목·지역만 번역 API 를 쓰고, 급여·직무·경력·배지는 사전·패턴으로 바로 바꾼다.
+     · 결과는 state.listXlateCache[도착 언어][글 id] 에 넣어 두고, 한 번 번역한 글은 네트워크 없이 바로 나온다.
+     · 화면 언어가 한국어면 아무것도 하지 않는다(원문 그대로). */
+  function listCacheOf(tl){
+    if(!state.listXlateCache[tl]) state.listXlateCache[tl] = {};
+    return state.listXlateCache[tl];
+  }
+  function cardText(p, field, raw){
+    var s = String(raw == null ? "" : raw);
+    if(!state.lang || state.lang === "ko") return s;
+    var tl = GT_CODE[state.lang];
+    var hit = tl && state.listXlateCache[tl] && state.listXlateCache[tl][p.id];
+    return (hit && hit[field]) ? hit[field] : s;
+  }
+  function cardPay(p){
+    if(!state.lang || state.lang === "ko") return payText(p.pay);
+    var t = xlatePayText(String(p.pay || "").trim());
+    return t || payText(p.pay);
+  }
+  var listSeq = 0;
+  function runListTranslate(list){
+    if(!state.lang || state.lang === "ko") return;
+    var tl = GT_CODE[state.lang];
+    if(!tl) return;
+    var cache = listCacheOf(tl);
+    var groups = {}, total = 0;
+    list.forEach(function(p){
+      if(cache[p.id]) return;
+      var loc = jobLoc(p).label;
+      var title = String(p.title || p.summary || firstLine(p.detail) || "").trim();
+      var sl = jobSourceLang(p);
+      var g = groups[sl] || (groups[sl] = []);
+      [["hotel", String(p.hotel || "").trim()], ["title", title], ["loc", loc]].forEach(function(pair){
+        if(!pair[1]) return;
+        g.push({ id: p.id, field: pair[0], text: pair[1] });
+        total++;
+      });
+    });
+    if(!total) return;
+    var seq = ++listSeq;
+    Object.keys(groups).forEach(function(sl){
+      var items = groups[sl];
+      if(sl === tl) return;                    /* 이미 그 언어로 쓴 글은 그대로 */
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, XL_TIMEOUT) : null;
+      fetch(xlateApiUrl(sl, tl, items.map(function(x){ return x.text; }).join("\n")), ctl ? { signal: ctl.signal } : {})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(d){
+          if(timer) clearTimeout(timer);
+          var out = gtxText(d);
+          if(!out) throw new Error("empty");
+          var parts = out.split("\n").map(function(x){ return x.trim(); });
+          if(parts.length !== items.length) return;   /* 줄이 합쳐지면 원문 유지 */
+          var c = listCacheOf(tl);
+          items.forEach(function(it, i){
+            if(!parts[i]) return;
+            if(!c[it.id]) c[it.id] = {};
+            c[it.id][it.field] = parts[i];
+          });
+          if(seq !== listSeq) return;
+          paintListTexts(list, tl);
+        })
+        .catch(function(){ if(timer) clearTimeout(timer); });
+    });
+  }
+  /* 번역이 도착하면 카드를 다시 그리지 않고 글자만 바꾼다(스크롤·포커스 유지, 살짝 페이드) */
+  function paintListTexts(list, tl){
+    var cache = state.listXlateCache[tl] || {};
+    list.forEach(function(p){
+      var c = cache[p.id];
+      if(!c) return;
+      var card = document.querySelector('#cards .job-card[data-id="' + p.id.replace(/"/g, '\\"') + '"]');
+      if(!card) return;
+      var n = card.querySelector(".jc-name");
+      if(n && c.hotel){ n.textContent = c.hotel; n.classList.add("xl-swap"); }
+      var t = card.querySelector(".jc-t");
+      if(t && c.title){ t.textContent = c.title; t.classList.add("xl-swap"); }
+      var l = card.querySelector(".jc-loc");
+      if(l && c.loc){ l.textContent = c.loc + (p.sample ? " · " + dt("vSample") : ""); l.classList.add("xl-swap"); }
+    });
   }
   function seekerLoc(p){
     var base = p.regionRaw || [p.region, p.area].filter(Boolean).join(" ");
@@ -3556,6 +3647,7 @@ window.HJ_LEGAL = {
       ? list.map(cardHTML).join("")
       : '<div class="empty"><b>조건에 맞는 공고가 없습니다</b>검색어나 필터를 바꿔 보시거나, 첫 공고를 직접 등록해 보세요.</div>';
     $("listCount").textContent = "CURATED POSITIONS · " + list.length + "건";
+    runListTranslate(list);   /* v2.13: 외국어 화면이면 카드의 업체명·제목·지역을 자동 번역 */
   }
   function isForeignSeeker(p){ return p.nationality === "외국인" || !!p.visa; }
   function renderSeekers(){
@@ -4585,18 +4677,18 @@ window.HJ_LEGAL = {
     if(sample){
       return '<div class="contact-box" id="contactBox">' +
         '<p class="cphone">'+esc(fmtPhone(tel))+'</p>' +
-        '<p class="applied-at" style="margin:0 0 10px">샘플 공고의 예시 번호입니다 · 실제 연락처가 아닙니다</p>' +
+        '<p class="applied-at" style="margin:0 0 10px">'+esc(dt("cbSample"))+'</p>' +
         '<div class="crow" style="grid-template-columns:1fr">' +
-          '<button class="cbtn" type="button" data-copy="'+esc(fmtPhone(tel))+'" data-copy-label="예시 번호를 복사했습니다.">번호 복사</button>' +
+          '<button class="cbtn" type="button" data-copy="'+esc(fmtPhone(tel))+'" data-copy-label="예시 번호를 복사했습니다.">'+esc(dt("cbCopy"))+'</button>' +
         '</div>' +
       '</div>';
     }
     return '<div class="contact-box" id="contactBox">' +
       '<p class="cphone">'+esc(fmtPhone(tel))+'</p>' +
       '<div class="crow">' +
-        '<a class="cbtn dark" href="tel:'+esc(tel)+'">전화 걸기</a>' +
-        '<a class="cbtn" href="sms:'+esc(tel)+'?body='+encodeURIComponent(smsBody)+'">문자 보내기</a>' +
-        '<button class="cbtn" type="button" data-copy="'+esc(fmtPhone(tel))+'" data-copy-label="번호를 복사했습니다. 전화·문자 앱에 붙여 넣으세요.">번호 복사</button>' +
+        '<a class="cbtn dark" href="tel:'+esc(tel)+'">'+esc(dt("cbCall"))+'</a>' +
+        '<a class="cbtn" href="sms:'+esc(tel)+'?body='+encodeURIComponent(smsBody)+'">'+esc(dt("cbSms"))+'</a>' +
+        '<button class="cbtn" type="button" data-copy="'+esc(fmtPhone(tel))+'" data-copy-label="번호를 복사했습니다. 전화·문자 앱에 붙여 넣으세요.">'+esc(dt("cbCopy"))+'</button>' +
       '</div>' +
     '</div>';
   }
@@ -4656,77 +4748,79 @@ window.HJ_LEGAL = {
     var applyRec = findApply(id);
     var phoneShown = revealed
       ? esc(fmtPhone(p.phone))
-      : '<span class="contact-hidden">'+esc(maskPhone(p.phone))+' (간편지원 시 공개)</span>';
+      : '<span class="contact-hidden">'+esc(maskPhone(p.phone))+' ('+esc(dt("dtHiddenJob"))+')</span>';
     var sp = jobSpec(p);
-    var regLine = "등록 " + (fmtDateDot(p.createdAt) || "-");
+    /* v2.13: 표 라벨·값을 화면 언어로 (한국어 화면에서는 그대로) */
+    var regLine = dt("dtReg") + " " + (fmtDateDot(p.createdAt) || "-");
     var modDot = fmtDateDot(p.updatedAt);
-    if(modDot && modDot !== fmtDateDot(p.createdAt)) regLine += " · 수정 " + modDot;
+    if(modDot && modDot !== fmtDateDot(p.createdAt)) regLine += " · " + dt("dtMod") + " " + modDot;
     $("sheetBody").innerHTML = '' +
       '<div class="dt-hero">' +
         '<div class="dt-hero-top">' +
-          '<span class="dt-loc">'+esc(jobLoc(p).label+" · "+p.position)+'</span>' +
-          '<span class="tagrow">'+(p.urgent?'<span class="tag gold">급구</span>':'')+(p.closed?'<span class="tag closed">마감</span>':'')+(applied?'<span class="tag applied">지원함</span>':'')+'</span>' +
+          '<span class="dt-loc">'+esc(jobLoc(p).label+" · "+xlateVal(p.position))+'</span>' +
+          '<span class="tagrow">'+(p.urgent?'<span class="tag gold">'+esc(dt("dtUrgent"))+'</span>':'')+(p.closed?'<span class="tag closed">'+esc(dt("dtClosed"))+'</span>':'')+(applied?'<span class="tag applied">'+esc(dt("dtApplied"))+'</span>':'')+'</span>' +
         '</div>' +
-        '<h2>'+esc(p.title || p.hotel)+'</h2>' +
-        '<p class="dt-hotel">'+esc(p.hotel)+(p.type?' · '+esc(p.type):'')+'</p>' +
+        '<h2>'+((p.title)?'<span class="xlv" data-xv="1">'+esc(p.title)+'</span>':esc(p.hotel))+'</h2>' +
+        '<p class="dt-hotel"><span class="xlv" data-xv="1">'+esc(p.hotel)+'</span>'+(p.type?' · '+esc(xlateVal(p.type)):'')+'</p>' +
       '</div>' +
-      (p.sample ? '<p class="dt-sample">샘플 공고입니다 · 실제 지원 대상이 아닙니다</p>' : '') +
+      (p.sample ? '<p class="dt-sample">'+esc(dt("dtSampleJob"))+'</p>' : '') +
       '<section class="dt-card">' +
-        '<h3>업체 정보</h3>' +
+        '<h3>'+esc(dt("dtBiz"))+'</h3>' +
         specTable([
-          ["담당자", esc(sp.manager)],
-          ["연락처", phoneShown],
-          ["근무지", esc(sp.addr)],
-          ["교통편의", esc(sp.transport)],
-          ["객실수", esc(sp.rooms)]
+          [dt("dtManager"), tvCell(sp.manager, false)],
+          [dt("dtPhone"), phoneShown],
+          [dt("dtAddr"), tvCell(sp.addr, false)],
+          [dt("dtTransport"), tvCell(sp.transport, true)],
+          [dt("dtRooms"), tvCell(sp.rooms, true)]
         ]) +
         '<div class="cta">' +
-          '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+(saved?'관심 저장됨':'관심 저장')+'</button>' +
-          '<button class="btn-dark" type="button" id="applyBtn">'+(applied?'지원 완료 · 연락처':(revealed?'연락처 보기':'간편지원'))+'</button>' +
+          '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
+          '<button class="btn-dark" type="button" id="applyBtn">'+esc(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply")))+'</button>' +
         '</div>' +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.", p.sample) : '') +
-        (applied && applyRec ? '<p class="applied-at">'+esc(fmtDateTime(applyRec.at))+' 간편지원했습니다 · 내 정보 &gt; 내 지원 내역</p>' : '') +
+        (applied && applyRec ? '<p class="applied-at">'+esc(dtf("dtAppliedAt", { time: fmtDateTime(applyRec.at) }))+'</p>' : '') +
       '</section>' +
       '<section class="dt-card">' +
-        '<div class="dt-h-row"><h3>근무 조건</h3><span class="dt-reg">'+esc(regLine)+'</span></div>' +
+        '<div class="dt-h-row"><h3>'+esc(dt("dtWorkTbl"))+'</h3><span class="dt-reg">'+esc(regLine)+'</span></div>' +
         specTable([
-          ["급여", esc(p.pay||"급여 협의"), "pay"],
-          ["근무시간", esc(sp.hours)],
-          ["근무형태", esc(p.workType||"협의")],
-          ["인력구분", esc(p.position||"협의")],
-          ["담당업무", esc(sp.duties)],
-          ["휴게시간", esc(sp.breakTime)],
-          ["숙식지원", esc(p.stay||"협의")],
-          ["복리후생", esc(sp.benefits)]
+          [dt("dtPay"), (p.pay ? tvCell(p.pay, true) : esc(dt("vPayTalk"))), "pay"],
+          [dt("dtHours"), tvCell(sp.hours, true)],
+          [dt("dtWorkType"), tvCell(p.workType || "협의", true)],
+          [dt("dtManpower"), tvCell(p.position || "협의", true)],
+          [dt("dtDuties"), tvCell(sp.duties, true)],
+          [dt("dtBreak"), tvCell(sp.breakTime, true)],
+          [dt("dtStayTbl"), tvCell(p.stay || "협의", true)],
+          [dt("dtBenefits"), tvCell(sp.benefits, true)]
         ]) +
       '</section>' +
       '<section class="dt-card">' +
-        '<h3>모집 조건</h3>' +
+        '<h3>'+esc(dt("dtRecruit"))+'</h3>' +
         specTable([
-          ["접수방법", esc(sp.applyMethod)],
-          ["학력조건", esc(sp.education)],
-          ["경력", esc(sp.career)],
-          ["우대조건", esc(sp.preferred)],
-          ["외국어", esc(sp.language)],
-          ["모집인원", esc(sp.headcount)]
+          [dt("dtApply"), tvCell(sp.applyMethod, true)],
+          [dt("dtEdu"), tvCell(sp.education, true)],
+          [dt("dtCareer"), tvCell(sp.career, true)],
+          [dt("dtPreferred"), tvCell(sp.preferred, true)],
+          [dt("dtLang"), tvCell(sp.language, true)],
+          [dt("dtHeadcount"), tvCell(sp.headcount, true)]
         ]) +
       '</section>' +
-      '<section class="dt-card"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p>' +
+      '<section class="dt-card"><h3>'+esc(dt("dtBody"))+'</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p>' +
         '<div class="xl-box" id="jobXlateBox" hidden></div>' +
       '</section>' +
-      '<section class="dt-card"><h3>업체위치</h3>' +
+      '<section class="dt-card"><h3>'+esc(dt("dtPlace"))+'</h3>' +
         specTable([
-          ["연락처", phoneShown],
-          ["업체위치", esc(sp.addr) + mapButtons(sp.addr)]
+          [dt("dtPhone"), phoneShown],
+          [dt("dtPlace"), tvCell(sp.addr, false) + mapButtons(sp.addr)]
         ]) +
       '</section>' +
-      '<p class="dt-note">전화 연락 시 “호텔잡 공고 보고 연락드렸습니다”라고 말씀하시면 문의가 쉽습니다.</p>' +
-      (p.sample ? '' : '<p class="dt-source">본 정보는 '+esc(p.hotel)+'에서 제공한 내용이며, 호텔잡은 기재된 내용의 오류에 대해 책임을 지지 않습니다.</p>') +
+      '<p class="dt-note">'+esc(dt("dtNote"))+'</p>' +
+      (p.sample ? '' : '<p class="dt-source">'+esc(dtf("dtSource", { hotel: p.hotel }))+'</p>') +
       '<div style="height:28px"></div>';
-    $("sheetTitle").textContent = "채용정보 상세 · 호텔잡";
+    $("sheetTitle").textContent = dt("dtJobSheet");
     openSheet();
     applyLang();   /* 상세의 번역 버튼 문구도 현재 화면 언어로 */
     runDetailTranslate("job");   /* v2.12: 버튼 없이 상세를 열면 자동 번역 */
+    runCellTranslate("job");     /* v2.13: 표의 자유 입력 값도 자동 번역 */
     $("applyBtn").addEventListener("click", function(){
       if(!revealed){
         state.reveal[p.id] = true;
@@ -4939,40 +5033,44 @@ window.HJ_LEGAL = {
     var saved = state.ssaved.indexOf(id) >= 0;
     var phoneShown = revealed
       ? esc(fmtPhone(p.phone))
-      : '<span class="contact-hidden">'+esc(maskPhone(p.phone))+' (연락처 보기 시 공개)</span>';
+      : '<span class="contact-hidden">'+esc(maskPhone(p.phone))+' ('+esc(dt("dtHiddenSeeker"))+')</span>';
+    /* v2.13: 표 라벨·값을 화면 언어로 */
+    var carT = xlateVal(p.careerType || "경력");
+    var carD = p.career ? xlateVal(p.career) : "";
     $("sheetBody").innerHTML = '' +
       '<div class="detail-card">' +
-        '<div class="badges"><span class="badge-loc">'+esc(seekerLoc(p))+'</span>' +
-          '<span class="tagrow">'+(p.immediate?'<span class="tag gold">즉시출근</span>':'')+(p.closed?'<span class="tag closed">마감</span>':'')+'</span></div>' +
-        '<h2>'+esc(p.title)+'</h2>' +
-        (p.sample ? '<p style="margin:0;color:#8A857B;font-size:12.5px">샘플 구직자입니다 · 실제 연락 대상이 아닙니다</p>' : '') +
-        '<p class="payline">'+esc(p.pay||"급여 협의")+'</p>' +
+        '<div class="badges"><span class="badge-loc">'+esc([p.regionRaw || [p.region, p.area].filter(Boolean).join(" "), xlateVal(p.position)].filter(Boolean).join(" · "))+'</span>' +
+          '<span class="tagrow">'+(p.immediate?'<span class="tag gold">'+esc(dt("dtNowBadge"))+'</span>':'')+(p.closed?'<span class="tag closed">'+esc(dt("dtClosed"))+'</span>':'')+'</span></div>' +
+        '<h2><span class="xlv" data-xv="1">'+esc(p.title)+'</span></h2>' +
+        (p.sample ? '<p style="margin:0;color:#8A857B;font-size:12.5px">'+esc(dt("dtSampleSeeker"))+'</p>' : '') +
+        '<p class="payline">'+(p.pay ? tvCell(p.pay, true) : esc(dt("vPayTalk")))+'</p>' +
         '<dl class="rows">' +
-          '<div><dt>희망 형태</dt><dd>'+esc(p.workType||"협의")+'</dd></div>' +
-          '<div><dt>경력</dt><dd>'+esc((p.careerType||"경력")+(p.career?" · "+p.career:""))+'</dd></div>' +
-          '<div><dt>숙식 조건</dt><dd>'+esc(p.stay||"협의")+'</dd></div>' +
-          '<div><dt>출근 가능</dt><dd>'+(p.immediate?"즉시 출근 가능":"협의 후 출근")+'</dd></div>' +
-          '<div><dt>국적 구분</dt><dd>'+esc(p.nationality||"내국인")+'</dd></div>' +
-          (p.age ? '<div><dt>연령대</dt><dd>'+esc(p.age)+'</dd></div>' : '') +
-          (p.gender ? '<div><dt>성별</dt><dd>'+esc(p.gender)+'</dd></div>' : '') +
-          (p.nationality === "외국인" ? '<div><dt>체류자격</dt><dd>'+esc(p.visa||"미기재")+'</dd></div>' : '') +
-          (p.nationality === "외국인" ? '<div><dt>한국어</dt><dd>'+esc(p.korean||"기본")+'</dd></div>' : '') +
-          '<div><dt>연락처</dt><dd>'+phoneShown+'</dd></div>' +
+          '<div><dt>'+esc(dt("sqWork"))+'</dt><dd>'+tvCell(p.workType || "협의", true)+'</dd></div>' +
+          '<div><dt>'+esc(dt("dtCareer"))+'</dt><dd>'+esc(carD ? carT + " · " + carD : carT)+'</dd></div>' +
+          '<div><dt>'+esc(dt("sqStay"))+'</dt><dd>'+tvCell(p.stay || "협의", true)+'</dd></div>' +
+          '<div><dt>'+esc(dt("sqStart"))+'</dt><dd>'+esc(p.immediate ? dt("sqStartNow") : dt("sqStartTalk"))+'</dd></div>' +
+          '<div><dt>'+esc(dt("sqNat"))+'</dt><dd>'+tvCell(p.nationality || "내국인", false)+'</dd></div>' +
+          (p.age ? '<div><dt>'+esc(dt("sqAge"))+'</dt><dd>'+tvCell(p.age, true)+'</dd></div>' : '') +
+          (p.gender ? '<div><dt>'+esc(dt("sqGender"))+'</dt><dd>'+tvCell(p.gender, true)+'</dd></div>' : '') +
+          (p.nationality === "외국인" ? '<div><dt>'+esc(dt("sqVisa"))+'</dt><dd>'+tvCell(p.visa||"미기재", true)+'</dd></div>' : '') +
+          (p.nationality === "외국인" ? '<div><dt>'+esc(dt("sqKorean"))+'</dt><dd>'+tvCell(p.korean||"기본", true)+'</dd></div>' : '') +
+          '<div><dt>'+esc(dt("dtPhone"))+'</dt><dd>'+phoneShown+'</dd></div>' +
         '</dl>' +
         '<div class="cta">' +
-          '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+(saved?'관심 저장됨':'관심 저장')+'</button>' +
-          '<button class="btn-dark" type="button" id="sContactBtn">'+(revealed?'연락처 다시 보기':'연락처 보기')+'</button>' +
+          '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
+          '<button class="btn-dark" type="button" id="sContactBtn">'+esc(revealed?dt("dtViewContactAgain"):dt("dtViewContact"))+'</button>' +
         '</div>' +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] 구직정보 보고 연락드립니다. " + p.position + " 자리 있습니다.", p.sample) : '') +
       '</div>' +
-      '<div class="detail-body"><h3>자기소개 · 상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p>' +
+      '<div class="detail-body"><h3>'+esc(dt("sqAbout"))+'</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p>' +
         '<div class="xl-box" id="sXlateBox" hidden></div>' +
       '</div>' +
       '<div style="height:28px"></div>';
-    $("sheetTitle").textContent = "구직 상세 · 구직정보";
+    $("sheetTitle").textContent = dt("dtSeekerSheet");
     openSheet();
     applyLang();   /* 상세의 번역 버튼 문구도 현재 언어로 */
     runDetailTranslate("seeker");   /* v2.12: 버튼 없이 상세를 열면 자동 번역 */
+    runCellTranslate("seeker");     /* v2.13: 표의 자유 입력 값도 자동 번역 */
     $("sContactBtn").addEventListener("click", function(){
       if(!revealed){
         state.sreveal[p.id] = true;
@@ -7177,6 +7275,271 @@ window.HJ_LEGAL = {
       aIdHint:"Латын әрпі немесе сан 4~20 · бар логинмен тіркелу мүмкін емес.", aPhoneHint:"Тіркелуге арналған нөмір. Бір нөмірге бір аккаунт."
     }
   };
+  /* ---------- v2.13: 상세 표(업체정보·근무조건·모집조건) 다국어 ----------
+     사전은 '키 → 10개 언어 배열'로 적고, 배열 순서는 DT_LANGS 그대로다
+     (ko, en, zh, vi, th, mn, uz, ru, fil, kk). 화면 언어가 비어 있으면 한국어(0번).
+     라벨은 dt("키") 로, 선택지·급여 같은 값은 xlateVal("한국어 값") 으로 바꾼다.
+     사전에 없는 자유 입력 값(담당업무·복리후생 등)은 화면 언어가 외국어일 때만
+     한 번에 모아 자동 번역한다(runCellTranslate). 저장되는 값은 한국어 그대로다. */
+  var DT_LANGS = ["ko","en","zh","vi","th","mn","uz","ru","fil","kk"];
+  /*DT-RAW-START*/
+  var DT_RAW = {
+    "dtBiz": ["업체 정보", "Business info", "机构信息", "Thông tin cơ sở", "ข้อมูลสถานประกอบการ", "Байгууллагын мэдээлэл", "Muassasa ma'lumoti", "Сведения об объекте", "Impormasyon ng establisyemento", "Мекеме мәліметі"],
+    "dtWorkTbl": ["근무 조건", "Working conditions", "工作条件", "Điều kiện làm việc", "สภาพการทำงาน", "Ажлын нөхцөл", "Ish sharoiti", "Условия работы", "Kundisyon sa trabaho", "Жұмыс шарттары"],
+    "dtRecruit": ["모집 조건", "Hiring requirements", "招聘条件", "Điều kiện tuyển dụng", "คุณสมบัติผู้สมัคร", "Ажилд авах нөхцөл", "Ishga qabul sharti", "Требования к кандидату", "Rekisito sa pag-hire", "Жалдау талаптары"],
+    "dtBody": ["상세내용", "Details", "详细内容", "Chi tiết", "รายละเอียด", "Дэлгэрэнгүй", "Batafsil", "Подробности", "Detalye", "Толығырақ"],
+    "dtPlace": ["업체위치", "Location", "位置", "Vị trí", "ที่ตั้ง", "Байршил", "Manzil", "Расположение", "Lokasyon", "Орналасуы"],
+    "dtManager": ["담당자", "Contact person", "负责人", "Người phụ trách", "ผู้ดูแล", "Хариуцсан ажилтан", "Mas'ul xodim", "Контактное лицо", "Tagapamahala", "Жауапты адам"],
+    "dtPhone": ["연락처", "Contact", "联系方式", "Liên hệ", "เบอร์ติดต่อ", "Утас", "Aloqa", "Контакты", "Kontak", "Байланыс"],
+    "dtAddr": ["근무지", "Workplace", "工作地点", "Nơi làm việc", "สถานที่ทำงาน", "Ажлын газар", "Ish joyi", "Место работы", "Lugar ng trabaho", "Жұмыс орны"],
+    "dtTransport": ["교통편의", "Transport", "交通", "Giao thông", "การเดินทาง", "Тээврийн хүртээмж", "Transport", "Транспорт", "Transportasyon", "Көлік"],
+    "dtRooms": ["객실수", "Rooms", "客房数", "Số phòng", "จำนวนห้อง", "Өрөөний тоо", "Xonalar soni", "Номеров", "Bilang ng kuwarto", "Бөлме саны"],
+    "dtPay": ["급여", "Pay", "薪资", "Lương", "เงินเดือน", "Цалин", "Maosh", "Оплата", "Sahod", "Жалақы"],
+    "dtHours": ["근무시간", "Hours", "工作时间", "Giờ làm việc", "เวลาทำงาน", "Ажлын цаг", "Ish vaqti", "Рабочие часы", "Oras ng trabaho", "Жұмыс уақыты"],
+    "dtWorkType": ["근무형태", "Work type", "工作形式", "Hình thức làm việc", "รูปแบบการทำงาน", "Ажлын хэлбэр", "Ish shakli", "Формат работы", "Uri ng trabaho", "Жұмыс түрі"],
+    "dtManpower": ["인력구분", "Position", "岗位", "Vị trí công việc", "ตำแหน่ง", "Ажлын байр", "Lavozim", "Должность", "Posisyon", "Лауазым"],
+    "dtDuties": ["담당업무", "Duties", "工作内容", "Công việc", "หน้าที่รับผิดชอบ", "Ажлын үүрэг", "Vazifalar", "Обязанности", "Mga gawain", "Міндеттер"],
+    "dtBreak": ["휴게시간", "Break time", "休息时间", "Giờ nghỉ", "เวลาพัก", "Амралтын цаг", "Tanaffus vaqti", "Перерыв", "Oras ng pahinga", "Үзіліс уақыты"],
+    "dtStayTbl": ["숙식지원", "Housing & meals", "食宿", "Ăn ở", "ที่พักและอาหาร", "Орон байр, хоол", "Turar joy va ovqat", "Жильё и питание", "Tirahan at pagkain", "Тұрғын үй және тамақ"],
+    "dtBenefits": ["복리후생", "Benefits", "福利待遇", "Phúc lợi", "สวัสดิการ", "Нэмэгдэл тэтгэмж", "Imtiyozlar", "Льготы", "Mga benepisyo", "Жеңілдіктер"],
+    "dtApply": ["접수방법", "How to apply", "应聘方式", "Cách ứng tuyển", "วิธีสมัคร", "Хүсэлт гаргах арга", "Ariza topshirish", "Как откликнуться", "Paano mag-apply", "Өтініш беру жолы"],
+    "dtEdu": ["학력조건", "Education", "学历条件", "Học vấn", "วุฒิการศึกษา", "Боловсрол", "Ma'lumot darajasi", "Образование", "Edukasyon", "Білім деңгейі"],
+    "dtCareer": ["경력", "Experience", "经历", "Kinh nghiệm", "ประสบการณ์", "Туршлага", "Tajriba", "Опыт", "Karanasan", "Тәжірибе"],
+    "dtPreferred": ["우대조건", "Preferred", "优待条件", "Ưu tiên", "คุณสมบัติพิเศษ", "Давуу тал", "Imtiyozli shart", "Преимущество", "Kagustuhan", "Артықшылық"],
+    "dtLang": ["외국어", "Languages", "外语", "Ngoại ngữ", "ภาษาต่างประเทศ", "Гадаад хэл", "Chet tili", "Языки", "Wikang banyaga", "Шетел тілі"],
+    "dtHeadcount": ["모집인원", "Openings", "招聘人数", "Số người cần tuyển", "จำนวนที่รับ", "Авах хүн", "Kerakli xodim", "Количество мест", "Bilang ng kailangan", "Қабылдау саны"],
+    "dtNote": ["전화 연락 시 “호텔잡 공고 보고 연락드렸습니다”라고 말씀하시면 문의가 쉽습니다.", "When you call, saying “I saw your posting on HotelJob” makes it easier to ask about the job.", "打电话时说明“我在HotelJob上看到的招聘信息”，咨询会更方便。", "Khi gọi điện, hãy nói “Tôi thấy tin tuyển dụng trên HotelJob” để được trao đổi dễ hơn.", "เวลาโทร บอกว่า “เห็นประกาศจาก HotelJob” จะสอบถามได้สะดวกขึ้น", "Утсаар ярихдаа “HotelJob-ын зарыг харсан” гэж хэлбэл асуухад хялбар.", "Qo'ng'iroq qilganda “HotelJob'dagi e'lonni ko'rdim” desangiz, gaplashish oson bo'ladi.", "При звонке скажите: «Я увидел вакансию на HotelJob» — так проще уточнить детали.", "Kapag tumawag, sabihin ang “Nakita ko ang post sa HotelJob” para mas madaling magtanong.", "Қоңырау шалғанда “HotelJob-тағы хабарландыруды көрдім” десеңіз, сұрау оңайырақ болады."],
+    "dtSource": ["본 정보는 {hotel}에서 제공한 내용이며, 호텔잡은 기재된 내용의 오류에 대해 책임을 지지 않습니다.", "This information is provided by {hotel}; HotelJob is not responsible for errors in the posted content.", "本信息由{hotel}提供，HotelJob对填写内容的错误不承担责任。", "Thông tin này do {hotel} cung cấp; HotelJob không chịu trách nhiệm về sai sót trong nội dung đã đăng.", "ข้อมูลนี้ {hotel} เป็นผู้ให้ไว้ HotelJob ไม่รับผิดชอบต่อข้อผิดพลาดในเนื้อหาที่ลงไว้", "Энэ мэдээллийг {hotel} өгсөн бөгөөд HotelJob нь бичсэн мэдээллийн алдаанд хариуцлага хүлээхгүй.", "Bu ma'lumot {hotel} tomonidan berilgan; HotelJob e'londagi xatolar uchun javobgar emas.", "Информацию предоставил {hotel}; HotelJob не несёт ответственности за ошибки в размещённом тексте.", "Ang impormasyong ito ay mula sa {hotel}; hindi mananagot ang HotelJob sa mga mali sa nilalaman.", "Бұл ақпаратты {hotel} берген; HotelJob жазылған мазмұндағы қателерге жауап бермейді."],
+    "dtSampleJob": ["샘플 공고입니다 · 실제 지원 대상이 아닙니다", "Sample posting · not a real job", "示例招聘 · 非真实岗位", "Tin mẫu · không phải việc làm thật", "ประกาศตัวอย่าง · ไม่ใช่ตำแหน่งงานจริง", "Жишээ зар · бодит ажлын байр биш", "Namuna e'lon · haqiqiy ish emas", "Пример объявления · не реальная вакансия", "Halimbawang post · hindi tunay na trabaho", "Үлгі хабарландыру · нақты жұмыс емес"],
+    "dtSampleSeeker": ["샘플 구직자입니다 · 실제 연락 대상이 아닙니다", "Sample resume · not a real person to contact", "示例求职者 · 非真实联系人", "Hồ sơ mẫu · không phải người thật để liên hệ", "ประวัติตัวอย่าง · ไม่ใช่ผู้ติดต่อจริง", "Жишээ анкет · бодит холбоо барих хүн биш", "Namuna rezyume · haqiqiy aloqa uchun emas", "Пример резюме · не реальный соискатель", "Halimbawang resume · hindi tunay na taong kokontakin", "Үлгі түйіндеме · нақты байланыс адамы емес"],
+    "dtReg": ["등록", "Posted", "登记", "Đăng ngày", "ลงประกาศ", "Бүртгэсэн", "Joylandi", "Размещено", "Na-post", "Жарияланды"],
+    "dtMod": ["수정", "Updated", "修改", "Cập nhật", "แก้ไข", "Шинэчилсэн", "Tahrirlandi", "Изменено", "In-update", "Жаңартылды"],
+    "dtUrgent": ["급구", "Urgent", "急招", "Tuyển gấp", "รับด่วน", "Яаралтай", "Shoshilinch", "Срочно", "Urgent", "Жедел"],
+    "dtClosed": ["마감", "Closed", "已结束", "Đã đóng", "ปิดรับ", "Хаагдсан", "Yopilgan", "Закрыто", "Sarado", "Жабылды"],
+    "dtApplied": ["지원함", "Applied", "已投递", "Đã ứng tuyển", "สมัครแล้ว", "Хүсэлт илгээсэн", "Ariza yuborildi", "Откликнулся", "Nag-apply", "Өтініш берілді"],
+    "dtNowBadge": ["즉시출근", "Immediate", "可立即上班", "Đi làm ngay", "เริ่มงานทันที", "Шууд ажиллах", "Darhol", "Сразу", "Agad", "Дереу"],
+    "dtSave": ["관심 저장", "Save", "收藏", "Lưu lại", "บันทึกไว้", "Хадгалах", "Saqlash", "В избранное", "I-save", "Сақтау"],
+    "dtSaved": ["관심 저장됨", "Saved", "已收藏", "Đã lưu", "บันทึกแล้ว", "Хадгалсан", "Saqlangan", "В избранном", "Nai-save", "Сақталды"],
+    "dtQuickApply": ["간편지원", "Quick apply", "快速应聘", "Ứng tuyển nhanh", "สมัครด่วน", "Хурдан хүсэлт", "Tez ariza", "Быстрый отклик", "Mabilis na apply", "Жылдам өтініш"],
+    "dtViewContact": ["연락처 보기", "Show contact", "查看联系方式", "Xem liên hệ", "ดูเบอร์ติดต่อ", "Утас харах", "Kontaktni ko'rish", "Показать контакты", "Tingnan ang kontak", "Байланысты көру"],
+    "dtViewContactAgain": ["연락처 다시 보기", "Show contact again", "再次查看联系方式", "Xem lại liên hệ", "ดูเบอร์อีกครั้ง", "Дахин харах", "Yana ko'rish", "Показать снова", "Tingnan muli", "Қайта көру"],
+    "dtAppliedContact": ["지원 완료 · 연락처", "Applied · contact", "已投递 · 联系方式", "Đã ứng tuyển · liên hệ", "สมัครแล้ว · เบอร์ติดต่อ", "Хүсэлт илгээсэн · утас", "Yuborildi · kontakt", "Отклик отправлен · контакты", "Nag-apply · kontak", "Өтініш берілді · байланыс"],
+    "dtHiddenJob": ["간편지원 시 공개", "shown after quick apply", "应聘后公开", "hiện sau khi ứng tuyển", "แสดงเมื่อสมัคร", "хүсэлт гаргасны дараа", "ariza so'ng ko'rinadi", "откроется после отклика", "makikita pagkatapos mag-apply", "өтініштен кейін ашылады"],
+    "dtHiddenSeeker": ["연락처 보기 시 공개", "shown when you view contact", "点击查看后公开", "hiện khi xem liên hệ", "แสดงเมื่อกดดูเบอร์", "харах үед нээгдэнэ", "ko'rishda ochiladi", "откроется при просмотре", "makikita kapag tinignan", "көргенде ашылады"],
+    "dtAppliedAt": ["{time} 간편지원했습니다 · 내 정보 > 내 지원 내역", "Quick-applied {time} · My info > My applications", "{time} 已快速应聘 · 我的信息 > 我的应聘记录", "Đã ứng tuyển nhanh {time} · Thông tin của tôi > Lịch sử ứng tuyển", "สมัครด่วนเมื่อ {time} · ข้อมูลของฉัน > ประวัติการสมัคร", "{time} хурдан хүсэлт илгээсэн · Миний мэдээлэл > Миний хүсэлтүүд", "{time} tez ariza yuborildi · Mening ma'lumotlarim > Arizalarim", "Быстрый отклик {time} · Мои данные > Мои отклики", "Mabilis na nag-apply {time} · Aking impormasyon > Aking mga apply", "{time} жылдам өтініш берілді · Менің деректерім > Өтініштерім"],
+    "dtJobSheet": ["채용정보 상세 · 호텔잡", "Job details · HotelJob", "招聘详情 · HotelJob", "Chi tiết việc làm · HotelJob", "รายละเอียดงาน · HotelJob", "Ажлын дэлгэрэнгүй · HotelJob", "Ish tafsiloti · HotelJob", "Вакансия · HotelJob", "Detalye ng trabaho · HotelJob", "Жұмыс толығырақ · HotelJob"],
+    "dtSeekerSheet": ["구직 상세 · 구직정보", "Resume details · HotelJob", "求职详情 · HotelJob", "Chi tiết hồ sơ · HotelJob", "รายละเอียดประวัติ · HotelJob", "Анкетын дэлгэрэнгүй · HotelJob", "Rezyume tafsiloti · HotelJob", "Резюме · HotelJob", "Detalye ng resume · HotelJob", "Түйіндеме толығырақ · HotelJob"],
+    "sqWork": ["희망 형태", "Work type wanted", "希望工作形式", "Hình thức mong muốn", "รูปแบบที่ต้องการ", "Хүссэн ажлын хэлбэр", "Xohlagan ish shakli", "Желаемый формат", "Uri ng gustong trabaho", "Қалаған жұмыс түрі"],
+    "sqStay": ["숙식 조건", "Housing & meals", "食宿条件", "Điều kiện ăn ở", "เงื่อนไขที่พักและอาหาร", "Орон байр, хоолны нөхцөл", "Turar joy sharti", "Условия жилья", "Kundisyon sa tirahan", "Тұрғын үй шарты"],
+    "sqStart": ["출근 가능", "Can start", "可上班时间", "Có thể đi làm", "เริ่มงานได้", "Ажилд орох боломж", "Ishga chiqish", "Может выйти", "Puwedeng magsimula", "Жұмысқа шығу"],
+    "sqNat": ["국적 구분", "Nationality", "国籍", "Quốc tịch", "สัญชาติ", "Иргэншил", "Fuqarolik", "Гражданство", "Nasyonalidad", "Азаматтығы"],
+    "sqAge": ["연령대", "Age group", "年龄段", "Độ tuổi", "ช่วงอายุ", "Насны бүлэг", "Yosh toifasi", "Возраст", "Edad", "Жас тобы"],
+    "sqGender": ["성별", "Gender", "性别", "Giới tính", "เพศ", "Хүйс", "Jinsi", "Пол", "Kasarian", "Жынысы"],
+    "sqVisa": ["체류자격", "Visa / stay status", "居留资格", "Tư cách lưu trú", "วีซ่า / สถานะการพำนัก", "Виз / оршин суух зөвшөөрөл", "Viza / yashash ruxsati", "Виза / статус", "Visa / katayuan", "Виза / тұру мәртебесі"],
+    "sqKorean": ["한국어", "Korean", "韩语", "Tiếng Hàn", "ภาษาเกาหลี", "Солонгос хэл", "Koreys tili", "Корейский", "Korean", "Корей тілі"],
+    "sqAbout": ["자기소개 · 상세내용", "About · details", "自我介绍 · 详细内容", "Giới thiệu · chi tiết", "แนะนำตัว · รายละเอียด", "Танилцуулга · дэлгэрэнгүй", "Tanishuv · tafsilot", "О себе · подробности", "Tungkol sa iyo · detalye", "Өзі туралы · толығырақ"],
+    "sqStartNow": ["즉시 출근 가능", "Can start immediately", "可立即上班", "Đi làm ngay", "เริ่มงานได้ทันที", "Шууд ажиллах боломжтой", "Darhol ishga chiqadi", "Может выйти сразу", "Puwedeng magsimula agad", "Дереу шыға алады"],
+    "sqStartTalk": ["협의 후 출근", "Start after discussion", "协商后上班", "Đi làm sau khi trao đổi", "เริ่มงานหลังหารือ", "Зөвлөлдсөний дараа", "Kelishuvdan keyin", "После обсуждения", "Pagkatapos pag-usapan", "Келіскеннен кейін"],
+    "cbCopy": ["번호 복사", "Copy number", "复制号码", "Sao chép số", "คัดลอกเบอร์", "Дугаар хуулах", "Raqamni nusxalash", "Копировать номер", "Kopyahin ang numero", "Нөмірді көшіру"],
+    "cbCall": ["전화 걸기", "Call", "拨打电话", "Gọi điện", "โทรออก", "Залгах", "Qo'ng'iroq qilish", "Позвонить", "Tumawag", "Қоңырау шалу"],
+    "cbSms": ["문자 보내기", "Send text", "发送短信", "Gửi tin nhắn", "ส่งข้อความ", "Мессеж илгээх", "SMS yuborish", "Отправить SMS", "Mag-text", "Хабарлама жіберу"],
+    "cbSample": ["샘플 공고의 예시 번호입니다 · 실제 연락처가 아닙니다", "Sample number · not a real contact", "示例号码 · 非真实联系方式", "Số mẫu · không phải liên hệ thật", "เบอร์ตัวอย่าง · ไม่ใช่เบอร์ติดต่อจริง", "Жишээ дугаар · бодит утас биш", "Namuna raqam · haqiqiy kontakt emas", "Пример номера · не реальный контакт", "Halimbawang numero · hindi tunay na kontak", "Үлгі нөмір · нақты байланыс емес"],
+    "vHotel": ["호텔", "Hotel", "酒店", "Khách sạn", "โรงแรม", "Зочид буудал", "Mehmonxona", "Отель", "Hotel", "Қонақ үй"],
+    "vMotel": ["모텔", "Motel", "汽车旅馆", "Nhà nghỉ", "โมเทล", "Мотел", "Motel", "Мотель", "Motel", "Мотель"],
+    "vPension": ["펜션", "Pension", "度假民宿", "Pension", "เพนชัน", "Пеншн", "Pension", "Пансион", "Pension", "Пансион"],
+    "vGuest": ["게스트하우스", "Guesthouse", "民宿", "Nhà khách", "เกสต์เฮาส์", "Гестхаус", "Gostxona", "Гостевой дом", "Guesthouse", "Гестхаус"],
+    "vEtc": ["기타", "Other", "其他", "Khác", "อื่น ๆ", "Бусад", "Boshqa", "Другое", "Iba pa", "Басқа"],
+    "vFront": ["프론트", "Front desk", "前台", "Lễ tân", "ฟรอนต์", "Хүлээн авалт", "Qabulxona", "Ресепшн", "Front desk", "Қабылдау"],
+    "vNight": ["당번", "Night duty", "值班", "Trực đêm", "เวรกลางคืน", "Шөнийн ээлж", "Tungi navbatchi", "Ночной дежурный", "Night duty", "Түнгі кезекші"],
+    "vRoom": ["룸메이드", "Room maid", "客房清洁", "Nhân viên dọn phòng", "แม่บ้าน", "Өрөө цэвэрлэгч", "Xona tozalovchi", "Горничная", "Room maid", "Бөлме тазалаушы"],
+    "vRoomClean": ["룸메이드·청소", "Room maid · cleaning", "客房清洁", "Dọn phòng", "แม่บ้าน·ทำความสะอาด", "Өрөө цэвэрлэгээ", "Xona tozalash", "Горничная · уборка", "Room maid · paglilinis", "Бөлме тазалау"],
+    "vAssist": ["보조", "Assistant", "助理", "Phụ việc", "ผู้ช่วย", "Туслах", "Yordamchi", "Помощник", "Katulong", "Көмекші"],
+    "vManagerPos": ["지배인·관리자", "Manager", "经理", "Quản lý", "ผู้จัดการ", "Менежер", "Menejer", "Управляющий", "Manager", "Менеджер"],
+    "vCouple": ["부부팀", "Couple team", "夫妻组合", "Cặp vợ chồng", "ทีมสามีภรรยา", "Хос", "Er-xotin jamoasi", "Семейная пара", "Mag-asawa", "Жұп"],
+    "vCoupleOnly": ["부부", "couple", "夫妻", "vợ chồng", "สามีภรรยา", "хос", "er-xotin", "пара", "mag-asawa", "жұп"],
+    "vCashier": ["캐셔", "Cashier", "收银", "Thu ngân", "แคชเชียร์", "Касс", "Kassir", "Кассир", "Cashier", "Кассир"],
+    "vLiveIn": ["상주", "Live-in", "住宿上班", "Ở lại", "พักที่ทำงาน", "Дотоод", "Ichida yashash", "С проживанием", "Nakatira sa trabaho", "Тұрып жұмыс"],
+    "vCommute": ["출퇴근", "Commute", "通勤", "Đi về", "ไป-กลับ", "Буцаж явах", "Qatnov", "Приходящая", "Uuwi", "Қатынау"],
+    "vShift": ["교대", "Shifts", "轮班", "Ca kíp", "กะ", "Ээлж", "Smena", "Смены", "Shift", "Ауысым"],
+    "vAltDay": ["격일", "Every other day", "隔日", "Cách ngày", "วันเว้นวัน", "Нэг өдөр алгасаж", "Kun ora", "Через день", "Kada ibang araw", "Күн аралас"],
+    "vDay": ["주간", "Day", "白班", "Ca ngày", "กะกลางวัน", "Өдөр", "Kunduz", "Днём", "Araw", "Күндізгі"],
+    "vNightShift": ["야간", "Night", "夜班", "Ca đêm", "กะกลางคืน", "Шөнө", "Tungi", "Ночью", "Gabi", "Түнгі"],
+    "vShort": ["단기", "Short-term", "短期", "Ngắn hạn", "ระยะสั้น", "Богино хугацаа", "Qisqa muddat", "Краткосрочно", "Maikling panahon", "Қысқа мерзім"],
+    "vPart": ["알바", "Part-time", "兼职", "Làm thêm", "พาร์ทไทม์", "Хагас цаг", "Yarim kun", "Подработка", "Part-time", "Жартылай"],
+    "vShortPart": ["단기/알바", "Short-term / part-time", "短期/兼职", "Ngắn hạn / làm thêm", "ระยะสั้น/พาร์ทไทม์", "Богино/хагас цаг", "Qisqa/yarim kun", "Кратко/подработка", "Maikli/part-time", "Қысқа/жартылай"],
+    "vStayFull": ["숙식제공", "Housing & meals provided", "提供食宿", "Bao ăn ở", "ให้ที่พักและอาหาร", "Орон байр, хоолтой", "Turar joy va ovqat beriladi", "С жильём и питанием", "May tirahan at pagkain", "Тұрғын үй және тамақ беріледі"],
+    "vStayFull2": ["숙식 제공", "Housing & meals provided", "提供食宿", "Bao ăn ở", "ให้ที่พักและอาหาร", "Орон байр, хоолтой", "Turar joy va ovqat beriladi", "С жильём и питанием", "May tirahan at pagkain", "Тұрғын үй және тамақ беріледі"],
+    "vLunch": ["중식제공", "Lunch provided", "提供午餐", "Có bữa trưa", "ให้อาหารกลางวัน", "Өдрийн хоолтой", "Tushlik beriladi", "Обед предоставляется", "May tanghalian", "Түскі ас беріледі"],
+    "vDorm": ["사택제공", "Dormitory provided", "提供宿舍", "Có nhà ở", "ให้ที่พักพนักงาน", "Ажилчдын байртай", "Yotoqxona beriladi", "Общежитие предоставляется", "May dormitory", "Жатақхана беріледі"],
+    "vNoStay": ["미제공", "Not provided", "不提供", "Không cung cấp", "ไม่มีให้", "Олгохгүй", "Berilmaydi", "Не предоставляется", "Wala", "Берілмейді"],
+    "vWantStay": ["숙식 희망", "Wants housing & meals", "希望提供食宿", "Muốn ăn ở", "ต้องการที่พักและอาหาร", "Орон байр, хоол хүсэж байна", "Turar joy va ovqat kerak", "Нужно жильё и питание", "Gusto ng tirahan at pagkain", "Тұрғын үй мен тамақ қажет"],
+    "vWantRoom": ["숙소만 희망", "Housing only", "只希望住宿", "Chỉ cần chỗ ở", "ต้องการที่พักเท่านั้น", "Зөвхөн орон байр", "Faqat turar joy", "Только жильё", "Tirahan lang", "Тек тұрғын үй"],
+    "vWantMeal": ["식사만 희망", "Meals only", "只希望餐食", "Chỉ cần ăn", "ต้องการอาหารเท่านั้น", "Зөвхөн хоол", "Faqat ovqat", "Только питание", "Pagkain lang", "Тек тамақ"],
+    "vNegotiable": ["협의", "Negotiable", "可商议", "Thỏa thuận", "เจรจาได้", "Зөвлөлдөнө", "Kelishiladi", "По договорённости", "Mapag-usapan", "Келісім бойынша"],
+    "vNegotiable2": ["협의 가능", "Negotiable", "可商议", "Có thể thỏa thuận", "เจรจาได้", "Зөвлөлдөх боломжтой", "Kelishish mumkin", "Возможно по договорённости", "Mapag-usapan", "Келісуге болады"],
+    "vEduAny": ["학력무관", "No education requirement", "学历不限", "Không yêu cầu học vấn", "ไม่จำกัดวุฒิ", "Боловсролын шаардлагагүй", "Ma'lumot talab qilinmaydi", "Без требований к образованию", "Walang requirement sa edukasyon", "Білім талабы жоқ"],
+    "vEduHigh": ["고졸 이상", "High school or above", "高中以上", "Tốt nghiệp THPT trở lên", "มัธยมปลายขึ้นไป", "Бүрэн дунд боловсрол", "O'rta ma'lumot", "Среднее образование", "High school pataas", "Орта білім"],
+    "vEduCollege": ["전문대졸 이상", "College or above", "大专以上", "Cao đẳng trở lên", "อนุปริญญาขึ้นไป", "Коллеж төгссөн", "Kollej", "Колледж", "College pataas", "Колледж"],
+    "vEduUniv": ["대졸 이상", "University or above", "本科以上", "Đại học trở lên", "ปริญญาตรีขึ้นไป", "Их сургууль төгссөн", "Universitet", "Университет", "Kolehiyo", "Университет"],
+    "vCareerAny": ["경력무관", "No experience needed", "经历不限", "Không cần kinh nghiệm", "ไม่จำกัดประสบการณ์", "Туршлага шаардлагагүй", "Tajriba talab qilinmaydi", "Без опыта", "Walang karanasan", "Тәжірибе талап етілмейді"],
+    "vCareerMin": ["{n}년 이상", "{n}+ years", "{n}年以上", "Từ {n} năm", "{n} ปีขึ้นไป", "{n}+ жил", "{n}+ yil", "от {n} лет", "{n}+ taon", "{n}+ жыл"],
+    "vCareerAnyBeginner": ["경력무관 · 초보 가능", "No experience · beginners OK", "经历不限 · 新手可", "Không cần kinh nghiệm · nhận người mới", "ไม่จำกัดประสบการณ์ · มือใหม่ได้", "Туршлагагүй · эхлэгч болно", "Tajribasiz · yangi boshlovchi mumkin", "Без опыта · новичкам можно", "Walang karanasan · puwede ang baguhan", "Тәжірибесіз · жаңадан бастаушыға болады"],
+    "vCareerPreferred": ["경력자 우대", "Experienced preferred", "有经验者优先", "Ưu tiên người có kinh nghiệm", "ผู้มีประสบการณ์พิจารณาพิเศษ", "Туршлагатай бол давуу", "Tajribalilar afzal", "Опытным предпочтение", "Mas gusto ang may karanasan", "Тәжірибелілерге артықшылық"],
+    "vAny": ["무관", "Any", "不限", "Không yêu cầu", "ไม่จำกัด", "Хамаагүй", "Farqi yo'q", "Не требуется", "Wala", "Маңызды емес"],
+    "vBasic": ["기초 회화", "Basic", "基础会话", "Cơ bản", "พื้นฐาน", "Анхан шат", "Boshlang'ich", "Базовый", "Basic", "Бастапқы"],
+    "vDaily": ["일상 회화", "Conversational", "日常会话", "Giao tiếp hằng ngày", "สนทนาทั่วไป", "Өдөр тутмын яриа", "Kundalik suhbat", "Разговорный", "Pang-araw-araw", "Күнделікті сөйлесу"],
+    "vFluent": ["능숙", "Fluent", "熟练", "Thành thạo", "คล่องแคล่ว", "Чөлөөтэй", "Ravon", "Свободно", "Malinaw", "Еркін"],
+    "vBasic2": ["기본", "Basic", "基础", "Cơ bản", "พื้นฐาน", "Анхан", "Boshlang'ich", "Базовый", "Basic", "Бастапқы"],
+    "vDaily2": ["일상", "Daily", "日常", "Hằng ngày", "ทั่วไป", "Өдөр тутмын", "Kundalik", "Бытовая", "Pang-araw-araw", "Күнделікті"],
+    "vApplyQuick": ["간편지원 · 전화·문자", "Quick apply · call or text", "快速应聘 · 电话短信", "Ứng tuyển nhanh · gọi hoặc nhắn tin", "สมัครด่วน · โทรหรือข้อความ", "Хурдан хүсэлт · утас, мессеж", "Tez ariza · qo'ng'iroq yoki SMS", "Быстрый отклик · звонок или SMS", "Mabilis na apply · tawag o text", "Жылдам өтініш · қоңырау немесе SMS"],
+    "vApplyCall": ["전화 연락", "By phone", "电话联系", "Liên hệ điện thoại", "ติดต่อทางโทรศัพท์", "Утсаар", "Telefon orqali", "По телефону", "Sa telepono", "Телефонмен"],
+    "vApplySms": ["문자 연락", "By text", "短信联系", "Liên hệ tin nhắn", "ติดต่อทางข้อความ", "Мессежээр", "SMS orqali", "По SMS", "Sa text", "Хабарламамен"],
+    "vApplyVisit": ["방문 면접", "Walk-in interview", "到店面谈", "Phỏng vấn trực tiếp", "สัมภาษณ์ที่ร้าน", "Биечлэн ярилцлага", "Borib suhbat", "Собеседование на месте", "Personal na interview", "Барып сұхбат"],
+    "vLocal": ["내국인", "Korean national", "韩国人", "Người Hàn", "คนเกาหลี", "Солонгос иргэн", "Koreyalik", "Гражданин Кореи", "Koreanong mamamayan", "Корея азаматы"],
+    "vForeign": ["외국인", "Foreign national", "外国人", "Người nước ngoài", "ชาวต่างชาติ", "Гадаад иргэн", "Chet ellik", "Иностранец", "Banyaga", "Шетелдік"],
+    "vAgeDecade": ["{n}0대", "{n}0s", "{n}0多岁", "{n}0 tuổi", "ช่วง {n}0", "{n}0-аад", "{n}0 yosh", "{n}0-е", "{n}0s", "{n}0 жас"],
+    "vAge60": ["60대 이상", "60s and over", "60岁以上", "Từ 60 tuổi", "60 ปีขึ้นไป", "60-аас дээш", "60 yoshdan katta", "60 лет и старше", "60 pataas", "60 жастан жоғары"],
+    "vMale": ["남성", "Male", "男", "Nam", "ชาย", "Эрэгтэй", "Erkak", "Мужчина", "Lalaki", "Ер"],
+    "vFemale": ["여성", "Female", "女", "Nữ", "หญิง", "Эмэгтэй", "Ayol", "Женщина", "Babae", "Әйел"],
+    "vBeginner": ["초보", "Beginner", "新手", "Mới vào nghề", "มือใหม่", "Эхлэгч", "Yangi boshlovchi", "Новичок", "Baguhan", "Жаңадан бастаушы"],
+    "vExperienced": ["경력", "Experienced", "有经验", "Có kinh nghiệm", "มีประสบการณ์", "Туршлагатай", "Tajribali", "С опытом", "May karanasan", "Тәжірибелі"],
+    "vNone": ["없음", "None", "无", "Không có", "ไม่มี", "Байхгүй", "Yo'q", "Нет", "Wala", "Жоқ"],
+    "vUnknown": ["미기재", "Not stated", "未填写", "Chưa ghi", "ไม่ระบุ", "Бичээгүй", "Ko'rsatilmagan", "Не указано", "Hindi nakalagay", "Көрсетілмеген"],
+    "vPayTalk": ["급여 협의", "Pay negotiable", "薪资面议", "Lương thỏa thuận", "เงินเดือนเจรจาได้", "Цалин зөвлөлдөнө", "Maosh kelishiladi", "Оплата по договорённости", "Sahod napag-usapan", "Жалақы келісіммен"],
+    "vCoupleSum": ["부부 합산", "couple total", "夫妻合计", "tổng của vợ chồng", "รวมสามีภรรยา", "хосоор нийт", "er-xotin jami", "на пару", "kabuuan ng mag-asawa", "жұпқа бірге"],
+    "uMonth": ["월", "month", "月", "tháng", "เดือน", "сар", "oy", "месяц", "buwan", "ай"],
+    "uHour": ["시급", "hour", "小时", "giờ", "ชั่วโมง", "цаг", "soat", "час", "oras", "сағат"],
+    "uHope": ["희망", "Wanted", "期望", "Mong muốn", "ต้องการ", "Хүсэж байгаа", "Xohlagan", "Желательно", "Gusto", "Қалаған"],
+    "uPerson": ["명", "people", "人", "người", "คน", "хүн", "kishi", "чел.", "tao", "адам"],
+    "uPerson1": ["명", "person", "人", "người", "คน", "хүн", "kishi", "чел.", "tao", "адам"],
+    "uRooms": ["개", "rooms", "间", "phòng", "ห้อง", "өрөө", "xona", "номеров", "kuwarto", "бөлме"],
+    "uYear": ["년", "years", "年", "năm", "ปี", "жил", "yil", "лет", "taon", "жыл"],
+    "dtAppliedDone": ["지원완료", "Applied", "已投递", "Đã ứng tuyển", "สมัครแล้ว", "Хүсэлт илгээсэн", "Yuborildi", "Отклик отправлен", "Nag-apply", "Өтініш берілді"],
+    "vSample": ["샘플", "Sample", "示例", "Mẫu", "ตัวอย่าง", "Жишээ", "Namuna", "Пример", "Halimbawa", "Үлгі"],
+    "vPosTalk": ["직책 협의", "Position to be agreed", "职位面议", "Vị trí thỏa thuận", "ตำแหน่งเจรจาได้", "Албан тушаал зөвлөлдөнө", "Lavozim kelishiladi", "Должность по договорённости", "Posisyon napag-usapan", "Лауазым келісіммен"]
+  };
+  /*DT-RAW-END*/
+  function dtIndex(){
+    for(var j = 0; j < DT_LANGS.length; j++){ if(DT_LANGS[j] === state.lang) return j; }
+    return 0;   /* 화면 언어가 비어 있으면 한국어 */
+  }
+  function dt(key){
+    var a = DT_RAW[key];
+    if(!a) return key;
+    var i = dtIndex();
+    return a[i] || a[0] || "";
+  }
+  function dtf(key, vars){
+    var s = dt(key);
+    if(!vars) return s;
+    for(var k in vars){ if(vars.hasOwnProperty(k)) s = s.split("{" + k + "}").join(vars[k]); }
+    return s;
+  }
+  /* 폼에서 저장되는 한국어 선택지 → 사전 키 (저장값은 한국어 그대로, 화면에서만 바뀐다) */
+  var VKEY = {
+    "호텔":"vHotel", "모텔":"vMotel", "펜션":"vPension", "게스트하우스":"vGuest", "기타":"vEtc",
+    "프론트":"vFront", "당번":"vNight", "룸메이드":"vRoom", "룸메이드·청소":"vRoomClean", "보조":"vAssist",
+    "지배인·관리자":"vManagerPos", "부부팀":"vCouple", "부부":"vCoupleOnly", "캐셔":"vCashier",
+    "상주":"vLiveIn", "출퇴근":"vCommute", "교대":"vShift", "격일":"vAltDay", "주간":"vDay", "야간":"vNightShift",
+    "단기":"vShort", "알바":"vPart", "단기/알바":"vShortPart",
+    "숙식제공":"vStayFull", "숙식 제공":"vStayFull2", "중식제공":"vLunch", "사택제공":"vDorm", "미제공":"vNoStay",
+    "숙식 희망":"vWantStay", "숙소만 희망":"vWantRoom", "식사만 희망":"vWantMeal",
+    "협의":"vNegotiable", "협의 가능":"vNegotiable2",
+    "학력무관":"vEduAny", "고졸 이상":"vEduHigh", "전문대졸 이상":"vEduCollege", "대졸 이상":"vEduUniv",
+    "경력무관":"vCareerAny", "경력무관 · 초보 가능":"vCareerAnyBeginner", "경력자 우대":"vCareerPreferred",
+    "무관":"vAny", "기초 회화":"vBasic", "일상 회화":"vDaily", "능숙":"vFluent", "기본":"vBasic2", "일상":"vDaily2",
+    "간편지원 · 전화·문자":"vApplyQuick", "전화 연락":"vApplyCall", "문자 연락":"vApplySms", "방문 면접":"vApplyVisit",
+    "내국인":"vLocal", "외국인":"vForeign",
+    "60대 이상":"vAge60",
+    "남성":"vMale", "여성":"vFemale", "초보":"vBeginner", "경력":"vExperienced",
+    "없음":"vNone", "미기재":"vUnknown", "급여 협의":"vPayTalk", "부부 합산":"vCoupleSum"
+  };
+  /* 급여 문장: '월 320만 원', '희망 월 310만+', '월 520만 원 (부부 합산)', '시급 12,000원' */
+  function xlatePayText(s){
+    var m = s.match(/^(희망\s*)?(월|합)\s*([\d,]+)\s*만\s*원?\s*(이상|\+)?(?:\s*\(([^)]*)\))?$/);
+    if(m){
+      var amt = parseInt(m[3].replace(/,/g, ""), 10) * 10000;
+      if(!isFinite(amt)) return "";
+      var out = (m[1] ? dt("uHope") + " " : "") + "₩" + amt.toLocaleString("en-US") + (m[4] ? "+" : "") + " / " + dt("uMonth");
+      if(m[5]) out += " (" + xlateVal(m[5]) + ")";
+      return out;
+    }
+    if((m = s.match(/^시급\s*([\d,]+)\s*원$/))) return "₩" + m[1] + " / " + dt("uHour");
+    if((m = s.match(/^([\d,]+)\s*원$/))) return "₩" + m[1];
+    return "";
+  }
+  /* 표에 들어가는 값 하나를 화면 언어로. 사전 → 숫자 패턴 → 급여 순서로 보고,
+     어느 것도 아니면 원문(자유 입력)을 그대로 돌려준다. */
+  function xlateVal(v){
+    var s = String(v == null ? "" : v).trim();
+    if(!s) return s;
+    if(!state.lang || state.lang === "ko") return s;
+    if(VKEY[s]) return dt(VKEY[s]);
+    var m;
+    if((m = s.match(/^(\d{1,2})0대$/))) return dtf("vAgeDecade", { n: m[1] });
+    if((m = s.match(/^(\d{1,2})\s*년\s*이상$/))) return dtf("vCareerMin", { n: m[1] });
+    if((m = s.match(/^(\d{1,2})\s*년$/))) return m[1] + " " + dt("uYear");
+    if((m = s.match(/^(\d+)\s*명(?:\s*\(([^)]*)\))?$/)))
+      return m[1] + " " + dt(m[1] === "1" ? "uPerson1" : "uPerson") + (m[2] ? " (" + xlateVal(m[2]) + ")" : "");
+    if((m = s.match(/^([\d,]+)\s*개$/))) return m[1] + " " + dt("uRooms");
+    var pay = xlatePayText(s);
+    if(pay) return pay;
+    return s;
+  }
+  /* 표 값 하나를 HTML로. 사전·패턴으로 바뀌지 않고 한글이 남은 자유 입력은
+     .xlv 로 표시해 두었다가 상세를 다 그린 뒤 한 번에 모아 번역한다(free=true 인 칸만). */
+  function tvCell(v, free){
+    var s = String(v == null ? "" : v);
+    var tr = xlateVal(s);
+    if(tr !== s) return esc(tr);
+    if(free && state.lang && state.lang !== "ko" && /[가-힣]/.test(s)){
+      return '<span class="xlv" data-xv="1">' + esc(s) + '</span>';
+    }
+    return esc(s);
+  }
+  function applyCellTexts(els, parts){
+    for(var i = 0; i < els.length; i++){
+      var el = els[i];
+      if(!el || !parts[i]) continue;
+      var orig = el.getAttribute("data-xv-orig");
+      if(!orig){ el.setAttribute("data-xv-orig", el.textContent); orig = el.textContent; }
+      el.textContent = parts[i];
+      el.setAttribute("title", orig);
+    }
+  }
+  var cellSeq = 0;
+  /* 자유 입력 칸(담당업무·복리후생·교통편의 등)을 한 번의 요청으로 번역한다.
+     줄 수가 맞지 않거나 실패하면 한국어 원문을 그대로 둔다(표가 깨지지 않게). */
+  function runCellTranslate(kind){
+    var els = [].slice.call(document.querySelectorAll("#sheetBody .xlv[data-xv]"));
+    if(!els.length) return;
+    var p = (kind === "job") ? findPost(state.detailId) : findSeeker(state.detailId);
+    if(!p) return;
+    var sl = (kind === "job") ? jobSourceLang(p) : seekerSourceLang(p);
+    var tl = GT_CODE[state.lang] || "";
+    if(!tl || sl === tl) return;
+    var key = p.id + "_c_" + tl;
+    var hit = state.xlateCache[key];
+    if(hit && hit.length === els.length){ applyCellTexts(els, hit); return; }
+    var texts = els.map(function(e){ return e.getAttribute("data-xv-orig") || e.textContent; });
+    var id = state.detailId, seq = ++cellSeq;
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, XL_TIMEOUT) : null;
+    fetch(xlateApiUrl(sl, tl, texts.join("\n")), ctl ? { signal: ctl.signal } : {})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(d){
+        if(timer) clearTimeout(timer);
+        var out = gtxText(d);
+        if(!out) throw new Error("empty");
+        var parts = out.split("\n").map(function(x){ return x.trim(); });
+        if(parts.length !== els.length) return;      /* 줄이 합쳐지거나 빠지면 원문 유지 */
+        state.xlateCache[key] = parts;
+        if(seq !== cellSeq || state.detailId !== id) return;
+        applyCellTexts(els, parts);
+      })
+      .catch(function(){ if(timer) clearTimeout(timer); });
+  }
+
   /* 필터의 '전체' 라벨만 화면 언어로 바꾼다(옵션 value는 '전체' 그대로 두어 저장값·필터 로직은 그대로). */
   var ALL_LABEL = { ko:"전체", en:"All", zh:"全部", vi:"Tất cả", th:"ทั้งหมด", mn:"Бүгд", uz:"Hammasi", ru:"Все", fil:"Lahat", kk:"Барлығы" };
   function langOptionsHTML(){
@@ -7212,6 +7575,24 @@ window.HJ_LEGAL = {
     state.lang = (code && I18N[code]) ? code : "";
     applyLang();
     renderSeekers();
+    renderJobs();          /* v2.13: 메인 채용공고 카드도 새 언어로(업체명·제목·지역은 자동 번역) */
+    refreshOpenDetail();   /* v2.13: 상세를 열어 둔 채 언어를 바꾸면 그 자리에서 새 언어로 */
+  }
+  /* v2.13: 열려 있는 상세 시트(구인·구직)를 지금 화면 언어로 다시 그린다.
+     스크롤 위치와 '연락처 공개' 상태는 그대로 두고, 내용만 바꾼다. */
+  function refreshOpenDetail(){
+    var sheet = $("sheet");
+    if(!sheet || !sheet.classList.contains("open") || !state.detailId) return;
+    var L = null, i;
+    for(i = 0; i < NAV.layers.length; i++){
+      if(NAV.layers[i] && NAV.layers[i].k === "detail") L = NAV.layers[i];
+    }
+    if(!L) return;
+    var body = $("sheetBody"), top = body ? body.scrollTop : 0;
+    if(L.kind === "seeker") openSeekerDetailUI(state.detailId, false);
+    else if(L.kind === "job") openDetailUI(state.detailId, false);
+    else return;   /* 커뮤니티 글 상세는 그대로 */
+    if(body) body.scrollTop = top;
   }
 
   function initSeekerFilters(){
