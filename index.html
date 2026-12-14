@@ -666,6 +666,181 @@ table.spec td .contact-hidden{font-size:13px}
   .arow{flex-wrap:wrap}
   .arow-btns{max-width:none;width:100%;justify-content:flex-start}
 }
+
+/* ---------- v2.5 이용약관 · 개인정보처리방침 ---------- */
+.agrees{display:grid;gap:8px;margin:2px 0 12px}
+.agrees.full{grid-column:1 / -1}
+.agree-row{display:flex;gap:8px;align-items:stretch}
+.agree-row .check{flex:1 1 auto;min-width:0;padding:8px 10px;min-height:46px}
+.agree-row .check .txt{font-size:13px;line-height:1.35}
+.agree-row .see{flex:none;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#6E5320;font-size:12.5px;font-weight:600;text-decoration:underline}
+.agree-row.bad .check{border-color:var(--danger);background:#FBF1EF}
+.legal-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.legal-links .btn-line{width:100%}
+.legal-links .backup-note{grid-column:1 / -1;margin:2px 0 0}
+.site-foot{margin:26px 16px 6px;padding:16px 4px 6px;border-top:1px solid var(--line);text-align:center}
+.site-foot .foot-brand{margin:0 0 4px;font-family:"Noto Serif KR",serif;font-size:14px;font-weight:600;color:#3C3933}
+.site-foot .foot-desc{margin:0 0 8px;color:#8A857B;font-size:11.5px;line-height:1.6}
+.foot-links{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap}
+.foot-links button{border:0;background:none;color:#5C5850;font-size:12.5px;text-decoration:underline;min-height:36px;padding:0 6px}
+.foot-links .sep{color:#B9B2A4;font-size:11px}
+.foot-note{margin:2px 0 0;color:#8A857B;font-size:11.5px;line-height:1.65;overflow-wrap:anywhere}
+
+/* 전문 모달 */
+.legal{position:fixed;inset:0;z-index:92;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(32,36,44,.6)}
+.legal.open{display:flex}
+.legal-card{width:100%;max-width:720px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--ivory);border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.42);overflow:hidden}
+.legal-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--charcoal);color:#fff;padding:15px 18px 13px;border-bottom:2px solid var(--gold);flex:none}
+.legal-hd .kicker{margin:0 0 3px;font-size:10px;letter-spacing:.2em;color:#D9C08C}
+.legal-hd h2{margin:0;font-size:20px;font-weight:600;color:#fff}
+.legal-tabs,.legal-switch{display:flex;gap:4px;padding:4px;margin:10px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:12px;flex:none}
+.legal-tabs button,.legal-switch button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-size:13.5px;color:#5A5852;font-weight:500}
+.legal-tabs button[aria-selected="true"],.legal-switch button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
+.legal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 18px 18px;flex:1 1 auto;min-height:0;background:var(--white)}
+.legal-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:var(--ivory);flex-wrap:wrap}
+.legal-full{font-size:12px;color:#7A5B21;text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
+.legal-foot-btns{display:flex;gap:8px;margin-left:auto}
+.legal-foot-btns button{min-height:42px;padding:0 16px;font-size:13.5px}
+.legal-doc .legal-lead{margin:14px 0 2px;padding:12px 14px;background:var(--gold-light);border:1px solid #E3D3AE;border-radius:12px;color:#6E5320;font-size:13px;line-height:1.65}
+.legal-doc h3{margin:22px 0 8px;font-size:15px;font-weight:700;color:#2F3540;font-family:"Noto Sans KR",sans-serif;line-height:1.4}
+.legal-doc p{margin:0 0 9px;font-size:13px;line-height:1.72;color:#3C3933}
+.legal-doc ol,.legal-doc ul{margin:0 0 10px;padding-left:20px}
+.legal-doc li{margin:0 0 6px;font-size:13px;line-height:1.7;color:#3C3933}
+.legal-doc li ul{margin:6px 0 0;padding-left:16px}
+.legal-doc .legal-meta{margin:12px 0 0;color:#8A857B;font-size:11.5px}
+.legal-doc .legal-note{margin:8px 0 4px;padding:10px 12px;background:#F4F1EA;border-left:3px solid #D9C08C;border-radius:6px;color:#5C5850;font-size:12.5px;line-height:1.65}
+.legal-doc table{width:100%;border-collapse:collapse;margin:6px 0 12px;table-layout:fixed;font-size:11.5px}
+.legal-doc th,.legal-doc td{border:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top;line-height:1.55;overflow-wrap:anywhere}
+.legal-doc th{background:var(--gold-light);color:#6E5320;font-weight:700}
+
+/* 전문 페이지 (?page=privacy · #privacy) */
+body.legal-page{padding-bottom:22px}
+body.legal-page .tabbar{display:none}
+.view-legal{max-width:820px;margin:0 auto;padding-bottom:10px}
+.legal-page-head{padding:20px 18px 0}
+.legal-page-head .kicker{margin:0 0 4px;color:#A9863F;font-size:11px;letter-spacing:.14em}
+.legal-page-head h2{margin:0;font-size:23px;font-weight:600}
+.legal-page-meta{margin:6px 0 0;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.legal-page-body{margin:14px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px}
+.legal-page-body .legal-lead{margin-top:2px}
+.legal-page-back{margin:16px 18px 0;text-align:center}
+.legal-page-back a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#5C5850;font-size:13px;text-decoration:none}
+@media (min-width:900px){
+  body.legal-page{padding-left:0}
+  .legal-page-head{padding:28px 32px 0}
+  .legal-page-body{margin:16px 32px 0;padding:22px 26px 8px}
+}
+
+/* ---------- v2.5 회원 구분 · 커뮤니티 글쓰기 권한 ---------- */
+.role-pick-big{margin:4px 0 12px}
+.role-pick-big .check{min-height:60px;padding:10px 12px}
+.field .role-pick .check,.field .checks .check{display:flex;align-items:center;gap:10px}
+.field .role-pick .check input,.field .checks .check input{width:19px;height:19px;min-height:0;flex:none;margin:0}
+.role-prompt{margin-top:14px;padding:12px;border:1px solid #5A6272;border-radius:12px;background:#39404D}
+.role-prompt .kicker{color:#D9C08C}
+.role-prompt p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:#C8C3B8}
+.role-prompt .btn-line{width:100%;background:#fff;border-color:#fff;color:#18181B;font-weight:600}
+.board-write-note{margin:0;padding:2px 18px 0;color:#7A766D;font-size:11.5px;line-height:1.6}
+.board-write-note:empty{display:none}
+.btn-dark[disabled],.btn-gold[disabled]{opacity:.45;cursor:not-allowed}
+.compose-board{display:flex;gap:6px;margin:0 0 3px}
+.compose-board button{flex:1;min-width:0;min-height:42px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12.5px;color:#5C5850;padding:0 6px}
+.compose-board button[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff;font-weight:600}
+.compose-board button:disabled{opacity:.42;cursor:not-allowed;text-decoration:line-through}
+@media (min-width:900px){
+  .board-write-note{padding:2px 26px 0}
+}
+
+/* ---------- v2.5 버튼 톤: 진한 검정 → 부드러운 슬레이트 ---------- */
+.btn-dark{background:#4E5A6B;transition:background .15s ease}
+.btn-dark:hover,.btn-dark:active{background:#3B4657}
+.cbtn.dark{background:#4E5A6B;border-color:#4E5A6B}
+.cbtn.dark:hover,.cbtn.dark:active{background:#3B4657}
+.cmt-form button{background:#4E5A6B}
+.cmt-form button:hover,.cmt-form button:active{background:#3B4657}
+.pill.auth-pill{background:#4E5A6B;border-color:#697687}
+.admin-mini{background:#4E5A6B;border-color:#697687}
+.admin-mini:hover{background:#3B4657}
+.chip[aria-pressed="true"]{background:#4E5A6B;border-color:#4E5A6B}
+.seg button[aria-selected="true"]{background:#4E5A6B;border-color:#4E5A6B}
+.switch button[aria-selected="true"]{background:#4E5A6B}
+.auth-tabs button[aria-selected="true"],.admin-switch button[aria-selected="true"],
+.legal-tabs button[aria-selected="true"],.legal-switch button[aria-selected="true"],
+.compose-board button[aria-pressed="true"]{background:#4E5A6B;border-color:#4E5A6B;color:#fff}
+
+/* ---------- v2.5 목록 콤팩트: 구인·구직 카드를 한 화면에 8개씩 ---------- */
+.cards{padding:6px 12px 8px;gap:6px}
+/* 구인 카드 */
+.job-card{padding:4px 8px;border-radius:8px}
+.job-card button.stretch{border-radius:8px}
+.jc-top{display:flex;align-items:center;gap:6px;padding-right:26px;min-width:0}
+.jc-name{
+  background:none;border:0;border-radius:0;padding:0;min-height:0;display:block;text-align:left;
+  color:#1A5EA8;font-weight:700;font-size:12.5px;line-height:1.2;letter-spacing:0;
+  flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.jc-date{font-size:10.5px;font-weight:700;margin-top:0;flex:none;line-height:1.2}
+.jc-titlerow{margin:1px 0 0;gap:6px;align-items:center}
+.jc-title{font-size:13.5px;font-weight:700;line-height:1.25;-webkit-line-clamp:1}
+.jc-urgent,.jc-closed,.jc-applied{font-size:10px;padding:0 4px;margin-right:4px;vertical-align:1px;border-radius:3px}
+.jc-foot{margin:1px 0 0;display:block}
+.jc-meta{display:block;font-size:11.5px;line-height:1.32;color:#5A6A78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jc-meta .jc-loc{font-size:11.5px;color:#7C8B98}
+.jc-meta .pay{font-size:11.5px;color:#2E7DC6;font-weight:700}
+.jc-meta .sep{color:#C3CBD3;margin:0 1px}
+.jc-fav{position:absolute;top:1px;right:0;width:26px;height:26px;font-size:18px;z-index:3}
+/* 구직 카드 */
+.card{padding:3px 8px;border-radius:8px}
+.card::before{width:3px}
+.card button.stretch{border-radius:8px}
+.seeker-card .sc-top{display:flex;align-items:center;gap:6px;min-width:0}
+.seeker-card .badge-loc{padding:1px 6px;font-size:10.5px;border-radius:4px;max-width:92px;flex:none}
+.seeker-card h3{
+  margin:0;flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.seeker-card .pay{font-size:12px;font-weight:600;color:#8F6B26;flex:none;line-height:1.2;font-family:"Noto Serif KR",serif}
+.seeker-card .sc-foot{display:flex;align-items:center;gap:6px;margin-top:1px;padding:0;border:0}
+.seeker-card .sc-tags{margin:0;flex:1;min-width:0;font-size:11px;color:#6B675F;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seeker-card .sc-tags .now{color:#B5860B;font-weight:700}
+.seeker-card .sc-tags .closed{color:#8C3325;font-weight:700}
+.seeker-card .sc-btn{min-height:24px;padding:0 9px;font-size:10.5px;border-radius:6px;flex:none}
+@media (min-width:900px){
+  .cards{gap:10px;padding:8px 20px 20px}
+  .job-card{padding:7px 11px}
+  .jc-name{font-size:13.5px}
+  .jc-title{font-size:14.5px}
+  .jc-meta,.jc-meta .jc-loc,.jc-meta .pay{font-size:12.5px}
+  .seeker-card{padding:8px 12px}
+  .seeker-card h3{font-size:14.5px}
+  .seeker-card .pay{font-size:13px}
+  .seeker-card .sc-tags{font-size:12px}
+  .seeker-card .sc-btn{min-height:28px;font-size:11.5px}
+}
+/* 모바일 상단·필터 높이 콤팩트 */
+@media (max-width:899px){
+  .hd-inner{padding:8px 16px 7px}
+  .hd .kicker{font-size:9px;letter-spacing:.18em;margin-bottom:1px}
+  .hd h1{font-size:20px}
+  .hd .pill{min-height:32px;font-size:11px;padding:0 10px}
+  .switch{margin:6px 12px 0;padding:3px;border-radius:10px}
+  .switch button{min-height:34px;font-size:12.5px;border-radius:8px}
+  .controls{padding:7px 12px 2px}
+  .search input{min-height:40px;padding:9px 12px;border-radius:10px}
+  .filters{margin-top:7px;gap:5px}
+  .filters select{min-height:38px;font-size:11.5px}
+  .sortbar{padding:7px 14px 0}
+  .sortbar .count{min-width:84px;font-size:9.5px}
+  .sort-tools{gap:6px}
+  .sort-tools .chip.tog{min-height:32px;font-size:11px;padding:0 9px}
+  .sortbar select{min-height:32px;font-size:11.5px}
+  .chips{padding:5px 0 0;gap:5px}
+  .chips.second{padding-top:4px}
+  .chips.wrap{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .chip{min-height:30px;font-size:12px;padding:0 9px}
+  .chip.tog{min-height:27px;font-size:11px}
+  .sortbar{padding:6px 14px 0}
+}
 </style>
 </head>
 <body>
@@ -769,7 +944,7 @@ table.spec td .contact-hidden{font-size:13px}
     <div class="gate" id="authGate" hidden>
       <p class="kicker">MEMBERS ONLY · 글 등록</p>
       <h2 id="gateTitle">회원가입 후 로그인하면 글을 등록할 수 있어요</h2>
-      <p>채용공고·구직 글 등록은 계정에 연결됩니다. 공고·인재정보·커뮤니티는 로그인 없이 그대로 볼 수 있고, 커뮤니티 글은 지금처럼 익명으로 바로 쓸 수 있습니다.</p>
+      <p>채용공고·구직 글 등록은 계정에 연결됩니다. 공고·인재정보·커뮤니티는 로그인 없이 그대로 볼 수 있고, 커뮤니티 글쓰기는 로그인 후 회원 구분(사업자·구직자)에 맞는 게시판에서만 할 수 있습니다.</p>
       <div class="gate-btns">
         <button class="btn-line" id="gateLogin" type="button">로그인</button>
         <button class="btn-gold" id="gateJoin" type="button">회원가입</button>
@@ -1183,6 +1358,7 @@ table.spec td .contact-hidden{font-size:13px}
       <span id="cCount">글 0개</span>
       <button id="writeBtn" class="btn-dark" type="button" style="padding:0 16px;min-height:42px;font-size:13.5px">글 쓰기</button>
     </div>
+    <p class="board-write-note" id="boardWriteNote"></p>
     <div id="boardPanel" role="tabpanel" aria-labelledby="tab-business">
       <div id="cPosts" aria-live="polite"></div>
     </div>
@@ -1215,11 +1391,17 @@ table.spec td .contact-hidden{font-size:13px}
           </div>
         </div>
         <p class="acct-line" id="acctPhoneLine">연락처 미등록</p>
+        <p class="acct-line" id="acctRoleLine">커뮤니티 글쓰기 전에 회원 구분을 선택해 주세요.</p>
         <div class="acct-btns">
           <button class="btn-line" id="acctEdit" type="button">내 정보 수정</button>
           <button class="btn-line dark-line" id="acctLogout" type="button">로그아웃</button>
         </div>
         <p class="sub" id="acctSyncNote"></p>
+        <div class="role-prompt" id="rolePrompt" hidden>
+          <p class="kicker">MEMBER TYPE</p>
+          <p>커뮤니티는 사업자·종사자 게시판이 나뉘어 있습니다. 글을 쓰려면 회원 구분을 한 번 선택해 주세요.</p>
+          <button class="btn-line" id="rolePromptBtn" type="button">회원 구분 선택</button>
+        </div>
         <form class="acct-edit" id="acctEditForm" hidden>
           <div class="field" id="aef-nick">
             <label for="acctNickInput">닉네임</label>
@@ -1285,11 +1467,44 @@ table.spec td .contact-hidden{font-size:13px}
     <div class="list-head"><h3>관심 저장한 인재</h3><span id="savedSeekerCount">0건</span></div>
     <div id="savedSeekers"></div>
 
+    <div class="list-head"><h3>약관·정책</h3><span>2026-12-14 시행</span></div>
+    <div class="panel legal-links">
+      <button class="btn-line" type="button" data-legal="terms">이용약관</button>
+      <button class="btn-line" type="button" data-legal="privacy">개인정보처리방침</button>
+      <p class="backup-note">호텔잡은 회원이 올린 구인·구직 정보를 게시하는 공간을 제공하며, 채용과 거래의 당사자가 아닙니다.</p>
+    </div>
+
     <div class="admin-entry">
       <button class="admin-entry-btn" id="adminOpen" type="button">👑 관리자 모드</button>
       <p class="admin-entry-note">관리자 비밀번호로 회원·게시글을 관리합니다.</p>
     </div>
   </section>
+
+  <!-- 이용약관 · 개인정보처리방침 전문 (직접 접속: ?page=privacy · #privacy) -->
+  <section id="view-legal" class="view view-legal" hidden aria-labelledby="legalPageTitle">
+    <div class="legal-page-head">
+      <p class="kicker" id="legalPageKicker">HOTEL JOB · PRIVACY POLICY</p>
+      <h2 id="legalPageTitle">개인정보처리방침</h2>
+      <p class="legal-page-meta" id="legalPageMeta">공고일·시행일 2026-12-14 · 문의 70login75@gmail.com</p>
+    </div>
+    <div class="legal-switch" role="tablist" aria-label="약관·정책 선택">
+      <button type="button" role="tab" data-legal="terms" aria-selected="false">이용약관</button>
+      <button type="button" role="tab" data-legal="privacy" aria-selected="true">개인정보처리방침</button>
+    </div>
+    <div class="legal-page-body legal-doc" id="legalPageBody"></div>
+    <p class="legal-page-back"><a href="./" id="legalBack">← 호텔잡으로 돌아가기</a></p>
+  </section>
+
+  <footer class="site-foot">
+    <p class="foot-brand">호텔잡 · 숙박업 구인구직</p>
+    <p class="foot-desc">호텔잡은 구인·구직 정보를 게시·열람하는 공간을 제공하며, 채용과 거래의 당사자가 아닙니다.</p>
+    <div class="foot-links">
+      <button type="button" data-legal="terms">이용약관</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <button type="button" data-legal="privacy">개인정보처리방침</button>
+    </div>
+    <p class="foot-note">시행일 2026-12-14 · 문의 70login75@gmail.com</p>
+  </footer>
 </main>
 
 <nav class="tabbar" aria-label="주요 메뉴">
@@ -1388,10 +1603,20 @@ table.spec td .contact-hidden{font-size:13px}
           <p class="err" role="alert">휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
         </div>
         <div class="field full" id="jf-role">
-          <span class="lbl">회원 구분</span>
+          <span class="lbl">회원 구분<span class="hint">필수 · 커뮤니티 글쓰기 게시판이 정해집니다</span></span>
           <div class="role-pick">
-            <label class="check" for="jnRoleOwner"><input id="jnRoleOwner" type="radio" name="jnRole" value="사장님" checked><span class="txt">사장님<small>공고 올리기</small></span></label>
-            <label class="check" for="jnRoleSeeker"><input id="jnRoleSeeker" type="radio" name="jnRole" value="구직자"><span class="txt">구직자<small>구직 글·지원</small></span></label>
+            <label class="check" for="jnRoleOwner"><input id="jnRoleOwner" type="radio" name="jnRole" value="business" checked><span class="txt">사업자<small>구인 · 사업자 게시판</small></span></label>
+            <label class="check" for="jnRoleSeeker"><input id="jnRoleSeeker" type="radio" name="jnRole" value="staff"><span class="txt">구직자<small>구직 · 종사자 게시판</small></span></label>
+          </div>
+        </div>
+        <div class="agrees full" id="jf-agree">
+          <div class="agree-row">
+            <label class="check" for="jnAgreeTerms"><input id="jnAgreeTerms" type="checkbox"><span class="txt">[필수] 이용약관 동의</span></label>
+            <button class="see" type="button" data-legal="terms">보기</button>
+          </div>
+          <div class="agree-row">
+            <label class="check" for="jnAgreePrivacy"><input id="jnAgreePrivacy" type="checkbox"><span class="txt">[필수] 개인정보처리방침 동의</span></label>
+            <button class="see" type="button" data-legal="privacy">보기</button>
           </div>
         </div>
         <p class="auth-err" id="jnErr" role="alert" hidden></p>
@@ -1468,6 +1693,56 @@ table.spec td .contact-hidden{font-size:13px}
   </div>
 </div>
 
+<div class="legal" id="legalSheet" role="dialog" aria-modal="true" aria-labelledby="legalTitle" aria-hidden="true">
+  <div class="legal-card">
+    <div class="legal-hd">
+      <div>
+        <p class="kicker" id="legalKicker">HOTEL JOB · TERMS OF SERVICE</p>
+        <h2 id="legalTitle">이용약관</h2>
+      </div>
+      <button class="auth-x" id="legalClose" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="legal-tabs" role="tablist" aria-label="약관·정책 선택">
+      <button type="button" role="tab" data-legal="terms" aria-selected="true">이용약관</button>
+      <button type="button" role="tab" data-legal="privacy" aria-selected="false">개인정보처리방침</button>
+    </div>
+    <div class="legal-body legal-doc" id="legalBody"></div>
+    <div class="legal-foot">
+      <a class="legal-full" id="legalFull" href="?page=privacy">전체 화면으로 보기</a>
+      <div class="legal-foot-btns">
+        <button class="btn-line" id="legalAgree" type="button" hidden>동의하고 닫기</button>
+        <button class="btn-dark" id="legalClose2" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="auth" id="roleSheet" role="dialog" aria-modal="true" aria-labelledby="roleTitle" aria-hidden="true">
+  <div class="auth-card role-card">
+    <div class="auth-hd">
+      <div>
+        <p class="kicker">HOTEL JOB · MEMBER TYPE</p>
+        <h2 id="roleTitle">회원 구분 선택</h2>
+      </div>
+      <button class="auth-x" id="roleClose" type="button" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="auth-body">
+      <p class="admin-gate-note" id="roleNote">커뮤니티는 사업자·종사자 게시판이 나뉘어 있습니다. 본인에게 맞는 구분을 선택해 주세요.</p>
+      <div class="role-pick role-pick-big">
+        <label class="check" for="roleBusiness"><input id="roleBusiness" type="radio" name="rolePick" value="business" checked><span class="txt">사업자<small>구인 · 사업자 게시판 글쓰기</small></span></label>
+        <label class="check" for="roleStaff"><input id="roleStaff" type="radio" name="rolePick" value="staff"><span class="txt">구직자<small>구직 · 종사자 게시판 글쓰기</small></span></label>
+      </div>
+      <p class="auth-err" id="roleErr" role="alert" hidden></p>
+      <button class="btn-gold" id="roleSave" type="button" style="width:100%">이 구분으로 저장</button>
+      <p class="auth-switch">선택한 구분은 커뮤니티 글쓰기 권한에 사용됩니다.</p>
+    </div>
+  </div>
+</div>
+
 <div class="sheet" id="compose" role="dialog" aria-modal="true" aria-labelledby="composeTitle" aria-hidden="true">
   <div class="sheet-hd">
     <button type="button" id="composeClose" aria-label="글쓰기 닫기">
@@ -1477,7 +1752,12 @@ table.spec td .contact-hidden{font-size:13px}
   </div>
   <div class="sheet-body">
     <form class="compose-body" id="composeForm" novalidate>
-      <p class="note" style="padding:0;margin:0 0 12px">게시판: <b id="composeBoardLabel" style="color:#7A5B21">사업자</b> · 등록하면 바로 게시됩니다.</p>
+      <p class="note" style="padding:0;margin:0 0 8px">게시판: <b id="composeBoardLabel" style="color:#7A5B21">사업자</b> · 등록하면 바로 게시됩니다.</p>
+      <div class="compose-board" id="composeBoardPick" role="group" aria-label="게시판 선택">
+        <button type="button" data-cboard="business" aria-pressed="true">사업자 게시판</button>
+        <button type="button" data-cboard="staff" aria-pressed="false">종사자 게시판</button>
+      </div>
+      <p class="subhint" id="composeBoardNote">본인 유형의 게시판에만 글을 쓸 수 있습니다.</p>
       <div class="field" id="cf-topic">
         <label for="cTopic">말머리</label>
         <select id="cTopic">
@@ -1509,6 +1789,196 @@ table.spec td .contact-hidden{font-size:13px}
 </div>
 
 <script>
+/* 호텔잡 v2.5 — 이용약관 · 개인정보처리방침 전문
+ * build.py가 head.html 뒤, app.js 앞에 이어 붙인다.
+ * 문구 수정은 이 파일만 고치고 다시 빌드한다.
+ */
+window.HJ_LEGAL = {
+  updated: "2026-12-14",
+  contact: "70login75@gmail.com",
+  terms: {
+    title: "이용약관",
+    kicker: "HOTEL JOB · TERMS OF SERVICE",
+    body: `
+<p class="legal-lead">호텔잡은 회원이 숙박업 구인·구직 정보를 직접 등록하고 열람하는 공간입니다. 아래 내용을 확인한 뒤 동의해 주세요.</p>
+
+<h3>제1조 (목적)</h3>
+<p>이 약관은 호텔잡(이하 “서비스”)을 운영하는 호텔잡 운영팀(이하 “운영자”)과 서비스를 이용하는 회원 사이의 서비스 이용 조건, 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+
+<h3>제2조 (정의)</h3>
+<ol>
+<li>“서비스”란 호텔·모텔·펜션·게스트하우스 등 숙박업의 구인·구직 정보를 회원이 직접 등록·열람하고 커뮤니티를 이용할 수 있도록 운영자가 제공하는 웹·모바일 앱을 말합니다.</li>
+<li>“회원”이란 아이디와 비밀번호로 가입하여 서비스를 이용하는 자를 말합니다.</li>
+<li>“기기 이용자”란 회원가입 없이 기기에 발급되는 식별 코드로 글을 등록·관리하는 자를 말합니다.</li>
+<li>“게시물”이란 회원 또는 기기 이용자가 서비스에 게시한 채용공고, 구직 글, 커뮤니티 글·댓글, 연락처, 이미지 등 일체의 정보를 말합니다.</li>
+</ol>
+
+<h3>제3조 (약관의 효력과 변경)</h3>
+<ol>
+<li>이 약관은 서비스 화면에 게시하거나 회원가입 단계에서 동의를 받는 방법으로 효력이 발생합니다.</li>
+<li>운영자는 약관의 내용을 변경할 수 있으며, 변경된 약관은 서비스 화면에 게시하거나 그 밖의 방법으로 공지합니다.</li>
+<li>변경된 약관의 시행일 이후 서비스를 계속 이용하는 경우 회원은 변경 내용에 동의한 것으로 봅니다.</li>
+<li>변경된 약관에 동의하지 않는 회원은 서비스 이용을 중단하고 탈퇴할 수 있습니다.</li>
+</ol>
+
+<h3>제4조 (서비스의 내용)</h3>
+<p>운영자는 회원이 구인·구직 정보를 직접 등록하고 열람할 수 있는 공간과 다음의 기능을 제공합니다.</p>
+<ol>
+<li>채용공고 등록·검색: 업소 유형, 근무 형태, 지역, 직책, 급여, 숙식 제공 여부 등 조건에 따른 검색</li>
+<li>인재정보 등록·검색: 희망 근무 형태, 경력, 숙식 조건, 외국인의 경우 체류자격 등</li>
+<li>간편지원과 지원 내역 보관, 관심 공고·인재 저장</li>
+<li>사업자·종사자 커뮤니티(글·댓글)</li>
+<li>기기 식별 코드를 이용한 글 관리, JSON 백업·복원</li>
+</ol>
+<p>서비스는 정보를 게시·열람하는 공간을 제공할 뿐이며, 운영자는 구인·구직의 당사자가 아닙니다.</p>
+
+<h3>제5조 (이용계약의 성립과 계정 관리)</h3>
+<ol>
+<li>이용계약은 가입을 신청한 자가 이 약관과 개인정보처리방침에 동의하고 운영자가 정한 가입 절차를 마침으로써 성립합니다.</li>
+<li>만 14세 미만 아동은 회원으로 가입할 수 없습니다.</li>
+<li>하나의 휴대전화번호로 하나의 계정만 만들 수 있습니다.</li>
+<li>아이디와 비밀번호의 관리 책임은 회원에게 있으며, 회원은 이를 제3자에게 양도·대여·공유할 수 없습니다.</li>
+<li>회원은 가입 시 사실에 맞는 정보를 제공해야 하며, 허위 정보로 가입하거나 타인의 정보를 도용한 경우 운영자는 이용을 제한할 수 있습니다.</li>
+<li>회원의 계정으로 이루어진 이용은 회원 본인의 이용으로 봅니다.</li>
+</ol>
+
+<h3>제6조 (무료 서비스와 서비스의 변경·중단)</h3>
+<ol>
+<li>서비스는 무료로 제공됩니다. 운영자는 구인·구직 정보의 등록·열람에 대해 이용료를 받지 않습니다.</li>
+<li>운영자는 서비스의 내용과 기능을 운영상 필요한 경우 변경하거나, 서비스의 전부 또는 일부를 중단·종료할 수 있습니다. 이 경우 서비스 화면에 공지하며, 부득이한 경우 사후에 안내할 수 있습니다.</li>
+<li>서비스의 변경·중단·종료로 회원 또는 제3자에게 발생한 손해에 대해 운영자는 책임을 지지 않습니다.</li>
+<li>회원은 서비스 이용에 필요한 기기·통신 환경을 스스로 갖추어야 하며, 이에 드는 비용은 회원이 부담합니다.</li>
+</ol>
+
+<h3>제7조 (게시물의 책임)</h3>
+<ol>
+<li>게시물은 회원이 직접 작성한 것으로, 그 내용의 진실성·정확성·적법성에 대한 책임은 게시한 회원에게 있습니다.</li>
+<li>운영자는 게시물의 내용을 확인·검증하거나 보증할 의무가 없으며, 게시물의 내용으로 인해 회원 또는 제3자에게 발생한 손해에 대해 책임을 지지 않습니다.</li>
+<li>회원은 구인·구직 정보에 근로조건, 임금, 근무 시간, 숙식 제공 여부 등 사실과 다른 내용을 기재해서는 안 됩니다.</li>
+<li>게시물에 포함된 연락처·업체 정보는 게시물을 열람하는 사람에게 공개됩니다. 공개를 원하지 않는 정보는 게시하지 마세요.</li>
+</ol>
+
+<h3>제8조 (금지행위와 이용 제한)</h3>
+<p>회원은 다음 각 호의 행위를 해서는 안 됩니다.</p>
+<ol>
+<li>허위·과장된 구인·구직 정보, 실제로 존재하지 않는 업소·채용 조건의 게시</li>
+<li>불법 행위(성매매, 도박, 임금 체불, 불법 파견 등)를 알선·권유하는 내용의 게시</li>
+<li>성별·연령·국적·장애 등을 이유로 한 차별적 모집 조건의 게시</li>
+<li>같은 내용의 반복 게시(도배), 상업적 광고·홍보, 외부 사이트 유도</li>
+<li>타인의 개인정보를 동의 없이 게시하거나 타인을 사칭하는 행위</li>
+<li>욕설·비방·명예훼손, 청소년에게 유해한 내용의 게시</li>
+<li>서비스 운영을 방해하는 행위(자동화된 대량 등록, 서버에 부담을 주는 행위 등)</li>
+</ol>
+<p>운영자는 위 각 호에 해당한다고 판단되는 게시물을 사전 통지 없이 삭제·비공개 처리할 수 있고, 해당 회원의 이용을 일시 정지하거나 회원 자격을 해지할 수 있습니다. 이로 인해 회원에게 발생한 손해에 대해 운영자는 책임을 지지 않습니다.</p>
+<p>게시물에 문제가 있다고 판단되는 경우 이메일(70login75@gmail.com)로 알려 주세요. 운영자는 신고된 내용을 검토하여 필요하다고 판단하는 경우 조치할 수 있습니다.</p>
+
+<h3>제9조 (개인정보의 보호)</h3>
+<p>운영자는 회원의 개인정보를 개인정보처리방침에 따라 처리하며, 개인정보처리방침은 이 약관의 일부를 이룹니다.</p>
+
+<h3>제10조 (게시물의 권리와 이용)</h3>
+<ol>
+<li>회원이 작성한 게시물의 저작권은 회원에게 있습니다.</li>
+<li>회원은 운영자가 서비스의 운영·개선·소개를 위해 게시물을 서비스 화면에 게시·전시·복제하는 것을 허락합니다.</li>
+<li>회원 탈퇴 또는 게시물 삭제 시 운영자는 해당 게시물을 서비스에서 삭제합니다. 다만 회원이 직접 내려받은 백업 파일과 다른 사람이 저장·공유한 내용은 회수되지 않을 수 있습니다.</li>
+</ol>
+
+<h3>제11조 (책임의 제한)</h3>
+<ol>
+<li>운영자는 회원이 게시한 정보의 진위·정확성·적법성을 보증하지 않으며, 채용·근로계약의 성립과 이행, 근로조건, 임금, 채용 결과, 회원 간 거래 및 분쟁에 관여하지 않고 이에 대해 책임을 지지 않습니다.</li>
+<li>회원은 자신의 판단과 책임으로 구인·구직 정보를 이용해야 하며, 정보 이용으로 발생한 손해는 이용한 회원이 부담합니다.</li>
+<li>운영자는 고의 또는 중대한 과실이 없는 한, 서비스 이용과 관련하여 회원 또는 제3자에게 발생한 손해에 대해 책임을 지지 않습니다.</li>
+<li>운영자는 천재지변, 통신·전기 장애, 호스팅·클라우드 등 제3자 서비스의 장애, 해킹 등 운영자의 통제를 벗어난 사유로 발생한 손해에 대해 책임을 지지 않습니다.</li>
+<li>회원이 비밀번호·기기 식별 코드를 분실하거나 브라우저 저장 데이터를 삭제하여 발생한 자료의 손실에 대해 운영자는 책임을 지지 않습니다.</li>
+<li>서비스는 무료로 제공되며, 운영자는 서비스 이용과 관련하여 별도의 보상이나 배상을 하지 않습니다.</li>
+</ol>
+
+<h3>제12조 (준거법 및 관할)</h3>
+<p>이 약관은 대한민국 법률에 따라 해석되며, 서비스 이용과 관련한 분쟁은 민사소송법에서 정한 관할 법원에 제기합니다.</p>
+
+<h3>제13조 (시행일)</h3>
+<p>이 약관은 2026년 12월 14일부터 시행합니다. 문의: 호텔잡 운영팀 · 70login75@gmail.com</p>
+`
+  },
+  privacy: {
+    title: "개인정보처리방침",
+    kicker: "HOTEL JOB · PRIVACY POLICY",
+    body: `
+<p class="legal-lead">호텔잡은 구인·구직 정보를 주고받는 공간을 제공하며, 서비스 제공에 필요한 최소한의 개인정보만 수집합니다.</p>
+
+<h3>1. 총칙</h3>
+<p>호텔잡 운영팀(이하 “운영자”)은 「개인정보 보호법」 등 관련 법령에 따라 이용자의 개인정보를 처리하고 있으며, 이 방침은 호텔잡 웹·모바일 앱에 적용됩니다.</p>
+
+<h3>2. 수집하는 개인정보 항목과 수집 방법</h3>
+<table>
+<thead><tr><th>구분</th><th>항목</th><th>수집 방법</th></tr></thead>
+<tbody>
+<tr><td>회원가입<br>(필수)</td><td>아이디, 비밀번호(해시값), 닉네임, 휴대전화번호, 회원 구분(사장님·구직자)</td><td>회원가입 화면</td></tr>
+<tr><td>이용 과정<br>(선택)</td><td>채용공고의 업체명·담당자·연락처·근무지 주소·근무 조건·급여, 구직 글의 희망 조건·경력·국적·체류자격, 커뮤니티 글·댓글, 지원·관심 내역</td><td>글 등록·지원 화면</td></tr>
+<tr><td>기기 저장<br>(자동)</td><td>기기 식별 코드, 로그인 상태, 작성 중인 글, 지원·관심 내역 — 브라우저 localStorage에 저장</td><td>서비스 이용 과정</td></tr>
+</tbody>
+</table>
+<p class="legal-note">비밀번호는 원문을 저장하지 않고 복호화할 수 없는 해시값으로만 보관합니다. 주민등록번호, 계좌번호, 카드번호는 수집하지 않습니다.</p>
+
+<h3>3. 개인정보의 처리 목적</h3>
+<ol>
+<li>회원 식별 및 로그인, 계정 관리</li>
+<li>같은 휴대전화번호로의 중복 가입 방지</li>
+<li>구인·구직 정보의 등록·열람, 지원 내역 보관 등 서비스 제공</li>
+<li>허위·불법·도배 게시물에 대한 이용 제한 등 부정 이용 방지</li>
+<li>문의·삭제 요청에 대한 응대</li>
+</ol>
+
+<h3>4. 보유 및 이용 기간</h3>
+<p>개인정보는 회원 탈퇴 또는 삭제 요청을 받은 때까지 보관합니다. 다만 관련 분쟁이 진행 중인 경우에는 그 분쟁이 끝날 때까지, 법령에서 보존을 요구하는 경우에는 해당 법령이 정한 기간 동안 보관합니다.</p>
+
+<h3>5. 파기 절차 및 방법</h3>
+<ol>
+<li>보유 기간이 끝나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다.</li>
+<li>삭제 요청은 이메일로 접수하며, 본인 확인 후 서버에 저장된 계정 정보와 게시물, 기기에 저장된 사본을 함께 삭제합니다.</li>
+<li>전자적 파일은 복구할 수 없는 방법으로 삭제합니다. 서비스는 개인정보를 종이 문서로 보관하지 않습니다.</li>
+<li>이용자가 직접 내려받은 백업 파일은 이용자가 삭제해야 합니다.</li>
+</ol>
+
+<h3>6. 개인정보의 제3자 제공</h3>
+<p>운영자는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에만 제공할 수 있습니다.</p>
+<p class="legal-note">회원이 구인·구직 공고에 직접 입력한 업체명·연락처 등은 구인자·구직자의 열람을 위해 게시물에 공개됩니다. 공개를 원하지 않는 정보는 입력하지 마세요.</p>
+
+<h3>7. 개인정보 처리의 위탁 및 국외 이전</h3>
+<p>서비스는 게시물과 계정 정보를 아래와 같이 클라우드 데이터베이스에 저장합니다.</p>
+<table>
+<thead><tr><th>이전받는 자</th><th>국가</th><th>항목</th><th>목적</th></tr></thead>
+<tbody>
+<tr><td>Google LLC<br>(Firebase Realtime Database)</td><td>미국 등 Google 클라우드 데이터센터</td><td>아이디·닉네임·휴대전화번호·비밀번호 해시·게시물</td><td>데이터 저장 및 기기 간 동기화</td></tr>
+</tbody>
+</table>
+<p>이전 방법은 서비스 이용 시 통신망을 통한 전송이며, 보유 기간은 위 4항과 같습니다.</p>
+
+<h3>8. 정보주체와 법정대리인의 권리·행사 방법</h3>
+<ol>
+<li>이용자는 자신의 개인정보를 조회·수정할 수 있으며, 닉네임과 휴대전화번호는 서비스의 ‘내 정보 수정’에서 직접 변경할 수 있습니다.</li>
+<li>개인정보의 열람·삭제(회원 탈퇴 포함)는 이메일(70login75@gmail.com)로 요청할 수 있습니다.</li>
+<li>법정대리인은 만 14세 미만 아동의 개인정보에 대해 열람·정정·삭제를 요청할 수 있습니다. 서비스는 만 14세 미만 아동의 가입을 받지 않습니다.</li>
+<li>대리인이 요청하는 경우 본인 확인을 위한 자료를 요청할 수 있습니다.</li>
+</ol>
+
+<h3>9. 개인정보의 안전성 확보 조치</h3>
+<ol>
+<li>비밀번호는 복호화할 수 없는 해시값으로 저장합니다.</li>
+<li>서비스와 서버 간 통신은 HTTPS로 암호화합니다.</li>
+<li>회원·게시물 관리 화면은 관리자 비밀번호로만 접근할 수 있습니다.</li>
+<li>수집 항목을 서비스 제공에 필요한 최소한으로 제한합니다.</li>
+</ol>
+
+<h3>10. 개인정보 보호책임자</h3>
+<p>개인정보 보호책임자: 호텔잡 운영팀<br>문의: 70login75@gmail.com (전화 문의는 받지 않습니다)</p>
+
+<h3>11. 고지의 의무</h3>
+<p>이 방침의 내용이 변경되는 경우 서비스 화면에 공지합니다.</p>
+<p><b>공고일 2026-12-14 · 시행일 2026-12-14</b></p>
+`
+  }
+};
+
 (function(){
   "use strict";
 
@@ -1524,7 +1994,18 @@ table.spec td .contact-hidden{font-size:13px}
   var LS_APPLIES = "hoteljob_applies_v1";
   var LS_SESSION = "hoteljob_session_v1";
   var LS_LOCAL_USERS = "hoteljob_local_users_v1";
-  var AUTH_ROLES = ["사장님", "구직자"];
+  var AUTH_ROLES = ["business", "staff"];
+  /* v2.5 회원 구분: 저장값은 business(사업자) / staff(구직자). 예전 계정의 한글 값도 함께 인식한다. */
+  function roleKind(r){
+    var v = String(r || "").trim();
+    if(v === "business" || v === "사업자" || v === "사장님" || v === "owner") return "business";
+    if(v === "staff" || v === "구직자" || v === "종사자" || v === "seeker") return "staff";
+    return "";
+  }
+  function roleLabel(r){
+    var k = roleKind(r);
+    return k === "business" ? "사업자" : k === "staff" ? "구직자" : "회원";
+  }
 
   var JOB_TYPES = ["호텔","모텔","펜션","게스트하우스","기타"];
   var WORK_TYPES = ["상주","교대","격일","주간","야간","단기/알바"];
@@ -2176,16 +2657,15 @@ table.spec td .contact-hidden{font-size:13px}
     var locLine = loc.label + (p.sample ? " · 샘플" : "");
     return '<article class="job-card" data-id="'+esc(p.id)+'">' +
       '<button class="stretch" type="button" data-open="'+esc(p.id)+'" aria-label="'+esc(p.hotel)+" "+esc(title)+' 상세 보기"></button>' +
-      '<div class="jc-name">'+esc(p.hotel)+'</div>' +
-      '<div class="jc-titlerow"><p class="jc-title">'+marks+esc(title)+'</p>' +
+      '<div class="jc-top"><span class="jc-name">'+esc(p.hotel)+'</span>' +
         (date ? '<span class="jc-date'+(date === "TODAY" ? "" : " plain")+'">'+esc(date)+'</span>' : '') + '</div>' +
-      '<p class="jc-loc">'+esc(locLine)+'</p>' +
+      '<div class="jc-titlerow"><p class="jc-title">'+marks+esc(title)+'</p></div>' +
       '<div class="jc-foot"><p class="jc-meta">' +
-        '<b>'+esc(p.position || "직책 협의")+'</b><span class="sep">|</span>' +
-        '<span class="pay">'+esc(payText(p.pay))+'</span><span class="sep">|</span>' +
-        '<span>'+esc(career)+'</span></p>' +
-        '<button class="jc-fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'" aria-label="'+esc(p.hotel)+' 관심 저장">'+(saved?"★":"☆")+'</button>' +
-      '</div>' +
+        '<span class="jc-loc">'+esc(locLine)+'</span><span class="sep">·</span>' +
+        '<b>'+esc(p.position || "직책 협의")+'</b><span class="sep">·</span>' +
+        '<span class="pay">'+esc(payText(p.pay))+'</span><span class="sep">·</span>' +
+        '<span>'+esc(career)+'</span></p></div>' +
+      '<button class="jc-fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'" aria-label="'+esc(p.hotel)+' 관심 저장">'+(saved?"★":"☆")+'</button>' +
     '</article>';
   }
   function seekerLoc(p){
@@ -2194,25 +2674,22 @@ table.spec td .contact-hidden{font-size:13px}
   }
   function seekerCardHTML(p){
     var marks = "";
-    if(p.immediate) marks += '<span class="tag gold">즉시출근</span>';
-    if(p.closed) marks += '<span class="tag closed">마감</span>';
-    var tags = '<div class="tagrow">' +
-      (p.workType ? '<span class="tag">'+esc(p.workType)+'</span>' : '') +
-      (p.careerType ? '<span class="tag '+(p.careerType === "초보" ? "sage" : "")+'">'+esc(p.careerType === "초보" ? "초보" : "경력"+ (p.career ? " " + p.career : ""))+'</span>' : '') +
-      (p.stay ? '<span class="tag">'+esc(p.stay)+'</span>' : '') +
-      (p.nationality === "외국인" ? '<span class="tag foreign">외국인 청소</span>' : '') +
-      (p.nationality === "외국인" && p.korean ? '<span class="tag">한국어 '+esc(p.korean)+'</span>' : '') +
-      '</div>';
-    return '<article class="card" data-sid="'+esc(p.id)+'">' +
+    if(p.immediate) marks += '<span class="now">즉시출근</span>';
+    if(p.closed) marks += '<span class="closed">마감</span>';
+    var tags = [];
+    if(p.workType) tags.push(p.workType);
+    if(p.careerType) tags.push(p.careerType === "초보" ? "초보" : ("경력" + (p.career ? " " + p.career : "")));
+    if(p.stay) tags.push(p.stay);
+    if(p.nationality === "외국인") tags.push("외국인 청소");
+    if(p.nationality === "외국인" && p.korean) tags.push("한국어 " + p.korean);
+    var tagLine = marks + (marks && tags.length ? ' · ' : '') + tags.map(function(t){ return esc(t); }).join(' · ');
+    return '<article class="card seeker-card" data-sid="'+esc(p.id)+'">' +
       '<button class="stretch" type="button" data-seeker="'+esc(p.id)+'" aria-label="'+esc(p.title)+' 인재 상세 보기"></button>' +
-      '<div class="badges"><span class="badge-loc">'+esc(seekerLoc(p))+'</span>' +
-        (marks ? '<span class="tagrow">'+marks+'</span>' : '') + '</div>' +
-      '<h3>'+esc(p.title)+(p.sample ? ' <span class="mini-mark">샘플</span>' : '')+'</h3>' +
-      tags +
-      '<p class="summary">'+esc(p.summary || firstLine(p.detail) || "")+'</p>' +
-      '<div class="foot"><p class="pay" style="margin:0">'+esc(p.pay || "급여 협의")+'</p>' +
-        '<div class="actions"><button class="btn-dark" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">상세·연락처</button></div>' +
-      '</div>' +
+      '<div class="sc-top"><span class="badge-loc">'+esc(seekerLoc(p))+'</span>' +
+        '<h3>'+esc(p.title)+(p.sample ? ' <span class="mini-mark">샘플</span>' : '')+'</h3>' +
+        '<span class="pay">'+esc(p.pay || "급여 협의")+'</span></div>' +
+      '<div class="sc-foot"><p class="sc-tags">'+tagLine+'</p>' +
+        '<button class="btn-dark sc-btn" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">상세</button></div>' +
     '</article>';
   }
   function renderJobs(){
@@ -2343,6 +2820,34 @@ table.spec td .contact-hidden{font-size:13px}
     staff: "당번·캐셔·룸메이드·부부팀 현장 종사자들의 근무 후기와 팁, 익명 수다 공간입니다."
   };
   function boardLabel(b){ return b === "business" ? "사업자" : "종사자"; }
+  /* v2.5: 회원 구분에 따른 커뮤니티 글쓰기 권한 (읽기는 두 게시판 모두 가능) */
+  function updateCommunityWrite(){
+    var btn = $("writeBtn"), note = $("boardWriteNote");
+    if(!btn) return;
+    var kind = state.session ? roleKind(state.session.role) : "";
+    var b = state.board;
+    if(!state.session){
+      btn.disabled = false;
+      btn.textContent = "글 쓰기";
+      if(note) note.textContent = "글쓰기는 로그인 후 회원 구분(사업자·구직자)에 맞는 게시판에서만 가능합니다. 읽기는 로그인 없이 두 게시판 모두 가능합니다.";
+      return;
+    }
+    if(!kind){
+      btn.disabled = false;
+      btn.textContent = "글 쓰기";
+      if(note) note.textContent = "회원 구분(사업자·구직자)을 선택하면 글을 쓸 수 있습니다.";
+      return;
+    }
+    if(kind !== b){
+      btn.disabled = true;
+      btn.textContent = boardLabel(kind) + " 게시판만 쓰기";
+      if(note) note.textContent = roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다. 이 게시판은 읽기만 됩니다.";
+      return;
+    }
+    btn.disabled = false;
+    btn.textContent = "글 쓰기";
+    if(note) note.textContent = roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에 글을 쓸 수 있습니다.";
+  }
   function communityMatches(p){
     if(p.board !== state.board) return false;
     if(state.ctopic !== "전체" && (p.topic || "") !== state.ctopic) return false;
@@ -2353,6 +2858,7 @@ table.spec td .contact-hidden{font-size:13px}
     return true;
   }
   function renderCommunity(){
+    updateCommunityWrite();
     $("boardDesc").textContent = BOARD_DESC[state.board];
     document.querySelectorAll(".seg button").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-board") === state.board ? "true" : "false");
@@ -2448,11 +2954,26 @@ table.spec td .contact-hidden{font-size:13px}
     }
   }
   function openCompose(){
+    if(!state.session){
+      toast("사업자·구직자 확인을 위해 로그인이 필요합니다.");
+      openAuth("login", "community");
+      return;
+    }
+    var kind = roleKind(state.session.role);
+    if(!kind){
+      openRolePick("community");
+      return;
+    }
+    if(kind !== state.board){
+      toast(roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다.");
+      return;
+    }
     $("composeBoardLabel").textContent = boardLabel(state.board) + " 게시판";
     $("composeTitle").textContent = boardLabel(state.board) + " 게시판 글쓰기";
+    renderComposeBoard();
     $("cTitle").value = "";
     $("cBody").value = "";
-    $("cNick").value = "";
+    $("cNick").value = state.session.nick || "";
     $("cAnon").checked = false;
     $("cNick").disabled = false;
     $("cTopic").value = state.ctopic === "전체" ? "질문" : state.ctopic;
@@ -2474,8 +2995,31 @@ table.spec td .contact-hidden{font-size:13px}
     if(state.threadId) return;
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  function renderComposeBoard(){
+    var kind = state.session ? roleKind(state.session.role) : "";
+    document.querySelectorAll("#composeBoardPick [data-cboard]").forEach(function(b){
+      var board = b.getAttribute("data-cboard");
+      b.setAttribute("aria-pressed", board === state.board ? "true" : "false");
+      b.disabled = !!kind && board !== kind;
+    });
+    var note = $("composeBoardNote");
+    if(note) note.textContent = kind
+      ? roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다. 다른 게시판은 읽기만 됩니다."
+      : "본인 유형의 게시판에만 글을 쓸 수 있습니다.";
+  }
   function submitCompose(e){
     e.preventDefault();
+    if(!state.session){
+      toast("사업자·구직자 확인을 위해 로그인이 필요합니다.");
+      closeCompose();
+      openAuth("login", "community");
+      return;
+    }
+    var cKind = roleKind(state.session.role);
+    if(!cKind || cKind !== state.board){
+      toast("본인 유형의 게시판에만 글을 쓸 수 있습니다.");
+      return;
+    }
     var title = $("cTitle").value.trim();
     var body = $("cBody").value.trim();
     var anon = $("cAnon").checked;
@@ -2544,6 +3088,12 @@ table.spec td .contact-hidden{font-size:13px}
     });
   }
   function setTab(name){
+    if(document.body.classList.contains("legal-page")){
+      document.body.classList.remove("legal-page");
+      var lv = $("view-legal");
+      if(lv) lv.hidden = true;
+      document.title = "호텔잡 · 숙박업 구인구직";
+    }
     ["list","post","community","me"].forEach(function(t){
       var v = $("view-" + t);
       if(v) v.hidden = (t !== name);
@@ -3328,6 +3878,7 @@ table.spec td .contact-hidden{font-size:13px}
       u = Object.assign({}, u || {});
       if(patch.nick) u.nick = patch.nick;
       if(patch.phone != null) u.phone = patch.phone;
+      if(patch.role) u.role = patch.role;
       u.updatedAt = now;
       return u;
     };
@@ -3344,7 +3895,7 @@ table.spec td .contact-hidden{font-size:13px}
       return fbGet("/users/" + encodeURIComponent(s.uid)).then(function(u){
         if(!u) throw new Error("nouser");
         var next = apply(u);
-        return fbPatch("/users/" + encodeURIComponent(s.uid), {nick: next.nick, phone: next.phone, updatedAt: now}).then(function(){
+        return fbPatch("/users/" + encodeURIComponent(s.uid), {nick: next.nick, phone: next.phone, role: next.role, updatedAt: now}).then(function(){
           return reindexPhone(oldPhone, newPhone, s.uid);
         }).then(function(){
           return {user: next, local: false};
@@ -3365,7 +3916,7 @@ table.spec td .contact-hidden{font-size:13px}
   function startSession(u, localOnly, nextTab){
     state.session = {
       uid: u.uid, userId: u.userId, userIdLower: u.userIdLower, nick: u.nick,
-      role: u.role || "사장님", phone: u.phone || "", suspended: !!u.suspended,
+      role: u.role || "", phone: u.phone || "", suspended: !!u.suspended,
       local: !!localOnly, at: new Date().toISOString()
     };
     writeJSON(LS_SESSION, state.session);
@@ -3485,6 +4036,7 @@ table.spec td .contact-hidden{font-size:13px}
       $("loginForm").reset();
       startSession(u, !!u.local, next);
       toast(u.nick + "님, 로그인했습니다." + (next === "post" ? " 이어서 글을 등록하세요." : ""));
+      if(next === "community") setTimeout(function(){ openCompose(); }, 220);
     }).catch(function(err){
       var code = err && err.message;
       if(code === "badpw"){
@@ -3600,6 +4152,19 @@ table.spec td .contact-hidden{font-size:13px}
       focusField(bad[0]);
       return;
     }
+    var agreeT = $("jnAgreeTerms").checked, agreeP = $("jnAgreePrivacy").checked;
+    var rowT = $("jnAgreeTerms").closest(".agree-row"), rowP = $("jnAgreePrivacy").closest(".agree-row");
+    if(rowT) rowT.classList.toggle("bad", !agreeT);
+    if(rowP) rowP.classList.toggle("bad", !agreeP);
+    $("jf-agree").classList.toggle("bad", !agreeT || !agreeP);
+    if(!agreeT || !agreeP){
+      showAuthErr("jnErr", (!agreeT && !agreeP)
+        ? "이용약관과 개인정보처리방침에 모두 동의해 주세요."
+        : (!agreeT ? "이용약관에 동의해 주세요." : "개인정보처리방침에 동의해 주세요."));
+      var firstAgree = !agreeT ? $("jnAgreeTerms") : $("jnAgreePrivacy");
+      if(firstAgree){ try{ firstAgree.focus({preventScroll:true}); }catch(e){} }
+      return;
+    }
     if(!hasCrypto()){
       showAuthErr("jnErr", "이 브라우저에서는 보안 저장소를 쓸 수 없습니다. https 주소나 최신 브라우저에서 다시 시도해 주세요.");
       return;
@@ -3617,10 +4182,13 @@ table.spec td .contact-hidden{font-size:13px}
       $("jnPhoneState").textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
       $("jnPhoneState").className = "subhint";
       joinPhoneErr(null);
+      $("jf-agree").classList.remove("bad");
+      document.querySelectorAll("#jf-agree .agree-row").forEach(function(r){ r.classList.remove("bad"); });
       startSession(res.user, res.local, next);
       toast(res.local
         ? nick + "님, 이 기기에 가입했습니다. 서버에 저장되지 않아 이 기기에서만 로그인됩니다."
         : nick + "님, 회원가입했습니다." + (next === "post" ? " 이어서 글을 등록하세요." : ""));
+      if(next === "community") setTimeout(function(){ openCompose(); }, 260);
     }).catch(function(err){
       var code = err && err.message;
       if(code === "taken"){
@@ -3692,13 +4260,14 @@ table.spec td .contact-hidden{font-size:13px}
     var btn = $("authBtn");
     if(!btn) return;
     var lbl = $("authLabel"), rb = $("authRole");
+    var sKind = s ? roleKind(s.role) : "";
     btn.classList.toggle("in", !!s);
     if(s){
       lbl.textContent = s.nick;
       rb.hidden = false;
-      rb.textContent = s.role || "회원";
-      rb.className = "role-badge sm " + (s.role === "구직자" ? "seeker" : "owner");
-      btn.setAttribute("aria-label", s.nick + " " + (s.role || "") + " @" + s.userId + " · 내 정보로 이동");
+      rb.textContent = roleLabel(s.role);
+      rb.className = "role-badge sm " + (sKind === "staff" ? "seeker" : "owner");
+      btn.setAttribute("aria-label", s.nick + " " + roleLabel(s.role) + " @" + s.userId + " · 내 정보로 이동");
     } else {
       lbl.textContent = "로그인";
       rb.hidden = true;
@@ -3709,12 +4278,16 @@ table.spec td .contact-hidden{font-size:13px}
     if(s){
       $("acctAvatar").textContent = String(s.nick || "?").slice(0,1);
       $("acctNick").textContent = s.nick;
-      $("acctRole").textContent = s.role || "회원";
-      $("acctRole").className = "role-badge " + (s.role === "구직자" ? "seeker" : "owner");
+      $("acctRole").textContent = roleLabel(s.role);
+      $("acctRole").className = "role-badge " + (sKind === "staff" ? "seeker" : "owner");
       $("acctId").textContent = "@" + s.userId;
       $("acctPhoneLine").textContent = s.phone
         ? "휴대폰 " + fmtPhone(s.phone)
         : "휴대폰 미등록 · 내 정보 수정에서 추가할 수 있습니다.";
+      $("acctRoleLine").textContent = sKind
+        ? "커뮤니티 " + boardLabel(sKind) + " 게시판에 글을 쓸 수 있습니다. 읽기는 두 게시판 모두 가능합니다."
+        : "커뮤니티 글쓰기 전에 회원 구분(사업자·구직자)을 선택해 주세요.";
+      $("rolePrompt").hidden = !!sKind;
       $("acctSyncNote").textContent = s.local
         ? "이 기기에만 저장된 계정입니다. 서버 저장이 열리면 다른 기기에서도 같은 아이디로 로그인할 수 있습니다."
         : "같은 아이디로 로그인하면 다른 기기에서도 내 공고·지원 내역·관심 저장을 볼 수 있습니다.";
@@ -3903,11 +4476,11 @@ table.spec td .contact-hidden{font-size:13px}
       return;
     }
     list.innerHTML = rows.map(function(u){
-      var role = u.role === "구직자" ? "seeker" : "owner";
+      var role = roleKind(u.role) === "staff" ? "seeker" : "owner";
       return '<div class="arow">' +
         '<div class="arow-main">' +
           '<p class="arow-t">' + esc(u.nick || "(닉네임 없음)") +
-            '<span class="role-badge sm ' + role + '">' + esc(u.role || "회원") + '</span>' +
+            '<span class="role-badge sm ' + role + '">' + esc(roleLabel(u.role)) + '</span>' +
             (u.suspended ? '<span class="tag-susp">정지</span>' : '') +
           '</p>' +
           '<p class="arow-s">@' + esc(u.userId || "-") + ' · ' + (u.phone ? esc(fmtPhone(u.phone)) : "번호 없음") +
@@ -4450,6 +5023,53 @@ table.spec td .contact-hidden{font-size:13px}
     });
     $("loginForm").addEventListener("submit", submitLogin);
     $("joinForm").addEventListener("submit", submitJoin);
+
+    /* ---------- v2.5 약관·정책 ---------- */
+    document.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("[data-legal]") : null;
+      if(!t) return;
+      var slug = t.getAttribute("data-legal");
+      if(slug !== "terms" && slug !== "privacy") return;
+      e.preventDefault();
+      if(document.body.classList.contains("legal-page")){ openLegalPage(slug); return; }
+      if($("legalSheet").classList.contains("open")){ openLegalModal(slug, legalFromJoin); return; }
+      var fromJoin = $("authSheet").classList.contains("open") && !$("joinForm").hidden;
+      openLegalModal(slug, fromJoin);
+    });
+    $("legalClose").addEventListener("click", closeLegalModal);
+    $("legalClose2").addEventListener("click", closeLegalModal);
+    $("legalSheet").addEventListener("click", function(e){ if(e.target === this) closeLegalModal(); });
+
+    /* v2.5 회원 구분 선택 */
+    $("rolePromptBtn").addEventListener("click", function(){ openRolePick(""); });
+    $("roleClose").addEventListener("click", closeRolePick);
+    $("roleSave").addEventListener("click", saveRolePick);
+    $("roleSheet").addEventListener("click", function(e){ if(e.target === this) closeRolePick(); });
+    $("legalAgree").addEventListener("click", function(){
+      var slug = $("legalSheet").getAttribute("data-doc") || "terms";
+      var box = slug === "privacy" ? $("jnAgreePrivacy") : $("jnAgreeTerms");
+      if(box){
+        box.checked = true;
+        var row = box.closest(".agree-row");
+        if(row) row.classList.remove("bad");
+      }
+      if($("jnAgreeTerms").checked && $("jnAgreePrivacy").checked) $("jf-agree").classList.remove("bad");
+      var err = $("jnErr");
+      if(err){ err.hidden = true; err.textContent = ""; }
+      closeLegalModal();
+      toast(slug === "privacy" ? "개인정보처리방침에 동의했습니다." : "이용약관에 동의했습니다.");
+    });
+    ["jnAgreeTerms","jnAgreePrivacy"].forEach(function(id){
+      var box = $(id);
+      if(!box) return;
+      box.addEventListener("change", function(){
+        var row = box.closest(".agree-row");
+        if(row) row.classList.remove("bad");
+        if($("jnAgreeTerms").checked && $("jnAgreePrivacy").checked) $("jf-agree").classList.remove("bad");
+        var err = $("jnErr");
+        if(err){ err.hidden = true; err.textContent = ""; }
+      });
+    });
     $("jnCheck").addEventListener("click", checkJoinId);
     $("jnId").addEventListener("input", function(){
       var st = $("jnIdState");
@@ -4574,6 +5194,8 @@ table.spec td .contact-hidden{font-size:13px}
     $("sheetClose").addEventListener("click", closeDetail);
     document.addEventListener("keydown", function(e){
       if(e.key !== "Escape") return;
+      if($("roleSheet").classList.contains("open")){ closeRolePick(); return; }
+      if($("legalSheet").classList.contains("open")){ closeLegalModal(); return; }
       if($("adminGate").classList.contains("open")){ closeAdminGate(); return; }
       if($("adminSheet").classList.contains("open")){ closeAdmin(); return; }
       if($("authSheet").classList.contains("open")){ closeAuth(); return; }
@@ -4581,8 +5203,142 @@ table.spec td .contact-hidden{font-size:13px}
       if(state.detailId || state.threadId) closeDetail();
     });
     window.addEventListener("hashchange", function(){
-      var h = location.hash.replace("#","");
+      var h = location.hash.replace("#","").toLowerCase();
+      if(h === "privacy" || h === "terms"){ openLegalPage(h); return; }
       if(h === "post" || h === "me" || h === "list" || h === "community") setTab(h);
+    });
+  }
+
+  /* ---------- v2.5 이용약관 · 개인정보처리방침 ---------- */
+  var LEGAL_DOCS = window.HJ_LEGAL || null;
+  var legalLastFocus = null;
+  var legalFromJoin = false;
+
+  function legalDocOf(slug){
+    return (LEGAL_DOCS && (slug === "terms" || slug === "privacy")) ? LEGAL_DOCS[slug] : null;
+  }
+  function legalBodyHTML(slug){
+    var d = legalDocOf(slug);
+    var L = window.HJ_LEGAL || {};
+    var upd = (d && d.updated) || L.updated || "2026-12-14";
+    var ctc = (d && d.contact) || L.contact || "70login75@gmail.com";
+    if(!d) return '<p class="legal-meta">문서를 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.</p>';
+    return '<p class="legal-meta">공고일·시행일 ' + upd + ' · 문의 ' + ctc + '</p>' + d.body;
+  }
+  function renderLegalTabs(slug, scopeSel){
+    document.querySelectorAll(scopeSel + ' [data-legal]').forEach(function(b){
+      b.setAttribute("aria-selected", b.getAttribute("data-legal") === slug ? "true" : "false");
+    });
+  }
+  function openLegalModal(slug, fromJoin){
+    var d = legalDocOf(slug);
+    if(!d) return;
+    legalLastFocus = document.activeElement;
+    legalFromJoin = !!fromJoin;
+    $("legalSheet").setAttribute("data-doc", slug);
+    $("legalKicker").textContent = d.kicker;
+    $("legalTitle").textContent = d.title;
+    $("legalBody").innerHTML = legalBodyHTML(slug);
+    $("legalBody").scrollTop = 0;
+    renderLegalTabs(slug, "#legalSheet .legal-tabs");
+    $("legalFull").href = "?page=" + slug;
+    $("legalAgree").hidden = !fromJoin;
+    $("legalAgree").textContent = slug === "privacy" ? "개인정보처리방침에 동의" : "이용약관에 동의";
+    var el = $("legalSheet");
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    try{ $("legalClose").focus({preventScroll:true}); }catch(e){}
+  }
+  function closeLegalModal(){
+    var el = $("legalSheet");
+    if(!el.classList.contains("open")) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    legalFromJoin = false;
+    var busy = ["authSheet","adminGate","adminSheet","sheet","compose"].some(function(id){
+      var n = $(id);
+      return n && n.classList.contains("open");
+    });
+    document.body.style.overflow = busy ? "hidden" : "";
+    if(legalLastFocus && legalLastFocus.focus){ try{ legalLastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  function openLegalPage(slug){
+    var d = legalDocOf(slug);
+    if(!d) return;
+    ["list","post","community","me"].forEach(function(t){
+      var v = $("view-" + t);
+      if(v) v.hidden = true;
+    });
+    var L = window.HJ_LEGAL || {};
+    $("legalPageKicker").textContent = d.kicker;
+    $("legalPageTitle").textContent = d.title;
+    $("legalPageMeta").textContent = "공고일·시행일 " + (d.updated || L.updated || "2026-12-14") + " · 문의 " + (d.contact || L.contact || "70login75@gmail.com");
+    $("legalPageBody").innerHTML = d.body;
+    renderLegalTabs(slug, "#view-legal .legal-switch");
+    document.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", "false"); });
+    $("view-legal").hidden = false;
+    document.body.classList.add("legal-page");
+    document.title = d.title + " · 호텔잡";
+    try{ history.replaceState(null, "", "?page=" + slug); }catch(e){}
+    window.scrollTo(0, 0);
+  }
+  function closeLegalPage(){
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    setTab("list");
+  }
+
+  /* ---------- v2.5 회원 구분 선택 (기존 계정 · 구분 없는 계정) ---------- */
+  var roleAfter = "";
+  var roleLastFocus = null;
+
+  function openRolePick(after){
+    roleAfter = after || "";
+    roleLastFocus = document.activeElement;
+    var err = $("roleErr");
+    if(err){ err.hidden = true; err.textContent = ""; }
+    var kind = state.session ? roleKind(state.session.role) : "";
+    $("roleBusiness").checked = kind !== "staff";
+    $("roleStaff").checked = kind === "staff";
+    $("roleNote").textContent = after === "community"
+      ? "커뮤니티 글쓰기를 위해 회원 구분이 필요합니다. 사업자는 사업자 게시판, 구직자는 종사자 게시판에 글을 쓸 수 있습니다."
+      : "커뮤니티는 사업자 게시판과 종사자 게시판으로 나뉘어 있습니다. 본인에게 맞는 구분을 한 번만 선택해 주세요.";
+    var el = $("roleSheet");
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    try{ $("roleBusiness").focus({preventScroll:true}); }catch(e){}
+  }
+  function closeRolePick(){
+    var el = $("roleSheet");
+    if(!el.classList.contains("open")) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    var busy = ["authSheet","legalSheet","adminGate","adminSheet","sheet","compose"].some(function(id){
+      var n = $(id);
+      return n && n.classList.contains("open");
+    });
+    document.body.style.overflow = busy ? "hidden" : "";
+    roleAfter = "";
+    if(roleLastFocus && roleLastFocus.focus){ try{ roleLastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  function saveRolePick(){
+    if(!state.session){ toast("로그인한 뒤에 선택할 수 있습니다."); return; }
+    var el = document.querySelector("input[name='rolePick']:checked");
+    if(!el){ showAuthErr("roleErr", "회원 구분을 선택해 주세요."); return; }
+    var kind = el.value, after = roleAfter, btn = $("roleSave");
+    btn.disabled = true; btn.textContent = "저장 중...";
+    updateAccount({role: kind}).then(function(res){
+      state.session.role = (res && res.user && res.user.role) || kind;
+      writeJSON(LS_SESSION, state.session);
+      closeRolePick();
+      renderAll();
+      toast("회원 구분을 " + roleLabel(kind) + "(으)로 저장했습니다.");
+      if(after === "community") setTimeout(function(){ openCompose(); }, 180);
+    }).catch(function(){
+      showAuthErr("roleErr", "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "이 구분으로 저장";
     });
   }
 
@@ -4592,8 +5348,14 @@ table.spec td .contact-hidden{font-size:13px}
     bind();
     setLmode("jobs");
     setPmode("jobs");
-    var h = location.hash.replace("#","");
-    if(h === "post" || h === "me" || h === "community") setTab(h); else setTab("list");
+    var qs = null;
+    try{ qs = new URLSearchParams(location.search); }catch(e){}
+    var pageQ = qs ? String(qs.get("page") || "").toLowerCase() : "";
+    var h = location.hash.replace("#","").toLowerCase();
+    if(pageQ === "privacy" || pageQ === "terms") openLegalPage(pageQ);
+    else if(h === "privacy" || h === "terms") openLegalPage(h);
+    else if(h === "post" || h === "me" || h === "community") setTab(h);
+    else setTab("list");
     renderAll();
     syncRemote();
     if("serviceWorker" in navigator){
