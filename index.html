@@ -440,17 +440,23 @@ a{color:inherit}
 .switch{display:flex;background:#F1EBE0;border:1px solid #DDD2BD;border-radius:12px;padding:4px;margin:14px 16px 2px;gap:4px}
 .switch button{flex:1;border:0;background:none;border-radius:9px;min-height:46px;font-size:13.5px;color:#2D3139;font-weight:600;padding:0 6px;line-height:1.25}
 .switch button[aria-selected="true"]{background:#343C4E;color:#FFFFFF;font-weight:700;box-shadow:inset 0 0 0 1px #262D3A}
-.switch.three button{font-size:12.6px;padding:0 3px;letter-spacing:-.01em;font-weight:600}
+.switch.three button{font-size:12.6px;padding:0 3px;letter-spacing:-.01em}
+/* v2.10: 활성 탭 글자 굵기 700이 .switch.three button 에 덮이지 않도록 특이도·순서를 고정 */
+.switch.three button[aria-selected="true"]{font-weight:700}
 /* v2.8 외국인 구직 바 · 언어 칩 */
 .xbar{display:flex;align-items:center;gap:8px;margin:10px 16px 0;flex-wrap:wrap}
 .xbar[hidden]{display:none}
 .xbar-t{flex:1 1 150px;min-width:0;margin:0;font-size:11.5px;color:#8A857B;line-height:1.45}
 .langsel{flex:none;max-width:212px;border:1px solid var(--line);background-color:var(--white);color:#3C3933;border-radius:999px;min-height:34px;padding:0 24px 0 11px;font-size:12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8A857B 50%),linear-gradient(135deg,#8A857B 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap}
 .langsel.on{border-color:#C7A86A;background-color:#FFFDF8;color:#6E5320;font-weight:600}
-.xbar-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
+.xbar-acts{display:flex;align-items:center;gap:6px;flex:1 1 100%;margin:0;min-width:0}
 .xbar-t{flex:1 1 100%}
-.xbar-post{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320;font-size:11.8px;font-weight:700;white-space:nowrap}
+.xbar-acts .langsel{flex:1 1 auto;min-width:0;max-width:212px}
+.xbar-post{flex:none;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320;font-size:11.4px;font-weight:700;white-space:nowrap}
 .xbar-post:active{filter:brightness(.97)}
+/* v2.10: 외국인 구직 상단 세 번째 버튼(🚀 등록글 점프) */
+.xbar-jump{flex:none;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--charcoal);background:var(--charcoal);color:#F6F1E4;font-size:11.4px;font-weight:700;white-space:nowrap}
+.xbar-jump:active{filter:brightness(.97)}
 @media (min-width:900px){
   .xbar-t{flex:1 1 200px}
 }
@@ -557,6 +563,9 @@ table.spec td .contact-hidden{font-size:13px}
   flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #5A6272;background:none;color:#E9E4D8;
   display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;padding:0;
 }
+/* v2.10: 로그인·회원가입 모달 언어 선택 */
+.auth-langrow{display:flex;justify-content:flex-end;margin:10px 16px 0}
+.auth-lang{max-width:200px;min-height:32px;font-size:11.5px;padding:0 22px 0 10px}
 .auth-tabs{display:flex;gap:4px;padding:4px;margin:12px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:12px}
 .auth-tabs button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-size:14px;color:#5A5852;font-weight:500}
 .auth-tabs button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
@@ -900,7 +909,7 @@ body.legal-page .tabbar{display:none}
 .seeker-card .sc-top{display:flex;align-items:center;gap:6px;min-width:0}
 .seeker-card .badge-loc{padding:1px 6px;font-size:10.5px;border-radius:4px;max-width:92px;flex:none}
 .seeker-card h3{
-  margin:0;flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.25;
+  margin:0;flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.45;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .seeker-card .pay{font-size:12px;font-weight:600;color:#8F6B26;flex:none;line-height:1.2;font-family:"Noto Serif KR",serif}
@@ -1124,14 +1133,16 @@ body.legal-page .tabbar{display:none}
 
     <div id="seekerPane" hidden>
       <div class="resume-quick" id="resumeQuick" role="group" aria-label="등록글 바로가기">
-        <button class="rq gold" id="quickResumeAdd" type="button">+ 이력서 등록</button>
-        <button class="rq dark" id="quickResumeJump" type="button">🚀 등록글 점프</button>
+        <button class="rq gold" id="quickResumeAdd" type="button" data-i18n="rqAdd">+ 이력서 등록</button>
+        <button class="rq line" id="quickResumeManage" type="button" data-i18n="rqManage">이력서 관리</button>
+        <button class="rq dark" id="quickResumeJump" type="button" data-i18n="rqJump">🚀 이력서 점프</button>
       </div>
       <div class="xbar" id="foreignBar" hidden>
         <p class="xbar-t" id="foreignNote" data-i18n="foreignNote">비자 정보가 있는 외국인 구직자만 모아 봅니다.</p>
         <div class="xbar-acts">
           <select class="langsel" id="foreignLang" data-langsel aria-label="화면 언어"></select>
           <button class="xbar-post" id="foreignPostBtn" type="button" data-i18n="postResume">구직등록</button>
+          <button class="xbar-jump" id="foreignJumpBtn" type="button" data-i18n="jumpPost">🚀 등록글 점프</button>
         </div>
       </div>
       <div class="controls">
@@ -1898,7 +1909,8 @@ body.legal-page .tabbar{display:none}
           <button type="button" data-menu="post-job">구인 등록</button>
           <button type="button" data-menu="post-seeker">구직 등록</button>
           <button type="button" data-menu="resume-post">이력서 등록</button>
-          <button type="button" data-menu="resume-jump">🚀 등록글 점프</button>
+          <button type="button" data-menu="resume-manage">이력서 관리</button>
+          <button type="button" data-menu="resume-jump">🚀 이력서 점프</button>
           <button class="wide3" type="button" data-menu="write-job">글 올리기</button>
         </div>
       </div>
@@ -1957,30 +1969,33 @@ body.legal-page .tabbar{display:none}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
       </button>
     </div>
+    <div class="auth-langrow">
+      <select class="langsel auth-lang" id="authLang" data-langsel aria-label="화면 언어"></select>
+    </div>
     <div class="auth-tabs" id="authTabs" role="tablist" aria-label="로그인 또는 회원가입">
-      <button type="button" role="tab" data-authmode="login" aria-selected="true">로그인</button>
-      <button type="button" role="tab" data-authmode="join" aria-selected="false">회원가입</button>
+      <button type="button" role="tab" data-authmode="login" aria-selected="true" data-i18n="aLogin">로그인</button>
+      <button type="button" role="tab" data-authmode="join" aria-selected="false" data-i18n="aJoin">회원가입</button>
     </div>
     <div class="auth-body">
       <form id="loginForm" novalidate>
         <div class="field" id="lf-id">
-          <label for="lgId">아이디</label>
-          <input id="lgId" type="text" autocomplete="username" spellcheck="false" maxlength="20" placeholder="영문·숫자 4~20자">
+          <label for="lgId" data-i18n="aId">아이디</label>
+          <input id="lgId" type="text" autocomplete="username" spellcheck="false" maxlength="20" placeholder="영문·숫자 4~20자" data-i18n-ph="aIdPh">
           <p class="err" role="alert">아이디를 입력해 주세요.</p>
         </div>
         <div class="field" id="lf-pw">
-          <label for="lgPw">비밀번호</label>
-          <input id="lgPw" type="password" autocomplete="current-password" placeholder="6자 이상">
+          <label for="lgPw" data-i18n="aPw">비밀번호</label>
+          <input id="lgPw" type="password" autocomplete="current-password" placeholder="6자 이상" data-i18n-ph="aPwPh">
           <p class="err" role="alert">비밀번호를 입력해 주세요.</p>
         </div>
         <p class="auth-err" id="lgErr" role="alert" hidden></p>
         <p class="auth-ok" id="lgNote" role="status" hidden></p>
-        <button class="btn-gold" id="lgSubmit" type="submit">로그인</button>
-        <p class="auth-switch">아직 계정이 없나요? <button type="button" data-authmode="join">회원가입</button></p>
+        <button class="btn-gold" id="lgSubmit" type="submit" data-i18n="aLoginSubmit">로그인</button>
+        <p class="auth-switch"><span data-i18n="aNoAccount">아직 계정이 없나요?</span> <button type="button" data-authmode="join" data-i18n="aJoin">회원가입</button></p>
         <div class="auth-find">
-          <button type="button" data-authmode="findid">아이디 찾기</button>
+          <button type="button" data-authmode="findid" data-i18n="aFindId">아이디 찾기</button>
           <span aria-hidden="true">·</span>
-          <button type="button" data-authmode="findpw">비밀번호 찾기</button>
+          <button type="button" data-authmode="findpw" data-i18n="aFindPw">비밀번호 찾기</button>
         </div>
       </form>
       <form id="findIdForm" novalidate hidden>
@@ -2037,59 +2052,59 @@ body.legal-page .tabbar{display:none}
       </form>
       <form id="joinForm" novalidate hidden>
         <div class="field full" id="jf-id">
-          <label for="jnId">아이디</label>
+          <label for="jnId" data-i18n="aId">아이디</label>
           <div class="idrow">
-            <input id="jnId" type="text" autocomplete="username" spellcheck="false" maxlength="20" placeholder="영문·숫자 4~20자">
-            <button class="btn-line idcheck" id="jnCheck" type="button">중복확인</button>
+            <input id="jnId" type="text" autocomplete="username" spellcheck="false" maxlength="20" placeholder="영문·숫자 4~20자" data-i18n-ph="aIdPh">
+            <button class="btn-line idcheck" id="jnCheck" type="button" data-i18n="aIdCheck">중복확인</button>
           </div>
-          <span class="subhint" id="jnIdState">영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.</span>
+          <span class="subhint" id="jnIdState" data-i18n="aIdHint">영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.</span>
           <p class="err" role="alert">아이디는 영문·숫자 4~20자로 입력해 주세요.</p>
         </div>
         <div class="field" id="jf-pw">
-          <label for="jnPw">비밀번호</label>
-          <input id="jnPw" type="password" autocomplete="new-password" placeholder="6자 이상">
+          <label for="jnPw" data-i18n="aPw">비밀번호</label>
+          <input id="jnPw" type="password" autocomplete="new-password" placeholder="6자 이상" data-i18n-ph="aPwPh">
           <p class="err" role="alert">비밀번호를 6자 이상 입력해 주세요.</p>
         </div>
         <div class="field" id="jf-pw2">
-          <label for="jnPw2">비밀번호 확인</label>
-          <input id="jnPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력">
+          <label for="jnPw2" data-i18n="aPw2">비밀번호 확인</label>
+          <input id="jnPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" data-i18n-ph="aPw2Ph">
           <p class="err" role="alert">비밀번호 확인이 일치하지 않습니다.</p>
         </div>
         <div class="field" id="jf-nick">
-          <label for="jnNick">닉네임</label>
-          <input id="jnNick" type="text" maxlength="12" autocomplete="nickname" placeholder="2~12자 · 게시판에 표시됩니다">
+          <label for="jnNick" data-i18n="aNick">닉네임</label>
+          <input id="jnNick" type="text" maxlength="12" autocomplete="nickname" placeholder="2~12자 · 게시판에 표시됩니다" data-i18n-ph="aNickPh">
           <p class="err" role="alert">닉네임을 2~12자로 적어 주세요.</p>
         </div>
         <div class="field" id="jf-phone">
-          <label for="jnPhone">휴대폰 번호<span class="hint">필수</span></label>
+          <label for="jnPhone"><span data-i18n="aPhone">휴대폰 번호</span><span class="hint" data-i18n="aPhoneReq">필수</span></label>
           <input id="jnPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
-          <span class="subhint" id="jnPhoneState">가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.</span>
+          <span class="subhint" id="jnPhoneState" data-i18n="aPhoneHint">가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.</span>
           <p class="err" role="alert">휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
         </div>
         <div class="field full" id="jf-role">
-          <span class="lbl">회원 구분<span class="hint">필수 · 커뮤니티 글쓰기 게시판이 정해집니다</span></span>
+          <span class="lbl"><span data-i18n="aRole">회원 구분</span><span class="hint" data-i18n="aRoleHint">필수 · 커뮤니티 글쓰기 게시판이 정해집니다</span></span>
           <div class="role-pick">
-            <label class="check" for="jnRoleOwner"><input id="jnRoleOwner" type="radio" name="jnRole" value="business" checked><span class="txt">사업자<small>구인 · 사업자 게시판</small></span></label>
-            <label class="check" for="jnRoleSeeker"><input id="jnRoleSeeker" type="radio" name="jnRole" value="staff"><span class="txt">구직자<small>구직 · 종사자 게시판</small></span></label>
+            <label class="check" for="jnRoleOwner"><input id="jnRoleOwner" type="radio" name="jnRole" value="business" checked><span class="txt"><span data-i18n="aBiz">사업자</span><small data-i18n="aBizSub">구인 · 사업자 게시판</small></span></label>
+            <label class="check" for="jnRoleSeeker"><input id="jnRoleSeeker" type="radio" name="jnRole" value="staff"><span class="txt"><span data-i18n="aStaff">구직자</span><small data-i18n="aStaffSub">구직 · 종사자 게시판</small></span></label>
           </div>
         </div>
         <div class="agrees full" id="jf-agree">
           <div class="agree-row">
-            <label class="check" for="jnAgreeTerms"><input id="jnAgreeTerms" type="checkbox"><span class="txt">[필수] 이용약관 동의</span></label>
-            <button class="see" type="button" data-legal="terms">보기</button>
+            <label class="check" for="jnAgreeTerms"><input id="jnAgreeTerms" type="checkbox"><span class="txt" data-i18n="aTerms">[필수] 이용약관 동의</span></label>
+            <button class="see" type="button" data-legal="terms" data-i18n="aSee">보기</button>
           </div>
           <div class="agree-row">
-            <label class="check" for="jnAgreePrivacy"><input id="jnAgreePrivacy" type="checkbox"><span class="txt">[필수] 개인정보처리방침 동의</span></label>
-            <button class="see" type="button" data-legal="privacy">보기</button>
+            <label class="check" for="jnAgreePrivacy"><input id="jnAgreePrivacy" type="checkbox"><span class="txt" data-i18n="aPrivacy">[필수] 개인정보처리방침 동의</span></label>
+            <button class="see" type="button" data-legal="privacy" data-i18n="aSee">보기</button>
           </div>
           <div class="agree-row" id="jnAgreeThirdRow">
-            <label class="check" for="jnAgreeThird"><input id="jnAgreeThird" type="checkbox"><span class="txt">[필수] 개인정보의 제3자 제공 동의</span></label>
-            <button class="see" type="button" data-legal="third">보기</button>
+            <label class="check" for="jnAgreeThird"><input id="jnAgreeThird" type="checkbox"><span class="txt" data-i18n="aThird">[필수] 개인정보의 제3자 제공 동의</span></label>
+            <button class="see" type="button" data-legal="third" data-i18n="aSee">보기</button>
           </div>
         </div>
         <p class="auth-err" id="jnErr" role="alert" hidden></p>
-        <button class="btn-gold" id="jnSubmit" type="submit">가입하기</button>
-        <p class="auth-switch">이미 계정이 있나요? <button type="button" data-authmode="login">로그인</button></p>
+        <button class="btn-gold" id="jnSubmit" type="submit" data-i18n="aJoinSubmit">가입하기</button>
+        <p class="auth-switch"><span data-i18n="aHasAccount">이미 계정이 있나요?</span> <button type="button" data-authmode="login" data-i18n="aLogin">로그인</button></p>
       </form>
     </div>
   </div>
@@ -2834,32 +2849,30 @@ window.HJ_LEGAL = {
       phone:"010-3388-4127", createdAt:"2026-12-02T09:05:00+09:00" },
 
     /* ---------- v2.9 외국인 종사자 샘플 ---------- */
-    { id:"seeker-sample-6", sample:true, title:"30대 여 · 베트남 E-9 · 객실청소 2년", region:"전남", area:"순천·여수", regionRaw:"전남 순천·여수",
+    { id:"seeker-sample-6", sample:true, title:"Nữ 30 tuổi · Visa E-9 · Dọn phòng khách sạn 2 năm", region:"전남", area:"순천·여수", regionRaw:"전남 순천·여수",
       position:"룸메이드", careerType:"경력", career:"2년", workType:"상주", immediate:true, stay:"숙식 희망", pay:"희망 월 260만+",
-      nationality:"외국인", visa:"E-9 (비전문취업)", korean:"일상", age:"30대", gender:"여성",
-      summary:"베트남 · 객실 청소 2년 · 한국어 일상 회화 · 숙식 희망",
-      detail:"베트남 출신(E-9 비전문취업) 30대 여성입니다.\n\n· 근무 형태: 상주 희망, 주간·교대 모두 가능\n· 업무: 객실 청소·정리, 린넨 교체, 욕실 청소, 비품 보충\n· 희망 근무지: 전남 순천·여수\n· 희망 급여: 월 260만 원 이상\n· 한국어: 일상 회화 가능 (업무 지시 이해, 동료와 대화 가능)\n· 숙식: 숙식 제공되는 곳 희망\n\n모텔 객실 청소 2년 했습니다. 손이 빠르고 꼼꼼하다는 이야기를 들었고, 바로 출근 가능합니다.",
+      nationality:"외국인", nation:"베트남", lang:"vi", visa:"E-9 (비전문취업)", korean:"일상", age:"30대", gender:"여성",
+      summary:"Người Việt Nam · dọn phòng 2 năm · tiếng Hàn giao tiếp · cần chỗ ở",
+      detail:"Tôi là nữ, người Việt Nam, 30 tuổi, đang giữ visa E-9 (lao động phổ thông).\n\n· Hình thức: muốn ở lại cùng chỗ làm, làm ca ngày hoặc ca luân phiên\n· Công việc: dọn phòng, thay ga gối, vệ sinh phòng tắm, bổ sung đồ dùng\n· Kinh nghiệm: dọn phòng ở nhà nghỉ và khách sạn nhỏ 2 năm\n· Khu vực mong muốn: Suncheon · Yeosu, tỉnh Jeonnam\n· Lương mong muốn: từ 2,6 triệu won mỗi tháng\n· Tiếng Hàn: giao tiếp hằng ngày, hiểu chỉ dẫn công việc\n\nTôi làm nhanh và cẩn thận, có thể đi làm ngay và muốn làm lâu dài.",
       phone:"010-4451-7823", createdAt:"2026-12-09T09:40:00+09:00" },
-    { id:"seeker-sample-7", sample:true, title:"40대 남 · 중국 F-4 · 시설·당번 보조 4년", region:"전남", area:"목포·무안", regionRaw:"전남 목포·무안",
+    { id:"seeker-sample-7", sample:true, title:"40岁男 · 中国 F-4 · 酒店设施管理及夜班值班 4年", region:"전남", area:"목포·무안", regionRaw:"전남 목포·무안",
       position:"보조", careerType:"경력", career:"4년", workType:"상주", immediate:false, stay:"숙식 희망", pay:"희망 월 290만+",
-      nationality:"외국인", visa:"F-4 (재외동포)", korean:"능숙", age:"40대", gender:"남성",
-      summary:"중국동포 · 모텔·호텔 시설관리 4년 · 상주·격일 가능",
-      detail:"중국동포(F-4 재외동포) 40대 남성입니다.\n\n· 근무 형태: 상주 또는 격일 당번, 야간 가능\n· 업무: 시설 점검·간단 보수, 보일러·에어컨 점검, 야간 당번 보조, 주차 안내\n· 경력: 모텔·호텔 시설관리 및 당번 4년\n· 희망 근무지: 전남 목포·무안\n· 희망 급여: 월 290만 원 이상\n· 한국어: 업무 지시·손님 응대 가능\n\n공구 다루는 일과 시설 점검에 익숙합니다. 1월부터 근무 가능합니다.",
+      nationality:"외국인", nation:"중국", lang:"zh", visa:"F-4 (재외동포)", korean:"능숙", age:"40대", gender:"남성",
+      summary:"朝鲜族 · 汽车旅馆和酒店设施管理 4年 · 可常住或隔日值班",
+      detail:"朝鲜族（F-4 在外同胞）男性，40多岁。\n\n· 工作形式：可以常住，也可以隔日值夜班\n· 工作内容：设施检查与简单维修、锅炉和空调检查、协助夜间值班、停车引导\n· 经历：汽车旅馆、酒店的设施管理及夜间值班 4年\n· 希望地区：全南 木浦 · 务安\n· 期望薪资：月薪 290万韩元以上\n· 韩语：能听懂工作指示，可以接待客人\n\n熟悉工具使用和设施检查。1月起可以上班。",
       phone:"010-5573-2094", createdAt:"2026-12-08T16:30:00+09:00" },
-    { id:"seeker-sample-8", sample:true, title:"30대 부부 · 몽골 F-4/H-2 · 부부팀 3년", region:"경기", area:"수원·화성", regionRaw:"경기 수원·화성",
+    { id:"seeker-sample-8", sample:true, title:"30 нас хос · Монгол F-4/H-2 · өрөө цэвэрлэгээ 3 жил", region:"경기", area:"수원·화성", regionRaw:"경기 수원·화성",
       position:"부부팀", careerType:"경력", career:"3년", workType:"상주", immediate:false, stay:"숙식 희망", pay:"희망 합 500만+",
-      nationality:"외국인", visa:"F-4 / H-2 (부부)", korean:"일상", age:"30대", gender:"",
-      summary:"몽골 부부 · 객실청소 3년 · 성실·비흡연 · 숙식 희망",
-      detail:"몽골 출신 30대 부부입니다. 남편은 H-2(방문취업), 아내는 F-4(재외동포) 체류자격입니다.\n\n· 근무 형태: 부부팀 상주 희망 (방 2개 또는 부부방)\n· 업무: 아내 − 객실 청소·정리·린넨, 남편 − 시설 보조·주차·야간 당번 보조\n· 경력: 게스트하우스·모텔 부부팀 3년\n· 희망 근무지: 경기 수원·화성\n· 희망 급여: 부부 합산 월 500만 원 이상\n· 한국어: 일상 회화 가능\n\n둘 다 비흡연이고 성실합니다. 장기 근무를 원합니다.",
+      nationality:"외국인", nation:"몽골", lang:"mn", visa:"F-4 / H-2 (부부)", korean:"일상", age:"30대", gender:"",
+      summary:"Монгол хос · өрөө цэвэрлэгээ 3 жил · тамхигүй · байр хоолтой",
+      detail:"Монголоос ирсэн 30-аад насны хос. Нөхөр H-2 (зочлох ажлын), эхнэр F-4 (гадаад иргэн) визтэй.\n\n· Ажлын хэлбэр: байр, хоолтойгоор хамт ажиллах (2 өрөө эсвэл хосын өрөө)\n· Ажил: эхнэр - өрөө цэвэрлэх, ор бэлтгэх, угаалгын даавуу солих; нөхөр - байгууламжийн засвар, зогсоол, шөнийн ээлжид туслах\n· Туршлага: гестхаус, мотелд хосоор 3 жил ажилласан\n· Хүссэн бүс: Кёнги, Сувон · Хвасон\n· Хүссэн цалин: хоёр хүний нийлбэр сард 5 сая вон ба түүнээс дээш\n· Солонгос хэл: өдөр тутмын ярианы түвшин\n\nХоёулаа тамхи татдаггүй, ажилдаа хариуцлагатай. Удаан хугацаагаар ажиллахыг хүсэж байна.",
       phone:"010-2917-6640", createdAt:"2026-12-07T14:10:00+09:00" },
-    { id:"seeker-sample-9", sample:true, title:"20대 여 · 필리핀 E-9 · 린넨·청소 알바", region:"서울", area:"용산·마포", regionRaw:"서울 용산·마포",
+    { id:"seeker-sample-9", sample:true, title:"20s F · E-9 · Hotel Housekeeping & Linen Part-time", region:"서울", area:"용산·마포", regionRaw:"서울 용산·마포",
       position:"룸메이드", careerType:"초보", career:"", workType:"알바", immediate:true, stay:"출퇴근", pay:"희망 시급 12,000원~",
-      nationality:"외국인", visa:"E-9 (비전문취업)", korean:"기본", age:"20대", gender:"여성",
-      summary:"필리핀 · 호텔 린넨·청소 단기 가능 · 기본 한국어·영어",
-      detail:"필리핀 출신(E-9 비전문취업) 20대 여성입니다.\n\n· 근무 형태: 단기·알바(주말·평일 오전) 가능, 하루 4~8시간\n· 업무: 린넨 정리·교체, 객실 청소 보조, 공용 공간 청소\n· 희망 근무지: 서울 용산·마포\n· 희망 급여: 시급 12,000원 이상\n· 한국어: 기본 (간단한 지시 이해) · 영어 가능\n· 출퇴근 가능 (숙소 불필요)\n\n호텔 하우스키핑은 처음이지만 배우는 속도가 빠릅니다. 주말 근무 가능합니다.",
+      nationality:"외국인", nation:"필리핀", lang:"fil", visa:"E-9 (비전문취업)", korean:"기본", age:"20대", gender:"여성",
+      summary:"Filipino · hotel linen and cleaning part-time · basic Korean and English",
+      detail:"Filipina in her 20s on an E-9 (non-professional employment) visa.\n\n· Work type: part-time or short-term (weekends or weekday mornings), 4 to 8 hours a day\n· Duties: sorting and changing linen, assisting room cleaning, cleaning common areas\n· Experience: new to hotel housekeeping\n· Preferred area: Seoul, Yongsan · Mapo\n· Expected pay: KRW 12,000+ per hour\n· Languages: basic Korean for simple instructions, English\n· I can commute on my own, no housing needed\n\nI learn fast and can work on weekends. I would be happy to start with a trial shift.",
       phone:"010-7742-3158", createdAt:"2026-12-05T10:05:00+09:00" },
-
-    /* ---------- v2.9 일반 구직 샘플 ---------- */
     { id:"seeker-sample-10", sample:true, title:"20대 남 · 프론트/캐셔 신입", region:"부산", area:"해운대", regionRaw:"부산 해운대",
       position:"프론트", careerType:"초보", career:"", workType:"교대", immediate:true, stay:"출퇴근", pay:"희망 월 250만+",
       age:"20대", gender:"남성",
@@ -2880,35 +2893,35 @@ window.HJ_LEGAL = {
       phone:"010-8825-4416", createdAt:"2026-12-06T11:25:00+09:00" },
 
     /* ---------- v2.9 외국인 구직 국가별 샘플 (Language 9개국 + 재외동포) ---------- */
-    { id:"seeker-sample-13", sample:true, title:"40대 남 · 미국 F-4 · 프론트·영어 응대", region:"부산", area:"해운대", regionRaw:"부산 해운대",
+    { id:"seeker-sample-13", sample:true, title:"40s M · USA F-4 · Hotel Front Desk & Guest Concierge", region:"부산", area:"해운대", regionRaw:"부산 해운대",
       position:"프론트", careerType:"경력", career:"6년", workType:"상주", immediate:false, stay:"숙식 희망", pay:"희망 월 320만+",
-      nationality:"외국인", visa:"F-4 (재외동포·한국계 미국인)", korean:"능숙", age:"40대", gender:"남성",
-      summary:"미국 · 호텔 프론트 6년 · 영어 원어민 · 외국인 응대",
-      detail:"한국계 미국인(F-4 재외동포) 40대 남성입니다.\n\n· 근무 형태: 상주 희망, 주간·야간 교대 가능\n· 업무: 체크인·체크아웃, 외국인 손님 응대·통역, OTA 예약관리, 컴플레인 대응\n· 경력: 부티크 호텔·리조트 프론트 6년 (미국 4년, 한국 2년)\n· 희망 근무지: 부산 해운대\n· 희망 급여: 월 320만 원 이상\n· 언어: 영어 원어민, 한국어 업무 대화 가능\n\n외국인 손님이 많은 숙소면 바로 힘이 됩니다. 1월부터 근무 가능합니다.",
+      nationality:"외국인", nation:"미국", lang:"en", visa:"F-4 (재외동포·한국계 미국인)", korean:"능숙", age:"40대", gender:"남성",
+      summary:"6 yrs hotel front desk in the US & Korea · native English · work-level Korean",
+      detail:"Korean-American (F-4 overseas Korean), male, 40s.\n\n· Work type: live-in preferred, day or night shift\n· Duties: check-in and check-out, guest service and interpretation for foreign guests, OTA reservations, complaint handling\n· Experience: 6 years at boutique hotels and resorts (4 in the US, 2 in Korea)\n· Preferred area: Busan, Haeundae\n· Expected pay: KRW 3.2M+ per month\n· Languages: native English, Korean good enough for daily work\n\nI can start in January and would be glad to help a property with many international guests.",
       phone:"010-2048-7731", createdAt:"2026-12-11T09:10:00+09:00" },
-    { id:"seeker-sample-14", sample:true, title:"30대 여 · 태국 E-9 · 객실청소 2년", region:"제주", area:"서귀포", regionRaw:"제주 서귀포",
+    { id:"seeker-sample-14", sample:true, title:"หญิง อายุ 30 กว่า · วีซ่า E-9 · แม่บ้านทำความสะอาดห้องพัก 2 ปี", region:"제주", area:"서귀포", regionRaw:"제주 서귀포",
       position:"룸메이드", careerType:"경력", career:"2년", workType:"상주", immediate:true, stay:"숙식 희망", pay:"희망 월 250만+",
-      nationality:"외국인", visa:"E-9 (비전문취업)", korean:"기본", age:"30대", gender:"여성",
-      summary:"태국 · 객실 청소 2년 · 기본 한국어 · 바로 출근",
-      detail:"태국 출신(E-9 비전문취업) 30대 여성입니다.\n\n· 근무 형태: 상주 희망, 주간 근무\n· 업무: 객실 청소·정리, 린넨 교체, 욕실 청소, 공용 공간 정리\n· 경력: 게스트하우스·모텔 객실 청소 2년\n· 희망 근무지: 제주 서귀포\n· 희망 급여: 월 250만 원 이상\n· 한국어: 기본 (간단한 지시 이해, 숫자·시간 표현 가능)\n\n손이 빠르고 조용히 일합니다. 바로 출근 가능하고 장기 근무를 원합니다.",
+      nationality:"외국인", nation:"태국", lang:"th", visa:"E-9 (비전문취업)", korean:"기본", age:"30대", gender:"여성",
+      summary:"คนไทย · ทำความสะอาดห้องพัก 2 ปี · ภาษาเกาหลีพื้นฐาน · เริ่มงานได้ทันที",
+      detail:"หญิงไทย วัย 30 กว่าปี ถือวีซ่า E-9 (แรงงานต่างชาติทั่วไป)\n\n· รูปแบบงาน: อยู่ประจำที่พัก ทำงานกะกลางวัน\n· หน้าที่: ทำความสะอาดห้องพัก จัดเตียง เปลี่ยนผ้า เช็ดห้องน้ำ และดูแลพื้นที่ส่วนกลาง\n· ประสบการณ์: ทำความสะอาดห้องพักเกสต์เฮาส์และโมเทล 2 ปี\n· พื้นที่ที่ต้องการ: เชจู ซอกวีโพ\n· เงินเดือนที่ต้องการ: 2.5 ล้านวอนขึ้นไป\n· ภาษาเกาหลี: พื้นฐาน (ฟังคำสั่งง่าย ๆ เข้าใจ รู้จักตัวเลขและเวลา)\n\nทำงานเร็วและเงียบ เริ่มงานได้ทันทีและอยากทำงานระยะยาว",
       phone:"010-3392-6614", createdAt:"2026-12-10T16:20:00+09:00" },
-    { id:"seeker-sample-15", sample:true, title:"20대 남 · 우즈베키스탄 E-9 · 조식·홀 보조", region:"경기", area:"수원", regionRaw:"경기 수원",
+    { id:"seeker-sample-15", sample:true, title:"20 yosh erkak · E-9 · nonushta va zal yordamchisi", region:"경기", area:"수원", regionRaw:"경기 수원",
       position:"보조", careerType:"초보", career:"", workType:"단기", immediate:true, stay:"숙식 희망", pay:"희망 월 230만+",
-      nationality:"외국인", visa:"E-9 (비전문취업)", korean:"기본", age:"20대", gender:"남성",
-      summary:"우즈베키스탄 · 조식·홀 보조 신입 · 단기 3개월 가능",
-      detail:"우즈베키스탄 출신(E-9 비전문취업) 20대 남성입니다.\n\n· 근무 형태: 단기 3개월부터 가능, 이후 상주도 협의\n· 업무: 조식 준비 보조, 홀 정리·설거지, 비품 나르기, 주차 안내 보조\n· 경력: 숙박업은 처음입니다\n· 희망 근무지: 경기 수원\n· 희망 급여: 월 230만 원 이상\n· 한국어: 기본 (짧은 지시 이해)\n\n몸 쓰는 일은 자신 있고 배우는 속도가 빠릅니다. 바로 출근 가능합니다.",
+      nationality:"외국인", nation:"우즈베키스탄", lang:"uz", visa:"E-9 (비전문취업)", korean:"기본", age:"20대", gender:"남성",
+      summary:"Oʻzbekiston · nonushta tayyorlash va zal yordamchisi · 3 oylik qisqa muddat",
+      detail:"Oʻzbekistondan kelgan 20 yoshli erkak, E-9 (malakasiz ishchi) vizasi bilan.\n\n· Ish shakli: 3 oydan boshlab qisqa muddat, keyin yashab ishlash ham kelishiladi\n· Vazifalar: nonushta tayyorlashga yordam, zalni tozalash, idish yuvish, jihozlarni tashish, avtoturargohda yordam\n· Tajriba: mehmonxona sohasida birinchi ish\n· Istalgan hudud: Kyonki, Suvon\n· Kutilayotgan maosh: oyiga 2,3 million vondan\n· Koreys tili: boshlangʻich (qisqa koʻrsatmalarni tushunaman)\n\nJismoniy ishga oʻrganib qolganman va tez oʻrganaman. Darhol ishga chiqa olaman.",
       phone:"010-5581-2290", createdAt:"2026-12-10T08:40:00+09:00" },
-    { id:"seeker-sample-16", sample:true, title:"30대 여 · 러시아 F-6 · 프론트·통역", region:"인천", area:"연수", regionRaw:"인천 연수",
+    { id:"seeker-sample-16", sample:true, title:"Женщина 30+ · F-6 · ресепшн и переводчик в отеле 3 года", region:"인천", area:"연수", regionRaw:"인천 연수",
       position:"프론트", careerType:"경력", career:"3년", workType:"출퇴근", immediate:false, stay:"출퇴근", pay:"희망 월 280만+",
-      nationality:"외국인", visa:"F-6 (결혼이민)", korean:"능숙", age:"30대", gender:"여성",
-      summary:"러시아 · 프론트 3년 · 한국어 능숙 · 러시아어 통역",
-      detail:"러시아 출신(F-6 결혼이민) 30대 여성입니다.\n\n· 근무 형태: 출퇴근 희망 (인천 연수 인근)\n· 업무: 체크인·체크아웃, 전화 응대, 러시아어·영어 통역, 예약관리\n· 경력: 호텔 프론트 3년 (러시아 2년, 한국 1년)\n· 희망 근무지: 인천 연수·송도\n· 희망 급여: 월 280만 원 이상\n· 언어: 한국어 능숙, 러시아어 원어민, 영어 가능\n\n러시아·중앙아시아 손님이 많은 숙소에 도움이 됩니다. 1월부터 가능합니다.",
+      nationality:"외국인", nation:"러시아", lang:"ru", visa:"F-6 (결혼이민)", korean:"능숙", age:"30대", gender:"여성",
+      summary:"Россиянка · ресепшн 3 года · корейский свободно · перевод с русского",
+      detail:"Женщина из России, 30 с лишним лет, виза F-6 (брачная иммиграция).\n\n· Формат работы: приезжаю на работу сама, жильё не нужно\n· Обязанности: регистрация заезда и выезда, приём звонков, перевод с русского и английского, работа с бронированиями\n· Опыт: 3 года на ресепшн отеля (2 года в России, 1 год в Корее)\n· Желаемый район: Инчхон, Ёнсу · Сондо\n· Желаемая зарплата: от 2,8 млн вон в месяц\n· Языки: корейский свободно, русский родной, английский разговорный\n\nБуду полезна отелю с гостями из России и Центральной Азии. Могу начать с января.",
       phone:"010-4471-9908", createdAt:"2026-12-09T15:05:00+09:00" },
-    { id:"seeker-sample-17", sample:true, title:"40대 남 · 카자흐스탄 F-4 · 시설·야간 당번", region:"충남", area:"천안", regionRaw:"충남 천안",
+    { id:"seeker-sample-17", sample:true, title:"40 жас ер · F-4 · қонақүй түнгі кезекші және жөндеу 4 жыл", region:"충남", area:"천안", regionRaw:"충남 천안",
       position:"당번", careerType:"경력", career:"4년", workType:"상주", immediate:false, stay:"숙식 희망", pay:"희망 월 290만+",
-      nationality:"외국인", visa:"F-4 (재외동포)", korean:"일상", age:"40대", gender:"남성",
-      summary:"카자흐스탄 · 시설·야간 당번 4년 · 러시아어 가능",
-      detail:"카자흐스탄 출신 고려인(F-4 재외동포) 40대 남성입니다.\n\n· 근무 형태: 상주 또는 격일 야간 당번\n· 업무: 야간 체크인, 시설 점검, 보일러·에어컨 확인, 주차 안내, 비상 대응\n· 경력: 모텔·호텔 시설관리·야간 당번 4년\n· 희망 근무지: 충남 천안·아산\n· 희망 급여: 월 290만 원 이상\n· 언어: 한국어 일상 회화, 러시아어 가능\n\n야간 근무가 익숙하고 손님 응대가 차분합니다. 12월 말부터 가능합니다.",
+      nationality:"외국인", nation:"카자흐스탄", lang:"kk", visa:"F-4 (재외동포)", korean:"일상", age:"40대", gender:"남성",
+      summary:"Қазақстандық кәріс · түнгі кезекші 4 жыл · орыс тілінде еркін сөйлеймін",
+      detail:"Қазақстаннан келген кәріс (F-4 қазақстандық кәріс), 40 жастағы ер адаммын.\n\n· Жұмыс түрі: тұрып жұмыс істеу немесе күнара түнгі кезекшілік\n· Міндеттер: түнгі тіркеу, ғимаратты тексеру, қазандық пен кондиционерді тексеру, көлік тұрағын басқару, төтенше жағдайға жауап беру\n· Тәжірибе: мотель және қонақүйде ғимарат күтімі мен түнгі кезекшілік 4 жыл\n· Қалаған аймақ: Чхуннам, Чхонан · Асан\n· Қалаған жалақы: айына 2,9 млн воннан жоғары\n· Тіл: корей тілінде күнделікті сөйлесемін, орыс тілінде еркін\n\nТүнгі жұмысқа үйренгенмін, қонақтармен сабырлы сөйлесемін. Желтоқсан соңынан бастай аламын.",
       phone:"010-6612-3387", createdAt:"2026-12-09T07:30:00+09:00" }
   ];
 
@@ -3236,7 +3249,7 @@ window.HJ_LEGAL = {
   function seekerHay(p){
     var g = seekerGeo(p);
     return [p.title,p.regionRaw,p.region,p.area,g.sido.join(" "),g.sigungu.join(" "),p.position,p.careerType,p.career,p.workType,p.stay,p.pay,p.detail,p.summary,
-      p.nationality,p.visa,p.korean,p.nick,p.name,p.age,p.gender,"외국인 청소",p.immediate ? "즉시출근" : "",
+      p.nationality,p.visa,p.korean,p.nick,p.name,p.age,p.gender,p.nation,"외국인 청소",p.immediate ? "즉시출근" : "",
       p.nationality === "외국인" ? "외국인" : "내국인"].join(" ").toLowerCase();
   }
   /* 구직 지역: 자유롭게 적은 regionRaw·region·area를 도/시로 풀어 낸다 */
@@ -3582,16 +3595,39 @@ window.HJ_LEGAL = {
     return true;
   }
   /* ---------- v2.9 구직정보·외국인 구직 상단 이력서 바로가기 3버튼 ----------
-     + 이력서 등록 · 이력서 관리 · 🚀 이력서 점프를 따로 둔다(2개로 묶지 않음).
+     + 이력서 등록 · 이력서 관리 · 🚀 이력서 점프를 따로 둔다(v2.10에서 3버튼 복원).
      비로그인이면 로그인창을 먼저 열고, 로그인하면 원래 하려던 곳으로 이어진다. */
   function goMeSection(id){
     setTab("me", {nav:true});
     setTimeout(function(){ meSectionUI(id); }, 90);
   }
-  function quickResumeAdd(){
-    if(!postEntry("seekers")) return;
+  /* v2.10: 외국인 구직 탭의 '구직등록'으로 들어오면 국적 구분을 '외국인'으로 미리 골라 둔다.
+     로그인을 먼저 하는 경우에는 로그인 뒤에 이어질 목적지(nextTab "postForeign")로 전달해,
+     중간에 로그인창을 그냥 닫아도 다른 경로의 이력서 폼에 남지 않게 한다. */
+  function markForeignForm(){
+    var sel = $("sNationality");
+    if(sel) sel.value = "외국인";
+    toggleForeignFields();
+  }
+  function quickResumeAdd(foreign){
+    setPmode("seekers");
+    if(!state.session){
+      if(isSuspendedSession()){ toast("관리자에 의해 이용이 정지된 계정이에요."); return; }
+      openAuth("login", foreign ? "postForeign" : "post");
+      return;
+    }
+    openResumeForm(foreign);
+  }
+  /* 이력서 등록 화면으로 이동(외국인 구직 탭에서 들어오면 국적=외국인 자동 선택) */
+  function openResumeForm(foreign){
     setTab("post", {nav:true});
     window.scrollTo(0, 0);
+    if(foreign) markForeignForm();
+  }
+  /* 이력서 관리: 비로그인이면 로그인 후 #mySeekersSec, 로그인 상태면 바로 그 칸으로 */
+  function quickResumeManage(){
+    if(!state.session){ openAuth("login", "mySeekers"); return; }
+    goMeSection("mySeekersSec");
   }
   /* 공개 이력서가 1건뿐이면 바로 점프(확인창 → 반영 → 토스트),
      2건 이상이거나 없으면 내 이력서 관리로 가서 고르거나 등록하게 안내한다. */
@@ -4044,8 +4080,8 @@ window.HJ_LEGAL = {
     $("seekerPane").hidden = state.lmode === "jobs";
     var fb = $("foreignBar");
     if(fb) fb.hidden = state.lmode !== "foreign";
-    /* v2.9: 상단 퀵 바(+ 이력서 등록·🚀 등록글 점프)는 구직정보 탭에서만,
-       외국인 구직 탭에서는 Language 옆 구직등록 버튼만 둔다. */
+    /* v2.9: 상단 퀵 바(+ 이력서 등록·이력서 관리·🚀 이력서 점프)는 구직정보 탭에서만,
+       v2.10: 외국인 구직 탭에서는 Language·구직등록·🚀 등록글 점프 세 가지 바(#foreignBar)만 둔다. */
     var rq = $("resumeQuick");
     if(rq) rq.hidden = state.lmode === "foreign";
     document.querySelectorAll(".switch [data-lmode]").forEach(function(b){
@@ -4260,6 +4296,7 @@ window.HJ_LEGAL = {
     "post-job": function(){ menuRun(function(){ if(postEntry("jobs")){ setTabUI("post"); window.scrollTo(0,0); } }); },
     "post-seeker": function(){ menuRun(function(){ if(postEntry("seekers")){ setTabUI("post"); window.scrollTo(0,0); } }); },
     "resume-post": function(){ menuRun(function(){ if(postEntry("seekers")){ setTabUI("post"); window.scrollTo(0,0); } }); },
+    "resume-manage": function(){ menuGoSection("mySeekersSec"); },
     "write-job": function(){ menuRun(function(){ if(postEntry()){ setTabUI("post"); window.scrollTo(0,0); } }); },
     "community-business": function(){ state.board = "business"; menuGoTab("community"); },
     "community-staff": function(){ state.board = "staff"; menuGoTab("community"); },
@@ -4658,8 +4695,32 @@ window.HJ_LEGAL = {
   function openDetail(id, apply){
     if(openDetailUI(id, apply)) navLayerOpen({ k:"detail", kind:"job", id:id, apply: !!apply });
   }
+  /* ---------- v2.10 번역: 글의 원문 언어를 알아내 Google 번역 sl 에 넣는다 ----------
+     · 저장된 lang(화면 언어)이 있으면 그대로, 없으면(기존 글) 제목+본문 문자로 판별한다.
+     · Google 번역 코드는 zh→zh-CN, fil→tl 로 바꿔 준다.
+     · 한글이나 판별 불가 자료는 auto 로 두어 Google이 판단하게 한다. */
+  var GT_CODE = { zh: "zh-CN", fil: "tl", en: "en", th: "th", mn: "mn", vi: "vi", uz: "uz", ru: "ru", kk: "kk", ko: "ko" };
+  function detectLang(p){
+    var t = String((p.title || "") + " " + (p.summary || "") + " " + (p.detail || ""));
+    if(!t) return "";
+    if(/[\u0E00-\u0E7F]/.test(t)) return "th";
+    if(/[\u4E00-\u9FFF]/.test(t)) return "zh";
+    if(/[\u0400-\u04FF]/.test(t)){
+      if(/[\u04D8\u04D9\u049A\u049B\u0492\u0493\u04A2\u04A3\u04B0\u04B1\u04BA\u04BB\u0406\u0456]/.test(t)) return "kk";
+      if(/[\u04E8\u04E9\u04AE\u04AF]/.test(t)) return "mn";
+      return "ru";
+    }
+    if(/[\u0103\u0111\u01A1\u01B0\u1EA0-\u1EF9]|\u00E2|\u00EA|\u00F4/i.test(t)) return "vi";
+    if(/[\u3131-\u318E\uAC00-\uD7A3]/.test(t)) return "";   /* 한국어 원문은 auto */
+    return "";
+  }
+  function sourceLangOf(p){
+    var c = p.lang && GT_CODE[p.lang] ? GT_CODE[p.lang] : GT_CODE[detectLang(p)];
+    return c || "auto";
+  }
   function translateUrl(p){
-    return "https://translate.google.com/?sl=auto&tl=ko&text=" + encodeURIComponent((p.title || "") + "\n\n" + (p.detail || ""));
+    return "https://translate.google.com/?sl=" + encodeURIComponent(sourceLangOf(p)) +
+      "&tl=ko&text=" + encodeURIComponent((p.title || "") + "\n\n" + (p.detail || ""));
   }
   function openSeekerDetailUI(id, contact){
     var p = findSeeker(id);
@@ -5001,6 +5062,8 @@ window.HJ_LEGAL = {
       pay: data.pay, payValue: payValue(data.pay),
       summary: firstLine(data.detail),
       detail: data.detail, phone: data.phone,
+      /* v2.10: 화면 언어를 함께 저장 — 번역 버튼이 원문 언어(sl)를 바로 잡는다 */
+      lang: (state.lang && state.lang !== "ko" && I18N[state.lang]) ? state.lang : (old ? (old.lang || "") : ""),
       authorId: old ? old.authorId : myId(),
       authorName: old ? (old.authorName || myNick()) : myNick(),
       createdAt: old ? old.createdAt : now,
@@ -5328,6 +5391,14 @@ window.HJ_LEGAL = {
       setTimeout(function(){ meSectionUI("mySeekersSec"); }, 120);
       return;
     }
+    /* v2.10: 외국인 구직 탭 '구직등록'으로 로그인한 경우 이력서 폼의 국적을 '외국인'으로 */
+    if(nextTab === "postForeign"){
+      setPmode("seekers");
+      setTab("post");
+      window.scrollTo(0, 0);
+      setTimeout(markForeignForm, 60);
+      return;
+    }
     setTab(nextTab || "me");
     window.scrollTo(0, 0);
   }
@@ -5380,6 +5451,12 @@ window.HJ_LEGAL = {
   var authNext = null;
   var authCur = "";
   var AUTH_TITLE = { login: "로그인", join: "회원가입", findid: "아이디 찾기", findpw: "비밀번호 찾기" };
+  /* v2.10: 모달 제목도 화면 언어를 따른다 (찾기 화면은 아이디 찾기·비밀번호 찾기 문구를 그대로 쓴다) */
+  function authTitleOf(m){
+    var d = I18N[state.lang] || I18N.ko;
+    var key = m === "join" ? "aJoin" : m === "findid" ? "aFindId" : m === "findpw" ? "aFindPw" : "aLogin";
+    return d[key] || I18N.ko[key] || AUTH_TITLE[m] || "로그인";
+  }
   var AUTH_FIND = { findid: 1, findpw: 1 };
   var fpTarget = null;
   function authModeOf(m){
@@ -5412,7 +5489,7 @@ window.HJ_LEGAL = {
     document.querySelectorAll(".auth-tabs [data-authmode]").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-authmode") === m ? "true" : "false");
     });
-    $("authTitle").textContent = AUTH_TITLE[m] || "로그인";
+    $("authTitle").textContent = authTitleOf(m);
     hideAuthErr();
     var note = $("lgNote"); if(note) note.hidden = true;
     if(changed && AUTH_FIND[m]) resetFindScreen(m);
@@ -5687,7 +5764,7 @@ window.HJ_LEGAL = {
       closeAuth();
       $("loginForm").reset();
       startSession(u, !!u.local, next);
-      toast(u.nick + "님, 로그인했습니다." + (next === "post" ? " 이어서 글을 등록하세요." : ""));
+      toast(u.nick + "님, 로그인했습니다." + (next === "post" || next === "postForeign" ? " 이어서 글을 등록하세요." : ""));
       if(next === "community") setTimeout(function(){ openCompose(); }, 220);
     }).catch(function(err){
       var code = err && err.message;
@@ -5705,7 +5782,7 @@ window.HJ_LEGAL = {
         showAuthErr("lgErr", "로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.");
       }
     }).then(function(){
-      btn.disabled = false; btn.textContent = "로그인";
+      btn.disabled = false; btn.textContent = (I18N[state.lang] || I18N.ko).aLoginSubmit;
     });
   }
   function checkJoinId(){
@@ -5860,7 +5937,7 @@ window.HJ_LEGAL = {
         showAuthErr("jnErr", "회원가입을 마치지 못했습니다. 잠시 후 다시 시도해 주세요.");
       }
     }).then(function(){
-      btn.disabled = false; btn.textContent = "가입하기";
+      btn.disabled = false; btn.textContent = (I18N[state.lang] || I18N.ko).aJoinSubmit;
     });
   }
   function submitAcctEdit(e){
@@ -6555,7 +6632,16 @@ window.HJ_LEGAL = {
       adv:"상세검색", advHint:"경력·근무형태·국적·직종·연령·성별",
       advCareer:"경력", advWork:"근무형태", advNat:"국적", advPos:"직종", advAge:"연령", advGender:"성별",
       advNow:"즉시 출근 가능만", advReset:"초기화",
-      xlate:"🌐 한국어로 번역 보기"
+      xlate:"🌐 한국어로 번역 보기",
+      rqAdd:"+ 이력서 등록", rqManage:"이력서 관리", rqJump:"🚀 이력서 점프", jumpPost:"🚀 등록글 점프",
+      aLogin:"로그인", aJoin:"회원가입", aId:"아이디", aPw:"비밀번호", aPw2:"비밀번호 확인", aNick:"닉네임",
+      aPhone:"휴대폰 번호", aPhoneReq:"필수", aRole:"회원 구분", aRoleHint:"필수 · 커뮤니티 글쓰기 게시판이 정해집니다",
+      aBiz:"사업자", aBizSub:"구인 · 사업자 게시판", aStaff:"구직자", aStaffSub:"구직 · 종사자 게시판",
+      aTerms:"[필수] 이용약관 동의", aPrivacy:"[필수] 개인정보처리방침 동의", aThird:"[필수] 개인정보의 제3자 제공 동의", aSee:"보기",
+      aJoinSubmit:"가입하기", aLoginSubmit:"로그인", aIdCheck:"중복확인",
+      aNoAccount:"아직 계정이 없나요?", aHasAccount:"이미 계정이 있나요?", aFindId:"아이디 찾기", aFindPw:"비밀번호 찾기",
+      aIdPh:"영문·숫자 4~20자", aPwPh:"6자 이상", aPw2Ph:"한 번 더 입력", aNickPh:"2~12자 · 게시판에 표시됩니다",
+      aIdHint:"영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.", aPhoneHint:"가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다."
     },
     en: {
       tabJobs:"Jobs", tabSeekers:"Resumes", tabForeign:"Foreign resumes", postResume:"Post resume",
@@ -6576,7 +6662,17 @@ window.HJ_LEGAL = {
       adv:"More filters", advHint:"experience · work type · nationality · position · age · gender",
       advCareer:"Experience", advWork:"Work type", advNat:"Nationality", advPos:"Position", advAge:"Age", advGender:"Gender",
       advNow:"Available immediately only", advReset:"Reset",
-      xlate:"🌐 Translate into Korean"
+      xlate:"🌐 Translate into Korean",
+      rqAdd:"+ Add resume", rqManage:"Manage resumes", rqJump:"🚀 Bump resume", jumpPost:"🚀 Jump post",
+      aLogin:"Log in", aJoin:"Sign up", aId:"ID", aPw:"Password", aPw2:"Confirm password", aNick:"Nickname",
+      aPhone:"Mobile number", aPhoneReq:"required", aRole:"Member type", aRoleHint:"required · sets where you can post",
+      aBiz:"Business", aBizSub:"Hiring · business board", aStaff:"Job seeker", aStaffSub:"Seeking work · staff board",
+      aTerms:"[Required] Agree to Terms of Service", aPrivacy:"[Required] Agree to Privacy Policy",
+      aThird:"[Required] Agree to third-party provision of personal data", aSee:"View",
+      aJoinSubmit:"Create account", aLoginSubmit:"Log in", aIdCheck:"Check",
+      aNoAccount:"No account yet?", aHasAccount:"Already have an account?", aFindId:"Find ID", aFindPw:"Find password",
+      aIdPh:"4–20 letters or numbers", aPwPh:"6 characters or more", aPw2Ph:"Type it again", aNickPh:"2–12 characters · shown on the board",
+      aIdHint:"4–20 letters or numbers · an ID already in use cannot be registered.", aPhoneHint:"This number is used for sign-up. One account per number."
     },
     zh: {
       tabJobs:"招聘信息", tabSeekers:"求职信息", tabForeign:"外籍求职", postResume:"登记简历",
@@ -6597,7 +6693,17 @@ window.HJ_LEGAL = {
       adv:"详细搜索", advHint:"经历·工作形式·国籍·职位·年龄·性别",
       advCareer:"经历", advWork:"工作形式", advNat:"国籍", advPos:"职位", advAge:"年龄", advGender:"性别",
       advNow:"仅可立即上班", advReset:"重置",
-      xlate:"🌐 翻译成韩语查看"
+      xlate:"🌐 翻译成韩语查看",
+      rqAdd:"+ 登记简历", rqManage:"简历管理", rqJump:"🚀 简历置顶", jumpPost:"🚀 帖子置顶",
+      aLogin:"登录", aJoin:"注册", aId:"账号", aPw:"密码", aPw2:"确认密码", aNick:"昵称",
+      aPhone:"手机号码", aPhoneReq:"必填", aRole:"会员类型", aRoleHint:"必填 · 决定可以在哪个版块发帖",
+      aBiz:"雇主", aBizSub:"招聘 · 雇主版块", aStaff:"求职者", aStaffSub:"求职 · 从业者版块",
+      aTerms:"[必填] 同意服务条款", aPrivacy:"[必填] 同意个人信息处理方针",
+      aThird:"[必填] 同意向第三方提供个人信息", aSee:"查看",
+      aJoinSubmit:"注册", aLoginSubmit:"登录", aIdCheck:"查重",
+      aNoAccount:"还没有账号？", aHasAccount:"已有账号？", aFindId:"找回账号", aFindPw:"找回密码",
+      aIdPh:"英文或数字 4~20 位", aPwPh:"6 位以上", aPw2Ph:"请再输入一次", aNickPh:"2~12 字 · 显示在版块中",
+      aIdHint:"英文或数字 4~20 位 · 已存在的账号无法注册。", aPhoneHint:"用于注册的手机号，同一号码只能注册一次。"
     },
     vi: {
       tabJobs:"Việc làm", tabSeekers:"Tìm việc", tabForeign:"Nước ngoài", postResume:"Đăng hồ sơ",
@@ -6618,7 +6724,17 @@ window.HJ_LEGAL = {
       adv:"Tìm chi tiết", advHint:"kinh nghiệm · hình thức · quốc tịch · vị trí · tuổi · giới tính",
       advCareer:"Kinh nghiệm", advWork:"Hình thức", advNat:"Quốc tịch", advPos:"Vị trí", advAge:"Tuổi", advGender:"Giới tính",
       advNow:"Chỉ người đi làm ngay", advReset:"Đặt lại",
-      xlate:"🌐 Xem bản dịch tiếng Hàn"
+      xlate:"🌐 Xem bản dịch tiếng Hàn",
+      rqAdd:"+ Đăng hồ sơ", rqManage:"Quản lý hồ sơ", rqJump:"🚀 Đẩy hồ sơ", jumpPost:"🚀 Đẩy bài",
+      aLogin:"Đăng nhập", aJoin:"Đăng ký", aId:"Tài khoản", aPw:"Mật khẩu", aPw2:"Nhập lại mật khẩu", aNick:"Biệt danh",
+      aPhone:"Số điện thoại", aPhoneReq:"bắt buộc", aRole:"Loại thành viên", aRoleHint:"bắt buộc · quyết định bảng bạn có thể đăng bài",
+      aBiz:"Chủ tuyển dụng", aBizSub:"Tuyển dụng · bảng chủ", aStaff:"Người tìm việc", aStaffSub:"Tìm việc · bảng nhân viên",
+      aTerms:"[Bắt buộc] Đồng ý điều khoản dịch vụ", aPrivacy:"[Bắt buộc] Đồng ý chính sách quyền riêng tư",
+      aThird:"[Bắt buộc] Đồng ý cung cấp thông tin cá nhân cho bên thứ ba", aSee:"Xem",
+      aJoinSubmit:"Đăng ký", aLoginSubmit:"Đăng nhập", aIdCheck:"Kiểm tra",
+      aNoAccount:"Chưa có tài khoản?", aHasAccount:"Đã có tài khoản?", aFindId:"Tìm tài khoản", aFindPw:"Tìm mật khẩu",
+      aIdPh:"Chữ hoặc số 4~20 ký tự", aPwPh:"Từ 6 ký tự", aPw2Ph:"Nhập lại một lần nữa", aNickPh:"2~12 ký tự · hiển thị trên bảng",
+      aIdHint:"Chữ hoặc số 4~20 ký tự · tài khoản đã có không thể đăng ký.", aPhoneHint:"Số dùng để đăng ký. Mỗi số chỉ đăng ký một lần."
     },
     th: {
       tabJobs:"รับสมัครงาน", tabSeekers:"หางาน", tabForeign:"ต่างชาติ", postResume:"ลงประวัติ",
@@ -6639,7 +6755,17 @@ window.HJ_LEGAL = {
       adv:"ค้นหาละเอียด", advHint:"ประสบการณ์ · รูปแบบงาน · สัญชาติ · ตำแหน่ง · อายุ · เพศ",
       advCareer:"ประสบการณ์", advWork:"รูปแบบงาน", advNat:"สัญชาติ", advPos:"ตำแหน่ง", advAge:"อายุ", advGender:"เพศ",
       advNow:"เฉพาะเริ่มงานทันที", advReset:"รีเซ็ต",
-      xlate:"🌐 ดูคำแปลภาษาเกาหลี"
+      xlate:"🌐 ดูคำแปลภาษาเกาหลี",
+      rqAdd:"+ ลงประวัติ", rqManage:"จัดการประวัติ", rqJump:"🚀 ดันประวัติ", jumpPost:"🚀 ดันประกาศ",
+      aLogin:"เข้าสู่ระบบ", aJoin:"สมัครสมาชิก", aId:"ไอดี", aPw:"รหัสผ่าน", aPw2:"ยืนยันรหัสผ่าน", aNick:"ชื่อเรียก",
+      aPhone:"เบอร์มือถือ", aPhoneReq:"จำเป็น", aRole:"ประเภทสมาชิก", aRoleHint:"จำเป็น · กำหนดกระดานที่โพสต์ได้",
+      aBiz:"ผู้ประกอบการ", aBizSub:"รับสมัคร · กระดานผู้ประกอบการ", aStaff:"ผู้หางาน", aStaffSub:"หางาน · กระดานพนักงาน",
+      aTerms:"[จำเป็น] ยอมรับข้อกำหนดการใช้บริการ", aPrivacy:"[จำเป็น] ยอมรับนโยบายความเป็นส่วนตัว",
+      aThird:"[จำเป็น] ยอมรับการให้ข้อมูลส่วนบุคคลแก่บุคคลที่สาม", aSee:"ดู",
+      aJoinSubmit:"สมัคร", aLoginSubmit:"เข้าสู่ระบบ", aIdCheck:"ตรวจสอบ",
+      aNoAccount:"ยังไม่มีบัญชี?", aHasAccount:"มีบัญชีอยู่แล้ว?", aFindId:"หาไอดี", aFindPw:"หารหัสผ่าน",
+      aIdPh:"อังกฤษหรือตัวเลข 4~20 ตัว", aPwPh:"6 ตัวขึ้นไป", aPw2Ph:"พิมพ์อีกครั้ง", aNickPh:"2~12 ตัว · แสดงบนกระดาน",
+      aIdHint:"อังกฤษหรือตัวเลข 4~20 ตัว · ไอดีที่มีอยู่แล้วสมัครไม่ได้", aPhoneHint:"เบอร์ที่ใช้สมัคร หนึ่งเบอร์สมัครได้ครั้งเดียว"
     },
     mn: {
       tabJobs:"Ажлын зар", tabSeekers:"Ажил хайгч", tabForeign:"Гадаад", postResume:"Бүртгэх",
@@ -6660,7 +6786,17 @@ window.HJ_LEGAL = {
       adv:"Нарийвчилсан хайлт", advHint:"туршлага · ажлын хэлбэр · иргэншил · албан тушаал · нас · хүйс",
       advCareer:"Туршлага", advWork:"Ажлын хэлбэр", advNat:"Иргэншил", advPos:"Албан тушаал", advAge:"Нас", advGender:"Хүйс",
       advNow:"Зөвхөн шууд ажилд орох", advReset:"Цэвэрлэх",
-      xlate:"🌐 Солонгос хэлээр орчуулан харах"
+      xlate:"🌐 Солонгос хэлээр орчуулан харах",
+      rqAdd:"+ Анкет нэмэх", rqManage:"Анкет удирдах", rqJump:"🚀 Анкет дээшлүүлэх", jumpPost:"🚀 Зар дээшлүүлэх",
+      aLogin:"Нэвтрэх", aJoin:"Бүртгүүлэх", aId:"Хэрэглэгчийн нэр", aPw:"Нууц үг", aPw2:"Нууц үг давтах", aNick:"Хоч нэр",
+      aPhone:"Гар утасны дугаар", aPhoneReq:"заавал", aRole:"Гишүүний төрөл", aRoleHint:"заавал · аль самбарт бичихээ шийднэ",
+      aBiz:"Ажил олгогч", aBizSub:"Ажлын зар · ажил олгогчийн самбар", aStaff:"Ажил хайгч", aStaffSub:"Ажил хайх · ажилтны самбар",
+      aTerms:"[Заавал] Үйлчилгээний нөхцөлийг зөвшөөрөх", aPrivacy:"[Заавал] Нууцлалын бодлогыг зөвшөөрөх",
+      aThird:"[Заавал] Хувийн мэдээллийг гуравдагч этгээдэд өгөхийг зөвшөөрөх", aSee:"Харах",
+      aJoinSubmit:"Бүртгүүлэх", aLoginSubmit:"Нэвтрэх", aIdCheck:"Шалгах",
+      aNoAccount:"Бүртгэл байхгүй юу?", aHasAccount:"Бүртгэл байгаа юу?", aFindId:"Нэрээ олох", aFindPw:"Нууц үгээ олох",
+      aIdPh:"Латин үсэг, тоо 4~20", aPwPh:"6 ба түүнээс дээш", aPw2Ph:"Дахин бичнэ үү", aNickPh:"2~12 тэмдэгт · самбарт харагдана",
+      aIdHint:"Латин үсэг, тоо 4~20 · бүртгэлтэй нэрээр бүртгүүлэхгүй.", aPhoneHint:"Бүртгэлд ашиглах дугаар. Нэг дугаараар нэг л удаа бүртгүүлнэ."
     },
     uz: {
       tabJobs:"Ish e'loni", tabSeekers:"Ish qidiruv", tabForeign:"Chet ellik", postResume:"Qo'shish",
@@ -6681,7 +6817,17 @@ window.HJ_LEGAL = {
       adv:"Batafsil qidiruv", advHint:"tajriba · ish shakli · fuqarolik · lavozim · yosh · jins",
       advCareer:"Tajriba", advWork:"Ish shakli", advNat:"Fuqarolik", advPos:"Lavozim", advAge:"Yosh", advGender:"Jins",
       advNow:"Faqat darhol ishga chiqadiganlar", advReset:"Tozalash",
-      xlate:"🌐 Koreys tilida tarjima ko'rish"
+      xlate:"🌐 Koreys tilida tarjima ko'rish",
+      rqAdd:"+ Rezyume qo'shish", rqManage:"Rezyumeni boshqarish", rqJump:"🚀 Rezyumeni ko'tarish", jumpPost:"🚀 E'lonni ko'tarish",
+      aLogin:"Kirish", aJoin:"Ro'yxatdan o'tish", aId:"Login", aPw:"Parol", aPw2:"Parolni tasdiqlash", aNick:"Taxallus",
+      aPhone:"Telefon raqami", aPhoneReq:"majburiy", aRole:"A'zolik turi", aRoleHint:"majburiy · qaysi bo'limga yozishingizni belgilaydi",
+      aBiz:"Ish beruvchi", aBizSub:"Ish e'loni · ish beruvchi bo'limi", aStaff:"Ish qidiruvchi", aStaffSub:"Ish qidirish · xodimlar bo'limi",
+      aTerms:"[Majburiy] Xizmat shartlariga rozilik", aPrivacy:"[Majburiy] Maxfiylik siyosatiga rozilik",
+      aThird:"[Majburiy] Shaxsiy ma'lumotlarni uchinchi tomonga berishga rozilik", aSee:"Ko'rish",
+      aJoinSubmit:"Ro'yxatdan o'tish", aLoginSubmit:"Kirish", aIdCheck:"Tekshirish",
+      aNoAccount:"Hisobingiz yo'qmi?", aHasAccount:"Hisobingiz bormi?", aFindId:"Loginni topish", aFindPw:"Parolni topish",
+      aIdPh:"Harf yoki raqam 4~20", aPwPh:"6 belgidan ko'p", aPw2Ph:"Yana bir marta kiriting", aNickPh:"2~12 belgi · bo'limda ko'rinadi",
+      aIdHint:"Harf yoki raqam 4~20 · mavjud login bilan ro'yxatdan o'tib bo'lmaydi.", aPhoneHint:"Ro'yxatdan o'tish uchun raqam. Bir raqamga bitta hisob."
     },
     ru: {
       tabJobs:"Вакансии", tabSeekers:"Соискатели", tabForeign:"Иностранцы", postResume:"Добавить",
@@ -6702,7 +6848,17 @@ window.HJ_LEGAL = {
       adv:"Расширенный поиск", advHint:"опыт · формат работы · гражданство · должность · возраст · пол",
       advCareer:"Опыт", advWork:"Формат", advNat:"Гражданство", advPos:"Должность", advAge:"Возраст", advGender:"Пол",
       advNow:"Только с готовностью выйти сразу", advReset:"Сбросить",
-      xlate:"🌐 Посмотреть перевод на корейский"
+      xlate:"🌐 Посмотреть перевод на корейский",
+      rqAdd:"+ Добавить резюме", rqManage:"Мои резюме", rqJump:"🚀 Поднять резюме", jumpPost:"🚀 Поднять пост",
+      aLogin:"Вход", aJoin:"Регистрация", aId:"Логин", aPw:"Пароль", aPw2:"Подтверждение пароля", aNick:"Никнейм",
+      aPhone:"Номер телефона", aPhoneReq:"обязательно", aRole:"Тип участника", aRoleHint:"обязательно · определяет, на какой доске можно писать",
+      aBiz:"Работодатель", aBizSub:"Вакансии · доска работодателей", aStaff:"Соискатель", aStaffSub:"Поиск работы · доска сотрудников",
+      aTerms:"[Обязательно] Принять условия использования", aPrivacy:"[Обязательно] Принять политику конфиденциальности",
+      aThird:"[Обязательно] Согласие на передачу персональных данных третьим лицам", aSee:"Смотреть",
+      aJoinSubmit:"Зарегистрироваться", aLoginSubmit:"Войти", aIdCheck:"Проверить",
+      aNoAccount:"Ещё нет аккаунта?", aHasAccount:"Уже есть аккаунт?", aFindId:"Найти логин", aFindPw:"Найти пароль",
+      aIdPh:"Латиница или цифры 4–20", aPwPh:"От 6 символов", aPw2Ph:"Введите ещё раз", aNickPh:"2–12 символов · видно на доске",
+      aIdHint:"Латиница или цифры 4–20 · занятый логин не подойдёт.", aPhoneHint:"Номер для регистрации. Один номер — один аккаунт."
     },
     fil: {
       tabJobs:"Trabaho", tabSeekers:"Job seeker", tabForeign:"Banyaga", postResume:"Mag-post",
@@ -6723,7 +6879,17 @@ window.HJ_LEGAL = {
       adv:"Karagdagang filter", advHint:"karanasan · uri ng trabaho · nasyonalidad · posisyon · edad · kasarian",
       advCareer:"Karanasan", advWork:"Uri ng trabaho", advNat:"Nasyonalidad", advPos:"Posisyon", advAge:"Edad", advGender:"Kasarian",
       advNow:"Agad makakapagsimula lang", advReset:"I-reset",
-      xlate:"🌐 Tingnan ang salin sa Korean"
+      xlate:"🌐 Tingnan ang salin sa Korean",
+      rqAdd:"+ Magdagdag ng resume", rqManage:"Pamahalaan ang resume", rqJump:"🚀 Iangat ang resume", jumpPost:"🚀 Iangat ang post",
+      aLogin:"Mag-login", aJoin:"Mag-sign up", aId:"ID", aPw:"Password", aPw2:"Kumpirmahin ang password", aNick:"Palayaw",
+      aPhone:"Numero ng cellphone", aPhoneReq:"kailangan", aRole:"Uri ng miyembro", aRoleHint:"kailangan · ito ang nagtatakda ng board na mapa-postan mo",
+      aBiz:"May-ari / employer", aBizSub:"Hiring · board ng employer", aStaff:"Naghahanap ng trabaho", aStaffSub:"Job seeker · board ng staff",
+      aTerms:"[Kailangan] Sumasang-ayon sa mga tuntunin ng serbisyo", aPrivacy:"[Kailangan] Sumasang-ayon sa patakaran sa privacy",
+      aThird:"[Kailangan] Sumasang-ayon sa pagbibigay ng personal na impormasyon sa third party", aSee:"Tingnan",
+      aJoinSubmit:"Gumawa ng account", aLoginSubmit:"Mag-login", aIdCheck:"Suriin",
+      aNoAccount:"Wala pang account?", aHasAccount:"May account na?", aFindId:"Hanapin ang ID", aFindPw:"Hanapin ang password",
+      aIdPh:"4–20 letra o numero", aPwPh:"6 character pataas", aPw2Ph:"I-type muli", aNickPh:"2–12 character · makikita sa board",
+      aIdHint:"4–20 letra o numero · hindi puwedeng gamitin ang existing na ID.", aPhoneHint:"Numero para sa sign-up. Isang account kada numero."
     },
     kk: {
       tabJobs:"Жұмыс орындары", tabSeekers:"Жұмыс іздеу", tabForeign:"Шетелдіктер", postResume:"Тіркеу",
@@ -6744,7 +6910,17 @@ window.HJ_LEGAL = {
       adv:"Кеңейтілген іздеу", advHint:"тәжірибе · жұмыс түрі · азаматтық · лауазым · жас · жыныс",
       advCareer:"Тәжірибе", advWork:"Жұмыс түрі", advNat:"Азаматтық", advPos:"Лауазым", advAge:"Жас", advGender:"Жыныс",
       advNow:"Тек дереу шыға алатындар", advReset:"Тазалау",
-      xlate:"🌐 Корей тіліндегі аударманы көру"
+      xlate:"🌐 Корей тіліндегі аударманы көру",
+      rqAdd:"+ Түйіндеме қосу", rqManage:"Түйіндемені басқару", rqJump:"🚀 Түйіндемені көтеру", jumpPost:"🚀 Хабарландыруды көтеру",
+      aLogin:"Кіру", aJoin:"Тіркелу", aId:"Логин", aPw:"Құпия сөз", aPw2:"Құпия сөзді растау", aNick:"Лақап ат",
+      aPhone:"Ұялы телефон нөмірі", aPhoneReq:"міндетті", aRole:"Мүше түрі", aRoleHint:"міндетті · қай тақтаға жазатыныңызды анықтайды",
+      aBiz:"Жұмыс беруші", aBizSub:"Жұмыс хабарландыруы · жұмыс беруші тақтасы", aStaff:"Жұмыс іздеуші", aStaffSub:"Жұмыс іздеу · қызметкерлер тақтасы",
+      aTerms:"[Міндетті] Қызмет көрсету шарттарына келісу", aPrivacy:"[Міндетті] Дербес деректер саясатына келісу",
+      aThird:"[Міндетті] Дербес деректерді үшінші тарапқа беруге келісу", aSee:"Қарау",
+      aJoinSubmit:"Тіркелу", aLoginSubmit:"Кіру", aIdCheck:"Тексеру",
+      aNoAccount:"Аккаунтыңыз жоқ па?", aHasAccount:"Аккаунтыңыз бар ма?", aFindId:"Логинді табу", aFindPw:"Құпия сөзді табу",
+      aIdPh:"Латын әрпі немесе сан 4~20", aPwPh:"6 таңбадан кем емес", aPw2Ph:"Тағы бір рет енгізіңіз", aNickPh:"2~12 таңба · тақтада көрінеді",
+      aIdHint:"Латын әрпі немесе сан 4~20 · бар логинмен тіркелу мүмкін емес.", aPhoneHint:"Тіркелуге арналған нөмір. Бір нөмірге бір аккаунт."
     }
   };
   /* 필터의 '전체' 라벨만 화면 언어로 바꾼다(옵션 value는 '전체' 그대로 두어 저장값·필터 로직은 그대로). */
@@ -6767,6 +6943,8 @@ window.HJ_LEGAL = {
       if(v) el.setAttribute("placeholder", v);
     });
     document.documentElement.setAttribute("lang", state.lang || "ko");
+    var at = $("authTitle");
+    if(at) at.textContent = authTitleOf(authCur || "login");   /* v2.10 로그인·회원가입 모달 제목 */
     document.querySelectorAll("[data-langsel]").forEach(function(sel){
       sel.innerHTML = langOptionsHTML();
       sel.value = I18N[state.lang] ? state.lang : "";
@@ -6959,13 +7137,17 @@ window.HJ_LEGAL = {
       if(el){ try{ el.scrollIntoView({block:"start"}); }catch(err){ el.scrollIntoView(); } }
     });
     var mra = $("myResumeAdd");
-    if(mra) mra.addEventListener("click", quickResumeAdd);
+    if(mra) mra.addEventListener("click", function(){ quickResumeAdd(false); });
     var qra = $("quickResumeAdd");
-    if(qra) qra.addEventListener("click", quickResumeAdd);
+    if(qra) qra.addEventListener("click", function(){ quickResumeAdd(false); });
+    var qrm = $("quickResumeManage");
+    if(qrm) qrm.addEventListener("click", quickResumeManage);
     var qrj = $("quickResumeJump");
     if(qrj) qrj.addEventListener("click", quickResumeJump);
     var fpb = $("foreignPostBtn");
-    if(fpb) fpb.addEventListener("click", quickResumeAdd);
+    if(fpb) fpb.addEventListener("click", function(){ quickResumeAdd(true); });
+    var fjb = $("foreignJumpBtn");
+    if(fjb) fjb.addEventListener("click", quickResumeJump);
     document.querySelectorAll("#payQuick button").forEach(function(b){
       b.addEventListener("click", function(){
         $("pay").value = b.getAttribute("data-pay");
