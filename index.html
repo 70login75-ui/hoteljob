@@ -185,9 +185,21 @@ a{color:inherit}
 .mini .jump-btn[disabled]{border-color:var(--line);background:var(--ivory);color:#A9A49A;font-weight:500}
 .mini .jump-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.45}
 .mini .jump-note b{color:#7A5B21;font-weight:600}
-.detail-body .xlate,.dt-card .xlate{display:flex;width:100%;height:auto;min-height:46px;align-items:center;justify-content:center;margin-top:14px;padding:10px 12px;text-decoration:none;color:#6E5320;font-weight:600;font-size:13.5px;line-height:1.45;white-space:normal;text-align:center;overflow-wrap:anywhere;border-color:#D9C08C;background:var(--gold-light)}
-.xlate-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.6;text-align:center;overflow-wrap:anywhere;word-break:break-word}
-.dt-card .xlate-note{margin-top:8px}
+/* ---------- v2.12 인앱 자동 번역 박스 (출발 → 도착 언어 고정) ---------- */
+.xl-box{margin-top:12px;padding:11px 12px 10px;border:1px solid #D9C08C;border-radius:12px;background:#FFFDF7;overflow-wrap:anywhere;word-break:break-word}
+.xl-box[hidden]{display:none}
+.xl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.xl-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#F1E4C6;color:#6E5320;font-size:12px;font-weight:700;line-height:1.45;max-width:100%;overflow-wrap:anywhere}
+.xl-fold{flex:none;border:0;background:none;padding:0 2px;min-height:24px;font-size:11.8px;font-weight:600;color:#8A6A2F;text-decoration:underline;text-underline-offset:2px}
+.xl-out{margin:0;font-size:14px;line-height:1.72;color:#2B2B2F;white-space:pre-line}
+.xl-msg{margin:0;font-size:12.8px;line-height:1.6;color:#8A857B}
+.xl-msg.err{color:#A03A2B}
+.xl-wait{display:flex;align-items:center;gap:7px}
+.xl-spin{width:13px;height:13px;flex:none;border:2px solid #D9C08C;border-top-color:#6E5320;border-radius:50%;animation:xlspin .8s linear infinite}
+@keyframes xlspin{to{transform:rotate(360deg)}}
+.xl-box.folded .xl-out{display:none}
+.xl-open{display:inline-flex;align-items:center;margin-top:9px;font-size:12.2px;font-weight:600;color:#6E5320;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.xl-spin{animation:none}}
 @media (max-width:360px){
   .adv-f select{font-size:11px;padding:0 12px 0 5px}
   .adv-f>span{font-size:9px}
@@ -450,6 +462,10 @@ a{color:inherit}
 .xbar-t{flex:1 1 150px;min-width:0;margin:0;font-size:11.5px;color:#8A857B;line-height:1.45}
 .langsel{flex:none;max-width:212px;border:1px solid var(--line);background-color:var(--white);color:#3C3933;border-radius:999px;min-height:34px;padding:0 24px 0 11px;font-size:12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8A857B 50%),linear-gradient(135deg,#8A857B 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap}
 .langsel.on{border-color:#C7A86A;background-color:#FFFDF8;color:#6E5320;font-weight:600}
+/* v2.12: 3탭 위 메인 언어 바 */
+.main-lang{display:flex;align-items:center;gap:8px;margin:10px 12px 2px;padding:5px 7px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.main-lang .langsel{flex:1 1 auto;width:100%;min-width:0;max-width:none;min-height:36px;padding:0 26px 0 13px;font-size:12.5px;background-color:var(--ivory)}
+.main-lang .langsel.on{background-color:#FFFDF8}
 .xbar-acts{display:flex;align-items:center;gap:6px;flex:1 1 100%;margin:0;min-width:0}
 .xbar-t{flex:1 1 100%}
 .xbar-acts .langsel{flex:1 1 auto;min-width:0;max-width:212px}
@@ -1105,6 +1121,10 @@ body.legal-page .tabbar{display:none}
   <!-- 채용·구직 -->
   <section id="view-list" class="view" aria-labelledby="listTitle">
     <h2 id="listTitle" class="sr-only">채용·구직</h2>
+    <!-- v2.12: 채용공고·구직정보·외국인 구직 3탭 바로 위에 화면 언어 선택 -->
+    <div class="main-lang" role="group" aria-label="화면 언어 · Language">
+      <select class="langsel" id="mainLangSel" data-langsel aria-label="화면 언어"></select>
+    </div>
     <div class="switch three" role="tablist" aria-label="채용공고와 구직정보 전환">
       <button type="button" role="tab" data-lmode="jobs" aria-selected="true" data-i18n="tabJobs">채용공고</button>
       <button type="button" role="tab" data-lmode="seekers" aria-selected="false" data-i18n="tabSeekers">구직정보</button>
@@ -2593,7 +2613,8 @@ window.HJ_LEGAL = {
     searchOpen: false,
     editingJob: null, editingSeeker: null,
     adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
-    reveal: {}, sreveal: {}
+    reveal: {}, sreveal: {},
+    xlateCache: {}   /* v2.12: 자동 인앱 번역 결과 캐시 — 키: 글 id + "_" + 도착 언어 */
   };
 
   function $(id){ return document.getElementById(id); }
@@ -4691,8 +4712,7 @@ window.HJ_LEGAL = {
         ]) +
       '</section>' +
       '<section class="dt-card"><h3>상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 담당자에게 문의해 주세요.")+'</p>' +
-        '<a class="btn-line xlate" id="jobXlateBtn" href="'+esc(translateJobUrl(p))+'" target="_blank" rel="noopener" data-i18n="xlateJob">🌐 번역 보기</a>' +
-        '<p class="xlate-note" data-i18n="xlateJobNote">누르면 Google 번역이 새 탭에서 열립니다. 공고 제목과 상세내용을 번역합니다.</p>' +
+        '<div class="xl-box" id="jobXlateBox" hidden></div>' +
       '</section>' +
       '<section class="dt-card"><h3>업체위치</h3>' +
         specTable([
@@ -4706,6 +4726,7 @@ window.HJ_LEGAL = {
     $("sheetTitle").textContent = "채용정보 상세 · 호텔잡";
     openSheet();
     applyLang();   /* 상세의 번역 버튼 문구도 현재 화면 언어로 */
+    runDetailTranslate("job");   /* v2.12: 버튼 없이 상세를 열면 자동 번역 */
     $("applyBtn").addEventListener("click", function(){
       if(!revealed){
         state.reveal[p.id] = true;
@@ -4725,12 +4746,19 @@ window.HJ_LEGAL = {
   function openDetail(id, apply){
     if(openDetailUI(id, apply)) navLayerOpen({ k:"detail", kind:"job", id:id, apply: !!apply });
   }
-  /* ---------- v2.11 번역: 자기소개란에 적힌 언어로 원문 언어를 정한다 ----------
+  /* ---------- v2.12 번역: 출발 언어(sl)·도착 언어(tl)를 화면 안에서 100% 고정한다 ----------
+     안드로이드 폰에서 translate.google.com/?sl=..&tl=.. 링크를 누르면 Google 번역 앱이
+     가로채 sl 을 버리고 '언어 감지'로 열던 문제를 없애기 위해, 상세 화면 안에 번역 결과를
+     바로 띄우고 박스 위에 '태국어 → 한국어' 처럼 출발·도착 언어를 함께 적는다.
      · 1순위 자기소개(p.detail) 글자 → 2순위 제목(p.title) 글자 → 마지막 저장된 화면 언어(p.lang).
-       화면 언어(한국어·영어·태국어…)와 상관없이 자기소개에 적은 언어가 sl= 로 들어간다.
-     · 한국어로 적은 자기소개는 auto(Google 자동 판단) — 화면 언어가 외국어여도 마찬가지.
+     · 한국어 글은 auto 가 아니라 "ko" 로 고정한다 — 번역 앱·번역 페이지가 언어 감지를 하지 않는다.
      · Google 번역 코드는 zh→zh-CN, fil→tl 로 바꿔 준다.
      · detectLangText() 는 언어 코드 또는 "ko"(한국어), ""(비었거나 판별 불가)를 돌려준다. */
+  var LANG_NAME_KO = {
+    ko:"한국어", en:"영어", th:"태국어", mn:"몽골어", "zh-CN":"중국어", tl:"필리핀어",
+    vi:"베트남어", uz:"우즈베키스탄어", ru:"러시아어", kk:"카자흐스탄어"
+  };
+  function langNameKo(code){ return LANG_NAME_KO[code] || code || ""; }
   var GT_CODE = { zh: "zh-CN", fil: "tl", en: "en", th: "th", mn: "mn", vi: "vi", uz: "uz", ru: "ru", kk: "kk", ko: "ko" };
   var UZ_APOS = /[og][\u02BB\u02BC\u02C8\u2018\u2019']/i;
   var UZ_STRONG = ["yosh", "yoshli", "erkak", "ayol", "maosh", "hudud", "tajriba", "vazifa", "vazifalar",
@@ -4776,38 +4804,131 @@ window.HJ_LEGAL = {
     }
     return "";
   }
-  function sourceLangOf(p){
+  /* 구직 상세 원문 언어(sl): 자기소개(p.detail) 글자 → 제목 글자 → 저장된 화면 언어(p.lang).
+     한국어 글은 auto 가 아니라 "ko" 로 고정한다. */
+  function seekerSourceLang(p){
     var d = detectLangText(p.detail || "");
-    if(d === "ko") return "auto";
-    if(d) return GT_CODE[d] || "auto";
+    if(d) return GT_CODE[d] || "ko";
     var ti = detectLangText(p.title || "");
-    if(ti === "ko") return "auto";
-    if(ti) return GT_CODE[ti] || "auto";
-    if(p.lang && GT_CODE[p.lang] && p.lang !== "ko") return GT_CODE[p.lang];
-    return "auto";
+    if(ti) return GT_CODE[ti] || "ko";
+    if(p.lang && GT_CODE[p.lang]) return GT_CODE[p.lang];
+    return "ko";
   }
-  function translateUrl(p){
-    return "https://translate.google.com/?sl=" + encodeURIComponent(sourceLangOf(p)) +
-      "&tl=ko&text=" + encodeURIComponent((p.title || "") + "\n\n" + (p.detail || ""));
+  /* 도착 언어(tl): 화면 언어(한국어 화면 → ko, 외국어 화면 → 그 언어).
+     원문 언어와 화면 언어가 같으면 번역이 필요 없으므로 null 을 돌려준다. */
+  function xlatePlanOf(p, kind){
+    var sl = (kind === "job") ? jobSourceLang(p) : seekerSourceLang(p);
+    var tl = (state.lang && I18N[state.lang]) ? (GT_CODE[state.lang] || "ko") : "ko";
+    if(sl === tl) return null;                     /* 같은 언어면 번역 박스를 띄우지 않는다 */
+    return { id: p.id, key: p.id + "_" + tl, sl: sl, tl: tl, text: xlateTextOf(p, kind) };
   }
-  /* v2.11: 구인 공고 상세 번역 — 화면 언어가 외국어면 그 언어로, 한국어 화면이면 한국어로(한국어 공고는 영어로)
-     · sl: 공고 제목·상세내용 글자로 판별(한국어 공고 sl=ko, 외국어 공고 sl=그 언어)
-     · tl: 화면 언어(한국어면 ko, 외국어면 그 언어). sl=tl 이면 반대 언어로 보낸다. */
-  function jobSourceLang(p){
-    var d = detectLangText(p.detail || "");
-    if(d) return d;
-    return detectLangText((p.title || "") + " " + (p.hotel || "")) || "";
+  /* 번역으로 넘길 글: 제목 + 빈 줄 + 상세내용 */
+  function xlateTextOf(p, kind){
+    var t = (kind === "job") ? (p.title || p.hotel || "") : (p.title || "");
+    return ((t || "") + "\n\n" + (p.detail || "")).trim();
   }
-  function translateJobUrl(p){
-    var src = jobSourceLang(p);
-    var ui = (state.lang && I18N[state.lang]) ? state.lang : "";
-    var sl = src ? (GT_CODE[src] || "ko") : "ko";
-    var tl = ui ? (GT_CODE[ui] || "ko") : "ko";
-    if(!src || src === "ko"){ sl = "ko"; if(!ui) tl = "en"; }   /* 한국어 공고 + 한국어 화면 → 영어로 */
-    if(sl === tl) tl = (sl === "en") ? "ko" : "en";
+  function xlateWebUrl(sl, tl, text){
     return "https://translate.google.com/?sl=" + encodeURIComponent(sl) +
       "&tl=" + encodeURIComponent(tl) +
-      "&text=" + encodeURIComponent((p.title || p.hotel || "") + "\n\n" + (p.detail || ""));
+      "&text=" + encodeURIComponent(text) + "&op=translate";
+  }
+  function xlateApiUrl(sl, tl, text){
+    return "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + encodeURIComponent(sl) +
+      "&tl=" + encodeURIComponent(tl) + "&dt=t&q=" + encodeURIComponent(text);
+  }
+  /* translate_a/single 응답([[['번역','원문',...],...],null,'th',...]) → 번역문 */
+  function gtxText(d){
+    if(!d || !d[0] || !d[0].length) return "";
+    var out = "";
+    for(var i = 0; i < d[0].length; i++){
+      var seg = d[0][i];
+      if(seg && seg[0]) out += seg[0];
+    }
+    return out.trim();
+  }
+  function xlMsg(key){
+    var d = I18N[state.lang] || I18N.ko;
+    return (d && d[key] != null) ? d[key] : (I18N.ko[key] || "");
+  }
+  /* 인앱 번역 박스 — 위: '🌐 번역 (태국어 → 한국어)' 배지 + 접기, 가운데: 번역문, 아래: Google 번역에서 열기 */
+  function renderXlateBox(box, o, st, out){
+    var link = xlateWebUrl(o.sl, o.tl, o.text);
+    box.setAttribute("data-sl", o.sl);
+    box.setAttribute("data-tl", o.tl);
+    box.setAttribute("data-xlink", link);
+    box.setAttribute("data-state", st);
+    var head = '<div class="xl-head"><span class="xl-badge">🌐 번역 (' + esc(langNameKo(o.sl)) +
+      ' → ' + esc(langNameKo(o.tl)) + ')</span>';
+    if(st === "done") head += '<button type="button" class="xl-fold" id="' + box.id + 'Fold">' + esc(xlMsg("xlateFold")) + '</button>';
+    head += '</div>';
+    var body;
+    if(st === "loading"){
+      body = '<p class="xl-msg xl-wait"><span class="xl-spin" aria-hidden="true"></span>' + esc(xlMsg("xlateLoading")) + '</p>';
+    } else if(st === "error"){
+      body = '<p class="xl-msg err">' + esc(xlMsg("xlateFail")) + '</p>';
+    } else {
+      body = '<div class="xl-out">' + esc(out) + '</div>';
+    }
+    box.innerHTML = head + body +
+      '<a class="xl-open" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(xlMsg("xlateOpen")) + '</a>';
+    box.classList.remove("folded");
+    box.hidden = false;
+    var fb = $(box.id + "Fold");
+    if(fb) fb.addEventListener("click", function(){ toggleXlateFold(box, fb); });
+  }
+  function toggleXlateFold(box, btn){
+    var folding = box.getAttribute("data-fold") !== "off";
+    box.setAttribute("data-fold", folding ? "off" : "on");
+    box.classList.toggle("folded", folding);
+    btn.textContent = xlMsg(folding ? "xlateUnfold" : "xlateFold");
+  }
+  var XL_TIMEOUT = 12000;
+  var xlateSeq = 0;
+  /* 상세를 열면 버튼 없이 자동으로 번역한다. 한 번 번역한 글은 state.xlateCache 에 넣어 두고
+     다시 열 때는 네트워크 호출 없이 바로 보여 준다. */
+  function runDetailTranslate(kind){
+    var p = (kind === "job") ? findPost(state.detailId) : findSeeker(state.detailId);
+    if(!p) return;
+    var box = $((kind === "job") ? "jobXlateBox" : "sXlateBox");
+    if(!box) return;
+    var plan = xlatePlanOf(p, kind);
+    if(!plan){
+      box.hidden = true;
+      box.innerHTML = "";
+      ["data-sl", "data-tl", "data-xlink", "data-state", "data-fold"].forEach(function(k){ box.removeAttribute(k); });
+      return;
+    }
+    var hit = state.xlateCache[plan.key];
+    if(hit){ renderXlateBox(box, plan, "done", hit); return; }   /* 캐시 적중: 즉시 */
+    renderXlateBox(box, plan, "loading");
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, XL_TIMEOUT) : null;
+    var seq = ++xlateSeq;
+    fetch(xlateApiUrl(plan.sl, plan.tl, plan.text), ctl ? { signal: ctl.signal } : {})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(d){
+        if(timer) clearTimeout(timer);
+        var out = gtxText(d);
+        if(!out) throw new Error("empty");
+        state.xlateCache[plan.key] = out;
+        if(seq !== xlateSeq) return;          /* 그사이 다른 글을 열었으면 무시 */
+        renderXlateBox(box, plan, "done", out);
+        var el = box.querySelector(".xl-out");
+        if(el) el.scrollIntoView({ block: "nearest" });
+      })
+      .catch(function(){
+        if(timer) clearTimeout(timer);
+        if(seq !== xlateSeq) return;
+        renderXlateBox(box, plan, "error");
+      });
+  }
+  /* 구인 공고 원문 언어(sl): 상세내용(detail) 글자 → 제목 글자 (한국어면 ko, 외국어면 그 언어) */
+  function jobSourceLang(p){
+    var d = detectLangText(p.detail || "");
+    if(d) return GT_CODE[d] || "ko";
+    var ti = detectLangText(p.title || "");
+    if(ti) return GT_CODE[ti] || "ko";
+    return "ko";
   }
   function openSeekerDetailUI(id, contact){
     var p = findSeeker(id);
@@ -4845,13 +4966,13 @@ window.HJ_LEGAL = {
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] 구직정보 보고 연락드립니다. " + p.position + " 자리 있습니다.", p.sample) : '') +
       '</div>' +
       '<div class="detail-body"><h3>자기소개 · 상세내용</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p>' +
-        '<a class="btn-line xlate" id="xlateBtn" href="'+esc(translateUrl(p))+'" target="_blank" rel="noopener" data-i18n="xlate">🌐 한국어로 번역 보기</a>' +
-        '<p class="xlate-note">누르면 Google 번역이 새 탭에서 열립니다. 이력서 제목과 상세내용을 한국어로 번역합니다.</p>' +
+        '<div class="xl-box" id="sXlateBox" hidden></div>' +
       '</div>' +
       '<div style="height:28px"></div>';
     $("sheetTitle").textContent = "구직 상세 · 구직정보";
     openSheet();
     applyLang();   /* 상세의 번역 버튼 문구도 현재 언어로 */
+    runDetailTranslate("seeker");   /* v2.12: 버튼 없이 상세를 열면 자동 번역 */
     $("sContactBtn").addEventListener("click", function(){
       if(!revealed){
         state.sreveal[p.id] = true;
@@ -6755,8 +6876,8 @@ window.HJ_LEGAL = {
       adv:"상세검색", advHint:"경력·근무형태·국적·직종·연령·성별",
       advCareer:"경력", advWork:"근무형태", advNat:"국적", advPos:"직종", advAge:"연령", advGender:"성별",
       advNow:"즉시 출근 가능만", advReset:"초기화",
-      xlate:"🌐 한국어로 번역 보기",
-      xlateJob:"🌐 번역 보기", xlateJobNote:"누르면 Google 번역이 새 탭에서 열립니다. 공고 제목과 상세내용을 번역합니다.",
+      xlateOpen:"Google 번역에서 열기 ↗", xlateLoading:"번역 중…", xlateFail:"번역을 불러오지 못했습니다. 아래 링크로 Google 번역에서 열 수 있습니다.",
+      xlateFold:"접기", xlateUnfold:"펼치기",
       rqAdd:"+ 이력서 등록", rqManage:"이력서 관리", rqJump:"🚀 이력서 점프", jumpPost:"🚀 등록글 점프",
       aLogin:"로그인", aJoin:"회원가입", aId:"아이디", aPw:"비밀번호", aPw2:"비밀번호 확인", aNick:"닉네임",
       aPhone:"휴대폰 번호", aPhoneReq:"필수", aRole:"회원 구분", aRoleHint:"필수 · 커뮤니티 글쓰기 게시판이 정해집니다",
@@ -6786,8 +6907,8 @@ window.HJ_LEGAL = {
       adv:"More filters", advHint:"experience · work type · nationality · position · age · gender",
       advCareer:"Experience", advWork:"Work type", advNat:"Nationality", advPos:"Position", advAge:"Age", advGender:"Gender",
       advNow:"Available immediately only", advReset:"Reset",
-      xlate:"🌐 Translate into Korean",
-      xlateJob:"🌐 Translate this job", xlateJobNote:"Opens Google Translate in a new tab with this job's title and details.",
+      xlateOpen:"Open in Google Translate ↗", xlateLoading:"Translating…", xlateFail:"Could not load the translation. You can open it in Google Translate with the link below.",
+      xlateFold:"Hide", xlateUnfold:"Show",
       rqAdd:"+ Add resume", rqManage:"Manage resumes", rqJump:"🚀 Bump resume", jumpPost:"🚀 Jump post",
       aLogin:"Log in", aJoin:"Sign up", aId:"ID", aPw:"Password", aPw2:"Confirm password", aNick:"Nickname",
       aPhone:"Mobile number", aPhoneReq:"required", aRole:"Member type", aRoleHint:"required · sets where you can post",
@@ -6818,8 +6939,8 @@ window.HJ_LEGAL = {
       adv:"详细搜索", advHint:"经历·工作形式·国籍·职位·年龄·性别",
       advCareer:"经历", advWork:"工作形式", advNat:"国籍", advPos:"职位", advAge:"年龄", advGender:"性别",
       advNow:"仅可立即上班", advReset:"重置",
-      xlate:"🌐 翻译成韩语查看",
-      xlateJob:"🌐 翻译此招聘", xlateJobNote:"在新标签页中用谷歌翻译打开职位标题和详细内容。",
+      xlateOpen:"在谷歌翻译中打开 ↗", xlateLoading:"正在翻译…", xlateFail:"无法加载翻译。可以点下面的链接在谷歌翻译中打开。",
+      xlateFold:"收起", xlateUnfold:"展开",
       rqAdd:"+ 登记简历", rqManage:"简历管理", rqJump:"🚀 简历置顶", jumpPost:"🚀 帖子置顶",
       aLogin:"登录", aJoin:"注册", aId:"账号", aPw:"密码", aPw2:"确认密码", aNick:"昵称",
       aPhone:"手机号码", aPhoneReq:"必填", aRole:"会员类型", aRoleHint:"必填 · 决定可以在哪个版块发帖",
@@ -6850,8 +6971,8 @@ window.HJ_LEGAL = {
       adv:"Tìm chi tiết", advHint:"kinh nghiệm · hình thức · quốc tịch · vị trí · tuổi · giới tính",
       advCareer:"Kinh nghiệm", advWork:"Hình thức", advNat:"Quốc tịch", advPos:"Vị trí", advAge:"Tuổi", advGender:"Giới tính",
       advNow:"Chỉ người đi làm ngay", advReset:"Đặt lại",
-      xlate:"🌐 Xem bản dịch tiếng Hàn",
-      xlateJob:"🌐 Dịch tin tuyển dụng", xlateJobNote:"Mở Google Dịch ở tab mới với tiêu đề và nội dung tin tuyển dụng.",
+      xlateOpen:"Mở trong Google Dịch ↗", xlateLoading:"Đang dịch…", xlateFail:"Không tải được bản dịch. Bạn có thể mở bằng liên kết bên dưới trong Google Dịch.",
+      xlateFold:"Thu gọn", xlateUnfold:"Mở ra",
       rqAdd:"+ Đăng hồ sơ", rqManage:"Quản lý hồ sơ", rqJump:"🚀 Đẩy hồ sơ", jumpPost:"🚀 Đẩy bài",
       aLogin:"Đăng nhập", aJoin:"Đăng ký", aId:"Tài khoản", aPw:"Mật khẩu", aPw2:"Nhập lại mật khẩu", aNick:"Biệt danh",
       aPhone:"Số điện thoại", aPhoneReq:"bắt buộc", aRole:"Loại thành viên", aRoleHint:"bắt buộc · quyết định bảng bạn có thể đăng bài",
@@ -6882,8 +7003,8 @@ window.HJ_LEGAL = {
       adv:"ค้นหาละเอียด", advHint:"ประสบการณ์ · รูปแบบงาน · สัญชาติ · ตำแหน่ง · อายุ · เพศ",
       advCareer:"ประสบการณ์", advWork:"รูปแบบงาน", advNat:"สัญชาติ", advPos:"ตำแหน่ง", advAge:"อายุ", advGender:"เพศ",
       advNow:"เฉพาะเริ่มงานทันที", advReset:"รีเซ็ต",
-      xlate:"🌐 ดูคำแปลภาษาเกาหลี",
-      xlateJob:"🌐 แปลประกาศงาน", xlateJobNote:"เปิด Google แปลภาษาในแท็บใหม่พร้อมชื่อและรายละเอียดประกาศ",
+      xlateOpen:"เปิดใน Google แปลภาษา ↗", xlateLoading:"กำลังแปล…", xlateFail:"โหลดคำแปลไม่สำเร็จ เปิดผ่านลิงก์ด้านล่างใน Google แปลภาษาได้",
+      xlateFold:"ย่อ", xlateUnfold:"ขยาย",
       rqAdd:"+ ลงประวัติ", rqManage:"จัดการประวัติ", rqJump:"🚀 ดันประวัติ", jumpPost:"🚀 ดันประกาศ",
       aLogin:"เข้าสู่ระบบ", aJoin:"สมัครสมาชิก", aId:"ไอดี", aPw:"รหัสผ่าน", aPw2:"ยืนยันรหัสผ่าน", aNick:"ชื่อเรียก",
       aPhone:"เบอร์มือถือ", aPhoneReq:"จำเป็น", aRole:"ประเภทสมาชิก", aRoleHint:"จำเป็น · กำหนดกระดานที่โพสต์ได้",
@@ -6914,8 +7035,8 @@ window.HJ_LEGAL = {
       adv:"Нарийвчилсан хайлт", advHint:"туршлага · ажлын хэлбэр · иргэншил · албан тушаал · нас · хүйс",
       advCareer:"Туршлага", advWork:"Ажлын хэлбэр", advNat:"Иргэншил", advPos:"Албан тушаал", advAge:"Нас", advGender:"Хүйс",
       advNow:"Зөвхөн шууд ажилд орох", advReset:"Цэвэрлэх",
-      xlate:"🌐 Солонгос хэлээр орчуулан харах",
-      xlateJob:"🌐 Ажлын зарыг орчуулах", xlateJobNote:"Ажлын гарчиг, дэлгэрэнгүйг Google Орчуулагчаар шинэ табд нээнэ.",
+      xlateOpen:"Google Орчуулагчаар нээх ↗", xlateLoading:"Орчуулж байна…", xlateFail:"Орчуулгыг ачаалж чадсангүй. Доорх холбоосоор Google Орчуулагчаар нээж болно.",
+      xlateFold:"Хураах", xlateUnfold:"Дэлгэх",
       rqAdd:"+ Анкет нэмэх", rqManage:"Анкет удирдах", rqJump:"🚀 Анкет дээшлүүлэх", jumpPost:"🚀 Зар дээшлүүлэх",
       aLogin:"Нэвтрэх", aJoin:"Бүртгүүлэх", aId:"Хэрэглэгчийн нэр", aPw:"Нууц үг", aPw2:"Нууц үг давтах", aNick:"Хоч нэр",
       aPhone:"Гар утасны дугаар", aPhoneReq:"заавал", aRole:"Гишүүний төрөл", aRoleHint:"заавал · аль самбарт бичихээ шийднэ",
@@ -6946,8 +7067,8 @@ window.HJ_LEGAL = {
       adv:"Batafsil qidiruv", advHint:"tajriba · ish shakli · fuqarolik · lavozim · yosh · jins",
       advCareer:"Tajriba", advWork:"Ish shakli", advNat:"Fuqarolik", advPos:"Lavozim", advAge:"Yosh", advGender:"Jins",
       advNow:"Faqat darhol ishga chiqadiganlar", advReset:"Tozalash",
-      xlate:"🌐 Koreys tilida tarjima ko'rish",
-      xlateJob:"🌐 E'lonni tarjima qilish", xlateJobNote:"E'lon sarlavhasi va tafsilotini Google Tarjimon yangi oynada ochadi.",
+      xlateOpen:"Google Tarjimonda ochish ↗", xlateLoading:"Tarjima qilinmoqda…", xlateFail:"Tarjimani yuklab bo'lmadi. Pastdagi havola orqali Google Tarjimonda ochishingiz mumkin.",
+      xlateFold:"Yig'ish", xlateUnfold:"Ochish",
       rqAdd:"+ Rezyume qo'shish", rqManage:"Rezyumeni boshqarish", rqJump:"🚀 Rezyumeni ko'tarish", jumpPost:"🚀 E'lonni ko'tarish",
       aLogin:"Kirish", aJoin:"Ro'yxatdan o'tish", aId:"Login", aPw:"Parol", aPw2:"Parolni tasdiqlash", aNick:"Taxallus",
       aPhone:"Telefon raqami", aPhoneReq:"majburiy", aRole:"A'zolik turi", aRoleHint:"majburiy · qaysi bo'limga yozishingizni belgilaydi",
@@ -6978,8 +7099,8 @@ window.HJ_LEGAL = {
       adv:"Расширенный поиск", advHint:"опыт · формат работы · гражданство · должность · возраст · пол",
       advCareer:"Опыт", advWork:"Формат", advNat:"Гражданство", advPos:"Должность", advAge:"Возраст", advGender:"Пол",
       advNow:"Только с готовностью выйти сразу", advReset:"Сбросить",
-      xlate:"🌐 Посмотреть перевод на корейский",
-      xlateJob:"🌐 Перевести вакансию", xlateJobNote:"Откроет Google Перевод в новой вкладке с заголовком и описанием вакансии.",
+      xlateOpen:"Открыть в Google Переводе ↗", xlateLoading:"Переводим…", xlateFail:"Не удалось загрузить перевод. Откройте его в Google Переводе по ссылке ниже.",
+      xlateFold:"Свернуть", xlateUnfold:"Развернуть",
       rqAdd:"+ Добавить резюме", rqManage:"Мои резюме", rqJump:"🚀 Поднять резюме", jumpPost:"🚀 Поднять пост",
       aLogin:"Вход", aJoin:"Регистрация", aId:"Логин", aPw:"Пароль", aPw2:"Подтверждение пароля", aNick:"Никнейм",
       aPhone:"Номер телефона", aPhoneReq:"обязательно", aRole:"Тип участника", aRoleHint:"обязательно · определяет, на какой доске можно писать",
@@ -7010,8 +7131,8 @@ window.HJ_LEGAL = {
       adv:"Karagdagang filter", advHint:"karanasan · uri ng trabaho · nasyonalidad · posisyon · edad · kasarian",
       advCareer:"Karanasan", advWork:"Uri ng trabaho", advNat:"Nasyonalidad", advPos:"Posisyon", advAge:"Edad", advGender:"Kasarian",
       advNow:"Agad makakapagsimula lang", advReset:"I-reset",
-      xlate:"🌐 Tingnan ang salin sa Korean",
-      xlateJob:"🌐 Isalin ang trabahong ito", xlateJobNote:"Bubuksan ang Google Translate sa bagong tab kasama ang pamagat at detalye ng trabaho.",
+      xlateOpen:"Buksan sa Google Translate ↗", xlateLoading:"Isinasalin…", xlateFail:"Hindi ma-load ang salin. Maaari mong buksan sa Google Translate gamit ang link sa ibaba.",
+      xlateFold:"Itago", xlateUnfold:"Ipakita",
       rqAdd:"+ Magdagdag ng resume", rqManage:"Pamahalaan ang resume", rqJump:"🚀 Iangat ang resume", jumpPost:"🚀 Iangat ang post",
       aLogin:"Mag-login", aJoin:"Mag-sign up", aId:"ID", aPw:"Password", aPw2:"Kumpirmahin ang password", aNick:"Palayaw",
       aPhone:"Numero ng cellphone", aPhoneReq:"kailangan", aRole:"Uri ng miyembro", aRoleHint:"kailangan · ito ang nagtatakda ng board na mapa-postan mo",
@@ -7042,8 +7163,8 @@ window.HJ_LEGAL = {
       adv:"Кеңейтілген іздеу", advHint:"тәжірибе · жұмыс түрі · азаматтық · лауазым · жас · жыныс",
       advCareer:"Тәжірибе", advWork:"Жұмыс түрі", advNat:"Азаматтық", advPos:"Лауазым", advAge:"Жас", advGender:"Жыныс",
       advNow:"Тек дереу шыға алатындар", advReset:"Тазалау",
-      xlate:"🌐 Корей тіліндегі аударманы көру",
-      xlateJob:"🌐 Хабарландыруды аудару", xlateJobNote:"Хабарландыру тақырыбы мен мәтінін Google Аудармашы жаңа қойындыда ашады.",
+      xlateOpen:"Google Аудармашыда ашу ↗", xlateLoading:"Аударылып жатыр…", xlateFail:"Аударма жүктелмеді. Төмендегі сілтеме арқылы Google Аудармашыда аша аласыз.",
+      xlateFold:"Жию", xlateUnfold:"Ашу",
       rqAdd:"+ Түйіндеме қосу", rqManage:"Түйіндемені басқару", rqJump:"🚀 Түйіндемені көтеру", jumpPost:"🚀 Хабарландыруды көтеру",
       aLogin:"Кіру", aJoin:"Тіркелу", aId:"Логин", aPw:"Құпия сөз", aPw2:"Құпия сөзді растау", aNick:"Лақап ат",
       aPhone:"Ұялы телефон нөмірі", aPhoneReq:"міндетті", aRole:"Мүше түрі", aRoleHint:"міндетті · қай тақтаға жазатыныңызды анықтайды",
