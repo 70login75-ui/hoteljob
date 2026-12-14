@@ -541,6 +541,14 @@ table.spec td .contact-hidden{font-size:13px}
 /* v2.13: 외국어 화면에서는 번역문이 길어지므로 카드 조건 줄을 2줄까지 보여 준다(한국어는 기존 1줄) */
 html:not([lang="ko"]) #cards .jc-meta{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
+/* v2.14: 번역 도착 시 구직 카드 글자도 부드럽게 바뀐다 */
+#seekerCards .xl-swap{animation:xlFadeIn .28s ease-out}
+/* v2.14: 제목·지역이 번역되는 카드(.sc-xl)는 1줄(지역·급여) + 2줄(제목) + 2줄(조건)로 편다 */
+#seekerCards .sc-xl .sc-top{flex-wrap:wrap;row-gap:2px}
+#seekerCards .sc-xl .badge-loc{max-width:58%;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3;text-align:left}
+#seekerCards .sc-xl .sc-top .pay{order:2;margin-left:auto;max-width:42%;text-align:right}
+#seekerCards .sc-xl h3{flex:1 1 100%;order:3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.32;overflow-wrap:anywhere}
+#seekerCards .sc-xl .sc-tags{white-space:normal;display:block;overflow:visible;text-overflow:clip;line-height:1.4}
 .maprow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 .mapbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;text-decoration:none;color:#3C3933;flex:1 1 96px;min-width:0;text-align:center}
 .mapbtn.kakao{border-color:#E7CE5A;background:#FEE500;color:#3A1D1D;font-weight:600}
@@ -2621,7 +2629,8 @@ window.HJ_LEGAL = {
     adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
     reveal: {}, sreveal: {},
     xlateCache: {}   /* v2.12: 자동 인앱 번역 결과 캐시 — 키: 글 id + "_" + 도착 언어 */,
-    listXlateCache: {}   /* v2.13: 메인 목록 카드 번역 캐시 — listXlateCache[도착 언어][글 id] = {hotel, title, loc} */
+    listXlateCache: {},  /* v2.13: 메인 목록 카드 번역 캐시 — listXlateCache[도착 언어][글 id] = {hotel, title, loc} */
+    seekerListXlateCache: {}   /* v2.14: 구직 카드 번역 캐시 — seekerListXlateCache[도착 언어][구직 id] = {title, loc} */
   };
 
   function $(id){ return document.getElementById(id); }
@@ -3620,25 +3629,162 @@ window.HJ_LEGAL = {
     var base = p.regionRaw || [p.region, p.area].filter(Boolean).join(" ");
     return [base, p.position].filter(Boolean).join(" · ");
   }
+  /* v2.14: 외국인 구직·구직정보 목록 카드 자동 번역 ---------------------------------
+     · 배지(지역·직무)·직무·경력·숙식·국적·한국어·급여·출근 배지는 사전·패턴으로 바로 표시한다.
+     · 제목과 지역 원문의 언어(sl)가 화면 언어(tl)와 다르면 sl 별로 모아 한 번에 번역한다.
+       결과는 state.seekerListXlateCache[도착 언어][구직 id] = {title, loc} 에 남고, 다시 볼 때는 요청 0건.
+     · 번역이 오기 전에는 원문이 보이고, 도착하면 카드를 다시 그리지 않고 글자만 바꾼다(스크롤 유지).
+     · 한국어 화면에서도 외국어(태국어·베트남어·러시아어…) 카드의 제목이 한국어로 번역된다. */
+  function normXlateLang(code){
+    var c = String(code == null ? "" : code).trim();
+    if(!c || c === "ko" || !I18N[c]) return "ko";     /* 고르지 않았거나 한국어 → ko */
+    return GT_CODE[c] || "ko";
+  }
+  function seekerCacheOf(tl){
+    if(!state.seekerListXlateCache[tl]) state.seekerListXlateCache[tl] = {};
+    return state.seekerListXlateCache[tl];
+  }
+  function seekerRawLoc(p){
+    return String(p.regionRaw || [p.region, p.area].filter(Boolean).join(" ") || "").trim();
+  }
+  /* 캐시에 이 언어의 번역이 있으면 그것을, 없으면 원문을 돌려준다 */
+  function seekerCardText(p, field, raw){
+    var s = String(raw == null ? "" : raw);
+    var tl = normXlateLang(state.lang);
+    var hit = state.seekerListXlateCache[tl] && state.seekerListXlateCache[tl][p.id];
+    return (hit && hit[field]) ? hit[field] : s;
+  }
+  /* 구직 카드 급여 — 사전·숫자 패턴으로 바꾸고, 패턴에 없는 글은 원문 그대로 */
+  function seekerPayText(p){
+    var s = String(p.pay || "").trim();
+    if(normXlateLang(state.lang) === "ko") return s || "급여 협의";
+    if(!s) return dt("vPayTalk");
+    var m;
+    if((m = s.match(/^희망\s*합\s*([\d,]+)\s*만\s*원?\s*(이상|\+)?$/))){
+      var amt = parseInt(m[1].replace(/,/g, ""), 10);
+      if(isFinite(amt)){
+        return dt("uHope") + " ₩" + (amt * 10000).toLocaleString("en-US") + (m[2] ? "+" : "") +
+          " / " + dt("uMonth") + " (" + dt("vCoupleSum") + ")";
+      }
+    }
+    if((m = s.match(/^희망\s*시급\s*([\d,]+)\s*원?\s*(~|이상)?$/))){
+      return dt("uHope") + " ₩" + m[1] + " / " + dt("uHour") + (m[2] ? "+" : "");
+    }
+    var t = xlatePayText(s);
+    return t || s;
+  }
+  /* 구직 카드 조건 줄 — 저장값은 한국어 그대로 두고 화면에서만 바꾼다 */
+  function seekerTagTexts(p){
+    var out = [];
+    if(p.workType) out.push(xlateVal(p.workType));
+    if(p.careerType === "초보") out.push(dt("vBeginner"));
+    else if(p.careerType) out.push(p.career ? dtf("scCareerN", { v: xlateVal(p.career) }) : dt("vExperienced"));
+    if(p.stay) out.push(xlateVal(p.stay));
+    if(p.nationality === "외국인") out.push(dt("scForeignClean"));
+    if(p.nationality === "외국인" && p.korean) out.push(dtf("scKoreanLevel", { v: xlateVal(p.korean) }));
+    var seen = {}, res = [];
+    out.forEach(function(t){ t = String(t || "").trim(); if(t && !seen[t]){ seen[t] = 1; res.push(t); } });
+    return res;
+  }
   function seekerCardHTML(p){
+    var rawTitle = String(p.title || "");
+    var rawLoc = seekerRawLoc(p);
+    /* v2.14: 이 카드의 제목·지역이 화면 언어와 다른 글(번역·번역 대기)이면 넓은 2줄 카드로 그린다 */
+    var tlNow = normXlateLang(state.lang);
+    var locSl = detectLangText(rawLoc);
+    var isXl = (seekerSourceLang(p) !== tlNow) || ((locSl ? (GT_CODE[locSl] || "ko") : "ko") !== tlNow);
     var marks = "";
-    if(p.immediate) marks += '<span class="now">즉시출근</span>';
-    if(p.closed) marks += '<span class="closed">마감</span>';
-    var tags = [];
-    if(p.workType) tags.push(p.workType);
-    if(p.careerType) tags.push(p.careerType === "초보" ? "초보" : ("경력" + (p.career ? " " + p.career : "")));
-    if(p.stay) tags.push(p.stay);
-    if(p.nationality === "외국인") tags.push("외국인 청소");
-    if(p.nationality === "외국인" && p.korean) tags.push("한국어 " + p.korean);
+    if(p.immediate) marks += '<span class="now">' + esc(dt("dtNowBadge")) + '</span>';
+    if(p.closed) marks += '<span class="closed">' + esc(dt("dtClosed")) + '</span>';
+    var tags = seekerTagTexts(p);
     var tagLine = marks + (marks && tags.length ? ' · ' : '') + tags.map(function(t){ return esc(t); }).join(' · ');
-    return '<article class="card seeker-card" data-sid="'+esc(p.id)+'">' +
-      '<button class="stretch" type="button" data-seeker="'+esc(p.id)+'" aria-label="'+esc(p.title)+' 구직 상세 보기"></button>' +
-      '<div class="sc-top"><span class="badge-loc">'+esc(seekerLoc(p))+'</span>' +
-        '<h3>'+esc(p.title)+(p.sample ? ' <span class="mini-mark">샘플</span>' : '')+'</h3>' +
-        '<span class="pay">'+esc(p.pay || "급여 협의")+'</span></div>' +
+    var locLine = [seekerCardText(p, "loc", rawLoc), xlateVal(p.position)].filter(Boolean).join(" · ");
+    var titleLine = seekerCardText(p, "title", rawTitle);
+    return '<article class="card seeker-card' + (isXl ? " sc-xl" : "") + '" data-sid="'+esc(p.id)+'">' +
+      '<button class="stretch" type="button" data-seeker="'+esc(p.id)+'" aria-label="'+esc(titleLine)+' 구직 상세 보기"></button>' +
+      '<div class="sc-top"><span class="badge-loc" title="'+esc([rawLoc, p.position].filter(Boolean).join(" · "))+'">'+esc(locLine)+'</span>' +
+        '<h3><span class="sc-t" title="'+esc(rawTitle)+'">'+esc(titleLine)+'</span>' +
+          (p.sample ? ' <span class="mini-mark">' + esc(dt("vSample")) + '</span>' : '') + '</h3>' +
+        '<span class="pay" title="'+esc(String(p.pay || ""))+'">'+esc(seekerPayText(p))+'</span></div>' +
       '<div class="sc-foot"><p class="sc-tags">'+tagLine+'</p>' +
-        '<button class="btn-dark sc-btn" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">상세</button></div>' +
+        '<button class="btn-dark sc-btn" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">'+esc(dt("scDetail"))+'</button></div>' +
     '</article>';
+  }
+  var skListSeq = 0;
+  var skInflight = {};   /* v2.14: 같은 카드·칸을 두 번 요청하지 않는다(목록이 연달아 다시 그려질 때) */
+  /* 제목·지역을 sl(원문 언어)별로 묶어 한 번에 번역한다. 같은 문장(지역)은 한 번만 보낸다. */
+  function runSeekerListTranslate(list){
+    if(state.lmode === "jobs") return;             /* 구직 목록이 화면에 없으면 요청하지 않는다 */
+    var tl = normXlateLang(state.lang);
+    var cache = seekerCacheOf(tl);
+    var groups = {}, total = 0;
+    list.forEach(function(p){
+      var c = cache[p.id] || {};
+      var rawTitle = String(p.title || "").trim();
+      var rawLoc = seekerRawLoc(p);
+      var locSl = detectLangText(rawLoc);
+      var fields = [
+        ["title", rawTitle, seekerSourceLang(p)],
+        ["loc", rawLoc, locSl ? (GT_CODE[locSl] || "ko") : "ko"]
+      ];
+      fields.forEach(function(f){
+        var field = f[0], text = f[1], sl = f[2];
+        if(!text || c[field] || sl === tl) return;  /* 이미 그 언어로 쓴 글·받아 둔 글은 그대로 */
+        var ikey = tl + "|" + p.id + "|" + field;
+        if(skInflight[ikey]) return;                /* 이미 요청 중인 칸은 다시 보내지 않는다 */
+        skInflight[ikey] = 1;
+        var g = groups[sl] || (groups[sl] = []);
+        g.push({ id: p.id, field: field, text: text, ikey: ikey });
+        total++;
+      });
+    });
+    if(!total) return;
+    var seq = ++skListSeq;
+    Object.keys(groups).forEach(function(sl){
+      var items = groups[sl], uniq = [], idx = {};
+      items.forEach(function(it){
+        if(idx[it.text] == null){ idx[it.text] = uniq.length; uniq.push(it.text); }
+      });
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, XL_TIMEOUT) : null;
+      fetch(xlateApiUrl(sl, tl, uniq.join("\n")), ctl ? { signal: ctl.signal } : {})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function(d){
+          if(timer) clearTimeout(timer);
+          var out = gtxText(d);
+          if(!out) throw new Error("empty");
+          var parts = out.split("\n").map(function(x){ return x.trim(); });
+          if(parts.length !== uniq.length) return;   /* 줄이 합쳐지면 원문 유지 */
+          var c = seekerCacheOf(tl);
+          items.forEach(function(it){
+            var v = parts[idx[it.text]];
+            if(!v) return;
+            if(!c[it.id]) c[it.id] = {};
+            c[it.id][it.field] = v;
+          });
+          if(seq !== skListSeq) return;
+          paintSeekerTexts(list, tl);
+        })
+        .catch(function(){ if(timer) clearTimeout(timer); })
+        .then(function(){ items.forEach(function(it){ delete skInflight[it.ikey]; }); });
+    });
+  }
+  /* 번역이 도착하면 카드를 다시 그리지 않고 제목·지역 글자만 바꾼다 */
+  function paintSeekerTexts(list, tl){
+    var cache = state.seekerListXlateCache[tl] || {};
+    list.forEach(function(p){
+      var c = cache[p.id];
+      if(!c) return;
+      var card = document.querySelector('#seekerCards .seeker-card[data-sid="' + String(p.id).replace(/"/g, '\\"') + '"]');
+      if(!card) return;
+      var t = card.querySelector(".sc-t");
+      if(t && c.title && t.textContent !== c.title){ t.textContent = c.title; t.classList.add("xl-swap"); }
+      var l = card.querySelector(".badge-loc");
+      if(l && c.loc){
+        var s = [c.loc, xlateVal(p.position)].filter(Boolean).join(" · ");
+        if(l.textContent !== s){ l.textContent = s; l.classList.add("xl-swap"); }
+      }
+    });
   }
   function renderJobs(){
     var list = sortList(allPosts().filter(jobMatches), state.sort);
@@ -3661,6 +3807,7 @@ window.HJ_LEGAL = {
           ? '<div class="empty"><b>조건에 맞는 외국인 구직자가 없습니다</b>상세검색이나 검색어를 바꾸거나, 글 올리기의 ‘이력서(구직 글)’에서 국적 구분을 ‘외국인’으로 골라 등록해 보세요.</div>'
           : '<div class="empty"><b>조건에 맞는 구직자가 없습니다</b>검색어나 필터를 바꾸거나, 글 올리기에서 첫 구직 글을 남겨 보세요.</div>');
     $("seekerCount").textContent = (foreign ? "FOREIGN TALENT · " : "TALENT POOL · ") + list.length + "건";
+    runSeekerListTranslate(list);   /* v2.14: 제목·지역 자동 번역(사전·배지·급여는 카드에서 바로) */
   }
 
   /* ---------- 내 정보 ---------- */
@@ -7416,7 +7563,11 @@ window.HJ_LEGAL = {
     "uYear": ["년", "years", "年", "năm", "ปี", "жил", "yil", "лет", "taon", "жыл"],
     "dtAppliedDone": ["지원완료", "Applied", "已投递", "Đã ứng tuyển", "สมัครแล้ว", "Хүсэлт илгээсэн", "Yuborildi", "Отклик отправлен", "Nag-apply", "Өтініш берілді"],
     "vSample": ["샘플", "Sample", "示例", "Mẫu", "ตัวอย่าง", "Жишээ", "Namuna", "Пример", "Halimbawa", "Үлгі"],
-    "vPosTalk": ["직책 협의", "Position to be agreed", "职位面议", "Vị trí thỏa thuận", "ตำแหน่งเจรจาได้", "Албан тушаал зөвлөлдөнө", "Lavozim kelishiladi", "Должность по договорённости", "Posisyon napag-usapan", "Лауазым келісіммен"]
+    "vPosTalk": ["직책 협의", "Position to be agreed", "职位面议", "Vị trí thỏa thuận", "ตำแหน่งเจรจาได้", "Албан тушаал зөвлөлдөнө", "Lavozim kelishiladi", "Должность по договорённости", "Posisyon napag-usapan", "Лауазым келісіммен"],
+    "scDetail": ["상세", "Details", "详情", "Chi tiết", "รายละเอียด", "Дэлгэрэнгүй", "Batafsil", "Подробнее", "Detalye", "Толығырақ"],
+    "scForeignClean": ["외국인 청소", "Cleaning (foreign)", "外国人清洁", "Dọn phòng (người nước ngoài)", "ทำความสะอาด (ต่างชาติ)", "Цэвэрлэгээ (гадаад)", "Tozalash (chet ellik)", "Уборка (иностранец)", "Paglilinis (dayuhan)", "Тазалау (шетелдік)"],
+    "scKoreanLevel": ["한국어 {v}", "Korean {v}", "韩语 {v}", "Tiếng Hàn {v}", "ภาษาเกาหลี {v}", "Солонгос хэл {v}", "Koreys tili {v}", "Корейский {v}", "Korean {v}", "Кәріс тілі {v}"],
+    "scCareerN": ["경력 {v}", "Experience {v}", "经历 {v}", "Kinh nghiệm {v}", "ประสบการณ์ {v}", "Туршлага {v}", "Tajriba {v}", "Опыт {v}", "Karanasan {v}", "Тәжірибе {v}"]
   };
   /*DT-RAW-END*/
   function dtIndex(){
