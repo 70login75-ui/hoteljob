@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.22 (2026-12-16) — 익명 커뮤니티 ✏️ 글쓰기 플로팅 버튼 · 목록 20개 단위 페이지네이션(‹ 1 2 3 ›) -->
+<!-- 호텔잡 v2.23 (2026-12-16) — 관리자 비밀번호를 넣으면 관리자 창 대신 바로 메인 '채용·구직' 화면으로(👑 관리자 모드 ON · 카드 [마감][수정][삭제]) -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -2911,6 +2911,7 @@ window.HJ_LEGAL = {
   "use strict";
   /* 호텔잡 v2.19 (2026-12-15) — 계정 탈취 차단·로그인 보안 강화(아이디 마스킹, 비번 재설정 차단, 로그인 문구 통일, 5회 실패 60초 잠금) */
   /* 호텔잡 v2.21 (2026-12-16) — 커뮤니티 글쓰기는 로그인 회원만 · 게시글은 작성·수정 모두 자동 익명(nick="익명", authorId="anon") */
+  /* 호텔잡 v2.23 (2026-12-16) — 관리자 비밀번호를 넣으면 관리자 창 대신 바로 메인 '채용·구직' 화면(👑 관리자 모드 ON + 카드 [마감][수정][삭제]) */
 
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
@@ -7780,7 +7781,22 @@ window.HJ_LEGAL = {
       return hashPassword(tok, ADMIN_SALT).then(function(sig){
         setAdminOn(true, tok, sig);
         renderAdminModeBar();
-        openAdmin();
+        /* v2.23: 관리자 창(#adminSheet)을 띄우지 않고 메인 '채용·구직' 화면으로 바로 나간다.
+           · 비밀번호 창(#adminGate)과 그 아래 열려 있던 삼선 드로어를 닫고 목록 탭으로 바꾼다.
+           · 그래서 카드마다 [마감][수정][삭제]와 상단 '👑 관리자 모드 ON' 바가 바로 보인다.
+           · 회원 목록·전체 게시글 관리는 상단 바의 [관리창 열기](#ambOpen)로 연다. */
+        var iGate = navLayerIndex("adminGate");
+        if(iGate >= 0) NAV.layers.splice(iGate, 1);
+        closeAdminGateUI();
+        if($("menuDrawer") && $("menuDrawer").classList.contains("open")){
+          var iMenu = navLayerIndex("menu");
+          if(iMenu >= 0) NAV.layers.splice(iMenu, 1);
+          closeMenuUI();
+        }
+        document.body.style.overflow = "";
+        setTab("list");
+        renderAll();
+        toast("👑 관리자 모드가 켜졌습니다. 메인 화면에서 바로 관리할 수 있습니다.");
       });
     }).catch(function(){
       err.textContent = "이 브라우저에서는 확인할 수 없습니다. https 주소에서 다시 시도해 주세요.";
