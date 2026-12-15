@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.27 (2026-12-16) — 글 올리기를 구인글 올리기·구직글 올리기·외국인 구직등록 3개로 나눔 · 구직정보 탭은 내국인 구직글만, 외국인 구직 탭은 외국인 구직글만 노출 · 구직글에 이력서 파일 첨부(이미지 자동 축소·PDF 1MB 이하)와 상세 미리보기/다운로드 · 개인정보처리방침 '내 정보 수정'→'회원정보 수정' -->
+<!-- 호텔잡 v2.28 (2026-12-16) — v2.27 정밀 감사 보완: 구직 폼 직무·근무형태를 구인과 같은 목록으로(프론트·보조·지배인·관리자·기타, 격일·주간·야간 추가) · 수정 중 이력서 첨부 삭제가 저장에 반영 · 미리보기 창 Esc/닫힘 정리 · 비로그인 마이페이지 안내 카드 · 글쓰기 게시판 선택 버튼 동작 · 개인정보처리방침에 이력서 첨부 수집·이용·열람 권한 추가 -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -28,7 +28,7 @@
   --sage-light:#EDF1EC;
   --radius:16px;
   --tab-h:64px;
-  /* v2.22: Language 선택 화살표 — 브라우저 기본 흰름 삼각형 대신 선명한 생생한 생생한 꾱쇠(18px) */
+  /* v2.22: Language 선택 화살표 — 브라우저 기본 흰 삼각형 대신 선명한 화살표(18px) */
   --arrow-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232F3540' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5l8 9 8-9'/%3E%3C/svg%3E");
   --arrow-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23E3C070' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5l8 9 8-9'/%3E%3C/svg%3E");
 }
@@ -751,6 +751,7 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 
 /* v2.7: 비로그인 내 정보는 계정 칸(타일·내 공고·지원·관심)을 숨기고 기기·보관·약관·관리자만 남긴다 */
 #view-me.guest .member-only{display:none}
+#view-me.guest .sync-line{display:none}   /* v2.28: 비로그인 안내 카드만 보이게 */
 
 /* v2.26: 회원 유형별 마이페이지 — 사업자는 '내가 올린 공고·관심 저장 구직', 구직자는 '내 이력서·내 지원·관심 저장 공고'만.
    role-all(비로그인·회원 구분 미선택 구계정)은 예전처럼 모두 보여 준다(호환). */
@@ -799,10 +800,11 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .resume-box.locked .rb-login{margin-top:10px;min-height:44px;font-size:13px;width:100%}
 #resumeHint{margin-top:6px}
 .resume-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid #E3D8C4;border-radius:10px;background:#FFFDF8}
+.resume-file[hidden]{display:none}   /* v2.28: [hidden] 이 display:flex 에 밀려 빈 첨부 칸이 보이던 것 */
 .resume-file .rf-badge{font-size:15px;line-height:1}
 .resume-file .rf-name{font-size:13px;font-weight:600;color:#2D3139;overflow-wrap:anywhere;min-width:0}
 .resume-file .rf-meta{font-size:11.5px;color:#8A857B}
-.resume-file .rf-del{margin-left:auto;border:1px solid #D9C9AE;background:#FFF;border-radius:8px;min-height:32px;padding:0 11px;font-size:12px;font-weight:600;color:#8A4A2F;font-family:inherit;cursor:pointer}
+.resume-file .rf-del{margin-left:auto;border:1px solid #D9C9AE;background:#FFF;border-radius:8px;min-height:36px;padding:0 12px;font-size:12.5px;font-weight:600;color:#8A4A2F;font-family:inherit;cursor:pointer}
 .resume-box{margin-top:14px;padding:12px 14px;border:1px solid #E3D8C4;border-radius:14px;background:#FFFDF8}
 .resume-box .rb-head{margin:0;font-size:12.5px;font-weight:700;color:#7A6533;letter-spacing:.02em}
 .resume-box .rb-file{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:7px}
@@ -816,7 +818,7 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .rv-card{width:min(520px,100%);max-height:88vh;display:flex;flex-direction:column;background:#FFFDF8;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.3)}
 .rv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #E9E0CE}
 .rv-hd b{font-size:13.5px;color:#2D3139;overflow-wrap:anywhere}
-.rv-hd button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #E3D8C4;border-radius:10px;background:#FFF;color:#2D3139;cursor:pointer}
+.rv-hd button{width:38px;height:38px;display:grid;place-items:center;border:1px solid #E3D8C4;border-radius:10px;background:#FFF;color:#2D3139;cursor:pointer}
 .rv-body{padding:10px;overflow:auto;background:#F6F1E7}
 .rv-body img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
 
@@ -998,7 +1000,7 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .post-card.adm-on .prow{padding-right:44px}
 .post-card.adm-on .pmeta{padding-right:44px}
 .post .post-adm{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;padding:0;border:0;z-index:3}
-.post .post-adm .adm-mini{min-height:21px;font-size:10px;padding:0 6px}
+.post .post-adm .adm-mini{min-height:34px;font-size:11.5px;padding:0 10px}
 .cta.adm-cta{margin-top:8px;gap:6px}
 .cta.adm-cta button{flex:1;min-height:40px;padding:0 8px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;line-height:1}
 .cta.adm-cta .adm-gold{border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320}
@@ -1129,7 +1131,7 @@ body.legal-page .tabbar{display:none}
 /* 구인 카드 */
 .job-card{padding:4px 8px;border-radius:8px}
 .job-card button.stretch{border-radius:8px}
-.jc-top{display:flex;align-items:center;gap:6px;padding-right:26px;min-width:0}
+.jc-top{display:flex;align-items:center;gap:6px;padding-right:34px;min-width:0}
 .jc-name{
   background:none;border:0;border-radius:0;padding:0;min-height:0;display:block;text-align:left;
   color:#1A5EA8;font-weight:700;font-size:12.5px;line-height:1.2;letter-spacing:0;
@@ -1144,7 +1146,7 @@ body.legal-page .tabbar{display:none}
 .jc-meta .jc-loc{font-size:11.5px;color:#7C8B98}
 .jc-meta .pay{font-size:11.5px;color:#2E7DC6;font-weight:700}
 .jc-meta .sep{color:#C3CBD3;margin:0 1px}
-.jc-fav{position:absolute;top:1px;right:0;width:26px;height:26px;font-size:18px;z-index:3}
+.jc-fav{position:absolute;top:-2px;right:-4px;width:34px;height:34px;font-size:19px;z-index:3;border-radius:9px}
 /* 구직 카드 */
 .card{padding:3px 8px;border-radius:8px}
 .card::before{width:3px}
@@ -1395,7 +1397,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
 .adm-mini.on{color:#2E6A45;border-color:#BFDCC9;background:#F1F8F3}
 .adm-mini.danger{color:#8C3325;border-color:#E4CFCA;background:#FBF2F0;margin-left:6px}
 .adm-mini.danger:hover{background:#F6E3DF}
-.post .post-adm .adm-mini{min-height:30px;font-size:11px;padding:0 9px}
+.post .post-adm .adm-mini{min-height:34px;font-size:11.5px;padding:0 10px}
 /* 비로그인 연락처 안내 */
 .contact-login-note{margin:8px 0 0;font-size:12px;line-height:1.55;color:#6E5320;background:#FBF4E6;border:1px solid #E8D5AE;border-radius:10px;padding:9px 11px}
 /* v2.21: 폰 5칸 하단 탭 — '익명 커뮤니티' 라벨이 줄바꿈·잘림 없이 들어가게 */
@@ -1941,7 +1943,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
           <div class="two">
             <div class="field" id="sf-career">
               <label for="sCareer" data-i18n="lbCareerDetail">경력 상세<span class="hint">선택</span></label>
-              <input id="sCareer" type="text" placeholder="예: 3년, 당번 2년">
+              <input id="sCareer" type="text" data-i18n-ph="phCareerDetail" placeholder="예: 3년, 당번 2년">
             </div>
             <div class="field" id="sf-stay">
               <label for="sStay" data-i18n="lbStay">숙식 조건</label>
@@ -1975,7 +1977,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
               </select>
             </div>
           </div>
-          <p class="note" style="padding:0;margin:-2px 0 12px">연령대·성별은 선택 입력입니다. 적어 두면 구직정보 상세검색의 연령·성별 조건에 잡히고, 비워 두면 제목·소개에 적은 내용으로만 걸립니다.</p>
+          <p class="note" style="padding:0;margin:-2px 0 12px" data-i18n="noteAgeGender">연령대·성별은 선택 입력입니다. 적어 두면 구직정보 상세검색의 연령·성별 조건에 잡히고, 비워 두면 제목·소개에 적은 내용으로만 걸립니다.</p>
           <!-- v2.27: 국적 구분 셀렉트를 없앴다. 구직글 올리기 = 내국인 글, 외국인 구직등록 = 외국인 글(국적·비자·한국어 필수) -->
           <div id="foreignFields" hidden>
             <div class="two">
@@ -1993,7 +1995,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
               </div>
               <div class="field" id="sf-visa">
                 <label for="sVisa" data-i18n="lbVisa">체류자격 / 비자</label>
-                <input id="sVisa" type="text" placeholder="예: F-4 재외동포" aria-describedby="se-visa">
+                <input id="sVisa" type="text" data-i18n-ph="phVisa" placeholder="예: F-4 재외동포" aria-describedby="se-visa">
                 <p class="err" id="se-visa" role="alert">체류자격(비자)을 적어 주세요.</p>
               </div>
             </div>
@@ -2009,7 +2011,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             </div>
           </div>
           <div class="field">
-            <span class="lbl">지금 바로</span>
+            <span class="lbl" data-i18n="lbNowGroup">지금 바로</span>
             <div class="checks">
               <label class="check" for="sNow"><input id="sNow" type="checkbox"> <span data-i18n="lbNow">즉시 출근 가능</span></label>
             </div>
@@ -2017,7 +2019,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
           <div class="two">
             <div class="field" id="sf-pay">
               <label for="sPay" data-i18n="lbPay">희망 급여</label>
-              <input id="sPay" type="text" placeholder="예: 월 310만 원 이상" aria-describedby="se-pay">
+              <input id="sPay" type="text" data-i18n-ph="phPay" placeholder="예: 월 310만 원 이상" aria-describedby="se-pay">
               <p class="err" id="se-pay" role="alert">희망 급여를 적어 주세요.</p>
             </div>
             <div class="field" id="sf-phone">
@@ -2047,7 +2049,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
               <button class="rf-del" type="button" id="resumeFileDel">첨부 삭제</button>
             </div>
           </div>
-          <p class="note" style="padding:0">연락처는 상세에서 ‘연락처 보기’를 누른 사장님에게만 공개됩니다.</p>
+          <p class="note" style="padding:0" data-i18n="noteContactSeeker">연락처는 상세에서 ‘연락처 보기’를 누른 사장님에게만 공개됩니다.</p>
         </div>
         <div class="form-foot">
           <button class="btn-gold" type="submit" id="seekerSubmitBtn" data-dt="postSubmitSeeker">구직글 등록하기</button>
@@ -2094,6 +2096,17 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     <div class="page-head" style="padding-bottom:0">
       <p class="kicker">MY CONCIERGE</p>
       <h2 id="meTitle" data-dt="uiNavMe">마이페이지</h2>
+    </div>
+
+    <!-- v2.28: 비로그인 마이페이지 — 예전에는 약관·관리자 버튼만 보여 무엇을 해야 할지 알 수 없었다 -->
+    <div class="gate me-guest" id="meGuestBox" hidden>
+      <p class="kicker">MEMBER ONLY · 마이페이지</p>
+      <h2>마이페이지는 로그인 후 이용할 수 있습니다</h2>
+      <p>내 이력서·내가 올린 공고·지원 내역·관심 저장은 계정에 연결됩니다. 구인·구직 정보와 익명 커뮤니티 읽기는 로그인 없이 그대로 볼 수 있습니다.</p>
+      <div class="gate-btns">
+        <button class="btn-line" id="meGuestLogin" type="button">로그인</button>
+        <button class="btn-gold" id="meGuestJoin" type="button">회원가입</button>
+      </div>
     </div>
 
     <!-- v2.7: 비로그인 계정 배너·로그인/회원가입 버튼을 마이페이지에서 없앴다.
@@ -2147,8 +2160,8 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
           </div>
           <div class="field" id="pwf-new">
             <label for="pwNew">새 비밀번호</label>
-            <input id="pwNew" type="password" autocomplete="new-password" placeholder="6자 이상">
-            <p class="err" role="alert">새 비밀번호를 6자 이상 입력해 주세요.</p>
+            <input id="pwNew" type="password" autocomplete="new-password" placeholder="8~32자 혼합">
+            <p class="err" role="alert">새 비밀번호는 8~32자리 영문 대소문자·숫자·특수문자를 모두 섞어야 합니다.</p>
           </div>
           <div class="field" id="pwf-new2" style="margin-bottom:0">
             <label for="pwNew2">새 비밀번호 확인</label>
@@ -2212,7 +2225,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
 
     <p class="sync-line" id="meSync">서버와 동기화되었습니다.</p>
 
-    <div class="list-head"><h3>약관·정책</h3><span>2026-12-14 시행</span></div>
+    <div class="list-head"><h3>약관·정책</h3><span>최근 개정 2026-12-16</span></div>
     <div class="panel legal-links">
       <button class="btn-line" type="button" data-legal="terms">이용약관</button>
       <button class="btn-line" type="button" data-legal="privacy">개인정보처리방침</button>
@@ -2252,7 +2265,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
       <span class="sep" aria-hidden="true">·</span>
       <button type="button" data-legal="third">제3자 제공</button>
     </div>
-    <p class="foot-note">시행일 2026-12-14 · 문의 70login75@gmail.com</p>
+    <p class="foot-note">최근 개정 2026-12-16 · 문의 70login75@gmail.com</p>
   </footer>
 </main>
 
@@ -2511,7 +2524,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             </div>
             <div class="agree-row">
               <label class="check" for="jgThird"><input id="jgThird" type="checkbox"><span class="txt" data-i18n="jThirdDoc">[필수] 개인정보의 제3자 제공 동의</span></label>
-              <button class="see" type="button" data-legal="privacy" data-legal-anchor="6." data-agree="jgThird" data-i18n="jSeeDoc">약관보기</button>
+              <button class="see" type="button" data-legal="third" data-agree="jgThird" data-i18n="jSeeDoc">약관보기</button>
             </div>
           </div>
           <p class="jsec" data-i18n="jSecMember">회원정보</p>
@@ -2574,7 +2587,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             </div>
             <div class="agree-row">
               <label class="check" for="jbThird"><input id="jbThird" type="checkbox"><span class="txt" data-i18n="jThirdDoc">[필수] 개인정보의 제3자 제공 동의</span></label>
-              <button class="see" type="button" data-legal="privacy" data-legal-anchor="6." data-agree="jbThird" data-i18n="jSeeDoc">약관보기</button>
+              <button class="see" type="button" data-legal="third" data-agree="jbThird" data-i18n="jSeeDoc">약관보기</button>
             </div>
           </div>
           <p class="jsec" data-i18n="jSecMember">회원정보</p>
@@ -2664,7 +2677,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
       </button>
     </div>
     <div class="auth-body">
-      <p class="admin-gate-note">관리자 비밀번호를 입력하면 회원 관리·게시글 관리 화면이 열립니다.</p>
+      <p class="admin-gate-note">관리자 비밀번호를 입력하면 메인 화면으로 나가 카드마다 [마감]·[수정]·[삭제]가 보입니다. 회원·게시글 전체 목록은 상단 [관리창 열기]에서 봅니다.</p>
       <form id="adminGateForm" novalidate>
         <div class="field" id="agf-pin">
           <label for="adminPin">관리자 비밀번호</label>
@@ -2825,11 +2838,12 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
  * 문구 수정은 이 파일만 고치고 다시 빌드한다.
  */
 window.HJ_LEGAL = {
-  updated: "2026-12-14",
+  updated: "2026-12-16",
   contact: "70login75@gmail.com",
   terms: {
     title: "이용약관",
     kicker: "HOTEL JOB · TERMS OF SERVICE",
+    updated: "2026-12-14",
     body: `
 <p class="legal-lead">호텔잡은 회원이 숙박업 구인·구직 정보를 직접 등록하고 열람하는 공간입니다. 아래 내용을 확인한 뒤 동의해 주세요.</p>
 
@@ -2944,26 +2958,30 @@ window.HJ_LEGAL = {
 <tbody>
 <tr><td>회원가입<br>(필수)</td><td>아이디, 비밀번호(해시값), 닉네임, 휴대전화번호, 회원 구분(사장님·구직자)</td><td>회원가입 화면</td></tr>
 <tr><td>이용 과정<br>(선택)</td><td>채용공고의 업체명·담당자·연락처·근무지 주소·근무 조건·급여, 구직 글의 희망 조건·경력·국적·체류자격, 커뮤니티 글·댓글, 지원·관심 내역</td><td>글 등록·지원 화면</td></tr>
+<tr><td>이력서 첨부 파일<br>(선택)</td><td>구직 글에 첨부한 이력서 이미지(JPG·PNG·WEBP) 또는 PDF 파일, 파일명·형식·용량</td><td>구직 글 등록·수정 화면의 ‘이력서 파일 첨부’</td></tr>
 <tr><td>브라우저 저장<br>(자동)</td><td>로그인 상태, 작성 중인 글, 지원·관심 내역 — 이용자의 브라우저 localStorage에 저장</td><td>서비스 이용 과정</td></tr>
 </tbody>
 </table>
 <p class="legal-note">비밀번호는 원문을 저장하지 않고 복호화할 수 없는 해시값으로만 보관합니다. 주민등록번호, 계좌번호, 카드번호는 수집하지 않습니다.</p>
+<p class="legal-note">이력서 첨부 파일은 선택 사항이며, 이미지는 올릴 때 가로 1200px·JPEG로 자동 축소해 저장하고 PDF는 1MB 이하만 받습니다. 파일은 글과 함께 데이터베이스에 저장되며, 열람은 <b>작성자 본인, 로그인한 사업자 회원, 관리자</b>로 제한됩니다. 다른 구직자와 비로그인 방문자에게는 파일명·이미지가 표시되지 않습니다.</p>
 
 <h3>3. 개인정보의 처리 목적</h3>
 <ol>
 <li>회원 식별 및 로그인, 계정 관리</li>
 <li>같은 휴대전화번호로의 중복 가입 방지</li>
 <li>구인·구직 정보의 등록·열람, 지원 내역 보관 등 서비스 제공</li>
+<li>구직자가 첨부한 이력서 파일의 확인 등 채용 전형을 위한 열람</li>
 <li>허위·불법·도배 게시물에 대한 이용 제한 등 부정 이용 방지</li>
 <li>문의·삭제 요청에 대한 응대</li>
 </ol>
 
 <h3>4. 보유 및 이용 기간</h3>
-<p>개인정보는 회원 탈퇴 또는 삭제 요청을 받은 때까지 보관합니다. 다만 관련 분쟁이 진행 중인 경우에는 그 분쟁이 끝날 때까지, 법령에서 보존을 요구하는 경우에는 해당 법령이 정한 기간 동안 보관합니다.</p>
+<p>개인정보는 회원 탈퇴 또는 삭제 요청을 받은 때까지 보관합니다. 이력서 첨부 파일은 해당 구직 글을 삭제하거나 첨부를 지우면 함께 파기됩니다. 다만 관련 분쟁이 진행 중인 경우에는 그 분쟁이 끝날 때까지, 법령에서 보존을 요구하는 경우에는 해당 법령이 정한 기간 동안 보관합니다.</p>
 
 <h3>5. 파기 절차 및 방법</h3>
 <ol>
 <li>보유 기간이 끝나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다.</li>
+<li>이력서 첨부 파일은 글에서 첨부를 삭제하거나 글을 삭제하면 저장된 파일 내용도 함께 지웁니다.</li>
 <li>삭제 요청은 이메일로 접수하며, 본인 확인 후 서버에 저장된 계정 정보와 게시물을 지체 없이 파기합니다.</li>
 <li>이용자의 브라우저 저장소(localStorage)에 남는 로그인 상태·작성 중인 글 등의 사본은 운영자가 다른 기기에서 직접 지울 수 없습니다. 서버에서 파기된 내용은 앱에 다시 접속하거나(서버 조회 시 갱신) 브라우저 저장 데이터를 초기화하면 함께 사라집니다.</li>
 <li>전자적 파일은 복구할 수 없는 방법으로 삭제합니다. 서비스는 개인정보를 종이 문서로 보관하지 않습니다.</li>
@@ -2972,19 +2990,19 @@ window.HJ_LEGAL = {
 
 <h3>6. 개인정보의 제3자 제공</h3>
 <p>운영자는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 회원이 회원가입 시 동의한 별도 문서 「개인정보의 제3자 제공」에 따라, 회원이 등록한 구인 공고·이력서(구직 글)의 정보를 채용·구직 목적으로 서비스 이용 회원(구인 사장님·구직자)에게 열람·제공합니다. 제공받는 자·제공 목적·제공 항목·보유 기간은 그 문서에 적힌 바와 같습니다.</p>
-<p class="legal-note">법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에만 그 밖의 제공을 할 수 있습니다. 회원이 구인·구직 공고에 직접 입력한 업체명·연락처 등은 구인자·구직자의 열람을 위해 게시물에 공개됩니다. 공개를 원하지 않는 정보는 입력하지 마세요.</p>
+<p class="legal-note">법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에만 그 밖의 제공을 할 수 있습니다. 회원이 구인·구직 공고에 직접 입력한 업체명·연락처 등은 구인자·구직자의 열람을 위해 게시물에 공개됩니다. 이력서 첨부 파일은 로그인한 사업자 회원·작성자 본인·관리자에게만 열리며, 다른 구직자에게는 제공되지 않습니다. 공개를 원하지 않는 정보는 입력하지 마세요.</p>
 
 <h3>7. 개인정보 처리의 위탁 및 국외 이전</h3>
 <p>서비스는 게시물과 계정 정보를 아래와 같이 클라우드 데이터베이스에 저장하고, 외국어 화면의 게시물 본문 번역을 위해 Google 번역을 이용합니다.</p>
 <table>
 <thead><tr><th>이전받는 자</th><th>국가</th><th>항목</th><th>목적</th></tr></thead>
 <tbody>
-<tr><td>Google LLC<br>(Firebase Realtime Database)</td><td>미국 등 Google 클라우드 데이터센터</td><td>아이디·닉네임·휴대전화번호·비밀번호 해시·게시물</td><td>데이터 저장 및 기기 간 동기화</td></tr>
+<tr><td>Google LLC<br>(Firebase Realtime Database)</td><td>미국 등 Google 클라우드 데이터센터</td><td>아이디·닉네임·휴대전화번호·비밀번호 해시·게시물·이력서 첨부 파일</td><td>데이터 저장 및 기기 간 동기화</td></tr>
 <tr><td>Google LLC<br>(Google Translate)</td><td>미국</td><td>게시물 본문·목록 제목·요약 텍스트(외국어 화면에서 게시물을 열면 자동 전송)</td><td>외국어 화면 게시물 본문 번역</td></tr>
 </tbody>
 </table>
 <p>이전 방법은 서비스 이용 시 통신망을 통한 전송이며, 보유 기간은 위 4항과 같습니다.</p>
-<p class="legal-note">번역은 화면 언어를 외국어로 고른 이용자가 게시물을 열 때 자동으로 이루어지며, “Google 번역에서 열기”를 누르면 본문이 그 주소에 담겨 전송됩니다. 게시물 본문에 적힌 연락처가 함께 전송될 수 있습니다. 번역을 원하지 않으면 화면 언어를 한국어로 두시면 됩니다.</p>
+<p class="legal-note">번역은 화면 언어를 외국어로 고른 이용자가 게시물을 열 때 자동으로 이루어지며, “Google 번역에서 열기”를 누르면 본문이 그 주소에 담겨 전송됩니다. 게시물 본문에 적힌 연락처가 함께 전송될 수 있습니다. 번역을 원하지 않으면 화면 언어를 한국어로 두시면 됩니다. 이력서 첨부 파일은 번역으로 전송되지 않고, 첨부 파일을 여는 사람의 기기로만 전송됩니다.</p>
 
 <h3>8. 정보주체와 법정대리인의 권리·행사 방법</h3>
 <ol>
@@ -2999,6 +3017,7 @@ window.HJ_LEGAL = {
 <li>비밀번호는 복호화할 수 없는 해시값으로 저장합니다.</li>
 <li>서비스와 서버 간 통신은 HTTPS로 암호화합니다.</li>
 <li>회원·게시물 관리 화면은 관리자 비밀번호로만 접근할 수 있습니다.</li>
+<li>이력서 첨부 파일은 작성자 본인·로그인한 사업자 회원·관리자에게만 화면에 표시하고, 비로그인 방문자와 다른 구직자에게는 파일명·이미지를 내려보내지 않습니다.</li>
 <li>수집 항목을 서비스 제공에 필요한 최소한으로 제한합니다.</li>
 </ol>
 
@@ -3007,12 +3026,13 @@ window.HJ_LEGAL = {
 
 <h3>11. 고지의 의무</h3>
 <p>이 방침의 내용이 변경되는 경우 서비스 화면에 공지합니다.</p>
-<p><b>공고일 2026-12-14 · 시행일 2026-12-14</b></p>
+<p><b>공고일 2026-12-14 · 시행일 2026-12-16</b></p>
 `
   },
   third: {
     title: "개인정보의 제3자 제공",
     kicker: "HOTEL JOB · THIRD-PARTY PROVISION",
+    updated: "2026-12-16",
     body: `
 <p class="legal-lead">호텔잡은 구인·구직 정보를 서로 주고받는 공간입니다. 회원이 이력서(구직 글)나 구인 공고를 등록하면, 그 내용은 채용과 구직 연락을 위해 상대방(구인 사장님·구직자)에게 열람·제공됩니다. 아래 내용을 확인한 뒤 동의해 주세요.</p>
 
@@ -3027,21 +3047,21 @@ window.HJ_LEGAL = {
 <table>
 <thead><tr><th>제공받는 자</th><th>제공 항목</th><th>제공 방법</th></tr></thead>
 <tbody>
-<tr><td>호텔잡 이용 구인자<br>(구인 공고를 올린 사업자 회원)</td><td>이력서에 기재한 정보 — 이름 또는 닉네임, 연락처, 희망 직무·직종, 희망 지역, 경력 사항, 연령대·성별(입력한 경우), 국적·체류자격(입력한 경우), 자기소개</td><td>구직정보 목록·상세 화면 열람, 연락처 보기</td></tr>
+<tr><td>호텔잡 이용 구인자<br>(구인 공고를 올린 사업자 회원)</td><td>이력서에 기재한 정보 — 이름 또는 닉네임, 연락처, 희망 직무·직종, 희망 지역, 경력 사항, 연령대·성별(입력한 경우), 국적·체류자격(입력한 경우), 자기소개, <b>이력서 첨부 파일(구직자가 첨부한 경우)</b></td><td>구직정보 목록·상세 화면 열람, 연락처 보기, 첨부 이력서 열기</td></tr>
 <tr><td>호텔잡 이용 구직자<br>(이력서를 올린 회원)</td><td>구인 공고에 기재한 정보 — 업소명, 담당자, 연락처, 근무지 주소, 근무 조건·급여, 모집 요강</td><td>채용공고 목록·상세 화면 열람, 연락처 보기</td></tr>
 </tbody>
 </table>
-<p class="legal-note">연락처는 상세 화면에서 ‘연락처 보기’를 누른 사람에게 공개됩니다. 그 밖의 회원에게는 가려진 상태로 보입니다.</p>
+<p class="legal-note">연락처는 상세 화면에서 ‘연락처 보기’를 누른 사람에게 공개됩니다. 그 밖의 회원에게는 가려진 상태로 보입니다. 이력서 첨부 파일은 로그인한 사업자 회원(구인자)·작성자 본인·관리자만 열 수 있고, 다른 구직자에게는 파일명조차 표시되지 않습니다.</p>
 
 <h3>3. 보유 및 이용 기간</h3>
-<p>제공된 정보는 채용이 끝난 때 또는 해당 게시글(이력서·공고)을 삭제한 때까지 보관·이용됩니다. 회원이 글을 삭제하거나 계정 탈퇴를 요청하면 서비스 화면에서 지체 없이 내립니다. 다만 상대방이 화면을 보고 따로 저장·기록한 내용은 회수되지 않을 수 있습니다.</p>
+<p>제공된 정보는 채용이 끝난 때 또는 해당 게시글(이력서·공고)을 삭제한 때까지 보관·이용됩니다. 이력서 첨부 파일도 구직자가 첨부를 지우거나 글을 삭제하면 함께 파기됩니다. 회원이 글을 삭제하거나 계정 탈퇴를 요청하면 서비스 화면에서 지체 없이 내립니다. 다만 상대방이 화면을 보고 따로 저장·내려받은 파일은 회수되지 않을 수 있습니다.</p>
 
 <h3>4. 동의를 거부할 권리와 불이익</h3>
 <p>회원은 이 제공에 동의하지 않을 권리가 있습니다. 다만 호텔잡은 구인·구직 정보를 서로 열람하게 하는 서비스이므로, 동의하지 않으면 회원가입과 이력서·공고 등록을 할 수 없습니다. 가입 후에도 이메일(70login75@gmail.com)로 요청하면 등록한 글을 내리고 제공을 멈출 수 있습니다.</p>
 
 <h3>5. 제3자 제공과 구분되는 처리</h3>
 <p>서비스의 데이터 저장을 맡는 클라우드 사업자(Google LLC · Firebase Realtime Database)에 대한 처리는 개인정보 처리의 위탁 및 국외 이전에 해당하며, 개인정보처리방침 7항에 적혀 있습니다. 이 문서의 제3자 제공은 회원 간의 구인·구직 정보 열람을 말합니다.</p>
-<p><b>공고일 2026-12-14 · 시행일 2026-12-14</b></p>
+<p><b>공고일 2026-12-14 · 시행일 2026-12-16</b></p>
 `
   }
 };
@@ -3062,6 +3082,14 @@ window.HJ_LEGAL = {
   /* 호텔잡 v2.27 (2026-12-16) — 글 올리기를 ‘구인글 올리기·구직글 올리기·외국인 구직등록’ 셋으로 분리,
      구직정보 탭은 내국인 구직글만 / 외국인 구직 탭은 외국인 구직글만 노출, 구직글에 이력서 파일 첨부(이미지 자동 축소·PDF 1MB 이하)와
      상세에서 [열기/미리보기][다운로드]. 개인정보처리방침의 '내 정보 수정'을 '회원정보 수정'으로 고침. */
+  /* 호텔잡 v2.28 (2026-12-16) — v2.27 정밀 감사에서 찾은 것을 고침.
+     · 직무·근무형태 선택지를 코드 한 곳(POS_OPTIONS·SEEK_WORK_TYPES)에서 만들어 구인·구직·외국인·목록필터가 어긋나지 않게 한다
+       (v2.27은 구직 폼 직무가 4개뿐이라 ‘프론트’로 저장된 글을 고칠 때 직무가 빈 값이 되어 저장이 막혔다)
+     · 수정 중 [첨부 삭제]를 누르고 저장해도 예전 파일이 되살아나던 것을 고침(state.resumeCleared)
+     · 이력서 미리보기 창에서 Esc를 누르면 상세가 먼저 닫히던 것, 창을 닫아도 스크롤이 잠겨 있던 것을 고침
+     · 비로그인 마이페이지 탭 → 로그인 안내(+게스트 안내 카드), 글쓰기 게시판 선택 버튼이 눌리지 않던 것
+     · 관리자 창 회원 목록이 서버 401일 때 ‘회원이 없다’로 잘못 보이던 안내, 비밀번호 변경 규칙을 가입 규칙(8~32자 혼합)과 통일
+     · 외국어 화면에서 폼 선택지(직무·근무형태·숙식·경력·성별·한국어)도 그 언어로 */
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
   var LS_POSTS = "hoteljob_posts_v1";
@@ -3096,9 +3124,10 @@ window.HJ_LEGAL = {
   }
 
   var JOB_TYPES = ["호텔","모텔","펜션","게스트하우스","기타"];
-  var WORK_TYPES = ["상주","교대","격일","주간","야간","단기/알바"];
-  var SEEK_WORK_TYPES = ["상주","출퇴근","교대","단기"];
-  var POSITIONS = ["당번","캐셔","룸메이드","부부팀"];
+  /* v2.28: 근무형태·직무 선택지는 여기 한 곳에서만 정한다. 폼(구인·구직)·상세검색·목록 필터가 모두 이 목록으로 만들어진다. */
+  var WORK_TYPES = ["상주","교대","격일","주간","야간","단기/알바"];                       /* 구인글 */
+  var SEEK_WORK_TYPES = ["상주","출퇴근","교대","격일","주간","야간","단기","알바"];        /* 구직글·외국인 구직등록 */
+  var POS_OPTIONS = ["프론트","캐셔","당번","룸메이드","보조","지배인·관리자","부부팀","기타"];  /* 폼에 저장되는 값 */
   var TOPICS = ["질문","노하우","정보"];
   var REGIONS = ["전남","전북","경남","수도권"];
 
@@ -3123,7 +3152,8 @@ window.HJ_LEGAL = {
     "부산": ["중구","서구","동구","영도구","부산진구","동래구","남구","북구","해운대구","사하구","금정구","강서구","연제구","수영구","사상구","기장군"],
     "제주": ["제주시","서귀포시"]
   };
-  /* v2.19(B5): 등록 폼의 포지션 8개(프론트·당번·룸메이드·보조·지배인·관리자·부부팀·캐셔·기타)와 필터를 맞춘다 */
+  /* v2.19(B5): 목록 필터의 직책 8개. 저장값(POS_OPTIONS)과는 posGroup()으로 이어진다 —
+     저장값 ‘룸메이드’는 필터 ‘룸메이드·청소’로 묶인다. */
   var JOB_POS = ["프론트","캐셔","당번","룸메이드·청소","보조","지배인·관리자","부부팀","기타"];
 
   var state = {
@@ -3131,9 +3161,9 @@ window.HJ_LEGAL = {
     q: "", jobSido: "전체", jobSigungu: "전체", jobPos: "전체",
     hideClosed: true, sort: "latest",
     sq: "", sfSido: "전체", sfSigungu: "전체", sfPos: "전체",
-    sStayOnly: false, sNowOnly: false, sBeginnerOnly: false, sForeignOnly: false, sHideClosed: true, sSort: "latest",
-    /* v2.8 구직정보 상세검색 */
-    sAdvOpen: false, sCareerKind: "전체", sWorkKind: "전체", sNatKind: "전체", sAgeKind: "전체", sGenderKind: "전체",
+    sStayOnly: false, sNowOnly: false, sBeginnerOnly: false, sHideClosed: true, sSort: "latest",
+    /* v2.8 구직정보 상세검색 — v2.28: 사라진 화면(국적 구분·외국인 청소 칩)의 상태값은 지웠다 */
+    sAdvOpen: false, sCareerKind: "전체", sWorkKind: "전체", sAgeKind: "전체", sGenderKind: "전체",
     lang: "",   /* 고르기 전에는 한국어 화면 */
     posts: [], seekers: [], saved: [], ssaved: [], applies: [],
     cposts: [], comments: {}, board: "business", ctopic: "전체", cq: "", cpage: 1,   /* v2.22: 커뮤니티 현재 페이지 */
@@ -3143,6 +3173,7 @@ window.HJ_LEGAL = {
     searchOpen: false,
     editingJob: null, editingSeeker: null,
     resumeDraft: null,   /* v2.27: 구직글에 첨부하려고 고른 이력서 파일(이미지 축소본·PDF DataURL) */
+    resumeCleared: false,   /* v2.28: 수정 중 [첨부 삭제]를 눌렀나 — true면 저장 때 예전 파일을 되살리지 않는다 */
     adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
     reveal: {}, sreveal: {},
     xlateCache: {}   /* v2.12: 자동 인앱 번역 결과 캐시 — 키: 글 id + "_" + 도착 언어 */,
@@ -3863,9 +3894,9 @@ window.HJ_LEGAL = {
   }
   function resetSeekerFilters(){
     state.sfSido = "전체"; state.sfSigungu = "전체"; state.sfPos = "전체"; state.sq = "";
-    state.sStayOnly = false; state.sNowOnly = false; state.sBeginnerOnly = false; state.sForeignOnly = false;
-    state.sCareerKind = "전체"; state.sWorkKind = "전체"; state.sNatKind = "전체";
-    state.sAgeKind = "전체"; state.sGenderKind = "전체"; state.sNowOnly = false;
+    state.sStayOnly = false; state.sNowOnly = false; state.sBeginnerOnly = false;
+    state.sCareerKind = "전체"; state.sWorkKind = "전체";
+    state.sAgeKind = "전체"; state.sGenderKind = "전체";
     var sq = $("sq"); if(sq) sq.value = "";
     ["sfSido","sfSigungu","sfPos"].forEach(function(id){ var s = $(id); if(s){ s.value = "전체"; s.classList.remove("on"); } });
     syncAdvSelects(); syncSeekerChips(); renderSeekerSigunguOptions(); renderAdvUI();
@@ -4141,7 +4172,9 @@ window.HJ_LEGAL = {
     if(want === "전체") return true;
     var wt = String(p.workType || "");
     var t = seekerText(p);
-    if(want === "알바") return /알바/.test(wt) || /단기\s*\/?\s*알바/.test(wt) || /알바/.test(t);
+    /* v2.28: 저장값이 ‘단기/알바’(구인 쪽 표현)·‘단기’·‘알바’ 어느 쪽이어도 단기·알바 조건에 걸리게 */
+    if(want === "알바") return /알바|단기/.test(wt) || /알바|단기/.test(t);
+    if(want === "단기") return /단기/.test(wt) || /단기/.test(t);
     if(wt) return wt.indexOf(want) >= 0;
     return t.indexOf(want) >= 0;
   }
@@ -4710,7 +4743,7 @@ window.HJ_LEGAL = {
     $("mySeekerCount").textContent = mySk.length + "건";
     $("mySeekers").innerHTML = mySk.length
       ? mySk.map(miniSeekerHTML).join("")
-      : '<div class="empty" style="padding:26px 20px"><b>아직 등록한 이력서가 없습니다</b>위의 ‘+ 이력서 등록’이나 글 올리기의 ‘이력서(구직 글)’에서 첫 이력서를 남겨 보세요.</div>';
+      : '<div class="empty" style="padding:26px 20px"><b>아직 등록한 이력서가 없습니다</b>위의 ‘+ 이력서 등록’이나 글 올리기의 ‘구직글 올리기’에서 첫 이력서를 남겨 보세요. 외국인 구직자는 ‘외국인 구직등록’을 씁니다.</div>';
     var saved = state.saved.map(findPost).filter(Boolean);
     $("savedCount").textContent = saved.length + "건";
     $("savedPosts").innerHTML = saved.length
@@ -5047,9 +5080,12 @@ window.HJ_LEGAL = {
       return false;
     }
     var board = edit ? edit.board : state.board;
-    if(!edit && kind !== state.board){
-      toast(roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다.");
-      return false;
+    if(!edit && kind && kind !== state.board){
+      /* v2.28: 회원 구분과 다른 게시판을 보고 있었다면 그 회원의 게시판으로 맞춰 연다.
+         (예전에는 ‘구직자 회원은 종사자 게시판에만’ 토스트로 막혀 글쓰기 자체가 열리지 않았다) */
+      state.board = kind;
+      renderCommunity();
+      board = kind;
     }
     state.editCPost = edit ? edit.id : null;
     $("composeBoardLabel").textContent = boardLabel(board) + " 게시판";
@@ -5479,7 +5515,7 @@ window.HJ_LEGAL = {
         if(w) w.click();
       });
     },
-    "me": function(){ menuGoTab("me"); },
+    "me": function(){ menuRun(function(){ if(!meEntry()) return; setTabUI("me"); window.scrollTo(0, 0); }); },
     "me-applies": function(){ menuGoSection("appliesSec"); },
     "me-posts": function(){ menuGoSection("myPostsSec"); },
     "me-seekers": function(){ menuGoSection("mySeekersSec"); },
@@ -5694,6 +5730,7 @@ window.HJ_LEGAL = {
   }
   function closeDetailUI(){
     var sheet = $("sheet");
+    closeResumeViewer();   /* v2.28: 상세를 닫으면 그 위의 이력서 미리보기 창도 함께 닫는다 */
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
@@ -6454,8 +6491,9 @@ window.HJ_LEGAL = {
   var RESUME_MAX_PX = 1200;
   var RESUME_QUALITY = 0.78;
   function fileKB(n){ return Math.max(1, Math.round((n || 0) / 1024)); }
-  function clearResumeDraft(){
+  function clearResumeDraft(keepFlag){
     state.resumeDraft = null;
+    if(!keepFlag) state.resumeCleared = true;   /* v2.28: 수정 중 지운 것을 저장에서도 지운다 */
     var inp = $("sResume"); if(inp){ try{ inp.value = ""; }catch(e){} }
     renderResumePreview();
   }
@@ -6527,6 +6565,7 @@ window.HJ_LEGAL = {
             size: Math.round((r.data.length || 0) * 3 / 4), bytes: f.size,
             w: r.w || 0, h: r.h || 0, resized: !!r.resized, data: r.data
           };
+          state.resumeCleared = false;   /* v2.28: 새 파일을 고르면 ‘지움’ 상태를 푼다 */
           renderResumePreview();
           toast(r.resized ? "이미지를 자동으로 줄여 첨부했습니다. (" + fileKB(state.resumeDraft.size) + "KB)" : "이미지를 첨부했습니다.");
         });
@@ -6535,6 +6574,7 @@ window.HJ_LEGAL = {
         name: name, kind: "pdf", type: "application/pdf",
         size: f.size, bytes: f.size, w: 0, h: 0, resized: false, data: dataUrl
       };
+      state.resumeCleared = false;   /* v2.28 */
       renderResumePreview();
       toast("PDF 이력서를 첨부했습니다. (" + fileKB(f.size) + "KB)");
     }).catch(function(){
@@ -6574,7 +6614,11 @@ window.HJ_LEGAL = {
       if(v){
         $("resumeViewerName").textContent = f.name || "이력서";
         $("resumeViewerBody").innerHTML = '<img alt="이력서 미리보기" src="' + url + '">';
+        resumeViewerUrl = url;            /* v2.28: 닫을 때 메모리에서 풀어 준다 */
         v.hidden = false;
+        v.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        try{ $("resumeViewerClose").focus({preventScroll:true}); }catch(e){}
         return true;
       }
       resumeDownload(f.name || "이력서", url);
@@ -6586,12 +6630,18 @@ window.HJ_LEGAL = {
     setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
     return true;
   }
+  var resumeViewerUrl = "";
   function closeResumeViewer(){
     var v = $("resumeViewer");
     if(!v) return;
     v.hidden = true;
+    v.setAttribute("aria-hidden", "true");
     var b = $("resumeViewerBody");
     if(b) b.innerHTML = "";
+    if(resumeViewerUrl){ try{ URL.revokeObjectURL(resumeViewerUrl); }catch(e){} resumeViewerUrl = ""; }
+    /* v2.28: 상세 시트가 닫혀 있으면 스크롤 잠금도 함께 풀어 준다 */
+    var sheetOpen = $("sheet") && $("sheet").classList.contains("open");
+    if(!sheetOpen) document.body.style.overflow = "";
   }
 
   function readSeekerForm(){
@@ -6705,8 +6755,10 @@ window.HJ_LEGAL = {
       nation: data.nationality === "외국인" ? data.nation : "",
       visa: data.nationality === "외국인" ? data.visa : "",
       korean: data.nationality === "외국인" ? data.korean : "",
-      /* v2.27: 외국인 구직등록에는 이력서 첨부가 없고, 내국인 구직글만 새로 고른 파일이나 원래 파일을 남긴다 */
-      resumeFile: data.nationality === "외국인" ? null : (state.resumeDraft || (old && old.resumeFile) || null),
+      /* v2.27: 외국인 구직등록에는 이력서 첨부가 없고, 내국인 구직글만 새로 고른 파일이나 원래 파일을 남긴다
+         v2.28: 수정 중 [첨부 삭제]를 누른 경우(resumeCleared)에는 원래 파일도 되살리지 않는다 */
+      resumeFile: data.nationality === "외국인" ? null
+        : (state.resumeDraft || ((old && old.resumeFile && !state.resumeCleared) ? old.resumeFile : null)),
       stay: data.stay, immediate: data.immediate,
       age: data.age || "", gender: data.gender || "",
       jumpAt: old ? (old.jumpAt || "") : "",
@@ -6779,6 +6831,7 @@ window.HJ_LEGAL = {
     $("sVisa").value = p.visa || "";
     $("sKorean").value = p.korean || "";
     state.resumeDraft = (p.resumeFile && !isForeignSeeker(p)) ? p.resumeFile : null;
+    state.resumeCleared = false;   /* v2.28: 수정을 열면 ‘지움’ 상태를 새로 시작한다 */
     toggleForeignFields();
     $("sPay").value = p.pay || "";
     $("sPhone").value = fmtPhone(p.phone);
@@ -7945,12 +7998,13 @@ window.HJ_LEGAL = {
     var s = state.session;
     if(!s) return;
     var cur = $("pwCur").value, pw = $("pwNew").value, pw2 = $("pwNew2").value;
-    var badCur = !cur, badPw = !validPw(pw), badPw2 = !pw2 || pw2 !== pw;
+    /* v2.28: 새 비밀번호 규칙을 가입과 같게(8~32자 영문 대소문자·숫자·특수문자 혼합) — 예전에는 6자만 넘으면 통과였다 */
+    var badCur = !cur, badPw = !validJoinPw(pw), badPw2 = !pw2 || pw2 !== pw;
     ["pwf-cur","pwf-new","pwf-new2"].forEach(function(id){ setBadField(id, false); });
     var err = $("pwErr"); if(err){ err.hidden = true; err.textContent = ""; }
     if(badCur || badPw || badPw2){
       pwChangeErr(badCur ? "현재 비밀번호를 입력해 주세요."
-        : badPw ? "새 비밀번호를 6자 이상 입력해 주세요."
+        : badPw ? "새 비밀번호는 8~32자리 영문 대소문자·숫자·특수문자를 모두 섞어야 합니다."
         : (pw && pw2 && pw !== pw2) ? "새 비밀번호 확인이 일치하지 않습니다."
         : "새 비밀번호 확인을 입력해 주세요.",
         badCur ? "pwf-cur" : badPw ? "pwf-new" : "pwf-new2");
@@ -7966,8 +8020,9 @@ window.HJ_LEGAL = {
     findAccount(String(s.userIdLower || s.userId || "").toLowerCase()).then(function(found){
       if(!found || !found.user || !found.user.salt || !found.user.pwHash) throw new Error("nouser");
       var u = found.user;
-      return hashPassword(cur, u.salt).then(function(h){
-        if(h !== u.pwHash) throw new Error("badpw");
+      /* v2.28: 저장된 해시 방식(PBKDF2·예전 SHA-256)을 가리지 않고 확인한다 */
+      return verifyPassword(cur, u).then(function(ok){
+        if(!ok) throw new Error("badpw");
         return saveNewPassword({ found: found, user: u }, pw, "self");   /* v2.19: 로그인한 본인·현재 비밀번호 확인 뒤 */
       });
     }).then(function(res){
@@ -8084,6 +8139,9 @@ window.HJ_LEGAL = {
       closeNickChangeForm();
     }
     var gate = $("authGate"), box = $("postBox");
+    /* v2.28: 비로그인 마이페이지 안내 카드 */
+    var gb = $("meGuestBox");
+    if(gb) gb.hidden = !(!s && !hasMyTestPost());
     /* v2.15: 🧪 시험 등록 중이거나 비로그인으로 시험 등록 글을 고치는 중이면 로그인 안내 대신 폼 */
     var testMode = !!state.adminTest || guestTestEditing();
     /* v2.17: 관리자 모드에서 회원 로그인 없이 남의 글을 **수정**하는 중이면 로그인 안내를 거두고 수정 폼을 보여 준다.
@@ -8106,7 +8164,7 @@ window.HJ_LEGAL = {
   var LS_ADMIN_GUARD = "hoteljob_admin_guard_v1";   /* v2.19: 관리자 비밀번호 연속 실패·잠금 */
   var ADMIN_MAX_FAIL = 5, ADMIN_LOCK_MS = 60000;
   var adminTok = "", adminTokSig = "";              /* v2.19: 랜덤 세션 토큰(메모리) + 서명 */
-  var adminState = { tab: "members", mode: "jobs", q: "", data: null, loading: false, loaded: false };
+  var adminState = { tab: "members", mode: "jobs", q: "", data: null, loading: false, loaded: false, usersDenied: false };
 
   /* v2.19: sessionStorage 의 "1" 만 보고 관리자로 인정하던 것을, 메모리에 들고 있는
      랜덤 토큰과 그 서명이 맞을 때만 인정하도록 바꾼다(값을 손으로 넣어도 통과하지 않는다). */
@@ -8460,17 +8518,22 @@ window.HJ_LEGAL = {
     $("adminPostNote").textContent = "게시글을 불러오는 중...";
     if(!adminState.loaded) renderAdmin();
     var grab = function(path){
-      return fbGet(path).then(function(v){ return v || {}; }).catch(function(){ return null; });
+      /* v2.28: 401(권한 거부)와 서버 장애를 구분한다 — 회원 DB는 보안 설정으로 읽기가 막혀 있다 */
+      return fbGet(path).then(function(v){ return { v: v || {}, denied: false }; })
+        .catch(function(e){ return { v: null, denied: !!(e && e.message === "denied") }; });
     };
     return Promise.all([grab("/users"), grab("/posts"), grab("/seekers"), grab("/community/posts")])
       .then(function(res){
-        var failed = res.every(function(r){ return r === null; });
-        adminState.data = { users: res[0] || {}, posts: res[1] || {}, seekers: res[2] || {}, cposts: res[3] || {} };
+        var failed = res.every(function(r){ return r.v === null; });
+        adminState.usersDenied = !!res[0].denied;   /* 읽기 401이면 ‘회원이 없다’가 아니라 ‘읽을 수 없다’로 안내 */
+        adminState.data = { users: res[0].v || {}, posts: res[1].v || {}, seekers: res[2].v || {}, cposts: res[3].v || {} };
         adminState.loading = false;
         adminState.loaded = !failed;
-        $("adminMemberNote").textContent = failed
-          ? "서버에 연결하지 못했습니다. 잠시 후 [새로고침]을 눌러 주세요."
-          : "서버에 저장된 회원만 표시됩니다. 정지하면 로그인과 글 올리기가 막힙니다.";
+        $("adminMemberNote").textContent = adminState.usersDenied
+          ? "회원 정보는 서버 보안 설정으로 앱에서 읽을 수 없습니다(HTTP 401). 회원 정지·삭제는 도메인 연결 뒤 Firebase 로그인으로 이전하면 다시 쓸 수 있습니다."
+          : failed
+            ? "서버에 연결하지 못했습니다. 잠시 후 [새로고침]을 눌러 주세요."
+            : "서버에 저장된 회원만 표시됩니다. 정지하면 로그인과 글 올리기가 막힙니다.";
         $("adminPostNote").textContent = failed
           ? "서버에 연결하지 못했습니다. 잠시 후 [새로고침]을 눌러 주세요."
           : "[예시] 는 앱에 들어 있는 예시 글입니다. 예시 글의 마감·수정·삭제는 이 기기에만 저장되고 서버는 바뀌지 않습니다. 서버 글 삭제는 되돌릴 수 없습니다.";
@@ -8520,7 +8583,8 @@ window.HJ_LEGAL = {
     var posts = adminListOf("posts"), seekers = adminListOf("seekers"), cposts = adminListOf("cposts");
     var box = function(n, label){ return '<div class="sbox"><b>' + n + '</b><span>' + label + '</span></div>'; };
     $("adminSum").innerHTML =
-      box(users.length - suspended, "정상 회원") + box(suspended, "정지 회원") +
+      (adminState.usersDenied ? box("—", "회원 읽기 차단") : box(users.length - suspended, "정상 회원")) +
+      (adminState.usersDenied ? "" : box(suspended, "정지 회원")) +
       box(posts.length, "채용공고") + box(seekers.length, "구직정보") + box(cposts.length, "커뮤니티 글");
     renderAdminMembers(users);
     renderAdminPosts();
@@ -8542,7 +8606,9 @@ window.HJ_LEGAL = {
       return qd !== "" && digits(u.phone).indexOf(qd) >= 0;
     });
     if(!rows.length){
-      list.innerHTML = '<p class="admin-empty">' + (q ? "검색 결과가 없습니다." : "서버에 등록된 회원이 없습니다.") + '</p>';
+      list.innerHTML = '<p class="admin-empty">' + (adminState.usersDenied
+        ? "회원 정보는 서버 보안 설정으로 앱에서 읽을 수 없습니다."
+        : q ? "검색 결과가 없습니다." : "서버에 등록된 회원이 없습니다.") + '</p>';
       return;
     }
     list.innerHTML = rows.map(function(u){
@@ -8678,6 +8744,24 @@ window.HJ_LEGAL = {
     queueAccountPush();
     toast(on ? "관심 저장했습니다. 마이페이지에서 모아 볼 수 있습니다." : "관심 저장을 해제했습니다.");
   }
+  /* v2.28: 선택지 목록을 코드 상수에서 만든다 — 폼(구인·구직·외국인)과 상세검색이 같은 목록을 쓴다.
+     v2.27까지는 head.html 에 선택지를 직접 적어 두어 구직 폼에 직무 4개만 있고,
+     그 값(프론트·보조·지배인·관리자·기타)으로 저장된 글을 고치면 선택지가 없어 값이 비고 저장이 막혔다. */
+  function fillChoiceSel(el, list, phLabel, phValue){
+    if(!el) return;
+    var h = "";
+    if(phLabel != null) h = '<option value="' + esc(phValue == null ? "" : phValue) + '">' + esc(phLabel) + '</option>';
+    el.innerHTML = h + list.map(function(x){
+      return '<option value="' + esc(x) + '">' + esc(x) + '</option>';
+    }).join("");
+  }
+  function initChoiceOptions(){
+    fillChoiceSel($("position"), POS_OPTIONS, "선택", "");
+    fillChoiceSel($("sPosition"), POS_OPTIONS, "선택", "");
+    fillChoiceSel($("workType"), WORK_TYPES, "선택", "");
+    fillChoiceSel($("sWorkType"), SEEK_WORK_TYPES, "선택", "");
+    fillChoiceSel($("sdWork"), SEEK_WORK_TYPES, "전체", "전체");
+  }
   function renderSigunguOptions(){
     var sel = $("fSigungu");
     var sido = state.jobSido;
@@ -8702,6 +8786,7 @@ window.HJ_LEGAL = {
     sel.classList.toggle("on", sel.value !== "전체");
   }
   function initFilters(){
+    initChoiceOptions();
     $("fSido").innerHTML = '<option value="전체">전체</option>' + SIDO.map(function(x){
       return '<option value="' + esc(x) + '">' + esc(x) + '</option>';
     }).join("");
@@ -8817,7 +8902,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"전체 약관 동의", jTermsDoc:"[필수] 서비스 이용약관",
       jPrivacyDoc:"[필수] 개인정보 수집·이용 동의", jThirdDoc:"[필수] 개인정보의 제3자 제공 동의",
       jSeeDoc:"약관보기", jAgreeNeed:"필수 약관에 동의해 주세요.",
-      jOptEmail:"메일수신동의", jOptSms:"SMS수신동의", jOpt:"[선택]", jCancel:"취소"
+      jOptEmail:"메일수신동의", jOptSms:"SMS수신동의", jOpt:"[선택]", jCancel:"취소",
+      lbNowGroup: "지금 바로",
+      phCareerDetail: "예: 3년, 당번 2년",
+      phVisa: "예: F-4 재외동포",
+      phPay: "예: 월 310만 원 이상",
+      noteAgeGender: "연령대·성별은 선택 입력입니다. 적어 두면 구직정보 상세검색의 연령·성별 조건에 걸리고, 비워 두면 제목·소개에 적은 내용으로만 찾습니다.",
+      noteContactSeeker: "연락처는 상세에서 ‘연락처 보기’를 누른 사장님에게만 공개됩니다.",
     },
     en: {
       tabJobs:"Jobs", tabSeekers:"Resumes", tabForeign:"Foreign resumes", postResume:"Post resume",
@@ -8867,7 +8958,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Agree to all", jTermsDoc:"[Required] Terms of service",
       jPrivacyDoc:"[Required] Collection and use of personal data", jThirdDoc:"[Required] Consent to provision of personal data to third parties",
       jSeeDoc:"View", jAgreeNeed:"Please agree to the required terms.",
-      jOptEmail:"Email updates", jOptSms:"SMS updates", jOpt:"[optional]", jCancel:"Cancel"
+      jOptEmail:"Email updates", jOptSms:"SMS updates", jOpt:"[optional]", jCancel:"Cancel",
+      lbNowGroup: "Available now",
+      phCareerDetail: "e.g. 3 years, night duty 2 years",
+      phVisa: "e.g. F-4 overseas Korean",
+      phPay: "e.g. KRW 3.1M+ per month",
+      noteAgeGender: "Age and gender are optional. If you fill them in, your resume appears in the age and gender filters; if you leave them blank, only your title and intro are searched.",
+      noteContactSeeker: "Your phone number is shown only to owners who press “View contact” on your resume.",
     },
     zh: {
       tabJobs:"招聘信息", tabSeekers:"求职信息", tabForeign:"外籍求职", postResume:"登记简历",
@@ -8917,7 +9014,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"同意全部条款", jTermsDoc:"[必填] 服务使用条款",
       jPrivacyDoc:"[必填] 个人信息收集·使用同意", jThirdDoc:"[必填] 个人信息第三方提供同意",
       jSeeDoc:"查看条款", jAgreeNeed:"请同意必需条款。",
-      jOptEmail:"同意接收邮件", jOptSms:"同意接收短信", jOpt:"[可选]", jCancel:"取消"
+      jOptEmail:"同意接收邮件", jOptSms:"同意接收短信", jOpt:"[可选]", jCancel:"取消",
+      lbNowGroup: "现在",
+      phCareerDetail: "例：3年，夜班2年",
+      phVisa: "例：F-4 在外同胞",
+      phPay: "例：月薪310万韩元以上",
+      noteAgeGender: "年龄段和性别为选填。填写后会出现在求职搜索的年龄、性别条件中；不填则只按标题和自我介绍的内容匹配。",
+      noteContactSeeker: "电话号码只向在详情中点击“查看联系方式”的雇主公开。",
     },
     vi: {
       tabJobs:"Việc làm", tabSeekers:"Tìm việc", tabForeign:"Nước ngoài", postResume:"Đăng hồ sơ",
@@ -8967,7 +9070,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Đồng ý tất cả điều khoản", jTermsDoc:"[Bắt buộc] Điều khoản sử dụng dịch vụ",
       jPrivacyDoc:"[Bắt buộc] Đồng ý thu thập·sử dụng thông tin cá nhân", jThirdDoc:"[Bắt buộc] Đồng ý cung cấp thông tin cá nhân cho bên thứ ba",
       jSeeDoc:"Xem điều khoản", jAgreeNeed:"Vui lòng đồng ý các điều khoản bắt buộc.",
-      jOptEmail:"Đồng ý nhận email", jOptSms:"Đồng ý nhận SMS", jOpt:"[tùy chọn]", jCancel:"Hủy"
+      jOptEmail:"Đồng ý nhận email", jOptSms:"Đồng ý nhận SMS", jOpt:"[tùy chọn]", jCancel:"Hủy",
+      lbNowGroup: "Sẵn sàng ngay",
+      phCareerDetail: "Ví dụ: 3 năm, trực đêm 2 năm",
+      phVisa: "Ví dụ: F-4 người Hàn ở nước ngoài",
+      phPay: "Ví dụ: từ 3,1 triệu won/tháng",
+      noteAgeGender: "Độ tuổi và giới tính là không bắt buộc. Nếu điền, hồ sơ sẽ xuất hiện trong bộ lọc tuổi và giới tính; nếu để trống, chỉ tiêu đề và phần giới thiệu được tìm.",
+      noteContactSeeker: "Số điện thoại chỉ hiển thị với chủ tuyển dụng khi họ nhấn “Xem liên hệ” trong hồ sơ.",
     },
     th: {
       tabJobs:"รับสมัครงาน", tabSeekers:"หางาน", tabForeign:"ต่างชาติ", postResume:"ลงประวัติ",
@@ -9017,7 +9126,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"ยอมรับข้อกำหนดทั้งหมด", jTermsDoc:"[จำเป็น] ข้อกำหนดการใช้บริการ",
       jPrivacyDoc:"[จำเป็น] ยินยอมเก็บ·ใช้ข้อมูลส่วนบุคคล", jThirdDoc:"[จำเป็น] ยินยอมเปิดเผยข้อมูลส่วนบุคคลแก่บุคคลที่สาม",
       jSeeDoc:"ดูข้อกำหนด", jAgreeNeed:"กรุณายอมรับข้อกำหนดที่จำเป็น",
-      jOptEmail:"ยินยอมรับอีเมล", jOptSms:"ยินยอมรับ SMS", jOpt:"[ไม่บังคับ]", jCancel:"ยกเลิก"
+      jOptEmail:"ยินยอมรับอีเมล", jOptSms:"ยินยอมรับ SMS", jOpt:"[ไม่บังคับ]", jCancel:"ยกเลิก",
+      lbNowGroup: "พร้อมทำงานทันที",
+      phCareerDetail: "เช่น 3 ปี, กะกลางคืน 2 ปี",
+      phVisa: "เช่น F-4 ชาวเกาหลีโพ้นทะเล",
+      phPay: "เช่น 3.1 ล้านวอนขึ้นไปต่อเดือน",
+      noteAgeGender: "ช่วงอายุและเพศเป็นช่องที่ไม่บังคับ หากกรอกจะปรากฏในตัวกรองอายุและเพศของการค้นหาหางาน หากไม่กรอกจะค้นหาจากหัวข้อและคำแนะนำตัวเท่านั้น",
+      noteContactSeeker: "เบอร์ติดต่อแสดงเฉพาะเจ้าของที่กด “ดูเบอร์ติดต่อ” ในประวัตินี้",
     },
     mn: {
       tabJobs:"Ажлын зар", tabSeekers:"Ажил хайгч", tabForeign:"Гадаад", postResume:"Бүртгэх",
@@ -9067,7 +9182,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Бүх нөхцөлийг зөвшөөрөх", jTermsDoc:"[Заавал] Үйлчилгээний нөхцөл",
       jPrivacyDoc:"[Заавал] Хувийн мэдээлэл цуглуулах·ашиглахыг зөвшөөрөх", jThirdDoc:"[Заавал] Хувийн мэдээллийг гуравдагч этгээдэд өгөхийг зөвшөөрөх",
       jSeeDoc:"Нөхцөл харах", jAgreeNeed:"Шаардлагатай нөхцөлийг зөвшөөрнө үү.",
-      jOptEmail:"Имэйл хүлээн авахыг зөвшөөрөх", jOptSms:"SMS хүлээн авахыг зөвшөөрөх", jOpt:"[сонголтоор]", jCancel:"Болих"
+      jOptEmail:"Имэйл хүлээн авахыг зөвшөөрөх", jOptSms:"SMS хүлээн авахыг зөвшөөрөх", jOpt:"[сонголтоор]", jCancel:"Болих",
+      lbNowGroup: "Одоо бэлэн",
+      phCareerDetail: "Жишээ: 3 жил, шөнийн ээлж 2 жил",
+      phVisa: "Жишээ: F-4 гадаад дахь солонгос иргэн",
+      phPay: "Жишээ: сард 3.1 сая вон ба түүнээс дээш",
+      noteAgeGender: "Насны бүлэг, хүйс нь сонголтоор. Бөглөвөл ажил хайлтын нас, хүйсийн шүүлтэд харагдана, хоосон бол гарчиг, танилцуулга дахь мэдээллээр л хайгдана.",
+      noteContactSeeker: "Утасны дугаар зөвхөн анкет дээр “Холбоо барих” дарсан ажил олгогчид харагдана.",
     },
     uz: {
       tabJobs:"Ish e'loni", tabSeekers:"Ish qidiruv", tabForeign:"Chet ellik", postResume:"Qo'shish",
@@ -9117,7 +9238,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Barcha shartlarga roziman", jTermsDoc:"[Majburiy] Xizmat ko'rsatish shartlari",
       jPrivacyDoc:"[Majburiy] Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik", jThirdDoc:"[Majburiy] Shaxsiy ma'lumotlarni uchinchi shaxsga taqdim etishga rozilik",
       jSeeDoc:"Shartlarni ko'rish", jAgreeNeed:"Iltimos, majburiy shartlarga rozilik bering.",
-      jOptEmail:"Email olishga roziman", jOptSms:"SMS olishga roziman", jOpt:"[ixtiyoriy]", jCancel:"Bekor qilish"
+      jOptEmail:"Email olishga roziman", jOptSms:"SMS olishga roziman", jOpt:"[ixtiyoriy]", jCancel:"Bekor qilish",
+      lbNowGroup: "Hozir tayyor",
+      phCareerDetail: "Masalan: 3 yil, tungi smena 2 yil",
+      phVisa: "Masalan: F-4 chet eldagi koreys",
+      phPay: "Masalan: oyiga 3,1 mln vondan",
+      noteAgeGender: "Yosh va jins ixtiyoriy. To‘ldirsangiz ish qidiruv filtrlarida ko‘rinadi; bo‘sh qoldirsangiz faqat sarlavha va tanishuv matni bo‘yicha qidiriladi.",
+      noteContactSeeker: "Telefon raqami faqat anketada “Kontaktni ko‘rish” bosgan ish beruvchilarga ko‘rinadi.",
     },
     ru: {
       tabJobs:"Вакансии", tabSeekers:"Соискатели", tabForeign:"Иностранцы", postResume:"Добавить",
@@ -9167,7 +9294,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Согласиться со всеми условиями", jTermsDoc:"[Обязательно] Условия использования сервиса",
       jPrivacyDoc:"[Обязательно] Согласие на сбор и использование персональных данных", jThirdDoc:"[Обязательно] Согласие на передачу персональных данных третьим лицам",
       jSeeDoc:"Смотреть условия", jAgreeNeed:"Пожалуйста, согласитесь с обязательными условиями.",
-      jOptEmail:"Согласие на получение писем", jOptSms:"Согласие на получение SMS", jOpt:"[необязательно]", jCancel:"Отмена"
+      jOptEmail:"Согласие на получение писем", jOptSms:"Согласие на получение SMS", jOpt:"[необязательно]", jCancel:"Отмена",
+      lbNowGroup: "Готов(а) сразу",
+      phCareerDetail: "Пример: 3 года, ночные смены 2 года",
+      phVisa: "Пример: F-4 этнический кореец",
+      phPay: "Пример: от 3,1 млн вон в месяц",
+      noteAgeGender: "Возраст и пол — необязательно. Если заполнить, резюме попадёт в фильтры по возрасту и полу; если оставить пустыми, поиск идёт только по заголовку и самопрезентации.",
+      noteContactSeeker: "Телефон виден только работодателю, который нажал «Показать контакты» в резюме.",
     },
     fil: {
       tabJobs:"Trabaho", tabSeekers:"Job seeker", tabForeign:"Banyaga", postResume:"Mag-post",
@@ -9217,7 +9350,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Sumang-ayon sa lahat ng tuntunin", jTermsDoc:"[Kailangan] Mga tuntunin ng serbisyo",
       jPrivacyDoc:"[Kailangan] Pahintulot sa pagkolekta at paggamit ng personal na datos", jThirdDoc:"[Kailangan] Pahintulot sa pagbibigay ng personal na datos sa ikatlong partido",
       jSeeDoc:"Tingnan ang tuntunin", jAgreeNeed:"Pakisang-ayunan ang mga kailangang tuntunin.",
-      jOptEmail:"Pumayag sa email updates", jOptSms:"Pumayag sa SMS updates", jOpt:"[opsyonal]", jCancel:"Kanselahin"
+      jOptEmail:"Pumayag sa email updates", jOptSms:"Pumayag sa SMS updates", jOpt:"[opsyonal]", jCancel:"Kanselahin",
+      lbNowGroup: "Handa na ngayon",
+      phCareerDetail: "Halimbawa: 3 taon, night shift 2 taon",
+      phVisa: "Halimbawa: F-4 Koreanong nasa ibang bansa",
+      phPay: "Halimbawa: ₩3.1M+ kada buwan",
+      noteAgeGender: "Opsyonal ang edad at kasarian. Kapag nilagyan, lalabas sa filter ng edad at kasarian; kapag blangko, sa pamagat at intro lang hahanapin.",
+      noteContactSeeker: "Ipinapakita lang ang numero sa may-ari na pipindot ng “Tingnan ang kontak” sa resume.",
     },
     kk: {
       tabJobs:"Жұмыс орындары", tabSeekers:"Жұмыс іздеу", tabForeign:"Шетелдіктер", postResume:"Тіркеу",
@@ -9267,7 +9406,13 @@ window.HJ_LEGAL = {
       jAgreeAll:"Барлық шарттарға келісемін", jTermsDoc:"[Міндетті] Қызметті пайдалану шарттары",
       jPrivacyDoc:"[Міндетті] Дербес деректерді жинауға және пайдалануға келісу", jThirdDoc:"[Міндетті] Дербес деректерді үшінші тұлғаға беруге келісу",
       jSeeDoc:"Шарттарды көру", jAgreeNeed:"Қажетті шарттарға келісіңіз.",
-      jOptEmail:"Хат алуға келісу", jOptSms:"SMS алуға келісу", jOpt:"[міндетті емес]", jCancel:"Болдырмау"
+      jOptEmail:"Хат алуға келісу", jOptSms:"SMS алуға келісу", jOpt:"[міндетті емес]", jCancel:"Болдырмау",
+      lbNowGroup: "Қазір дайын",
+      phCareerDetail: "Мысалы: 3 жыл, түнгі кезек 2 жыл",
+      phVisa: "Мысалы: F-4 шетелдегі қазақ",
+      phPay: "Мысалы: айына 3,1 млн воннан",
+      noteAgeGender: "Жас пен жыныс — міндетті емес. Толтырсаңыз, жұмыс іздеу сүзгілерінде көрінеді; бос қалдырсаңыз, тек тақырып пен таныстыру мәтіні бойынша ізделеді.",
+      noteContactSeeker: "Телефон нөмірі анкетада «Байланысты көру» басқан жұмыс берушіге ғана көрінеді.",
     }
   };
   /* ---------- v2.13: 상세 표(업체정보·근무조건·모집조건) 다국어 ----------
@@ -9348,6 +9493,8 @@ window.HJ_LEGAL = {
     "postSubmitForeign": ["외국인 구직 등록하기", "Register", "登记", "Đăng ký", "ลงทะเบียน", "Бүртгүүлэх", "Ro'yxatdan o'tish", "Зарегистрироваться", "Magrehistro", "Тіркелу"],
     "postSubmitEdit": ["수정 저장하기", "Save changes", "保存修改", "Lưu thay đổi", "บันทึกการแก้ไข", "Өөрчлөлт хадгалах", "Saqlash", "Сохранить", "I-save", "Сақтау"],
     "postOpt": ["선택", "optional", "可选", "không bắt buộc", "ไม่บังคับ", "сонголтоор", "ixtiyoriy", "необязательно", "opsyonal", "міндетті емес"],
+    "optPick": ["선택", "Select", "请选择", "Chọn", "เลือก", "Сонгоно уу", "Tanlang", "Выберите", "Pumili", "Таңдаңыз"],
+    "optPrivate": ["비공개", "Not shown", "不公开", "Không công khai", "ไม่แสดง", "Харуулахгүй", "Ko'rsatilmaydi", "Не указывать", "Hindi ipakita", "Көрсетілмейді"],
     "uiLoginNeeded": ["연락처는 로그인한 회원에게만 열립니다.", "Contact is shown to signed-in members only.", "联系方式仅对登录会员公开。", "Liên hệ chỉ mở cho thành viên đã đăng nhập.", "เบอร์ติดต่อแสดงเฉพาะสมาชิกที่เข้าสู่ระบบ", "Утас зөвхөн нэвтэрсэн гишүүдэд харагдана.", "Kontakt faqat kirgan a'zolarga ko'rinadi.", "Контакты видны только вошедшим.", "Kontak para sa naka-log in lang.", "Байланыс тек кірген мүшелерге көрінеді."],
     "uiEmptyJob": ["조건에 맞는 공고가 없습니다", "No jobs match your filters", "没有符合条件的招聘", "Không có tin phù hợp", "ไม่มีประกาศที่ตรงเงื่อนไข", "Тохирох зар алга", "Mos e'lon yo'q", "Нет подходящих вакансий", "Walang tugmang trabaho", "Сәйкес хабарландыру жоқ"],
     "dtBiz": ["업체 정보", "Business info", "机构信息", "Thông tin cơ sở", "ข้อมูลสถานประกอบการ", "Байгууллагын мэдээлэл", "Muassasa ma'lumoti", "Сведения об объекте", "Impormasyon ng establisyemento", "Мекеме мәліметі"],
@@ -9618,13 +9765,16 @@ window.HJ_LEGAL = {
     }).join("");
   }
   /* v2.19: 필터 select 의 '전체'·직책·시/군/구 라벨을 화면 언어로 바꾼다(값은 한국어 그대로) */
+  /* v2.28: 폼(구인·구직·외국인 구직등록)의 선택지도 같은 방식으로 번역한다 — 외국인이 자기 언어로 폼을 채울 수 있게 */
+  var CHOICE_SELECTOR = "#fSido,#fSigungu,#fPos,#sfSido,#sfSigungu,#sfPos,#sdPos,#seekerAdvPanel select," +
+    "#position,#sPosition,#workType,#sWorkType,#type,#stay,#sStay,#education,#career,#sCareerType,#language,#applyMethod,#sAge,#sGender,#sKorean";
   function relabelFilterOptions(){
     var all = ALL_LABEL[state.lang] || "전체";
-    document.querySelectorAll("#fSido,#fSigungu,#fPos,#sfSido,#sfSigungu,#sfPos,#sdPos,#seekerAdvPanel select").forEach(function(sel){
+    document.querySelectorAll(CHOICE_SELECTOR).forEach(function(sel){
       [].forEach.call(sel.options, function(o){
         if(!o.getAttribute("data-ko")) o.setAttribute("data-ko", o.textContent);
         var ko = o.getAttribute("data-ko");
-        var label = (ko === "전체") ? all : xlateVal(ko);
+        var label = (ko === "전체") ? all : (ko === "선택") ? dt("optPick") : (ko === "비공개") ? dt("optPrivate") : xlateVal(ko);
         if(label) o.textContent = label;
       });
     });
@@ -9748,7 +9898,7 @@ window.HJ_LEGAL = {
     var advReset = $("seekerAdvReset");
     if(advReset){
       advReset.addEventListener("click", function(){
-        state.sCareerKind = "전체"; state.sWorkKind = "전체"; state.sNatKind = "전체";
+        state.sCareerKind = "전체"; state.sWorkKind = "전체";
         state.sAgeKind = "전체"; state.sGenderKind = "전체"; state.sNowOnly = false; state.sfPos = "전체";
         syncAdvSelects(); syncSeekerChips(); renderAdvUI(); renderSeekers();
         toast("상세검색 조건을 초기화했습니다.");
@@ -9818,6 +9968,7 @@ window.HJ_LEGAL = {
       b.addEventListener("click", function(){
         var t = b.getAttribute("data-tab");
         if(t === "post" && !postEntry()) return;
+        if(t === "me" && !meEntry()) return;   /* v2.28: 비로그인은 마이페이지 대신 로그인 안내를 연다 */
         setTab(t, {nav:true});
       });
     });
@@ -10137,6 +10288,11 @@ window.HJ_LEGAL = {
 
     /* v2.5 회원 구분 선택 */
     $("rolePromptBtn").addEventListener("click", function(){ openRolePick(""); });
+    /* v2.28: 비로그인 마이페이지 안내 카드의 버튼 */
+    var mgl = $("meGuestLogin");
+    if(mgl) mgl.addEventListener("click", function(){ openAuth("login", "me"); });
+    var mgj = $("meGuestJoin");
+    if(mgj) mgj.addEventListener("click", function(){ openAuth("join", "me"); });
     $("roleClose").addEventListener("click", closeRolePick);
     $("roleSave").addEventListener("click", saveRolePick);
     $("roleSheet").addEventListener("click", function(e){ if(e.target === this) closeRolePick(); });
@@ -10364,9 +10520,27 @@ window.HJ_LEGAL = {
     watchFabOverlays();
     $("composeClose").addEventListener("click", closeCompose);
     $("composeForm").addEventListener("submit", submitCompose);
+    /* v2.28: 글쓰기 창의 게시판 선택 버튼 — v2.27까지는 눌러도 아무 일이 없었다 */
+    document.querySelectorAll("#composeBoardPick [data-cboard]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var board = b.getAttribute("data-cboard");
+        if(state.editCPost) return;                        /* 수정 중에는 게시판을 바꾸지 않는다 */
+        var kind = state.session ? roleKind(state.session.role) : "";
+        if(kind && board !== kind){
+          toast(roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다.");
+          return;
+        }
+        state.board = board;
+        $("composeBoardLabel").textContent = boardLabel(board) + " 게시판";
+        $("composeTitle").textContent = boardLabel(board) + " 게시판 글쓰기";
+        renderComposeBoard();
+        renderCommunity();
+      });
+    });
     $("sheetClose").addEventListener("click", closeDetail);
     document.addEventListener("keydown", function(e){
       if(e.key !== "Escape") return;
+      if($("resumeViewer") && !$("resumeViewer").hidden){ closeResumeViewer(); return; }   /* v2.28: 미리보기 창이 가장 위 */
       if($("menuDrawer").classList.contains("open")){ closeMenu(); return; }
       if(state.searchOpen){ closeSearch(); return; }
       if($("roleSheet").classList.contains("open")){ closeRolePick(); return; }
