@@ -6776,8 +6776,14 @@ window.HJ_LEGAL = {
     var gate = $("authGate"), box = $("postBox");
     /* v2.15: 🧪 시험 등록 중이거나 비로그인으로 시험 등록 글을 고치는 중이면 로그인 안내 대신 폼 */
     var testMode = !!state.adminTest || guestTestEditing();
-    if(gate) gate.hidden = !!s || testMode;
-    if(box) box.hidden = !s && !testMode;
+    /* v2.17: 관리자 모드에서 회원 로그인 없이 남의 글을 **수정**하는 중이면 로그인 안내를 거두고 수정 폼을 보여 준다.
+       저장(submitPost/submitSeeker)도 관리자 수정이면 로그인 없이 PUT 한다 — v2.16 에서 저장은 되는데 그 앞 화면만
+       막혀 있던 것을 맞춘다. 새 글 등록(수정 중이 아님)은 관리자 모드라도 로그인이 필요하므로 안내를 그대로 둔다. */
+    var adminEditing = !s && !testMode && isAdminOn() &&
+      !!((state.editingJob && findPost(state.editingJob)) || (state.editingSeeker && findSeeker(state.editingSeeker)));
+    var showForm = !!s || testMode || adminEditing;
+    if(gate) gate.hidden = showForm;
+    if(box) box.hidden = !showForm;
   }
 
   /* ---------- v2.4 관리자 모드 (회원·게시글 관리) ---------- */
