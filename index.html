@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.19 (2026-12-15) — 아이디 찾기 마스킹 · 비밀번호 자동 재설정 차단 · 로그인 시도 제한 -->
+<!-- 호텔잡 v2.20 (2026-12-16) — 회원가입 2단계(일반회원·사업자회원) · 입력 규칙 검증 · 카카오 우편번호 -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -641,11 +641,60 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .role-pick .check .txt{display:flex;flex-direction:column;line-height:1.3;font-size:13.5px}
 .role-pick .check .txt small{font-size:11px;color:#8A857B;font-weight:400;margin-top:1px}
 .subhint.okhint{color:#3D5844;font-weight:600}
-@media (min-width:560px){
-  #joinForm:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
-  #joinForm:not([hidden]) .field{margin-bottom:10px}
-  #joinForm .field.full,#joinForm .auth-err,#joinForm .btn-gold,#joinForm .auth-switch{grid-column:1 / -1}
-  #joinForm .auth-switch{margin-top:4px}
+/* v2.20 회원가입 — 회원 유형 선택 · 일반회원/사업자회원 폼 */
+.jtype-hd{margin:2px 0 16px;text-align:center}
+.jtype-kick{display:block;margin:0 0 7px;font-size:9.5px;letter-spacing:.2em;color:#A9863F;font-weight:600}
+.jtype-welcome{margin:0 0 9px;font-family:"Noto Serif KR",Georgia,serif;font-size:19px;font-weight:700;color:var(--charcoal);line-height:1.32}
+.jtype-lead{margin:0;padding:0;background:none;border:0;border-radius:0;color:#6E6A60;font-size:12.5px;line-height:1.65}
+.jtype-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:0}
+.jtype-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;min-height:176px;text-align:center}
+.jtype-card:hover{border-color:#D9C08C;background:#FCFAF5}
+.jtype-card:hover .jt-ico{background:#262B34}
+.jtype-card .jt-ico{width:58px;height:58px;border-radius:50%;background:var(--charcoal);color:#EBD3A0;display:flex;align-items:center;justify-content:center;flex:none}
+.jtype-card .jt-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.jtype-card .jt-t{font-family:"Noto Serif KR",Georgia,serif;font-size:16px;font-weight:700;color:var(--charcoal);line-height:1.3}
+.jtype-card .jt-s{font-size:11.5px;color:#8A857B;line-height:1.4}
+.join-back{display:inline-flex;align-items:center;gap:4px;border:1px solid #DFD6C2;background:#fff;color:#6E5320;font-size:12.5px;font-weight:600;border-radius:9px;min-height:36px;padding:0 11px;margin:0 0 12px}
+.jsec{margin:4px 0 11px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--charcoal)}
+.jrule{display:block;margin:6px 0 0;color:var(--danger);font-size:11.5px;line-height:1.45;font-weight:500}
+.field .subhint[hidden]{display:none}
+.ziprow{display:flex;gap:8px;align-items:stretch;margin-bottom:0}
+.ziprow .zipbtn{flex:none;min-height:46px;padding:0 13px;font-size:13px;border-radius:10px;background:#fff;border:1px solid #C9CFDA;color:#2F3540;font-weight:600;white-space:nowrap}
+.ziprow input{flex:1;min-width:0}
+.field .addrinput{margin-top:8px}
+.jzipnote{display:block;margin:8px 0 0;padding:8px 10px;border-radius:9px;background:#FBF4E6;border:1px solid #E8D5AE;color:#7A5B21;font-size:11.5px;line-height:1.5}
+.jzipnote[hidden]{display:none}
+/* v2.20 약관 동의 박스(가입 폼 맨 위) */
+.agreebox{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#FCFAF5}
+.agreebox.bad{border-color:var(--danger);background:#FBF1EF}
+.agreebox .agree-all{display:flex;align-items:center;gap:9px;min-height:40px;border:0;background:none;padding:0 0 9px;margin:0 0 9px;border-bottom:1px dashed var(--line);font-size:14px;font-weight:700;color:var(--charcoal);cursor:pointer}
+.agreebox .agree-all input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:#B88E44}
+.agreebox .agree-row{align-items:center;gap:6px}
+.agreebox .agree-row + .agree-row{margin-top:7px}
+.agreebox .agree-row .check{border:0;background:none;padding:0 0 0 2px;min-height:34px;gap:8px;border-radius:0}
+.agreebox .agree-row .check input{width:18px;height:18px;min-height:0;flex:none}
+.agreebox .agree-row .check .txt{font-size:12.5px;line-height:1.35;color:#4C4943}
+.agreebox .agree-row .see{flex:none;min-height:34px;padding:0 2px;border:0;background:none;font-size:11.5px;font-weight:600;color:#6E5320;text-decoration:underline;text-underline-offset:2px}
+.agreebox .agree-row.bad .check .txt{color:var(--danger)}
+/* v2.20 선택 동의(메일·SMS) + 가입하기/취소 버튼 줄 */
+.agreeopt{margin:0 0 12px}
+.agreeopt .check{min-height:44px;border:0;background:none;padding:0 2px;gap:9px;border-radius:0}
+.agreeopt .check + .check{margin-top:2px}
+.agreeopt .check input{width:19px;height:19px;min-height:0;flex:none}
+.agreeopt .check .txt{font-size:13px;color:#3F3D38;line-height:1.35}
+.agreeopt .check .opt{color:#8A857B;font-size:11.5px;margin-left:1px;font-weight:500}
+.jbtns{display:flex;gap:8px;align-items:stretch}
+.jbtns .btn-gold{flex:2 1 0;width:auto}
+.jbtns .btn-line{flex:1 1 0;width:auto;min-height:52px;background:#fff;border:1px solid #C9CFDA;color:#2F3540;font-size:15px;font-weight:600}
+@media (min-width:600px){
+  #authSheet.joining .auth-card{max-width:576px}
+  .jpane:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}
+  .jpane:not([hidden]) .field.full,.jpane:not([hidden]) .jsec,.jpane:not([hidden]) .join-back,.jpane:not([hidden]) .jzipnote,.jpane:not([hidden]) .agreebox{grid-column:1 / -1}
+  .jpane:not([hidden]) .join-back{justify-self:start}
+  .jtype-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .jtype-card{min-height:188px;padding:26px 16px}
+  .jtype-welcome{font-size:21px}
+  .jtype-lead{font-size:13px}
 }
 .subhint.badhint{color:var(--danger);font-weight:600}
 
@@ -2217,60 +2266,177 @@ body.legal-page .tabbar{display:none}
         <p class="auth-switch"><button type="button" data-authmode="login">로그인으로 가기</button> · <button type="button" data-authmode="findid">아이디 찾기</button></p>
       </form>
       <form id="joinForm" novalidate hidden>
-        <div class="field full" id="jf-id">
-          <label for="jnId" data-i18n="aId">아이디</label>
-          <div class="idrow">
-            <input id="jnId" type="text" autocomplete="username" spellcheck="false" maxlength="20" placeholder="영문·숫자 4~20자" data-i18n-ph="aIdPh">
-            <button class="btn-line idcheck" id="jnCheck" type="button" data-i18n="aIdCheck">중복확인</button>
+        <!-- v2.20 1단계: 회원 유형 선택 (일반회원 · 사업자회원) -->
+        <div class="jstep" id="joinStepType">
+          <div class="jtype-hd">
+            <span class="jtype-kick">MEMBER TYPE</span>
+            <p class="jtype-welcome" data-i18n="jWelcome">호텔잡 회원가입을 환영합니다.</p>
+            <p class="jtype-lead" data-i18n="jTypeLead">회원가입 유형에 따라서 추후 제공되는 서비스가 다를 수 있으니 신중하게 선택해 주시기 바랍니다.</p>
           </div>
-          <span class="subhint" id="jnIdState" data-i18n="aIdHint">영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.</span>
-          <p class="err" role="alert">아이디는 영문·숫자 4~20자로 입력해 주세요.</p>
-        </div>
-        <div class="field" id="jf-pw">
-          <label for="jnPw" data-i18n="aPw">비밀번호</label>
-          <input id="jnPw" type="password" autocomplete="new-password" placeholder="6자 이상" data-i18n-ph="aPwPh">
-          <p class="err" role="alert">비밀번호를 6자 이상 입력해 주세요.</p>
-        </div>
-        <div class="field" id="jf-pw2">
-          <label for="jnPw2" data-i18n="aPw2">비밀번호 확인</label>
-          <input id="jnPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력" data-i18n-ph="aPw2Ph">
-          <p class="err" role="alert">비밀번호 확인이 일치하지 않습니다.</p>
-        </div>
-        <div class="field" id="jf-nick">
-          <label for="jnNick" data-i18n="aNick">닉네임</label>
-          <input id="jnNick" type="text" maxlength="12" autocomplete="nickname" placeholder="2~12자 · 게시판에 표시됩니다" data-i18n-ph="aNickPh">
-          <p class="err" role="alert">닉네임을 2~12자로 적어 주세요.</p>
-        </div>
-        <div class="field" id="jf-phone">
-          <label for="jnPhone"><span data-i18n="aPhone">휴대폰 번호</span><span class="hint" data-i18n="aPhoneReq">필수</span></label>
-          <input id="jnPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
-          <span class="subhint" id="jnPhoneState" data-i18n="aPhoneHint">가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.</span>
-          <p class="err" role="alert">휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
-        </div>
-        <div class="field full" id="jf-role">
-          <span class="lbl"><span data-i18n="aRole">회원 구분</span><span class="hint" data-i18n="aRoleHint">필수 · 커뮤니티 글쓰기 게시판이 정해집니다</span></span>
-          <div class="role-pick">
-            <label class="check" for="jnRoleOwner"><input id="jnRoleOwner" type="radio" name="jnRole" value="business" checked><span class="txt"><span data-i18n="aBiz">사업자</span><small data-i18n="aBizSub">구인 · 사업자 게시판</small></span></label>
-            <label class="check" for="jnRoleSeeker"><input id="jnRoleSeeker" type="radio" name="jnRole" value="staff"><span class="txt"><span data-i18n="aStaff">구직자</span><small data-i18n="aStaffSub">구직 · 종사자 게시판</small></span></label>
+          <div class="jtype-grid" role="group" aria-label="회원가입 유형 선택">
+            <button type="button" class="jtype-card" id="jTypeGeneral" data-jointype="general">
+              <span class="jt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.5"/><path d="M5.1 20c0-3.7 3.1-6 6.9-6s6.9 2.3 6.9 6"/></svg></span>
+              <span class="jt-t" data-i18n="jGeneral">일반 회원가입</span>
+              <span class="jt-s" data-i18n="jGeneralSub">구직자·개인 회원</span>
+            </button>
+            <button type="button" class="jtype-card" id="jTypeBiz" data-jointype="biz">
+              <span class="jt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.8" y="7.9" width="16.4" height="11.3" rx="2.2"/><path d="M9.2 7.9V6.5A1.7 1.7 0 0 1 10.9 4.8h2.2a1.7 1.7 0 0 1 1.7 1.7v1.4"/><path d="M3.8 12.7h16.4"/></svg></span>
+              <span class="jt-t" data-i18n="jBiz">사업자 회원가입</span>
+              <span class="jt-s" data-i18n="jBizSub">사업자·구인 회원</span>
+            </button>
           </div>
         </div>
-        <div class="agrees full" id="jf-agree">
-          <div class="agree-row">
-            <label class="check" for="jnAgreeTerms"><input id="jnAgreeTerms" type="checkbox"><span class="txt" data-i18n="aTerms">[필수] 이용약관 동의</span></label>
-            <button class="see" type="button" data-legal="terms" data-i18n="aSee">보기</button>
+        <!-- v2.20 2단계: 일반회원 가입 -->
+        <div class="jstep jpane" id="joinStepGeneral" hidden>
+          <button type="button" class="join-back" id="joinBackGeneral"><span aria-hidden="true">←</span> <span data-i18n="jBack">회원 유형 다시 선택</span></button>
+          <div class="agreebox" id="jf-agree">
+            <label class="agree-all" for="jgAll"><input id="jgAll" type="checkbox"><span class="txt" data-i18n="jAgreeAll">전체 약관 동의</span></label>
+            <div class="agree-row">
+              <label class="check" for="jgTerms"><input id="jgTerms" type="checkbox"><span class="txt" data-i18n="jTermsDoc">[필수] 서비스 이용약관</span></label>
+              <button class="see" type="button" data-legal="terms" data-agree="jgTerms" data-i18n="jSeeDoc">약관보기</button>
+            </div>
+            <div class="agree-row">
+              <label class="check" for="jgPrivacy"><input id="jgPrivacy" type="checkbox"><span class="txt" data-i18n="jPrivacyDoc">[필수] 개인정보 수집·이용 동의</span></label>
+              <button class="see" type="button" data-legal="privacy" data-agree="jgPrivacy" data-i18n="jSeeDoc">약관보기</button>
+            </div>
+            <div class="agree-row">
+              <label class="check" for="jgXfer"><input id="jgXfer" type="checkbox"><span class="txt" data-i18n="jXferDoc">[필수] 개인정보 국외 이전 동의 (Google 번역)</span></label>
+              <button class="see" type="button" data-legal="privacy" data-legal-anchor="7." data-agree="jgXfer" data-i18n="jSeeDoc">약관보기</button>
+            </div>
           </div>
-          <div class="agree-row">
-            <label class="check" for="jnAgreePrivacy"><input id="jnAgreePrivacy" type="checkbox"><span class="txt" data-i18n="aPrivacy">[필수] 개인정보처리방침 동의</span></label>
-            <button class="see" type="button" data-legal="privacy" data-i18n="aSee">보기</button>
+          <p class="jsec" data-i18n="jSecMember">회원정보</p>
+          <div class="field" id="jf-name">
+            <label for="jnName"><span data-i18n="jRealName">가입자명</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jnName" type="text" maxlength="20" autocomplete="name" placeholder="가입자 이름" data-i18n-ph="jNamePh">
+            <p class="err" role="alert">가입자명을 2자 이상 입력해 주세요.</p>
           </div>
-          <div class="agree-row" id="jnAgreeThirdRow">
-            <label class="check" for="jnAgreeThird"><input id="jnAgreeThird" type="checkbox"><span class="txt" data-i18n="aThird">[필수] 개인정보의 제3자 제공 동의</span></label>
-            <button class="see" type="button" data-legal="third" data-i18n="aSee">보기</button>
+          <div class="field" id="jf-phone">
+            <label for="jnPhone"><span data-i18n="jPhone">휴대전화</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jnPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
+            <span class="subhint" id="jnPhoneState" hidden></span>
+            <p class="err" role="alert">휴대전화 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
+          </div>
+          <div class="field full" id="jf-id">
+            <label for="jnId"><span data-i18n="aId">아이디</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <div class="idrow">
+              <input id="jnId" type="text" autocomplete="username" spellcheck="false" maxlength="13" placeholder="6~13자 영문·숫자·_" data-i18n-ph="jIdPh">
+              <button class="btn-line idcheck" id="jnCheck" type="button" data-i18n="aIdCheck">중복확인</button>
+            </div>
+            <span class="jrule" data-i18n="jRuleId">6~13자의 영문, 숫자와 특수문자(_)만 사용 가능합니다.</span>
+            <span class="subhint" id="jnIdState" hidden></span>
+            <p class="err" role="alert">아이디는 6~13자의 영문, 숫자와 특수문자(_)만 사용할 수 있습니다.</p>
+          </div>
+          <div class="field full" id="jf-nick">
+            <label for="jnNick"><span data-i18n="aNick">닉네임</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jnNick" type="text" maxlength="20" autocomplete="nickname" placeholder="한글·영문·숫자 2~20자" data-i18n-ph="jNickPh">
+            <span class="jrule" data-i18n="jRuleNick">닉네임은 한글, 영문, 숫자만 사용 가능합니다.</span>
+            <p class="err" role="alert">닉네임은 한글, 영문, 숫자만 2~20자로 입력해 주세요.</p>
+          </div>
+          <div class="field" id="jf-pw">
+            <label for="jnPw"><span data-i18n="aPw">비밀번호</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jnPw" type="password" autocomplete="new-password" maxlength="32" placeholder="8~32자 혼합" data-i18n-ph="jPwPh">
+            <span class="jrule" data-i18n="jRulePw">8~32자리 영문 대소문자, 숫자, 특수문자를 혼합하여 사용하세요.</span>
+            <p class="err" role="alert">8~32자리 영문 대소문자, 숫자, 특수문자를 모두 섞어 주세요.</p>
+          </div>
+          <div class="field" id="jf-pw2">
+            <label for="jnPw2"><span data-i18n="aPw2">비밀번호 확인</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jnPw2" type="password" autocomplete="new-password" maxlength="32" placeholder="한 번 더 입력" data-i18n-ph="aPw2Ph">
+            <p class="err" role="alert">비밀번호 확인이 일치하지 않습니다.</p>
+          </div>
+          <div class="field full" id="jf-email">
+            <label for="jnEmail"><span data-i18n="jEmail">이메일</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jnEmail" type="email" inputmode="email" autocomplete="email" spellcheck="false" maxlength="60" placeholder="hoteljob@example.com" data-i18n-ph="jEmailPh">
+            <p class="err" role="alert">이메일 주소 형식을 확인해 주세요.</p>
           </div>
         </div>
-        <p class="auth-err" id="jnErr" role="alert" hidden></p>
-        <button class="btn-gold" id="jnSubmit" type="submit" data-i18n="aJoinSubmit">가입하기</button>
-        <p class="auth-switch"><span data-i18n="aHasAccount">이미 계정이 있나요?</span> <button type="button" data-authmode="login" data-i18n="aLogin">로그인</button></p>
+        <!-- v2.20 2단계: 사업자회원 가입 -->
+        <div class="jstep jpane" id="joinStepBiz" hidden>
+          <button type="button" class="join-back" id="joinBackBiz"><span aria-hidden="true">←</span> <span data-i18n="jBack">회원 유형 다시 선택</span></button>
+          <div class="agreebox" id="jbf-agree">
+            <label class="agree-all" for="jbAll"><input id="jbAll" type="checkbox"><span class="txt" data-i18n="jAgreeAll">전체 약관 동의</span></label>
+            <div class="agree-row">
+              <label class="check" for="jbTerms"><input id="jbTerms" type="checkbox"><span class="txt" data-i18n="jTermsDoc">[필수] 서비스 이용약관</span></label>
+              <button class="see" type="button" data-legal="terms" data-agree="jbTerms" data-i18n="jSeeDoc">약관보기</button>
+            </div>
+            <div class="agree-row">
+              <label class="check" for="jbPrivacy"><input id="jbPrivacy" type="checkbox"><span class="txt" data-i18n="jPrivacyDoc">[필수] 개인정보 수집·이용 동의</span></label>
+              <button class="see" type="button" data-legal="privacy" data-agree="jbPrivacy" data-i18n="jSeeDoc">약관보기</button>
+            </div>
+            <div class="agree-row">
+              <label class="check" for="jbXfer"><input id="jbXfer" type="checkbox"><span class="txt" data-i18n="jXferDoc">[필수] 개인정보 국외 이전 동의 (Google 번역)</span></label>
+              <button class="see" type="button" data-legal="privacy" data-legal-anchor="7." data-agree="jbXfer" data-i18n="jSeeDoc">약관보기</button>
+            </div>
+          </div>
+          <p class="jsec" data-i18n="jSecMember">회원정보</p>
+          <div class="field full" id="jbf-id">
+            <label for="jbId"><span data-i18n="aId">아이디</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <div class="idrow">
+              <input id="jbId" type="text" autocomplete="username" spellcheck="false" maxlength="13" placeholder="6~13자 영문·숫자·_" data-i18n-ph="jIdPh">
+              <button class="btn-line idcheck" id="jbCheck" type="button" data-i18n="aIdCheck">중복확인</button>
+            </div>
+            <span class="jrule" data-i18n="jRuleId">6~13자의 영문, 숫자와 특수문자(_)만 사용 가능합니다.</span>
+            <span class="subhint" id="jbIdState" hidden></span>
+            <p class="err" role="alert">아이디는 6~13자의 영문, 숫자와 특수문자(_)만 사용할 수 있습니다.</p>
+          </div>
+          <div class="field" id="jbf-pw">
+            <label for="jbPw"><span data-i18n="aPw">비밀번호</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jbPw" type="password" autocomplete="new-password" maxlength="32" placeholder="8~32자 혼합" data-i18n-ph="jPwPh">
+            <span class="jrule" data-i18n="jRulePw">8~32자리 영문 대소문자, 숫자, 특수문자를 혼합하여 사용하세요.</span>
+            <p class="err" role="alert">8~32자리 영문 대소문자, 숫자, 특수문자를 모두 섞어 주세요.</p>
+          </div>
+          <div class="field" id="jbf-pw2">
+            <label for="jbPw2"><span data-i18n="aPw2">비밀번호 확인</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jbPw2" type="password" autocomplete="new-password" maxlength="32" placeholder="한 번 더 입력" data-i18n-ph="aPw2Ph">
+            <p class="err" role="alert">비밀번호 확인이 일치하지 않습니다.</p>
+          </div>
+          <div class="field full" id="jbf-phone">
+            <label for="jbPhone"><span data-i18n="jPhoneBiz">휴대전화(담당자 연락처)</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jbPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
+            <span class="subhint" id="jbPhoneState" hidden></span>
+            <p class="err" role="alert">휴대전화 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)</p>
+          </div>
+          <p class="jsec" data-i18n="jSecBiz">사업자 정보</p>
+          <div class="field" id="jbf-ceo">
+            <label for="jbCeo"><span data-i18n="jCeo">대표자명</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jbCeo" type="text" maxlength="20" autocomplete="name" placeholder="대표자 성명" data-i18n-ph="jCeoPh">
+            <p class="err" role="alert">대표자명을 2자 이상 입력해 주세요.</p>
+          </div>
+          <div class="field" id="jbf-name">
+            <label for="jbName"><span data-i18n="jBizName">상호</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jbName" type="text" maxlength="30" placeholder="상호명" data-i18n-ph="jBizNamePh">
+            <p class="err" role="alert">상호를 2자 이상 입력해 주세요.</p>
+          </div>
+          <div class="field full" id="jbf-bizno">
+            <label for="jbNo"><span data-i18n="jBizNo">사업자번호</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <input id="jbNo" type="text" inputmode="numeric" maxlength="12" placeholder="000-00-00000" data-i18n-ph="jBizNoPh">
+            <span class="jrule" data-i18n="jRuleBizNo">사업자번호 10자리를 입력하면 하이픈이 자동으로 들어갑니다. (000-00-00000)</span>
+            <p class="err" role="alert">사업자번호 10자리를 000-00-00000 형식으로 입력해 주세요.</p>
+          </div>
+          <div class="field full" id="jbf-zip">
+            <label for="jbZip"><span data-i18n="jAddr">주소</span><span class="hint" data-i18n="jReq">필수</span></label>
+            <div class="ziprow">
+              <button class="zipbtn" id="jbZipBtn" type="button" data-i18n="jZipBtn">우편번호</button>
+              <input id="jbZip" type="text" inputmode="numeric" maxlength="6" placeholder="우편번호" aria-label="우편번호" data-i18n-ph="jZipPh">
+            </div>
+            <input id="jbAddr" class="addrinput" type="text" maxlength="80" placeholder="기본 주소" aria-label="기본 주소" data-i18n-ph="jAddrPh">
+            <input id="jbAddrDetail" class="addrinput" type="text" maxlength="60" placeholder="상세 주소" aria-label="상세 주소" data-i18n-ph="jAddrDetailPh">
+            <span class="jzipnote" id="jbZipNote" hidden></span>
+            <p class="err" role="alert">우편번호와 기본 주소를 입력해 주세요. (검색 또는 직접 입력)</p>
+          </div>
+        </div>
+        <!-- 공통: 약관 동의 · 가입하기 -->
+        <div class="jfoot" id="joinFoot" hidden>
+          <div class="agreeopt" role="group" aria-label="선택 동의">
+            <label class="check" for="joOptEmail"><input id="joOptEmail" type="checkbox"><span class="txt"><span data-i18n="jOptEmail">메일수신동의</span><span class="opt" data-i18n="jOpt">[선택]</span></span></label>
+            <label class="check" for="joOptSms"><input id="joOptSms" type="checkbox"><span class="txt"><span data-i18n="jOptSms">SMS수신동의</span><span class="opt" data-i18n="jOpt">[선택]</span></span></label>
+          </div>
+          <p class="auth-err" id="jnErr" role="alert" hidden></p>
+          <div class="jbtns">
+            <button class="btn-gold" id="jnSubmit" type="submit" data-i18n="aJoinSubmit">가입하기</button>
+            <button class="btn-line" id="jnCancel" type="button" data-i18n="jCancel">취소</button>
+          </div>
+          <p class="auth-switch"><span data-i18n="aHasAccount">이미 계정이 있나요?</span> <button type="button" data-authmode="login" data-i18n="aLogin">로그인</button></p>
+        </div>
       </form>
     </div>
   </div>
@@ -2900,7 +3066,7 @@ window.HJ_LEGAL = {
       hours:"09:00~18:00", duties:"예약 접수, 체크인·체크아웃 정산, 고객 응대", breakTime:"점심 1시간",
       benefits:"중식 제공, 주 5일 근무", education:"고졸 이상", career:"경력무관", preferred:"서비스직 경험자",
       language:"기초 회화", headcount:"1명", applyMethod:"간편지원 · 전화·문자", createdAt:"2026-11-28T16:10:00+09:00" },
-    { id:"sample-5", sample:true, hotel:"인천 에어포트 호텔", title:"야간 전담 당번 모집합니다", type:"호텔", region:"수도권", area:"인천", position:"당번",
+    { id:"sample-5", sample:true, hotel:"인천 에어포트 호텔", title:"야간 전담 당번 모집합니다", type:"호텔", region:"인천", area:"인천", position:"당번",
       workType:"야간", stay:"숙식제공", pay:"월 350만 원", urgent:false, beginner:true,
       work:"야간 전담 · 주 6일 · 숙소 제공",
       summary:"야간 전담 · 주 6일 · 숙소 제공",
@@ -2918,7 +3084,7 @@ window.HJ_LEGAL = {
       hours:"20:00~10:00 (격일)", duties:"체크인·체크아웃, 야간 응대, 아침 정산", breakTime:"야간 4시간",
       benefits:"숙식 제공(2인실), 당일 면접 가능", education:"학력무관", career:"경력무관", preferred:"즉시 출근 가능자",
       language:"무관", headcount:"1명", applyMethod:"전화 연락", createdAt:"2026-12-14T00:40:00+09:00" },
-    { id:"sample-7", sample:true, hotel:"가평 숲속 펜션", title:"겨울 성수기 단기 룸메이드 모집", type:"펜션", region:"수도권", area:"가평", position:"룸메이드",
+    { id:"sample-7", sample:true, hotel:"가평 숲속 펜션", title:"겨울 성수기 단기 룸메이드 모집", type:"펜션", region:"경기", area:"가평", position:"룸메이드",
       workType:"단기/알바", stay:"숙식제공", pay:"월 250만 원", urgent:false, beginner:true,
       work:"겨울 성수기 단기 · 2개월 · 숙식 제공",
       summary:"겨울 성수기 단기 · 2개월 · 숙식 제공",
@@ -5057,7 +5223,7 @@ window.HJ_LEGAL = {
     else if(T.k === "compose") ok = openComposeUI();
     else if(T.k === "adminGate") ok = openAdminGateUI();
     else if(T.k === "admin") ok = openAdminUI();
-    else if(T.k === "legal") ok = openLegalModalUI(T.slug || "terms", !!T.fromJoin);
+    else if(T.k === "legal") ok = openLegalModalUI(T.slug || "terms", !!T.fromJoin, T.anchor || "");
     else if(T.k === "role") ok = openRolePickUI(T.after || "");
     else if(T.k === "search"){ openSearchUI(state.lmode); ok = true; }
     else if(T.k === "menu"){ openMenuUI(); ok = true; }
@@ -6249,6 +6415,12 @@ window.HJ_LEGAL = {
           role: data.role, phone: data.phone || "", salt: salt, pwHash: h, algo: PW_ALGO,
           createdAt: now, updatedAt: now
         };
+        /* v2.20: 회원 유형·이름·이메일·사업자 정보를 함께 저장한다 */
+        if(data.extra && typeof data.extra === "object"){
+          Object.keys(data.extra).forEach(function(k){
+            if(data.extra[k] !== undefined) rec[k] = data.extra[k];
+          });
+        }
         var keepLocal = function(){ putLocalUser(rec); return {user: rec, local: true}; };
         if(state.remote === "denied") return keepLocal();
         var usersWritten = false;
@@ -6435,6 +6607,9 @@ window.HJ_LEGAL = {
     authCur = m;
     $("loginForm").hidden = m !== "login";
     $("joinForm").hidden = m !== "join";
+    /* v2.20: 회원가입은 1단계(회원 유형 선택)부터 시작하고, PC에서는 카드를 조금 넓힌다 */
+    if($("authSheet")) $("authSheet").classList.toggle("joining", m === "join");
+    if(m === "join" && changed && typeof joinPaneShow === "function") joinPaneShow("");
     $("findIdForm").hidden = m !== "findid";
     $("findPwForm").hidden = m !== "findpw";
     var tabs = $("authTabs");
@@ -6448,7 +6623,9 @@ window.HJ_LEGAL = {
     if(m === "login"){ var lk = loginLockRemain(); if(lk > 0) showLoginLock(lk); else loginLockStop(); }
     var note = $("lgNote"); if(note) note.hidden = true;
     if(changed && AUTH_FIND[m]) resetFindScreen(m);
-    var first = m === "join" ? $("jnId") : m === "findid" ? $("fiPhone") : m === "findpw" ? $("fpId") : $("lgId");
+    var first = m === "join"
+      ? (joinTypeCur === "biz" ? $("jbId") : joinTypeCur === "general" ? $("jnName") : null)
+      : m === "findid" ? $("fiPhone") : m === "findpw" ? $("fpId") : $("lgId");
     if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(e){} }, 120);
   }
   /* 모달 안 화면 전환 - 로그인·회원가입은 같은 엔트리, 찾기 화면은 뒤로가기 한 칸을 따로 쓴다 */
@@ -6757,136 +6934,317 @@ window.HJ_LEGAL = {
       btn.disabled = false; btn.textContent = (I18N[state.lang] || I18N.ko).aLoginSubmit;
     });
   }
-  function checkJoinId(){
-    var id = $("jnId").value.trim();
-    var st = $("jnIdState");
-    if(!validUserId(id)){
-      st.textContent = "아이디는 영문·숫자 4~20자로 입력해 주세요.";
-      st.className = "subhint badhint";
-      $("jf-id").classList.add("bad");
+  /* ---------- v2.20 회원가입: 회원 유형 선택 → 일반/사업자 폼 ----------
+     사용자 결정("휴대폰인증은 하지마")에 따라 테스트 SMS 인증 UI·인증 필수 검증은 두지 않는다. */
+  var joinTypeCur = "";          /* "" | "general" | "biz" */
+  var postcodeBusy = false;
+  var POSTCODE_SRC = "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+
+  function validJoinId(v){ return /^[A-Za-z0-9_]{6,13}$/.test(String(v||"")); }
+  function validJoinNick(v){ return /^[가-힣A-Za-z0-9]{2,20}$/.test(String(v||"").trim()); }
+  function validJoinPw(v){
+    var s = String(v||"");
+    return s.length >= 8 && s.length <= 32 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s) && /[^A-Za-z0-9\s]/.test(s);
+  }
+  function validJoinEmail(v){ return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(String(v||"").trim()); }
+  /* 사업자번호: 숫자 10자리 → 000-00-00000 자동 하이픈 */
+  function fmtBizNo(v){
+    var d = digits(v).slice(0, 10);
+    if(d.length > 5) return d.slice(0,3) + "-" + d.slice(3,5) + "-" + d.slice(5);
+    if(d.length > 3) return d.slice(0,3) + "-" + d.slice(3);
+    return d;
+  }
+  function validBizNo(v){ return /^\d{3}-\d{2}-\d{5}$/.test(fmtBizNo(v)); }
+  function validJoinZip(v){ var d = digits(v); return d.length === 5 || d.length === 6; }
+  function joinNote(el, txt, cls){
+    if(!el) return;
+    el.textContent = txt || "";
+    el.className = "subhint" + (cls ? " " + cls : "");
+    el.hidden = !txt;
+  }
+  /* 1단계(유형 선택) ↔ 2단계(일반/사업자 폼) 전환 */
+  function joinPaneShow(type){
+    joinTypeCur = (type === "general" || type === "biz") ? type : "";
+    var pick = $("joinStepType"), g = $("joinStepGeneral"), b = $("joinStepBiz"), foot = $("joinFoot");
+    if(pick) pick.hidden = joinTypeCur !== "";
+    if(g) g.hidden = joinTypeCur !== "general";
+    if(b) b.hidden = joinTypeCur !== "biz";
+    if(foot) foot.hidden = joinTypeCur === "";
+    hideAuthErr();
+    if(joinTypeCur === "general"){ try{ $("jnName").focus({preventScroll:true}); }catch(e){} }
+    else if(joinTypeCur === "biz"){ try{ $("jbId").focus({preventScroll:true}); }catch(e){} }
+  }
+  function joinFieldsClear(){
+    ["jnIdState","jnPhoneState","jbIdState","jbPhoneState"].forEach(function(id){ joinNote($(id), "", ""); });
+    var zn = $("jbZipNote"); if(zn){ zn.hidden = true; zn.textContent = ""; }
+    ["jf-name","jf-phone","jf-id","jf-nick","jf-pw","jf-pw2","jf-email",
+     "jbf-id","jbf-pw","jbf-pw2","jbf-phone","jbf-ceo","jbf-name","jbf-bizno","jbf-zip"].forEach(function(id){
+      var e = $(id); if(e) e.classList.remove("bad");
+    });
+    ["jf-agree","jbf-agree"].forEach(function(id){ var a = $(id); if(a) a.classList.remove("bad"); });
+    document.querySelectorAll("#joinForm .agreebox .agree-row").forEach(function(r){ r.classList.remove("bad"); });
+    ["jgAll","jgTerms","jgPrivacy","jgXfer","jbAll","jbTerms","jbPrivacy","jbXfer"].forEach(function(id){
+      var b = $(id); if(b) b.checked = false;
+    });
+  }
+  function resetJoinForm(){
+    var f = $("joinForm");
+    if(f) f.reset();
+    joinFieldsClear();
+    joinPaneShow("");
+  }
+  function checkJoinId(idId, stateId, fieldId){
+    var inp = $(idId || "jnId");
+    if(!inp) return Promise.resolve(false);
+    var st = $(stateId || "jnIdState"), fld = $(fieldId || "jf-id"), v = inp.value.trim();
+    if(!validJoinId(v)){
+      joinNote(st, "아이디는 6~13자의 영문·숫자·밑줄(_)로 입력해 주세요.", "badhint");
+      if(fld) fld.classList.add("bad");
       return Promise.resolve(false);
     }
-    st.textContent = "확인 중...";
-    st.className = "subhint";
-    return findAccount(id.toLowerCase()).then(function(found){
+    joinNote(st, "확인 중...", "");
+    return findAccount(v.toLowerCase()).then(function(found){
       if(found){
-        st.textContent = "이미 쓰고 있는 아이디입니다.";
-        st.className = "subhint badhint";
-        $("jf-id").classList.add("bad");
+        joinNote(st, "이미 쓰고 있는 아이디입니다.", "badhint");
+        if(fld) fld.classList.add("bad");
         return false;
       }
-      st.textContent = "사용할 수 있는 아이디입니다.";
-      st.className = "subhint okhint";
-      $("jf-id").classList.remove("bad");
+      joinNote(st, "사용할 수 있는 아이디입니다.", "okhint");
+      if(fld) fld.classList.remove("bad");
       return true;
     }).catch(function(){
-      st.textContent = "아이디를 확인하지 못했습니다. 다시 시도해 주세요.";
-      st.className = "subhint badhint";
+      joinNote(st, "아이디를 확인하지 못했습니다. 다시 시도해 주세요.", "badhint");
       return false;
     });
   }
-  function joinPhoneErr(msg){
-    var p = $("jf-phone") ? $("jf-phone").querySelector(".err") : null;
-    if(p) p.textContent = msg || "휴대폰 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)";
+  function joinPhoneErr(msg, fid){
+    var f = $(fid || "jf-phone");
+    var p = f ? f.querySelector(".err") : null;
+    if(p) p.textContent = msg || "휴대전화 번호를 숫자로 정확히 입력해 주세요. (010-0000-0000)";
   }
-  function checkJoinPhone(){
-    var d = digits($("jnPhone").value);
-    var st = $("jnPhoneState");
-    if(!d){
-      st.textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
-      st.className = "subhint";
-      joinPhoneErr(null);
-      $("jf-phone").classList.remove("bad");
+  function checkJoinPhone(phoneId, stateId, fieldId){
+    var inp = $(phoneId || "jnPhone");
+    if(!inp) return Promise.resolve(false);
+    var st = $(stateId || "jnPhoneState"), fld = $(fieldId || "jf-phone"), d = digits(inp.value);
+    joinPhoneErr(null, fieldId);
+    if(!d || !validPhone(d)){
+      joinNote(st, "", "");
+      if(fld) fld.classList.remove("bad");
       return Promise.resolve(false);
     }
-    if(!validPhone(d)){
-      st.textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
-      st.className = "subhint";
-      $("jf-phone").classList.add("bad");
-      return Promise.resolve(false);
-    }
-    st.textContent = "확인 중...";
-    st.className = "subhint";
+    joinNote(st, "확인 중...", "");
     return findPhoneOwner(d).then(function(owner){
       if(owner){
-        st.textContent = "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.";
-        st.className = "subhint badhint";
-        joinPhoneErr(null);
-        $("jf-phone").classList.remove("bad");
+        joinNote(st, "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.", "badhint");
+        if(fld) fld.classList.remove("bad");
         return false;
       }
-      st.textContent = "가입에 사용할 수 있는 번호입니다.";
-      st.className = "subhint okhint";
-      joinPhoneErr(null);
-      $("jf-phone").classList.remove("bad");
+      joinNote(st, "가입에 사용할 수 있는 번호입니다.", "okhint");
+      if(fld) fld.classList.remove("bad");
       return true;
     }).catch(function(){
-      st.textContent = "전화번호를 확인하지 못했습니다. 다시 시도해 주세요.";
-      st.className = "subhint badhint";
+      joinNote(st, "전화번호를 확인하지 못했습니다. 다시 시도해 주세요.", "badhint");
       return false;
     });
+  }
+  /* 카카오(Daum) 우편번호 — 무료 API. 열지 못하면 직접 입력 안내를 띄운다. */
+  function postcodeFallback(msg){
+    var n = $("jbZipNote");
+    if(n){
+      n.textContent = (I18N[state.lang] || I18N.ko).jZipFail ||
+        "우편번호 검색을 열지 못했습니다. 우편번호와 기본 주소를 직접 입력해 주세요.";
+      n.hidden = false;
+    }
+    try{ $("jbZip").focus({preventScroll:true}); }catch(e){}
+  }
+  function openPostcode(){
+    var run = function(){
+      try{
+        new window.daum.Postcode({
+          oncomplete: function(data){
+            data = data || {};
+            var zone = data.zonecode || data.postcode || data.zipcode || "";
+            var addr = data.roadAddress || data.address || data.jibunAddress || data.autoRoadAddress || "";
+            if(zone) $("jbZip").value = String(zone);
+            if(addr) $("jbAddr").value = String(addr);
+            var f = $("jbf-zip"); if(f) f.classList.remove("bad");
+            var n = $("jbZipNote"); if(n){ n.hidden = true; n.textContent = ""; }
+            try{ ($("jbAddrDetail").value ? $("jbAddr") : $("jbAddrDetail")).focus({preventScroll:true}); }catch(e){}
+          }
+        }).open();
+      }catch(e){ postcodeFallback(); }
+    };
+    if(window.daum && window.daum.Postcode) return run();
+    if(postcodeBusy) return;
+    postcodeBusy = true;
+    var s = document.createElement("script");
+    s.src = POSTCODE_SRC;
+    s.async = true;
+    s.onload = function(){
+      postcodeBusy = false;
+      if(window.daum && window.daum.Postcode) run(); else postcodeFallback();
+    };
+    s.onerror = function(){ postcodeBusy = false; postcodeFallback(); };
+    document.head.appendChild(s);
+    setTimeout(function(){   /* 응답이 없을 때도 직접 입력으로 넘어갈 수 있게 */
+      if(!postcodeBusy) return;
+      postcodeBusy = false;
+      if(!(window.daum && window.daum.Postcode)) postcodeFallback();
+    }, 7000);
+  }
+  /* v2.20 약관 동의 박스(가입 폼 맨 위) — 일반 jg*, 사업자 jb* */
+  function joinAgreeIds(){
+    return joinTypeCur === "biz"
+      ? { all: "jbAll", boxes: ["jbTerms", "jbPrivacy", "jbXfer"], wrap: "jbf-agree" }
+      : { all: "jgAll", boxes: ["jgTerms", "jgPrivacy", "jgXfer"], wrap: "jf-agree" };
+  }
+  function joinAgreeSync(){
+    var g = joinAgreeIds(), all = $(g.all), on = true;
+    g.boxes.forEach(function(id){
+      var e = $(id);
+      if(!e || !e.checked) on = false;
+      var row = e ? e.closest(".agree-row") : null;
+      if(row && e.checked) row.classList.remove("bad");
+    });
+    if(all) all.checked = on;
+    var wrap = $(g.wrap);
+    if(wrap && on) wrap.classList.remove("bad");
+    var err = $("jnErr");
+    if(on && err && /약관/.test(err.textContent)){ err.hidden = true; err.textContent = ""; }
+    return on;
+  }
+  function joinAgreeCheck(){
+    var g = joinAgreeIds(), first = null, label = "";
+    g.boxes.forEach(function(id){
+      var e = $(id);
+      if(!e) return;
+      var row = e.closest(".agree-row");
+      if(row) row.classList.toggle("bad", !e.checked);
+      if(!e.checked && !first){
+        first = e;
+        var t = row ? row.querySelector(".txt") : null;
+        label = t ? t.textContent.replace("[필수]", "").trim() : "";
+      }
+    });
+    var wrap = $(g.wrap);
+    if(wrap) wrap.classList.toggle("bad", !!first);
+    if(!first) return true;
+    showAuthErr("jnErr", ((I18N[state.lang] || I18N.ko).jAgreeNeed || "필수 약관에 동의해 주세요.") + " " + label);
+    if(first){
+      var box = first.closest(".agreebox");
+      if(box && box.scrollIntoView){ try{ box.scrollIntoView({block:"center"}); }catch(e){} }
+      try{ first.focus({preventScroll:true}); }catch(e){}
+    }
+    return false;
   }
   function submitJoin(e){
     e.preventDefault();
     hideAuthErr();
-    var id = $("jnId").value.trim();
-    var pw = $("jnPw").value, pw2 = $("jnPw2").value;
-    var nick = $("jnNick").value.trim();
-    var roleEl = document.querySelector("input[name='jnRole']:checked");
-    var role = roleEl ? roleEl.value : "";
+    if(joinTypeCur === "general") return submitJoinGeneral();
+    if(joinTypeCur === "biz") return submitJoinBiz();
+    showAuthErr("jnErr", "회원 유형을 먼저 선택해 주세요.");
+  }
+  function submitJoinGeneral(){
+    var name = $("jnName").value.trim();
     var phone = digits($("jnPhone").value);
-    var setBad = function(fid, on){ var f = $(fid); if(f) f.classList.toggle("bad", !!on); };
-    var bad = [];
-    setBad("jf-id", !validUserId(id)); if(!validUserId(id)) bad.push("jf-id");
-    setBad("jf-pw", !validPw(pw)); if(!validPw(pw)) bad.push("jf-pw");
-    setBad("jf-pw2", !pw2 || pw2 !== pw); if(!pw2 || pw2 !== pw) bad.push("jf-pw2");
-    setBad("jf-nick", !validNick(nick)); if(!validNick(nick)) bad.push("jf-nick");
-    setBad("jf-role", AUTH_ROLES.indexOf(role) < 0); if(AUTH_ROLES.indexOf(role) < 0) bad.push("jf-role");
-    setBad("jf-phone", !validPhone(phone)); if(!validPhone(phone)) bad.push("jf-phone");
-    joinPhoneErr(null);
+    var id = $("jnId").value.trim();
+    var nick = $("jnNick").value.trim();
+    var pw = $("jnPw").value, pw2 = $("jnPw2").value;
+    var email = $("jnEmail").value.trim();
+    var bad = [], mark = function(fid, ok){
+      var f = $(fid); if(f) f.classList.toggle("bad", !ok); if(!ok) bad.push(fid);
+    };
+    mark("jf-name", name.length >= 2);
+    mark("jf-phone", validPhone(phone));
+    mark("jf-id", validJoinId(id));
+    mark("jf-nick", validJoinNick(nick));
+    mark("jf-pw", validJoinPw(pw));
+    mark("jf-pw2", pw2 !== "" && pw2 === pw);
+    mark("jf-email", validJoinEmail(email));
+    /* v2.20: 폼 맨 위 약관 동의를 먼저 확인한다 */
+    if(!joinAgreeCheck()) return;
     if(bad.length){
-      showAuthErr("jnErr", (pw && pw2 && pw !== pw2)
-        ? "비밀번호 확인이 일치하지 않습니다."
-        : (bad.length === 1 && bad[0] === "jf-phone")
-          ? "휴대폰 번호를 010-0000-0000 형식으로 정확히 입력해 주세요."
-          : "입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 항목을 확인해 주세요.");
+      showAuthErr("jnErr",
+        (pw2 && pw !== pw2) ? "비밀번호 확인이 일치하지 않습니다."
+        : name.length < 2 ? "가입자명을 2자 이상 입력해 주세요."
+        : !validPhone(phone) ? "휴대전화 번호를 010-0000-0000 형식으로 입력해 주세요."
+        : !validJoinId(id) ? "아이디는 6~13자의 영문, 숫자와 특수문자(_)만 쓸 수 있습니다."
+        : !validJoinNick(nick) ? "닉네임은 한글, 영문, 숫자만 2~20자로 입력할 수 있습니다."
+        : !validJoinPw(pw) ? "비밀번호는 8~32자리 영문 대소문자·숫자·특수문자를 모두 섞어야 합니다."
+        : "이메일 주소 형식을 확인해 주세요.");
       focusField(bad[0]);
       return;
     }
-    var agreeT = $("jnAgreeTerms").checked, agreeP = $("jnAgreePrivacy").checked, agreeX = $("jnAgreeThird").checked;
-    var rowT = $("jnAgreeTerms").closest(".agree-row"), rowP = $("jnAgreePrivacy").closest(".agree-row"), rowX = $("jnAgreeThird").closest(".agree-row");
-    if(rowT) rowT.classList.toggle("bad", !agreeT);
-    if(rowP) rowP.classList.toggle("bad", !agreeP);
-    if(rowX) rowX.classList.toggle("bad", !agreeX);
-    $("jf-agree").classList.toggle("bad", !agreeT || !agreeP || !agreeX);
-    if(!agreeT || !agreeP || !agreeX){
-      showAuthErr("jnErr", (!agreeT && !agreeP)
-        ? "이용약관, 개인정보처리방침, 개인정보의 제3자 제공에 모두 동의해 주세요."
-        : (!agreeT ? "이용약관에 동의해 주세요."
-          : (!agreeP ? "개인정보처리방침에 동의해 주세요." : "개인정보의 제3자 제공에 동의해 주세요.")));
-      var firstAgree = !agreeT ? $("jnAgreeTerms") : (!agreeP ? $("jnAgreePrivacy") : $("jnAgreeThird"));
-      if(firstAgree){ try{ firstAgree.focus({preventScroll:true}); }catch(e){} }
+    sendJoin({
+      userId: id, pw: pw, nick: nick, role: "staff", phone: phone,
+      extra: { memberType: "general", email: email, realName: name }
+    });
+  }
+  function submitJoinBiz(){
+    var id = $("jbId").value.trim();
+    var pw = $("jbPw").value, pw2 = $("jbPw2").value;
+    var phone = digits($("jbPhone").value);
+    var ceo = $("jbCeo").value.trim(), bname = $("jbName").value.trim();
+    var bizno = fmtBizNo($("jbNo").value);
+    var zip = $("jbZip").value.trim(), addr = $("jbAddr").value.trim(), addr2 = $("jbAddrDetail").value.trim();
+    var bad = [], mark = function(fid, ok){
+      var f = $(fid); if(f) f.classList.toggle("bad", !ok); if(!ok) bad.push(fid);
+    };
+    mark("jbf-id", validJoinId(id));
+    mark("jbf-pw", validJoinPw(pw));
+    mark("jbf-pw2", pw2 !== "" && pw2 === pw);
+    mark("jbf-phone", validPhone(phone));
+    mark("jbf-ceo", ceo.length >= 2);
+    mark("jbf-name", bname.length >= 2);
+    mark("jbf-bizno", validBizNo(bizno));
+    mark("jbf-zip", validJoinZip(zip) && !!addr);
+    /* v2.20: 폼 맨 위 약관 동의를 먼저 확인한다 */
+    if(!joinAgreeCheck()) return;
+    if(bad.length){
+      showAuthErr("jnErr",
+        (pw2 && pw !== pw2) ? "비밀번호 확인이 일치하지 않습니다."
+        : !validJoinId(id) ? "아이디는 6~13자의 영문, 숫자와 특수문자(_)만 쓸 수 있습니다."
+        : !validJoinPw(pw) ? "비밀번호는 8~32자리 영문 대소문자·숫자·특수문자를 모두 섞어야 합니다."
+        : !validPhone(phone) ? "휴대전화 번호를 010-0000-0000 형식으로 입력해 주세요."
+        : ceo.length < 2 ? "대표자명을 2자 이상 입력해 주세요."
+        : bname.length < 2 ? "상호를 2자 이상 입력해 주세요."
+        : !validBizNo(bizno) ? "사업자번호 10자리를 000-00-00000 형식으로 입력해 주세요."
+        : "우편번호와 기본 주소를 입력해 주세요. (우편번호 검색 또는 직접 입력)");
+      focusField(bad[0]);
       return;
     }
+    sendJoin({
+      userId: id, pw: pw, nick: bname, role: "business", phone: phone,
+      extra: {
+        memberType: "biz", email: "", realName: ceo,
+        ceoName: ceo, bizName: bname, bizNo: bizno,
+        zipCode: zip, bizAddr: addr, bizAddrDetail: addr2
+      }
+    });
+  }
+  /* 일반·사업자 공통 제출 — 아이디·번호 중복 확인 후 계정을 만든다 */
+  function sendJoin(payload){
+    /* v2.20: 선택 동의(메일·SMS)와 필수 약관 동의 시각을 함께 저장한다 */
+    payload.extra = payload.extra || {};
+    payload.extra.agreeEmail = !!($("joOptEmail") && $("joOptEmail").checked);
+    payload.extra.agreeSms = !!($("joOptSms") && $("joOptSms").checked);
+    payload.extra.agreedTermsAt = new Date().toISOString();
     if(!hasCrypto()){
       showAuthErr("jnErr", "이 브라우저에서는 보안 저장소를 쓸 수 없습니다. https 주소나 최신 브라우저에서 다시 시도해 주세요.");
       return;
     }
+    var biz = joinTypeCur === "biz";
+    var idFld = biz ? "jbf-id" : "jf-id", idSt = biz ? "jbIdState" : "jnIdState";
+    var phFld = biz ? "jbf-phone" : "jf-phone", phSt = biz ? "jbPhoneState" : "jnPhoneState";
     var btn = $("jnSubmit"), next = authNext;
     btn.disabled = true; btn.textContent = "가입 중...";
-    findAccount(id.toLowerCase()).then(function(found){
+    findAccount(payload.userId.toLowerCase()).then(function(found){
       if(found) throw new Error("taken");
-      return createAccount({userId: id, pw: pw, nick: nick, role: role, phone: phone});
+      return createAccount(payload);
     }).then(function(res){
+      var nick = res.user.nick;
       closeAuth();
-      $("joinForm").reset();
-      $("jnIdState").textContent = "영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.";
-      $("jnIdState").className = "subhint";
-      $("jnPhoneState").textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
-      $("jnPhoneState").className = "subhint";
-      joinPhoneErr(null);
-      $("jf-agree").classList.remove("bad");
-      document.querySelectorAll("#jf-agree .agree-row").forEach(function(r){ r.classList.remove("bad"); });
+      resetJoinForm();
       startSession(res.user, res.local, next);
       toast(res.local
         ? nick + "님, 이 기기에 가입했습니다. 서버에 저장되지 않아 이 기기에서만 로그인됩니다."
@@ -6895,13 +7253,13 @@ window.HJ_LEGAL = {
     }).catch(function(err){
       var code = err && err.message;
       if(code === "taken"){
-        $("jf-id").classList.add("bad");
+        var f1 = $(idFld); if(f1) f1.classList.add("bad");
+        joinNote($(idSt), "이미 쓰고 있는 아이디입니다.", "badhint");
         showAuthErr("jnErr", "이미 쓰고 있는 아이디입니다. 다른 아이디를 입력해 주세요.");
       } else if(code === "phonetaken"){
-        joinPhoneErr(null);
-        $("jf-phone").classList.remove("bad");
-        $("jnPhoneState").textContent = "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.";
-        $("jnPhoneState").className = "subhint badhint";
+        joinPhoneErr(null, phFld);
+        var f2 = $(phFld); if(f2) f2.classList.remove("bad");
+        joinNote($(phSt), "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.", "badhint");
         showAuthErr("jnErr", "이미 가입된 전화번호예요. 기존 아이디로 로그인해 주세요.");
       } else if(code === "nocrypto"){
         showAuthErr("jnErr", "이 브라우저에서는 보안 저장소를 쓸 수 없습니다. https 주소에서 다시 시도해 주세요.");
@@ -7855,7 +8213,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"가입하기", aLoginSubmit:"로그인", aIdCheck:"중복확인",
       aNoAccount:"아직 계정이 없나요?", aHasAccount:"이미 계정이 있나요?", aFindId:"아이디 찾기", aFindPw:"비밀번호 찾기",
       aIdPh:"영문·숫자 4~20자", aPwPh:"6자 이상", aPw2Ph:"한 번 더 입력", aNickPh:"2~12자 · 게시판에 표시됩니다",
-      aIdHint:"영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.", aPhoneHint:"가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다."
+      aIdHint:"영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.", aPhoneHint:"가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.",
+      jWelcome:"호텔잡 회원가입을 환영합니다.",
+      jTypeLead:"회원가입 유형에 따라서 추후 제공되는 서비스가 다를 수 있으니 신중하게 선택해 주시기 바랍니다.",
+      jGeneral:"일반 회원가입", jGeneralSub:"구직자·개인 회원", jBiz:"사업자 회원가입", jBizSub:"사업자·구인 회원",
+      jBack:"회원 유형 다시 선택", jSecMember:"회원정보", jSecBiz:"사업자 정보", jReq:"필수",
+      jRealName:"가입자명", jPhone:"휴대전화", jPhoneBiz:"휴대전화(담당자 연락처)", jEmail:"이메일",
+      jCeo:"대표자명", jBizName:"상호", jBizNo:"사업자번호", jAddr:"주소",
+      jRuleId:"6~13자의 영문, 숫자와 특수문자(_)만 사용 가능합니다.",
+      jRuleNick:"닉네임은 한글, 영문, 숫자만 사용 가능합니다.",
+      jRulePw:"8~32자리 영문 대소문자, 숫자, 특수문자를 혼합하여 사용하세요.",
+      jRuleBizNo:"사업자번호 10자리를 입력하면 하이픈이 자동으로 들어갑니다. (000-00-00000)",
+      jZipBtn:"우편번호", jZipPh:"우편번호", jAddrPh:"기본 주소", jAddrDetailPh:"상세 주소",
+      jNamePh:"가입자 이름", jIdPh:"6~13자 영문·숫자·_", jNickPh:"한글·영문·숫자 2~20자", jPwPh:"8~32자 혼합",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"대표자 성명", jBizNamePh:"상호명", jBizNoPh:"000-00-00000",
+      jZipFail:"우편번호 검색을 열지 못했습니다. 우편번호와 기본 주소를 직접 입력해 주세요.",
+      jAgreeAll:"전체 약관 동의", jTermsDoc:"[필수] 서비스 이용약관",
+      jPrivacyDoc:"[필수] 개인정보 수집·이용 동의", jXferDoc:"[필수] 개인정보 국외 이전 동의 (Google 번역)",
+      jSeeDoc:"약관보기", jAgreeNeed:"필수 약관에 동의해 주세요.",
+      jOptEmail:"메일수신동의", jOptSms:"SMS수신동의", jOpt:"[선택]", jCancel:"취소"
     },
     en: {
       tabJobs:"Jobs", tabSeekers:"Resumes", tabForeign:"Foreign resumes", postResume:"Post resume",
@@ -7887,7 +8263,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Create account", aLoginSubmit:"Log in", aIdCheck:"Check",
       aNoAccount:"No account yet?", aHasAccount:"Already have an account?", aFindId:"Find ID", aFindPw:"Find password",
       aIdPh:"4–20 letters or numbers", aPwPh:"6 characters or more", aPw2Ph:"Type it again", aNickPh:"2–12 characters · shown on the board",
-      aIdHint:"4–20 letters or numbers · an ID already in use cannot be registered.", aPhoneHint:"This number is used for sign-up. One account per number."
+      aIdHint:"4–20 letters or numbers · an ID already in use cannot be registered.", aPhoneHint:"This number is used for sign-up. One account per number.",
+      jWelcome:"Welcome to Hotel Job sign-up.",
+      jTypeLead:"The services you receive later may differ by member type, so please choose carefully.",
+      jGeneral:"Personal sign-up", jGeneralSub:"Job seeker · individual", jBiz:"Business sign-up", jBizSub:"Owner · hiring",
+      jBack:"Choose member type again", jSecMember:"Account details", jSecBiz:"Business details", jReq:"required",
+      jRealName:"Your name", jPhone:"Mobile number", jPhoneBiz:"Mobile number (contact person)", jEmail:"Email",
+      jCeo:"Representative", jBizName:"Business name", jBizNo:"Business number", jAddr:"Address",
+      jRuleId:"6–13 characters: letters, numbers and underscore (_) only.",
+      jRuleNick:"Nickname may use Korean, letters and numbers only.",
+      jRulePw:"8–32 characters mixing upper and lower case letters, numbers and symbols.",
+      jRuleBizNo:"Enter 10 digits — hyphens are added automatically. (000-00-00000)",
+      jZipBtn:"Postcode", jZipPh:"Postcode", jAddrPh:"Street address", jAddrDetailPh:"Detail address",
+      jNamePh:"Your full name", jIdPh:"6–13 letters, numbers, _", jNickPh:"2–20 Korean, letters, numbers", jPwPh:"8–32 mixed",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Representative name", jBizNamePh:"Business name", jBizNoPh:"000-00-00000",
+      jZipFail:"Could not open the postcode search. Please type the postcode and address yourself.",
+      jAgreeAll:"Agree to all", jTermsDoc:"[Required] Terms of service",
+      jPrivacyDoc:"[Required] Collection and use of personal data", jXferDoc:"[Required] Overseas transfer of personal data (Google Translate)",
+      jSeeDoc:"View", jAgreeNeed:"Please agree to the required terms.",
+      jOptEmail:"Email updates", jOptSms:"SMS updates", jOpt:"[optional]", jCancel:"Cancel"
     },
     zh: {
       tabJobs:"招聘信息", tabSeekers:"求职信息", tabForeign:"外籍求职", postResume:"登记简历",
@@ -7919,7 +8313,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"注册", aLoginSubmit:"登录", aIdCheck:"查重",
       aNoAccount:"还没有账号？", aHasAccount:"已有账号？", aFindId:"找回账号", aFindPw:"找回密码",
       aIdPh:"英文或数字 4~20 位", aPwPh:"6 位以上", aPw2Ph:"请再输入一次", aNickPh:"2~12 字 · 显示在版块中",
-      aIdHint:"英文或数字 4~20 位 · 已存在的账号无法注册。", aPhoneHint:"用于注册的手机号，同一号码只能注册一次。"
+      aIdHint:"英文或数字 4~20 位 · 已存在的账号无法注册。", aPhoneHint:"用于注册的手机号，同一号码只能注册一次。",
+      jWelcome:"欢迎加入 Hotel Job。",
+      jTypeLead:"不同注册类型后续提供的服务可能不同，请慎重选择。",
+      jGeneral:"个人注册", jGeneralSub:"求职者·个人会员", jBiz:"商户注册", jBizSub:"业主·招聘会员",
+      jBack:"重新选择会员类型", jSecMember:"会员信息", jSecBiz:"企业信息", jReq:"必填",
+      jRealName:"姓名", jPhone:"手机号", jPhoneBiz:"手机号（负责人）", jEmail:"电子邮件",
+      jCeo:"代表人", jBizName:"商号", jBizNo:"营业执照号", jAddr:"地址",
+      jRuleId:"只能用 6~13 位的英文、数字和下划线(_)。",
+      jRuleNick:"昵称只能使用韩文、英文和数字。",
+      jRulePw:"请使用 8~32 位英文大小写字母、数字和符号的组合。",
+      jRuleBizNo:"输入 10 位数字，横线会自动添加。（000-00-00000）",
+      jZipBtn:"邮编", jZipPh:"邮编", jAddrPh:"基本地址", jAddrDetailPh:"详细地址",
+      jNamePh:"请输入姓名", jIdPh:"6~13 位英文·数字·_", jNickPh:"韩文·英文·数字 2~20 位", jPwPh:"8~32 位组合",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"代表人姓名", jBizNamePh:"商号名称", jBizNoPh:"000-00-00000",
+      jZipFail:"无法打开邮编搜索，请直接输入邮编和基本地址。",
+      jAgreeAll:"同意全部条款", jTermsDoc:"[必填] 服务使用条款",
+      jPrivacyDoc:"[必填] 个人信息收集·使用同意", jXferDoc:"[必填] 个人信息境外转移同意（Google 翻译）",
+      jSeeDoc:"查看条款", jAgreeNeed:"请同意必需条款。",
+      jOptEmail:"同意接收邮件", jOptSms:"同意接收短信", jOpt:"[可选]", jCancel:"取消"
     },
     vi: {
       tabJobs:"Việc làm", tabSeekers:"Tìm việc", tabForeign:"Nước ngoài", postResume:"Đăng hồ sơ",
@@ -7951,7 +8363,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Đăng ký", aLoginSubmit:"Đăng nhập", aIdCheck:"Kiểm tra",
       aNoAccount:"Chưa có tài khoản?", aHasAccount:"Đã có tài khoản?", aFindId:"Tìm tài khoản", aFindPw:"Tìm mật khẩu",
       aIdPh:"Chữ hoặc số 4~20 ký tự", aPwPh:"Từ 6 ký tự", aPw2Ph:"Nhập lại một lần nữa", aNickPh:"2~12 ký tự · hiển thị trên bảng",
-      aIdHint:"Chữ hoặc số 4~20 ký tự · tài khoản đã có không thể đăng ký.", aPhoneHint:"Số dùng để đăng ký. Mỗi số chỉ đăng ký một lần."
+      aIdHint:"Chữ hoặc số 4~20 ký tự · tài khoản đã có không thể đăng ký.", aPhoneHint:"Số dùng để đăng ký. Mỗi số chỉ đăng ký một lần.",
+      jWelcome:"Chào mừng bạn đến với Hotel Job.",
+      jTypeLead:"Dịch vụ cung cấp sau này có thể khác nhau theo loại thành viên, hãy chọn cẩn thận.",
+      jGeneral:"Đăng ký cá nhân", jGeneralSub:"Người tìm việc · cá nhân", jBiz:"Đăng ký chủ kinh doanh", jBizSub:"Chủ · tuyển dụng",
+      jBack:"Chọn lại loại thành viên", jSecMember:"Thông tin tài khoản", jSecBiz:"Thông tin doanh nghiệp", jReq:"bắt buộc",
+      jRealName:"Họ tên", jPhone:"Số điện thoại", jPhoneBiz:"Số điện thoại (người phụ trách)", jEmail:"Email",
+      jCeo:"Người đại diện", jBizName:"Tên doanh nghiệp", jBizNo:"Mã số doanh nghiệp", jAddr:"Địa chỉ",
+      jRuleId:"Chỉ dùng 6~13 ký tự chữ, số và dấu gạch dưới (_).",
+      jRuleNick:"Biệt danh chỉ dùng chữ Hàn, chữ cái và số.",
+      jRulePw:"8~32 ký tự gồm chữ hoa, chữ thường, số và ký hiệu.",
+      jRuleBizNo:"Nhập 10 số, dấu gạch ngang tự thêm. (000-00-00000)",
+      jZipBtn:"Mã bưu điện", jZipPh:"Mã bưu điện", jAddrPh:"Địa chỉ", jAddrDetailPh:"Địa chỉ chi tiết",
+      jNamePh:"Họ tên người đăng ký", jIdPh:"6~13 chữ·số·_", jNickPh:"2~20 chữ Hàn, chữ cái, số", jPwPh:"8~32 ký tự hỗn hợp",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Tên người đại diện", jBizNamePh:"Tên doanh nghiệp", jBizNoPh:"000-00-00000",
+      jZipFail:"Không mở được tìm mã bưu điện. Hãy tự nhập mã bưu điện và địa chỉ.",
+      jAgreeAll:"Đồng ý tất cả điều khoản", jTermsDoc:"[Bắt buộc] Điều khoản sử dụng dịch vụ",
+      jPrivacyDoc:"[Bắt buộc] Đồng ý thu thập·sử dụng thông tin cá nhân", jXferDoc:"[Bắt buộc] Đồng ý chuyển thông tin cá nhân ra nước ngoài (Google Dịch)",
+      jSeeDoc:"Xem điều khoản", jAgreeNeed:"Vui lòng đồng ý các điều khoản bắt buộc.",
+      jOptEmail:"Đồng ý nhận email", jOptSms:"Đồng ý nhận SMS", jOpt:"[tùy chọn]", jCancel:"Hủy"
     },
     th: {
       tabJobs:"รับสมัครงาน", tabSeekers:"หางาน", tabForeign:"ต่างชาติ", postResume:"ลงประวัติ",
@@ -7983,7 +8413,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"สมัคร", aLoginSubmit:"เข้าสู่ระบบ", aIdCheck:"ตรวจสอบ",
       aNoAccount:"ยังไม่มีบัญชี?", aHasAccount:"มีบัญชีอยู่แล้ว?", aFindId:"หาไอดี", aFindPw:"หารหัสผ่าน",
       aIdPh:"อังกฤษหรือตัวเลข 4~20 ตัว", aPwPh:"6 ตัวขึ้นไป", aPw2Ph:"พิมพ์อีกครั้ง", aNickPh:"2~12 ตัว · แสดงบนกระดาน",
-      aIdHint:"อังกฤษหรือตัวเลข 4~20 ตัว · ไอดีที่มีอยู่แล้วสมัครไม่ได้", aPhoneHint:"เบอร์ที่ใช้สมัคร หนึ่งเบอร์สมัครได้ครั้งเดียว"
+      aIdHint:"อังกฤษหรือตัวเลข 4~20 ตัว · ไอดีที่มีอยู่แล้วสมัครไม่ได้", aPhoneHint:"เบอร์ที่ใช้สมัคร หนึ่งเบอร์สมัครได้ครั้งเดียว",
+      jWelcome:"ยินดีต้อนรับสู่ Hotel Job",
+      jTypeLead:"บริการที่จะได้รับในภายหลังอาจแตกต่างกันตามประเภทสมาชิก กรุณาเลือกอย่างรอบคอบ",
+      jGeneral:"สมัครสมาชิกทั่วไป", jGeneralSub:"ผู้หางาน · บุคคล", jBiz:"สมัครสมาชิกผู้ประกอบการ", jBizSub:"เจ้าของ · ผู้จ้าง",
+      jBack:"เลือกประเภทสมาชิกอีกครั้ง", jSecMember:"ข้อมูลสมาชิก", jSecBiz:"ข้อมูลผู้ประกอบการ", jReq:"จำเป็น",
+      jRealName:"ชื่อผู้สมัคร", jPhone:"เบอร์มือถือ", jPhoneBiz:"เบอร์มือถือ (ผู้ประสานงาน)", jEmail:"อีเมล",
+      jCeo:"ผู้แทน", jBizName:"ชื่อสถานประกอบการ", jBizNo:"เลขทะเบียนธุรกิจ", jAddr:"ที่อยู่",
+      jRuleId:"ใช้ได้ 6~13 ตัว อักษรอังกฤษ ตัวเลข และขีดล่าง (_) เท่านั้น",
+      jRuleNick:"ชื่อเล่นใช้ได้เฉพาะภาษาเกาหลี อังกฤษ และตัวเลข",
+      jRulePw:"8~32 ตัว ผสมตัวพิมพ์ใหญ่ พิมพ์เล็ก ตัวเลข และอักขระพิเศษ",
+      jRuleBizNo:"กรอก 10 หลัก ระบบเติมขีดให้อัตโนมัติ (000-00-00000)",
+      jZipBtn:"รหัสไปรษณีย์", jZipPh:"รหัสไปรษณีย์", jAddrPh:"ที่อยู่", jAddrDetailPh:"ที่อยู่ละเอียด",
+      jNamePh:"ชื่อผู้สมัคร", jIdPh:"6~13 อังกฤษ·ตัวเลข·_", jNickPh:"2~20 เกาหลี อังกฤษ ตัวเลข", jPwPh:"8~32 ผสม",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"ชื่อผู้แทน", jBizNamePh:"ชื่อสถานประกอบการ", jBizNoPh:"000-00-00000",
+      jZipFail:"เปิดค้นหารหัสไปรษณีย์ไม่ได้ กรุณากรอกรหัสไปรษณีย์และที่อยู่เอง",
+      jAgreeAll:"ยอมรับข้อกำหนดทั้งหมด", jTermsDoc:"[จำเป็น] ข้อกำหนดการใช้บริการ",
+      jPrivacyDoc:"[จำเป็น] ยินยอมเก็บ·ใช้ข้อมูลส่วนบุคคล", jXferDoc:"[จำเป็น] ยินยอมส่งข้อมูลส่วนบุคคลไปต่างประเทศ (Google แปลภาษา)",
+      jSeeDoc:"ดูข้อกำหนด", jAgreeNeed:"กรุณายอมรับข้อกำหนดที่จำเป็น",
+      jOptEmail:"ยินยอมรับอีเมล", jOptSms:"ยินยอมรับ SMS", jOpt:"[ไม่บังคับ]", jCancel:"ยกเลิก"
     },
     mn: {
       tabJobs:"Ажлын зар", tabSeekers:"Ажил хайгч", tabForeign:"Гадаад", postResume:"Бүртгэх",
@@ -8015,7 +8463,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Бүртгүүлэх", aLoginSubmit:"Нэвтрэх", aIdCheck:"Шалгах",
       aNoAccount:"Бүртгэл байхгүй юу?", aHasAccount:"Бүртгэл байгаа юу?", aFindId:"Нэрээ олох", aFindPw:"Нууц үгээ олох",
       aIdPh:"Латин үсэг, тоо 4~20", aPwPh:"6 ба түүнээс дээш", aPw2Ph:"Дахин бичнэ үү", aNickPh:"2~12 тэмдэгт · самбарт харагдана",
-      aIdHint:"Латин үсэг, тоо 4~20 · бүртгэлтэй нэрээр бүртгүүлэхгүй.", aPhoneHint:"Бүртгэлд ашиглах дугаар. Нэг дугаараар нэг л удаа бүртгүүлнэ."
+      aIdHint:"Латин үсэг, тоо 4~20 · бүртгэлтэй нэрээр бүртгүүлэхгүй.", aPhoneHint:"Бүртгэлд ашиглах дугаар. Нэг дугаараар нэг л удаа бүртгүүлнэ.",
+      jWelcome:"Hotel Job-д тавтай морил.",
+      jTypeLead:"Гишүүний төрлөөс хамаарч дараа авах үйлчилгээ өөр байж болно. Анхааралтай сонгоно уу.",
+      jGeneral:"Энгийн бүртгэл", jGeneralSub:"Ажил хайгч · хувь хүн", jBiz:"Эзэмшигчийн бүртгэл", jBizSub:"Эзэмшигч · ажилд авна",
+      jBack:"Гишүүний төрлөө дахин сонгох", jSecMember:"Гишүүний мэдээлэл", jSecBiz:"Аж ахуйн мэдээлэл", jReq:"заавал",
+      jRealName:"Бүртгүүлэгчийн нэр", jPhone:"Утасны дугаар", jPhoneBiz:"Утасны дугаар (хариуцсан)", jEmail:"Имэйл",
+      jCeo:"Төлөөлөгч", jBizName:"Байгууллагын нэр", jBizNo:"Бүртгэлийн дугаар", jAddr:"Хаяг",
+      jRuleId:"Зөвхөн 6~13 тэмдэгт: латин үсэг, тоо, доогуур зураас (_).",
+      jRuleNick:"Хоч нэрэнд солонгос үсэг, латин үсэг, тоо л болно.",
+      jRulePw:"8~32 тэмдэгт: том, жижиг үсэг, тоо, тусгай тэмдэгт холино.",
+      jRuleBizNo:"10 орон оруулбал зураас автоматаар тавина. (000-00-00000)",
+      jZipBtn:"Шуудангийн код", jZipPh:"Шуудангийн код", jAddrPh:"Үндсэн хаяг", jAddrDetailPh:"Дэлгэрэнгүй хаяг",
+      jNamePh:"Бүртгүүлэгчийн нэр", jIdPh:"6~13 үсэг·тоо·_", jNickPh:"2~20 солонгос, үсэг, тоо", jPwPh:"8~32 холимог",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Төлөөлөгчийн нэр", jBizNamePh:"Байгууллагын нэр", jBizNoPh:"000-00-00000",
+      jZipFail:"Шуудангийн код хайлт нээгдсэнгүй. Код, хаягаа өөрөө оруулна уу.",
+      jAgreeAll:"Бүх нөхцөлийг зөвшөөрөх", jTermsDoc:"[Заавал] Үйлчилгээний нөхцөл",
+      jPrivacyDoc:"[Заавал] Хувийн мэдээлэл цуглуулах·ашиглахыг зөвшөөрөх", jXferDoc:"[Заавал] Хувийн мэдээллийг гадаад руу дамжуулахыг зөвшөөрөх (Google орчуулга)",
+      jSeeDoc:"Нөхцөл харах", jAgreeNeed:"Шаардлагатай нөхцөлийг зөвшөөрнө үү.",
+      jOptEmail:"Имэйл хүлээн авахыг зөвшөөрөх", jOptSms:"SMS хүлээн авахыг зөвшөөрөх", jOpt:"[сонголтоор]", jCancel:"Болих"
     },
     uz: {
       tabJobs:"Ish e'loni", tabSeekers:"Ish qidiruv", tabForeign:"Chet ellik", postResume:"Qo'shish",
@@ -8047,7 +8513,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Ro'yxatdan o'tish", aLoginSubmit:"Kirish", aIdCheck:"Tekshirish",
       aNoAccount:"Hisobingiz yo'qmi?", aHasAccount:"Hisobingiz bormi?", aFindId:"Loginni topish", aFindPw:"Parolni topish",
       aIdPh:"Harf yoki raqam 4~20", aPwPh:"6 belgidan ko'p", aPw2Ph:"Yana bir marta kiriting", aNickPh:"2~12 belgi · bo'limda ko'rinadi",
-      aIdHint:"Harf yoki raqam 4~20 · mavjud login bilan ro'yxatdan o'tib bo'lmaydi.", aPhoneHint:"Ro'yxatdan o'tish uchun raqam. Bir raqamga bitta hisob."
+      aIdHint:"Harf yoki raqam 4~20 · mavjud login bilan ro'yxatdan o'tib bo'lmaydi.", aPhoneHint:"Ro'yxatdan o'tish uchun raqam. Bir raqamga bitta hisob.",
+      jWelcome:"Hotel Job'ga xush kelibsiz.",
+      jTypeLead:"Keyingi xizmatlar a'zolik turiga qarab farq qilishi mumkin, sinchkovlik bilan tanlang.",
+      jGeneral:"Shaxsiy ro'yxatdan o'tish", jGeneralSub:"Ish qidiruvchi · jismoniy shaxs", jBiz:"Tadbirkor ro'yxatdan o'tishi", jBizSub:"Egasi · ishga taklif",
+      jBack:"A'zolik turini qayta tanlash", jSecMember:"A'zo ma'lumotlari", jSecBiz:"Korxona ma'lumotlari", jReq:"majburiy",
+      jRealName:"Ism-familiya", jPhone:"Telefon raqami", jPhoneBiz:"Telefon raqami (mas'ul)", jEmail:"Email",
+      jCeo:"Rahbar", jBizName:"Korxona nomi", jBizNo:"Korxona raqami", jAddr:"Manzil",
+      jRuleId:"Faqat 6~13 ta lotin harf, raqam va pastki chiziq (_).",
+      jRuleNick:"Taxallusda faqat koreys harfi, lotin harfi va raqam.",
+      jRulePw:"8~32 ta belgi: katta, kichik harf, raqam va maxsus belgi aralash.",
+      jRuleBizNo:"10 raqam kiriting — chiziqchalar o'zi qo'yiladi. (000-00-00000)",
+      jZipBtn:"Pochta indeksi", jZipPh:"Pochta indeksi", jAddrPh:"Asosiy manzil", jAddrDetailPh:"Batafsil manzil",
+      jNamePh:"Ism-familiya", jIdPh:"6~13 harf·raqam·_", jNickPh:"2~20 koreys, harf, raqam", jPwPh:"8~32 aralash",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Rahbar ismi", jBizNamePh:"Korxona nomi", jBizNoPh:"000-00-00000",
+      jZipFail:"Pochta indeksi qidiruvini ochib bo'lmadi. Indeks va manzilni o'zingiz kiriting.",
+      jAgreeAll:"Barcha shartlarga roziman", jTermsDoc:"[Majburiy] Xizmat ko'rsatish shartlari",
+      jPrivacyDoc:"[Majburiy] Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik", jXferDoc:"[Majburiy] Shaxsiy ma'lumotlarni chet elga uzatishga rozilik (Google Translate)",
+      jSeeDoc:"Shartlarni ko'rish", jAgreeNeed:"Iltimos, majburiy shartlarga rozilik bering.",
+      jOptEmail:"Email olishga roziman", jOptSms:"SMS olishga roziman", jOpt:"[ixtiyoriy]", jCancel:"Bekor qilish"
     },
     ru: {
       tabJobs:"Вакансии", tabSeekers:"Соискатели", tabForeign:"Иностранцы", postResume:"Добавить",
@@ -8079,7 +8563,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Зарегистрироваться", aLoginSubmit:"Войти", aIdCheck:"Проверить",
       aNoAccount:"Ещё нет аккаунта?", aHasAccount:"Уже есть аккаунт?", aFindId:"Найти логин", aFindPw:"Найти пароль",
       aIdPh:"Латиница или цифры 4–20", aPwPh:"От 6 символов", aPw2Ph:"Введите ещё раз", aNickPh:"2–12 символов · видно на доске",
-      aIdHint:"Латиница или цифры 4–20 · занятый логин не подойдёт.", aPhoneHint:"Номер для регистрации. Один номер — один аккаунт."
+      aIdHint:"Латиница или цифры 4–20 · занятый логин не подойдёт.", aPhoneHint:"Номер для регистрации. Один номер — один аккаунт.",
+      jWelcome:"Добро пожаловать в Hotel Job.",
+      jTypeLead:"Дальнейшие услуги могут отличаться в зависимости от типа участника — выбирайте внимательно.",
+      jGeneral:"Регистрация соискателя", jGeneralSub:"Соискатель · частное лицо", jBiz:"Регистрация предпринимателя", jBizSub:"Владелец · работодатель",
+      jBack:"Выбрать тип участника заново", jSecMember:"Данные участника", jSecBiz:"Данные организации", jReq:"обязательно",
+      jRealName:"Имя", jPhone:"Номер телефона", jPhoneBiz:"Номер телефона (контактное лицо)", jEmail:"Эл. почта",
+      jCeo:"Представитель", jBizName:"Название организации", jBizNo:"Регистрационный номер", jAddr:"Адрес",
+      jRuleId:"Только 6–13 символов: латиница, цифры и знак подчёркивания (_).",
+      jRuleNick:"В нике только корейские буквы, латиница и цифры.",
+      jRulePw:"8–32 символа: заглавные и строчные буквы, цифры и спецсимволы.",
+      jRuleBizNo:"Введите 10 цифр — дефисы добавятся автоматически. (000-00-00000)",
+      jZipBtn:"Индекс", jZipPh:"Индекс", jAddrPh:"Основной адрес", jAddrDetailPh:"Доп. адрес",
+      jNamePh:"Имя и фамилия", jIdPh:"6–13 латиница·цифры·_", jNickPh:"2–20 корейские, латиница, цифры", jPwPh:"8–32 смешанно",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Имя представителя", jBizNamePh:"Название организации", jBizNoPh:"000-00-00000",
+      jZipFail:"Не удалось открыть поиск индекса. Введите индекс и адрес вручную.",
+      jAgreeAll:"Согласиться со всеми условиями", jTermsDoc:"[Обязательно] Условия использования сервиса",
+      jPrivacyDoc:"[Обязательно] Согласие на сбор и использование персональных данных", jXferDoc:"[Обязательно] Согласие на передачу персональных данных за рубеж (Google Переводчик)",
+      jSeeDoc:"Смотреть условия", jAgreeNeed:"Пожалуйста, согласитесь с обязательными условиями.",
+      jOptEmail:"Согласие на получение писем", jOptSms:"Согласие на получение SMS", jOpt:"[необязательно]", jCancel:"Отмена"
     },
     fil: {
       tabJobs:"Trabaho", tabSeekers:"Job seeker", tabForeign:"Banyaga", postResume:"Mag-post",
@@ -8111,7 +8613,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Gumawa ng account", aLoginSubmit:"Mag-login", aIdCheck:"Suriin",
       aNoAccount:"Wala pang account?", aHasAccount:"May account na?", aFindId:"Hanapin ang ID", aFindPw:"Hanapin ang password",
       aIdPh:"4–20 letra o numero", aPwPh:"6 character pataas", aPw2Ph:"I-type muli", aNickPh:"2–12 character · makikita sa board",
-      aIdHint:"4–20 letra o numero · hindi puwedeng gamitin ang existing na ID.", aPhoneHint:"Numero para sa sign-up. Isang account kada numero."
+      aIdHint:"4–20 letra o numero · hindi puwedeng gamitin ang existing na ID.", aPhoneHint:"Numero para sa sign-up. Isang account kada numero.",
+      jWelcome:"Maligayang pagdating sa Hotel Job.",
+      jTypeLead:"Maaaring magkaiba ang mga serbisyong makukuha depende sa uri ng miyembro, kaya pumili nang maingat.",
+      jGeneral:"Personal na pag-sign up", jGeneralSub:"Naghahanap ng trabaho · indibidwal", jBiz:"Pag-sign up ng negosyo", jBizSub:"May-ari · nag-eempleyo",
+      jBack:"Pumili muli ng uri ng miyembro", jSecMember:"Detalye ng account", jSecBiz:"Detalye ng negosyo", jReq:"kailangan",
+      jRealName:"Pangalan", jPhone:"Numero ng cellphone", jPhoneBiz:"Numero ng cellphone (contact person)", jEmail:"Email",
+      jCeo:"Representante", jBizName:"Pangalan ng negosyo", jBizNo:"Business number", jAddr:"Address",
+      jRuleId:"6~13 karakter lang: letra, numero at underscore (_).",
+      jRuleNick:"Sa palayaw, Korean, letra at numero lang.",
+      jRulePw:"8~32 karakter na may malaki at maliit na letra, numero at simbolo.",
+      jRuleBizNo:"Ilagay ang 10 numero — awtomatikong idadagdag ang gitling. (000-00-00000)",
+      jZipBtn:"Postcode", jZipPh:"Postcode", jAddrPh:"Pangunahing address", jAddrDetailPh:"Detalyadong address",
+      jNamePh:"Buong pangalan", jIdPh:"6~13 letra·numero·_", jNickPh:"2~20 Korean, letra, numero", jPwPh:"8~32 halo",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Pangalan ng representante", jBizNamePh:"Pangalan ng negosyo", jBizNoPh:"000-00-00000",
+      jZipFail:"Hindi mabuksan ang postcode search. I-type mismo ang postcode at address.",
+      jAgreeAll:"Sumang-ayon sa lahat ng tuntunin", jTermsDoc:"[Kailangan] Mga tuntunin ng serbisyo",
+      jPrivacyDoc:"[Kailangan] Pahintulot sa pagkolekta at paggamit ng personal na datos", jXferDoc:"[Kailangan] Pahintulot sa paglilipat ng personal na datos sa ibang bansa (Google Translate)",
+      jSeeDoc:"Tingnan ang tuntunin", jAgreeNeed:"Pakisang-ayunan ang mga kailangang tuntunin.",
+      jOptEmail:"Pumayag sa email updates", jOptSms:"Pumayag sa SMS updates", jOpt:"[opsyonal]", jCancel:"Kanselahin"
     },
     kk: {
       tabJobs:"Жұмыс орындары", tabSeekers:"Жұмыс іздеу", tabForeign:"Шетелдіктер", postResume:"Тіркеу",
@@ -8143,7 +8663,25 @@ window.HJ_LEGAL = {
       aJoinSubmit:"Тіркелу", aLoginSubmit:"Кіру", aIdCheck:"Тексеру",
       aNoAccount:"Аккаунтыңыз жоқ па?", aHasAccount:"Аккаунтыңыз бар ма?", aFindId:"Логинді табу", aFindPw:"Құпия сөзді табу",
       aIdPh:"Латын әрпі немесе сан 4~20", aPwPh:"6 таңбадан кем емес", aPw2Ph:"Тағы бір рет енгізіңіз", aNickPh:"2~12 таңба · тақтада көрінеді",
-      aIdHint:"Латын әрпі немесе сан 4~20 · бар логинмен тіркелу мүмкін емес.", aPhoneHint:"Тіркелуге арналған нөмір. Бір нөмірге бір аккаунт."
+      aIdHint:"Латын әрпі немесе сан 4~20 · бар логинмен тіркелу мүмкін емес.", aPhoneHint:"Тіркелуге арналған нөмір. Бір нөмірге бір аккаунт.",
+      jWelcome:"Hotel Job-қа қош келдіңіз.",
+      jTypeLead:"Кейінгі қызметтер мүше түріне қарай өзгеше болуы мүмкін, мұқият таңдаңыз.",
+      jGeneral:"Жеке тіркелу", jGeneralSub:"Жұмыс іздеуші · жеке тұлға", jBiz:"Кәсіпкер тіркелуі", jBizSub:"Иесі · жұмысқа алу",
+      jBack:"Мүше түрін қайта таңдау", jSecMember:"Мүше деректері", jSecBiz:"Кәсіпорын деректері", jReq:"міндетті",
+      jRealName:"Аты-жөні", jPhone:"Ұялы телефон", jPhoneBiz:"Ұялы телефон (жауапты тұлға)", jEmail:"Электрондық пошта",
+      jCeo:"Өкіл", jBizName:"Кәсіпорын атауы", jBizNo:"Тіркеу нөмірі", jAddr:"Мекенжай",
+      jRuleId:"Тек 6~13 таңба: латын әрпі, сан және астыңғы сызық (_).",
+      jRuleNick:"Лақап атында тек корей әрпі, латын әрпі және сан.",
+      jRulePw:"8~32 таңба: бас және кіші әріп, сан, арнайы таңба аралас.",
+      jRuleBizNo:"10 сан енгізіңіз — сызықшалар өзі қойылады. (000-00-00000)",
+      jZipBtn:"Пошта индексі", jZipPh:"Пошта индексі", jAddrPh:"Негізгі мекенжай", jAddrDetailPh:"Толық мекенжай",
+      jNamePh:"Аты-жөні", jIdPh:"6~13 әріп·сан·_", jNickPh:"2~20 корей, әріп, сан", jPwPh:"8~32 аралас",
+      jEmailPh:"hoteljob@example.com", jCeoPh:"Өкіл аты", jBizNamePh:"Кәсіпорын атауы", jBizNoPh:"000-00-00000",
+      jZipFail:"Пошта индексін іздеу ашылмады. Индекс пен мекенжайды өзіңіз енгізіңіз.",
+      jAgreeAll:"Барлық шарттарға келісемін", jTermsDoc:"[Міндетті] Қызметті пайдалану шарттары",
+      jPrivacyDoc:"[Міндетті] Дербес деректерді жинауға және пайдалануға келісу", jXferDoc:"[Міндетті] Дербес деректерді шетелге беруге келісу (Google аударма)",
+      jSeeDoc:"Шарттарды көру", jAgreeNeed:"Қажетті шарттарға келісіңіз.",
+      jOptEmail:"Хат алуға келісу", jOptSms:"SMS алуға келісу", jOpt:"[міндетті емес]", jCancel:"Болдырмау"
     }
   };
   /* ---------- v2.13: 상세 표(업체정보·근무조건·모집조건) 다국어 ----------
@@ -8913,10 +9451,13 @@ window.HJ_LEGAL = {
       var slug = t.getAttribute("data-legal");
       if(slug !== "terms" && slug !== "privacy" && slug !== "third") return;
       e.preventDefault();
+      /* v2.20: 가입 폼의 [약관보기] — 어느 약관을 열었는지(항목·항)를 기억한다 */
+      var anchor = t.getAttribute("data-legal-anchor") || "";
+      if(!t.closest("#legalSheet")) legalAgreeTarget = t.getAttribute("data-agree") || "";
       if(document.body.classList.contains("legal-page")){ openLegalPage(slug); return; }
-      if($("legalSheet").classList.contains("open")){ openLegalModal(slug, legalFromJoin); return; }
+      if($("legalSheet").classList.contains("open")){ openLegalModal(slug, legalFromJoin, anchor); return; }
       var fromJoin = $("authSheet").classList.contains("open") && !$("joinForm").hidden;
-      openLegalModal(slug, fromJoin);
+      openLegalModal(slug, fromJoin, anchor);
     });
     $("legalClose").addEventListener("click", closeLegalModal);
     $("legalClose2").addEventListener("click", closeLegalModal);
@@ -8927,50 +9468,104 @@ window.HJ_LEGAL = {
     $("roleClose").addEventListener("click", closeRolePick);
     $("roleSave").addEventListener("click", saveRolePick);
     $("roleSheet").addEventListener("click", function(e){ if(e.target === this) closeRolePick(); });
+    /* v2.20: 약관 모달의 [동의]는 그 약관을 열었던 항목을 체크한다(data-agree) */
     $("legalAgree").addEventListener("click", function(){
       var slug = $("legalSheet").getAttribute("data-doc") || "terms";
-      var box = slug === "privacy" ? $("jnAgreePrivacy") : (slug === "third" ? $("jnAgreeThird") : $("jnAgreeTerms"));
+      var box = legalAgreeTarget ? $(legalAgreeTarget) : null;
+      if(!box){
+        var g = joinTypeCur === "biz" ? ["jbTerms","jbPrivacy","jbXfer"] : ["jgTerms","jgPrivacy","jgXfer"];
+        box = $(slug === "privacy" ? g[1] : (slug === "third" ? g[2] : g[0]));
+      }
       if(box){
         box.checked = true;
         var row = box.closest(".agree-row");
         if(row) row.classList.remove("bad");
       }
-      if($("jnAgreeTerms").checked && $("jnAgreePrivacy").checked && $("jnAgreeThird").checked) $("jf-agree").classList.remove("bad");
+      joinAgreeSync();
       var err = $("jnErr");
       if(err){ err.hidden = true; err.textContent = ""; }
       closeLegalModal();
-      toast(slug === "privacy" ? "개인정보처리방침에 동의했습니다." : (slug === "third" ? "개인정보의 제3자 제공에 동의했습니다." : "이용약관에 동의했습니다."));
+      var msg = legalAnchor ? "개인정보 국외 이전(Google 번역)에 동의했습니다."
+        : (slug === "privacy" ? "개인정보 수집·이용에 동의했습니다."
+          : (slug === "third" ? "개인정보의 제3자 제공에 동의했습니다." : "서비스 이용약관에 동의했습니다."));
+      legalAnchor = "";
+      legalAgreeTarget = "";
+      toast(msg);
     });
-    ["jnAgreeTerms","jnAgreePrivacy","jnAgreeThird"].forEach(function(id){
-      var box = $(id);
-      if(!box) return;
-      box.addEventListener("change", function(){
-        var row = box.closest(".agree-row");
-        if(row) row.classList.remove("bad");
-        if($("jnAgreeTerms").checked && $("jnAgreePrivacy").checked && $("jnAgreeThird").checked) $("jf-agree").classList.remove("bad");
+    /* v2.20: 전체 동의 = 아래 3개 일괄, 개별 체크 = 전체 동의 상태 자동 계산 */
+    document.querySelectorAll("#joinForm .agreebox input[type='checkbox']").forEach(function(cb){
+      cb.addEventListener("change", function(){
+        var g = joinAgreeIds();
+        if(cb.id === g.all){
+          g.boxes.forEach(function(id){ var e = $(id); if(e) e.checked = cb.checked; });
+        }
+        joinAgreeSync();
         var err = $("jnErr");
-        if(err){ err.hidden = true; err.textContent = ""; }
+        if(err && !g.boxes.some(function(id){ var e = $(id); return e && !e.checked; })){
+          err.hidden = true; err.textContent = "";
+        }
       });
     });
-    $("jnCheck").addEventListener("click", checkJoinId);
-    $("jnId").addEventListener("input", function(){
-      var st = $("jnIdState");
-      st.textContent = "영문·숫자 4~20자 · 이미 있는 아이디는 가입되지 않습니다.";
-      st.className = "subhint";
-      $("jf-id").classList.remove("bad");
+    /* v2.20 회원가입: 유형 선택 카드 · 되돌아가기 · 아이디/번호 확인 · 우편번호 */
+    document.querySelectorAll("#joinForm [data-jointype]").forEach(function(b){
+      b.addEventListener("click", function(){ joinPaneShow(b.getAttribute("data-jointype")); });
     });
-    $("jnPhone").addEventListener("blur", function(){
-      var d = digits(this.value);
-      if(d.length === 10 || d.length === 11) this.value = fmtPhone(d);
-      if(d.length) checkJoinPhone();
+    ["joinBackGeneral","joinBackBiz"].forEach(function(id){
+      var b = $(id);
+      if(b) b.addEventListener("click", function(){ joinPaneShow(""); });
     });
-    $("jnPhone").addEventListener("input", function(){
-      var st = $("jnPhoneState");
-      st.textContent = "가입에 쓰는 번호예요. 같은 번호로는 한 번만 가입할 수 있습니다.";
-      st.className = "subhint";
-      joinPhoneErr(null);
+    /* v2.20: [취소] — 회원 유형 선택으로 돌아간다(입력값은 그대로 두고 유형만 다시 고른다) */
+    var cancelJoin = $("jnCancel");
+    if(cancelJoin) cancelJoin.addEventListener("click", function(){ joinPaneShow(""); });
+    [["jnCheck","jnId","jnIdState","jf-id"],["jbCheck","jbId","jbIdState","jbf-id"]].forEach(function(t){
+      var btn = $(t[0]);
+      if(btn) btn.addEventListener("click", function(){ checkJoinId(t[1], t[2], t[3]); });
     });
-    [["lgId","lf-id"],["lgPw","lf-pw"],["jnId","jf-id"],["jnPw","jf-pw"],["jnPw2","jf-pw2"],["jnNick","jf-nick"],["jnPhone","jf-phone"],["acctNickInput","aef-nick"],["acctPhoneInput","aef-phone"]].forEach(function(pair){
+    [["jnId","jnIdState","jf-id"],["jbId","jbIdState","jbf-id"]].forEach(function(t){
+      var inp = $(t[0]);
+      if(!inp) return;
+      inp.addEventListener("input", function(){
+        joinNote($(t[1]), "", "");
+        var f = $(t[2]); if(f) f.classList.remove("bad");
+      });
+    });
+    [["jnPhone","jnPhoneState","jf-phone"],["jbPhone","jbPhoneState","jbf-phone"]].forEach(function(t){
+      var inp = $(t[0]);
+      if(!inp) return;
+      inp.addEventListener("blur", function(){
+        var d = digits(this.value);
+        if(d.length === 10 || d.length === 11) this.value = fmtPhone(d);
+        if(d.length) checkJoinPhone(t[0], t[1], t[2]);
+      });
+      inp.addEventListener("input", function(){
+        joinNote($(t[1]), "", "");
+        joinPhoneErr(null, t[2]);
+        var f = $(t[2]); if(f) f.classList.remove("bad");
+      });
+    });
+    var bizNoInput = $("jbNo");
+    if(bizNoInput) bizNoInput.addEventListener("input", function(){
+      this.value = fmtBizNo(this.value);
+      try{ this.setSelectionRange(this.value.length, this.value.length); }catch(e){}
+      var f = $("jbf-bizno"); if(f) f.classList.remove("bad");
+    });
+    var zipBtn = $("jbZipBtn");
+    if(zipBtn) zipBtn.addEventListener("click", openPostcode);
+    ["jbZip","jbAddr","jbAddrDetail"].forEach(function(id){
+      var el = $(id);
+      if(!el) return;
+      el.addEventListener("input", function(){ var f = $("jbf-zip"); if(f) f.classList.remove("bad"); });
+    });
+    [["jnName","jf-name"],["jnNick","jf-nick"],["jnPw","jf-pw"],["jnPw2","jf-pw2"],["jnEmail","jf-email"],
+     ["jbPw","jbf-pw"],["jbPw2","jbf-pw2"],["jbCeo","jbf-ceo"],["jbName","jbf-name"]].forEach(function(p){
+      var el = $(p[0]);
+      if(!el) return;
+      el.addEventListener("input", function(){
+        var f = $(p[1]); if(f) f.classList.remove("bad");
+        var e = $("jnErr"); if(e){ e.hidden = true; e.textContent = ""; }
+      });
+    });
+    [["lgId","lf-id"],["lgPw","lf-pw"],["acctNickInput","aef-nick"],["acctPhoneInput","aef-phone"]].forEach(function(pair){
       var inp = $(pair[0]);
       if(!inp) return;
       inp.addEventListener("input", function(){
@@ -9119,6 +9714,8 @@ window.HJ_LEGAL = {
   var LEGAL_DOCS = window.HJ_LEGAL || null;
   var legalLastFocus = null;
   var legalFromJoin = false;
+  var legalAnchor = "";        /* v2.20: 방침 7항(국외 이전)처럼 특정 항으로 이동 */
+  var legalAgreeTarget = "";   /* v2.20: 약관을 연 버튼이 체크할 항목 id */
 
   function legalDocOf(slug){
     return (LEGAL_DOCS && (slug === "terms" || slug === "privacy" || slug === "third")) ? LEGAL_DOCS[slug] : null;
@@ -9136,11 +9733,24 @@ window.HJ_LEGAL = {
       b.setAttribute("aria-selected", b.getAttribute("data-legal") === slug ? "true" : "false");
     });
   }
-  function openLegalModalUI(slug, fromJoin){
+  /* v2.20: 특정 항(예: 7. 국외 이전)으로 본문을 스크롤 */
+  function legalScrollTo(headingPrefix){
+    var body = $("legalBody");
+    if(!body || !headingPrefix) return;
+    var hit = null;
+    body.querySelectorAll("h3").forEach(function(h){
+      if(!hit && h.textContent.trim().indexOf(headingPrefix) === 0) hit = h;
+    });
+    if(!hit) return;
+    var top = hit.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6;
+    body.scrollTop = Math.max(0, top);
+  }
+  function openLegalModalUI(slug, fromJoin, anchor){
     var d = legalDocOf(slug);
     if(!d) return false;
     legalLastFocus = document.activeElement;
     legalFromJoin = !!fromJoin;
+    legalAnchor = anchor || "";
     $("legalSheet").setAttribute("data-doc", slug);
     $("legalKicker").textContent = d.kicker;
     $("legalTitle").textContent = d.title;
@@ -9149,16 +9759,19 @@ window.HJ_LEGAL = {
     renderLegalTabs(slug, "#legalSheet .legal-tabs");
     $("legalFull").href = "?page=" + slug;
     $("legalAgree").hidden = !fromJoin;
-    $("legalAgree").textContent = slug === "privacy" ? "개인정보처리방침에 동의" : (slug === "third" ? "제3자 제공에 동의" : "이용약관에 동의");
+    $("legalAgree").textContent = legalAnchor ? "국외 이전에 동의"
+      : (slug === "privacy" ? "개인정보 수집·이용에 동의" : (slug === "third" ? "제3자 제공에 동의" : "이용약관에 동의"));
     var el = $("legalSheet");
     el.classList.add("open");
     el.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    /* v2.20: 화면에 붙은 뒤에야 7항 같은 위치로 스크롤할 수 있다 */
+    if(legalAnchor) setTimeout(function(){ legalScrollTo(legalAnchor); }, 20);
     try{ $("legalClose").focus({preventScroll:true}); }catch(e){}
     return true;
   }
-  function openLegalModal(slug, fromJoin){
-    if(openLegalModalUI(slug, fromJoin)) navLayerOpen({ k:"legal", slug: slug, fromJoin: !!fromJoin });
+  function openLegalModal(slug, fromJoin, anchor){
+    if(openLegalModalUI(slug, fromJoin, anchor)) navLayerOpen({ k:"legal", slug: slug, fromJoin: !!fromJoin, anchor: anchor || "" });
   }
   function closeLegalModalUI(){
     var el = $("legalSheet");
