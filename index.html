@@ -767,43 +767,52 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 
 .admin{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(32,36,44,.6)}
 .admin.open{display:flex}
+/* v2.16: 관리자 창 — 머리(.admin-hd)만 고정하고 요약·시험등록·탭·목록은 한 덩어리로 스크롤 */
 .admin-card{width:100%;max-width:920px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--ivory);border:1px solid var(--line);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.42);overflow:hidden}
-.admin-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--charcoal);color:#fff;padding:15px 18px 13px;border-bottom:2px solid var(--gold)}
-.admin-hd .kicker{margin:0 0 3px;font-size:10px;letter-spacing:.2em;color:#D9C08C}
-.admin-hd h2{margin:0;font-size:20px;font-weight:600;color:#fff}
-.admin-hd-btns{display:flex;align-items:center;gap:8px;flex:none}
-.admin-mini{min-height:36px;padding:0 11px;border-radius:9px;border:1px solid #5A6272;background:#39404D;color:#F0EBDF;font-size:12.5px}
-.admin-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 16px 0}
-.admin-sum .sbox:last-child{grid-column:1 / -1}
-.admin-sum .sbox{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
-.admin-sum .sbox b{display:block;font-family:"Noto Serif KR",serif;font-size:19px;color:#8F6B26;line-height:1.25}
-.admin-sum .sbox span{font-size:11.5px;color:#7A766D;display:block;overflow-wrap:anywhere}
-.admin-tabs{margin:12px 16px 0}
-.admin-tabs button{min-height:40px;font-size:13.5px}
+.admin-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--charcoal);color:#fff;padding:10px 15px 9px;border-bottom:2px solid var(--gold)}
+.admin-hd .kicker{margin:0 0 1px;font-size:9.5px;letter-spacing:.2em;color:#D9C08C}
+.admin-hd h2{margin:0;font-size:17.5px;font-weight:600;color:#fff;line-height:1.2}
+.admin-hd-btns{display:flex;align-items:center;gap:7px;flex:none}
+.admin-mini{min-height:30px;padding:0 9px;border-radius:8px;border:1px solid #5A6272;background:#39404D;color:#F0EBDF;font-size:12px;line-height:1}
+.admin-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+.admin-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px 14px 0}
+.admin-sum .sbox:last-child{grid-column:span 2}
+.admin-sum .sbox{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0;display:flex;align-items:baseline;gap:6px}
+.admin-sum .sbox b{font-family:"Noto Serif KR",serif;font-size:17px;color:#8F6B26;line-height:1.2;flex:none}
+.admin-sum .sbox span{font-size:10.5px;color:#7A766D;display:block;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.admin-tabwrap{position:sticky;top:0;z-index:3;background:var(--ivory);padding:8px 0 6px;flex:none}
+.admin-tabs{margin:0 14px;padding:3px}
+.admin-tabs button{min-height:34px;font-size:13px}
 /* v2.11: 관리자 시험 등록(회원가입·로그인 없이 구인·구직 글 올리기) */
-.admin-test{margin:12px 16px 0;padding:10px 12px;background:#FFF9EC;border:1px solid #E8D4A6;border-radius:12px}
-.admin-test-lab{margin:0 0 8px;font-size:12.5px;font-weight:600;color:#7A5B21;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
-.admin-test-lab span{font-weight:400;color:#8A857B;font-size:11.5px}
-.admin-test-btns{display:flex;gap:8px;flex-wrap:wrap}
-.admin-test-btns button{flex:1 1 170px;min-height:42px;border-radius:10px;border:1px solid #C9A65C;background:#fff;color:#6B4E12;font-size:13px;font-weight:600;padding:0 10px}
+.admin-test{margin:8px 14px 0;padding:7px 10px;background:#FFF9EC;border:1px solid #E8D4A6;border-radius:11px}
+.admin-test-lab{margin:0 0 6px;font-size:12px;font-weight:600;color:#7A5B21;display:flex;flex-wrap:wrap;gap:5px;align-items:baseline;line-height:1.3}
+.admin-test-lab span{font-weight:400;color:#8A857B;font-size:11px}
+.admin-test-btns{display:flex;gap:6px;flex-wrap:wrap}
+.admin-test-btns button{flex:1 1 140px;min-height:32px;border-radius:9px;border:1px solid #C9A65C;background:#fff;color:#6B4E12;font-size:12.5px;font-weight:600;padding:0 8px;line-height:1.15}
 .admin-test-btns button:hover{background:#F6EBD2}
 .admin-test-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 16px 0;padding:10px 12px;border-radius:12px;border:1px solid #C9A65C;background:#FFF6E2;color:#6B4E12;font-size:12.5px;line-height:1.45}
 .admin-test-bar b{font-weight:700}
 .admin-test-bar button{flex:none;min-height:34px;padding:0 11px;border-radius:8px;border:1px solid #D8C39A;background:#fff;color:#7A5B21;font-size:12px;font-weight:600}
 .admin-test-bar[hidden]{display:none}
-.admin-body{padding:10px 16px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
-.admin-note{margin:8px 0;font-size:11.5px;color:#8A857B;line-height:1.5}
-.admin-search input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:14px;color:var(--ink)}
-.admin-switch{display:flex;gap:4px;padding:4px;background:var(--white);border:1px solid var(--line);border-radius:12px}
-.admin-switch button{flex:1;min-height:38px;border:0;border-radius:9px;background:none;font-size:13px;color:#5A5852;padding:0 4px}
+.admin-body{padding:2px 14px 14px;flex:none}
+.admin-note{margin:6px 0;font-size:11.5px;color:#8A857B;line-height:1.45}
+.admin-search input{width:100%;min-height:38px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 11px;font-size:13.5px;color:var(--ink)}
+.admin-switch{display:flex;gap:3px;padding:3px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.admin-switch button{flex:1;min-height:32px;border:0;border-radius:8px;background:none;font-size:12.5px;color:#5A5852;padding:0 4px}
 .admin-switch button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
 .admin-pane[hidden]{display:none}
-.arow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.arow{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin-bottom:5px}
 .arow-main{min-width:0;flex:1 1 auto}
-.arow-t{margin:0;font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
-.arow-s{margin:4px 0 0;font-size:11.5px;color:#7A766D;line-height:1.5;overflow-wrap:anywhere}
-.arow-btns{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:46%}
-.arow-btns button{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;color:#3C3933;font-weight:600;white-space:nowrap}
+.arow-t{margin:0;font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap;overflow-wrap:anywhere;line-height:1.3}
+.arow-s{margin:2px 0 0;font-size:11.5px;color:#7A766D;line-height:1.35;overflow-wrap:anywhere}
+.arow-btns{display:flex;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:50%;align-self:center}
+.arow-btns button{min-height:27px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11.5px;color:#3C3933;font-weight:600;white-space:nowrap;line-height:1}
+/* v2.16: 게시글 관리 행 — 제목·버튼이 첫 줄, 설명은 아래 전체 폭(버튼이 3개여도 안 접힘) */
+.arow-post{flex-direction:column;align-items:stretch;gap:0}
+.arow-line{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px}
+.arow-line .arow-t{flex:1 1 140px;min-width:0}
+.arow-post .arow-btns{max-width:none;flex:0 0 auto;margin-left:auto;align-self:flex-start}
+.arow-post .arow-s{margin-top:2px}
 .arow-btns button.danger{border-color:#E4CFCA;background:#F4E7E4;color:#8C3325}
 .arow-btns button.gold{border-color:#D9C08C;background:var(--gold-light);color:#6E5320}
 .tag-susp{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:#F4E7E4;color:#8C3325;border:1px solid #E4CFCA;font-size:10.5px;font-weight:700}
@@ -812,12 +821,48 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .admin-logout button{border:0;background:none;color:#8A857B;font-size:12px;text-decoration:underline;min-height:36px}
 .admin-gate-note{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
 .admin-gate-card .field{margin-bottom:11px}
+
+/* ---------- v2.16 관리자 모드 상시 바 · 메인 화면 관리 버튼 ---------- */
+.admin-mode-bar{background:#39404D;border-top:1px solid #4E5566;color:#F2ECDF}
+.admin-mode-bar[hidden]{display:none}
+.amb-inner{max-width:480px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.amb-lab{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amb-lab b{color:#F0C97A;font-weight:700}
+.amb-btns{display:flex;gap:6px;flex:none}
+.amb-btns button{min-height:29px;padding:0 10px;border-radius:8px;border:1px solid #6C7789;background:#4A5364;color:#F4EFE3;font-size:12px;font-weight:600;white-space:nowrap;line-height:1}
+#ambOpen{background:#C9A65C;border-color:#D9C08C;color:#3A2E12}
+#ambOpen:hover{background:#D6B570}
+.amb-btns button:active{transform:scale(.97)}
+@media (min-width:900px){ .amb-inner{max-width:900px;padding:6px 24px} }
+
+.adm-acts{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin:3px 0 0;padding-top:3px;border-top:1px dashed #DCE4EC;pointer-events:auto;position:relative;z-index:3}
+.card .adm-acts{border-top-color:#EFE9DC}
+.adm-mini{min-height:23px;padding:0 7px;border-radius:6px;border:1px solid #CEDAE6;background:#fff;color:#3C4B5C;font-size:10.5px;font-weight:700;line-height:1;white-space:nowrap;pointer-events:auto}
+.adm-mini:hover{background:#EFF6FC}
+.adm-mini.on{color:#2E7D4F;border-color:#BFDCC9;background:#F1F8F3}
+.adm-mini.danger{color:#8C3325;border-color:#E4CFCA;background:#FBF2F0}
+.adm-mini.danger:hover{background:#F6E3DF}
+.adm-inline{margin:0 0 0 auto;flex:none}
+.post-card.adm-on .prow{padding-right:44px}
+.post-card.adm-on .pmeta{padding-right:44px}
+.post .post-adm{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;padding:0;border:0;z-index:3}
+.post .post-adm .adm-mini{min-height:21px;font-size:10px;padding:0 6px}
+.cta.adm-cta{margin-top:8px;gap:6px}
+.cta.adm-cta button{flex:1;min-height:40px;padding:0 8px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;line-height:1}
+.cta.adm-cta .adm-gold{border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320}
+.cta.adm-cta .adm-danger{border:1px solid #E4CFCA;background:#F4E7E4;color:#8C3325}
+.cta.adm-cta .adm-plain{border:1px solid #E3D3AE;background:#FBF6EA;color:#8F6B26}
 @media (min-width:720px){
   .admin{padding:24px}
   .admin-card{max-height:calc(100vh - 48px)}
-  .admin-sum{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .admin-sum{grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 20px 0}
   .admin-sum .sbox:last-child{grid-column:auto}
+  .admin-sum .sbox{flex-direction:column;align-items:flex-start;gap:0}
+  .admin-test{margin:10px 20px 0}
+  .admin-tabs{margin:0 20px}
+  .admin-body{padding:2px 20px 16px}
   .arow-btns{max-width:none}
+  .admin-scroll{flex:1 1 auto}
 }
 @media (max-width:380px){
   .arow{flex-wrap:wrap}
@@ -1130,6 +1175,16 @@ body.legal-page .tabbar{display:none}
       <button id="authBtn" class="pill auth-pill" type="button" aria-label="로그인 또는 회원가입">
         <span class="role-badge sm" id="authRole" hidden>사장님</span><span id="authLabel">로그인</span>
       </button>
+    </div>
+  </div>
+  <!-- v2.16: 관리자 로그인 상태에서만 보이는 상시 바 (일반 회원·비로그인은 hidden) -->
+  <div class="admin-mode-bar" id="adminModeBar" hidden>
+    <div class="amb-inner">
+      <span class="amb-lab">👑 <b>관리자 모드 ON</b></span>
+      <div class="amb-btns">
+        <button type="button" id="ambOpen">관리창 열기</button>
+        <button type="button" id="ambExit">관리 종료</button>
+      </div>
     </div>
   </div>
 </header>
@@ -1878,7 +1933,7 @@ body.legal-page .tabbar{display:none}
 
     <div class="admin-entry">
       <button class="admin-entry-btn" id="adminOpen" type="button">👑 관리자 모드</button>
-      <p class="admin-entry-note">관리자 비밀번호로 회원·게시글을 관리합니다.</p>
+      <p class="admin-entry-note" id="adminEntryNote">관리자 비밀번호로 회원·게시글을 관리합니다.</p>
     </div>
   </section>
 
@@ -2203,6 +2258,7 @@ body.legal-page .tabbar{display:none}
         </button>
       </div>
     </div>
+    <div class="admin-scroll" id="adminScroll">
     <div class="admin-sum" id="adminSum"></div>
     <div class="admin-test" id="adminTest">
       <p class="admin-test-lab">🧪 시험 등록 <span>회원가입·로그인 없이 글 올리기 폼에서 바로 등록합니다</span></p>
@@ -2211,9 +2267,11 @@ body.legal-page .tabbar{display:none}
         <button type="button" id="adminTestSeeker">+ 시험 구직 글 올리기</button>
       </div>
     </div>
+    <div class="admin-tabwrap">
     <div class="auth-tabs admin-tabs" role="tablist" aria-label="관리 항목">
       <button type="button" role="tab" data-admintab="members" aria-selected="true">회원 관리</button>
       <button type="button" role="tab" data-admintab="posts" aria-selected="false">게시글 관리</button>
+    </div>
     </div>
     <div class="admin-body">
       <section class="admin-pane" id="adminPaneMembers">
@@ -2233,6 +2291,7 @@ body.legal-page .tabbar{display:none}
         <div id="adminPostList"></div>
       </section>
       <p class="admin-logout"><button type="button" id="adminSignOut">관리자 모드 종료</button></p>
+    </div>
     </div>
   </div>
 </div>
@@ -3585,6 +3644,7 @@ window.HJ_LEGAL = {
         '<span class="pay">'+esc(payLine)+'</span><span class="sep">·</span>' +
         '<span class="jc-career">'+esc(xlateVal(career))+'</span></p></div>' +
       '<button class="jc-fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'" aria-label="'+esc(p.hotel)+' 관심 저장">'+(saved?"★":"☆")+'</button>' +
+      (p.sample ? '' : admCardActsHTML("job", p.id, p.closed)) +
     '</article>';
   }
   /* v2.13: 메인 목록 카드 번역 ------------------------------------------------------
@@ -3752,6 +3812,7 @@ window.HJ_LEGAL = {
         '<span class="pay" title="'+esc(String(p.pay || ""))+'">'+esc(seekerPayText(p))+'</span></div>' +
       '<div class="sc-foot"><p class="sc-tags">'+tagLine+'</p>' +
         '<button class="btn-dark sc-btn" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">'+esc(dt("scDetail"))+'</button></div>' +
+      (p.sample ? '' : admCardActsHTML("seeker", p.id, p.closed)) +
     '</article>';
   }
   var skListSeq = 0;
@@ -4133,7 +4194,8 @@ window.HJ_LEGAL = {
     }
     $("cPosts").innerHTML = list.map(function(p){
       var cm = commentsOf(p.id).length;
-      return '<article class="post post-card" data-cid="'+esc(p.id)+'">' +
+      var adm = isAdminOn() && !p.sample;
+      return '<article class="post post-card'+(adm?' adm-on':'')+'" data-cid="'+esc(p.id)+'">' +
         '<button class="stretch" type="button" data-thread="'+esc(p.id)+'" aria-label="'+esc(p.title)+' 글 열기"></button>' +
         '<div class="prow">' +
           (p.topic ? '<span class="tagboard">'+esc(p.topic)+'</span>' : '') +
@@ -4145,6 +4207,7 @@ window.HJ_LEGAL = {
           (p.sample?'<span class="psample">샘플</span>':'') +
           (cm?'<span class="cmt">댓글 '+cm+'</span>':'') +
         '</div>' +
+        (adm ? '<div class="adm-acts post-adm"><button type="button" class="adm-mini danger" data-admdel="thread|'+esc(p.id)+'">🗑️ 삭제</button></div>' : '') +
       '</article>';
     }).join("");
   }
@@ -4185,6 +4248,7 @@ window.HJ_LEGAL = {
             '<button class="btn-line" type="button" id="threadBack">목록으로</button>' +
             (isMyCPost(p) ? '<button class="btn-line" type="button" data-cpost-edit="'+esc(p.id)+'">수정</button>' : '') +
             (isMyCPost(p) ? '<button class="btn-line" type="button" data-cpost-del="'+esc(p.id)+'" style="color:#8C3325">내 글 삭제</button>' : '') +
+            ((isAdminOn() && !p.sample) ? '<button class="btn-line" type="button" data-admdel="thread|'+esc(p.id)+'" style="color:#8C3325">🗑️ 관리자 삭제</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="cmts"><h3>댓글 '+cs.length+'</h3>'+cmtHtml+'</div>' +
@@ -4400,7 +4464,7 @@ window.HJ_LEGAL = {
   }
 
   /* ---------- 렌더 ---------- */
-  function renderAll(){ renderJobs(); renderSeekers(); renderMe(); renderCommunity(); renderAuth(); renderSearch(); renderMenu(); }
+  function renderAll(){ renderJobs(); renderSeekers(); renderMe(); renderCommunity(); renderAuth(); renderSearch(); renderMenu(); renderAdminModeBar(); }
 
   /* ---------- 탭 ---------- */
   function setLmodeUI(mode){
@@ -4975,6 +5039,7 @@ window.HJ_LEGAL = {
           '<button class="btn-dark" type="button" id="applyBtn">'+esc(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply")))+'</button>' +
         '</div>' +
         (isMine(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditJob">✏️ 수정</button></div>' : '') +
+        (p.sample ? '' : admDetailActsHTML("job", p.id, p.closed, isMine(p))) +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.", p.sample) : '') +
         (applied && applyRec ? '<p class="applied-at">'+esc(dtf("dtAppliedAt", { time: fmtDateTime(applyRec.at) }))+'</p>' : '') +
       '</section>' +
@@ -5261,6 +5326,7 @@ window.HJ_LEGAL = {
           '<button class="btn-dark" type="button" id="sContactBtn">'+esc(revealed?dt("dtViewContactAgain"):dt("dtViewContact"))+'</button>' +
         '</div>' +
         (isMySeeker(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditSeeker">✏️ 수정</button></div>' : '') +
+        (p.sample ? '' : admDetailActsHTML("seeker", p.id, p.closed, isMySeeker(p))) +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] 구직정보 보고 연락드립니다. " + p.position + " 자리 있습니다.", p.sample) : '') +
       '</div>' +
       '<div class="detail-body"><h3>'+esc(dt("sqAbout"))+'</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p>' +
@@ -5358,8 +5424,9 @@ window.HJ_LEGAL = {
     var editingId = state.editingJob;
     var old = null;
     if(editingId) old = state.posts.filter(function(x){ return x.id === editingId; })[0] || null;
-    /* v2.15: 수정 중인 글이 🧪 시험 등록 글(admin-test)이면 로그인창 없이 그대로 저장한다 */
-    if(!(old && isTestMine(old)) && !requireLogin("post")) return;
+    /* v2.15: 수정 중인 글이 🧪 시험 등록 글(admin-test)이면 로그인창 없이 그대로 저장한다
+       v2.16: 관리자 모드에서는 로그인 없이도 남의 글을 **수정**해 저장한다(새 글 등록은 대상이 아니다) */
+    if(!(old && (isAdminOn() || isTestMine(old))) && !requireLogin("post")) return;
     var data = readJobForm();
     var bad = validateJob(data);
     if(bad.length){
@@ -5458,9 +5525,9 @@ window.HJ_LEGAL = {
   }
   function startEditJob(id){
     var p = findPost(id);
-    if(!p || !isMine(p)) return;
+    if(!p || (!isMine(p) && !isAdminOn())) return;       /* v2.16: 관리자는 남의 공고도 바로 고친다 */
     /* v2.15: 🧪 시험 등록 글은 로그인하지 않아도 본인이 바로 고친다 */
-    if(!isTestMine(p) && !requireLogin("post")) return;
+    if(!isAdminOn() && !isTestMine(p) && !requireLogin("post")) return;
     state.editingJob = id;
     renderAuth();   /* 비로그인 시험 글 수정이면 로그인 안내 대신 글 올리기 폼을 보여 준다 */
     fillJobForm(p);
@@ -5547,8 +5614,9 @@ window.HJ_LEGAL = {
     var editingId = state.editingSeeker;
     var old = null;
     if(editingId) old = state.seekers.filter(function(x){ return x.id === editingId; })[0] || null;
-    /* v2.15: 수정 중인 이력서가 🧪 시험 등록 글이면 로그인창 없이 저장한다 */
-    if(!(old && isTestMine(old)) && !requireLogin("post")) return;
+    /* v2.15: 수정 중인 이력서가 🧪 시험 등록 글이면 로그인창 없이 저장한다
+       v2.16: 관리자 모드에서는 남의 이력서도 로그인 없이 수정해 저장한다 */
+    if(!(old && (isAdminOn() || isTestMine(old))) && !requireLogin("post")) return;
     var data = readSeekerForm();
     var bad = validateSeeker(data);
     if(bad.length){
@@ -5645,9 +5713,9 @@ window.HJ_LEGAL = {
   }
   function startEditSeeker(id){
     var p = findSeeker(id);
-    if(!p || !isMySeeker(p)) return;
+    if(!p || (!isMySeeker(p) && !isAdminOn())) return;    /* v2.16: 관리자는 남의 이력서도 바로 고친다 */
     /* v2.15: 🧪 시험 등록 이력서도 로그인 없이 본인이 고친다 */
-    if(!isTestMine(p) && !requireLogin("post")) return;
+    if(!isAdminOn() && !isTestMine(p) && !requireLogin("post")) return;
     state.editingSeeker = id;
     renderAuth();
     fillSeekerForm(p);
@@ -6758,6 +6826,7 @@ window.HJ_LEGAL = {
         return;
       }
       setAdminOn(true);
+      renderAdminModeBar();
       openAdmin();
     }).catch(function(){
       err.textContent = "이 브라우저에서는 확인할 수 없습니다. https 주소에서 다시 시도해 주세요.";
@@ -6796,6 +6865,113 @@ window.HJ_LEGAL = {
     renderAll();
   }
   function closeAdmin(){ navLayerClose("admin", closeAdminUI); }
+
+  /* ---------- v2.16: 메인 화면을 보면서 바로 관리 ----------
+     · 관리자(sessionStorage hoteljob_admin_v1="1")일 때만 헤더 아래 '👑 관리자 모드 ON' 바를 띄운다.
+     · 일반 회원·비로그인은 바도, 목록·상세의 관리 버튼도 화면에 만들지 않는다(노출 0건).
+     · 목록 카드·상세 화면의 버튼도 관리자 창과 같은 함수를 쓴다(한 곳에서 고치면 다 같이 바뀐다). */
+  function renderAdminModeBar(){
+    var bar = $("adminModeBar");
+    if(!bar) return;
+    var on = isAdminOn();
+    bar.hidden = !on;
+    var note = $("adminEntryNote");
+    if(note) note.textContent = on
+      ? "지금 관리자 모드입니다. 버튼을 누르면 비밀번호 없이 바로 관리자 창이 열립니다."
+      : "관리자 비밀번호로 회원·게시글을 관리합니다.";
+  }
+  function admLabelOf(kind){ return kind === "seeker" ? "구직정보" : kind === "thread" ? "커뮤니티 글" : "채용공고"; }
+  function admPathOf(kind){ return kind === "seeker" ? "/seekers/" : kind === "thread" ? "/community/posts/" : "/posts/"; }
+  function admCacheKeyOf(kind){ return kind === "seeker" ? "seekers" : kind === "thread" ? "cposts" : "posts"; }
+  /* 목록 카드 속 콤팩트 관리 줄 (관리자만) */
+  function admCardActsHTML(kind, id, closed){
+    if(!isAdminOn()) return "";
+    var b = "";
+    if(kind === "job") b += '<button type="button" class="adm-mini' + (closed ? " on" : "") + '" data-admclosed="' + esc(id) + '">' + (closed ? "모집중" : "마감") + '</button>';
+    b += '<button type="button" class="adm-mini" data-admedit="' + esc(kind) + '|' + esc(id) + '">수정</button>';
+    b += '<button type="button" class="adm-mini danger" data-admdel="' + esc(kind) + '|' + esc(id) + '">삭제</button>';
+    return '<div class="adm-acts">' + b + '</div>';
+  }
+  /* 상세 화면의 관리 버튼 줄 (관리자만) */
+  function admDetailActsHTML(kind, id, closed, mine){
+    if(!isAdminOn()) return "";
+    var b = "";
+    if(kind === "job") b += '<button class="adm-gold" type="button" data-admclosed="' + esc(id) + '">' + (closed ? "모집중으로" : "마감하기") + '</button>';
+    if(!mine) b += '<button class="adm-plain" type="button" data-admedit="' + esc(kind) + '|' + esc(id) + '">✏️ 수정</button>';
+    b += '<button class="adm-danger" type="button" data-admdel="' + esc(kind) + '|' + esc(id) + '">🗑️ 삭제</button>';
+    return '<div class="cta adm-cta">' + b + '</div>';
+  }
+  function adminSetClosed(id){
+    var p = findPost(id);
+    var ap = adminListOf("posts").filter(function(x){ return x.id === id; })[0] || null;
+    if(!p && !ap) return;
+    var next = !(p ? !!p.closed : !!ap.closed), now = new Date().toISOString();
+    fbPatch("/posts/" + encodeURIComponent(id), {closed: next, updatedAt: now}).then(function(){
+      if(adminState.data && adminState.data.posts && adminState.data.posts[id]) adminState.data.posts[id].closed = next;
+      var local = state.posts.filter(function(x){ return x.id === id; })[0];
+      if(local){ local.closed = next; local.updatedAt = now; saveLocal(); }
+      if(state.detailId === id && $("sheet").classList.contains("open")) openDetailUI(id, false);
+      renderAll();
+      if($("adminSheet").classList.contains("open")) renderAdmin();
+      toast(next ? "공고를 마감했습니다." : "공고를 모집중으로 바꿨습니다.");
+    }).catch(function(){ toast("공고 상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요."); });
+  }
+  function adminRemoveTarget(spec){
+    var parts = String(spec || "").split("|");
+    var kind = (parts[0] === "seeker" || parts[0] === "thread") ? parts[0] : "job";
+    adminRemove(kind, parts[1]);
+  }
+  function adminRemove(kind, id){
+    var label = admLabelOf(kind);
+    if(!confirm(label + "을(를) 삭제할까요? 되돌릴 수 없습니다.")) return;
+    fbDelete(admPathOf(kind) + encodeURIComponent(id)).then(function(){
+      if(kind === "job") state.posts = state.posts.filter(function(x){ return x.id !== id; });
+      else if(kind === "seeker") state.seekers = state.seekers.filter(function(x){ return x.id !== id; });
+      else state.cposts = state.cposts.filter(function(x){ return x.id !== id; });
+      if(adminState.data){
+        var key = admCacheKeyOf(kind);
+        if(adminState.data[key]) delete adminState.data[key][id];
+      }
+      saveLocal();
+      if(state.detailId === id || state.threadId === id) closeDetail();
+      renderAll();
+      if($("adminSheet").classList.contains("open")) renderAdmin();
+      toast(label + "을(를) 삭제했습니다.");
+    }).catch(function(){ toast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요."); });
+  }
+  function adminEditTarget(spec){
+    var parts = String(spec || "").split("|");
+    var kind = parts[0] === "seeker" ? "seeker" : "job";
+    if(!isAdminOn() || !parts[1]) return;
+    /* 상세(모달) 안에서 누른 경우 — 상세를 먼저 닫고 수정 폼으로 */
+    if($("sheet").classList.contains("open")){ editFromDetail(kind, parts[1]); return; }
+    if(kind === "seeker") startEditSeeker(parts[1]);
+    else startEditJob(parts[1]);
+  }
+  /* 관리자 창 '게시글 관리'의 [보기] — 관리자 창을 닫고 메인 화면에서 그 글 상세를 연다 */
+  function adminViewPost(id){
+    var kind = adminState.mode === "seekers" ? "seeker" : adminState.mode === "community" ? "thread" : "job";
+    NAV.layers = NAV.layers.filter(function(x){ return x.k !== "admin" && x.k !== "adminGate"; });
+    if($("adminSheet").classList.contains("open")) closeAdminUI();
+    if($("adminGate").classList.contains("open")) closeAdminGateUI();
+    navReplace();
+    if(kind === "seeker") openSeekerDetail(id);
+    else if(kind === "thread") openThread(id);
+    else openDetail(id);
+  }
+  function adminExit(){
+    setAdminOn(false);
+    adminState.loaded = false;
+    adminState.data = null;
+    clearAdminTest(true);
+    NAV.layers = NAV.layers.filter(function(x){ return x.k !== "admin" && x.k !== "adminGate"; });
+    if($("adminSheet").classList.contains("open")) closeAdminUI();
+    if($("adminGate").classList.contains("open")) closeAdminGateUI();
+    navReplace();
+    renderAdminModeBar();
+    renderAll();
+    toast("관리자 모드를 종료했습니다.");
+  }
   /* ---------- v2.11: 관리자 시험 등록 (회원가입·로그인 없이 구인·구직 글 올리기) ----------
      · 👑 관리자 창의 두 버튼으로 들어온다. 폼은 일반 글 올리기와 같고, 작성자만 admin-test 로 기록된다.
      · 목록에 바로 노출되어 번역·점프를 실제처럼 시험할 수 있고, 게시글 관리에서 바로 삭제한다.
@@ -6979,14 +7155,15 @@ window.HJ_LEGAL = {
         title = p.title || "커뮤니티 글";
         meta = [p.board === "staff" ? "종사자" : (p.board === "business" ? "사업자" : ""), p.topic, p.createdAt ? koDate(p.createdAt) : ""].filter(Boolean).join(" · ");
       }
-      var btns = "";
+      var btns = '<button type="button" data-viewpost="' + esc(p.id) + '">보기</button>';
       if(adminState.mode === "jobs"){
         btns += '<button type="button" class="gold" data-closed="' + esc(p.id) + '">' + (p.closed ? "모집중으로" : "마감으로") + '</button>';
       }
       btns += '<button type="button" class="danger" data-delpost="' + esc(p.id) + '">삭제</button>';
-      return '<div class="arow">' +
-        '<div class="arow-main"><p class="arow-t">' + esc(title) + '</p><p class="arow-s">' + esc(meta) + '</p></div>' +
-        '<div class="arow-btns">' + btns + '</div>' +
+      return '<div class="arow arow-post">' +
+        '<div class="arow-line"><p class="arow-t">' + esc(title) + '</p>' +
+          '<div class="arow-btns">' + btns + '</div></div>' +
+        '<p class="arow-s">' + esc(meta) + '</p>' +
       '</div>';
     }).join("");
   }
@@ -7036,32 +7213,11 @@ window.HJ_LEGAL = {
     });
   }
   function adminToggleClosed(id){
-    var p = adminListOf("posts").filter(function(x){ return x.id === id; })[0];
-    if(!p) return;
-    var next = !p.closed, now = new Date().toISOString();
-    fbPatch("/posts/" + encodeURIComponent(id), {closed: next, updatedAt: now}).then(function(){
-      if(adminState.data && adminState.data.posts && adminState.data.posts[id]) adminState.data.posts[id].closed = next;
-      var local = state.posts.filter(function(x){ return x.id === id; })[0];
-      if(local){ local.closed = next; local.updatedAt = now; saveLocal(); }
-      renderAdmin();
-      toast(next ? "공고를 마감했습니다." : "공고를 모집중으로 바꿨습니다.");
-    }).catch(function(){ toast("공고 상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요."); });
+    adminSetClosed(id);
   }
   function adminDeletePost(id){
-    var path = adminState.mode === "seekers" ? "/seekers/" : adminState.mode === "community" ? "/community/posts/" : "/posts/";
-    var key = adminState.mode === "seekers" ? "seekers" : adminState.mode === "community" ? "cposts" : "posts";
-    var label = adminState.mode === "seekers" ? "구직정보" : adminState.mode === "community" ? "커뮤니티 글" : "채용공고";
-    if(!confirm(label + "을(를) 삭제할까요? 되돌릴 수 없습니다.")) return;
-    fbDelete(path + encodeURIComponent(id)).then(function(){
-      if(adminState.data && adminState.data[key]) delete adminState.data[key][id];
-      if(key === "posts") state.posts = state.posts.filter(function(x){ return x.id !== id; });
-      if(key === "seekers") state.seekers = state.seekers.filter(function(x){ return x.id !== id; });
-      if(key === "cposts") state.cposts = state.cposts.filter(function(x){ return x.id !== id; });
-      saveLocal();
-      renderAll();
-      renderAdmin();
-      toast(label + "을(를) 삭제했습니다.");
-    }).catch(function(){ toast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요."); });
+    var kind = adminState.mode === "seekers" ? "seeker" : adminState.mode === "community" ? "thread" : "job";
+    adminRemove(kind, id);
   }
 
   /* ---------- 이벤트 ---------- */
@@ -8012,8 +8168,13 @@ window.HJ_LEGAL = {
     });
 
     document.addEventListener("click", function(e){
-      var t = e.target.closest("[data-open],[data-save],[data-fav],[data-toggle],[data-del],[data-unsave],[data-edit],[data-edit-seeker],[data-jump],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave],[data-thread],[data-cpost-edit],[data-cpost-del],[data-cmt-del],[data-copy],[data-apply-del]");
+      var t = e.target.closest("[data-admclosed],[data-admedit],[data-admdel],[data-open],[data-save],[data-fav],[data-toggle],[data-del],[data-unsave],[data-edit],[data-edit-seeker],[data-jump],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave],[data-thread],[data-cpost-edit],[data-cpost-del],[data-cmt-del],[data-copy],[data-apply-del]");
       if(!t) return;
+
+      /* v2.16: 목록 카드·상세 화면의 관리 버튼(관리자 창 없이 바로 처리) */
+      if(t.hasAttribute("data-admclosed")){ e.stopPropagation(); adminSetClosed(t.getAttribute("data-admclosed")); return; }
+      if(t.hasAttribute("data-admedit")){ e.stopPropagation(); adminEditTarget(t.getAttribute("data-admedit")); return; }
+      if(t.hasAttribute("data-admdel")){ e.stopPropagation(); adminRemoveTarget(t.getAttribute("data-admdel")); return; }
 
       if(t.hasAttribute("data-fav")){
         e.stopPropagation();
@@ -8329,6 +8490,9 @@ window.HJ_LEGAL = {
     $("adminGateClose").addEventListener("click", closeAdminGate);
     $("adminGate").addEventListener("click", function(e){ if(e.target === this) closeAdminGate(); });
     $("adminClose").addEventListener("click", closeAdmin);
+    /* v2.16: 메인 화면 상단 '👑 관리자 모드 ON' 바 */
+    if($("ambOpen")) $("ambOpen").addEventListener("click", function(){ if(isAdminOn()) openAdmin(); else openAdminGate(); });
+    if($("ambExit")) $("ambExit").addEventListener("click", adminExit);
     $("adminTestJob").addEventListener("click", function(){ setAdminTest("jobs"); });
     $("adminTestSeeker").addEventListener("click", function(){ setAdminTest("seekers"); });
     $("adminTestOff").addEventListener("click", function(){ clearAdminTest(false); setTab("list"); });
@@ -8358,6 +8522,8 @@ window.HJ_LEGAL = {
       if(d) adminDeleteUser(d.getAttribute("data-deluser"));
     });
     $("adminPostList").addEventListener("click", function(e){
+      var v = e.target.closest("[data-viewpost]");
+      if(v){ adminViewPost(v.getAttribute("data-viewpost")); return; }
       var c = e.target.closest("[data-closed]");
       if(c){ adminToggleClosed(c.getAttribute("data-closed")); return; }
       var d = e.target.closest("[data-delpost]");
