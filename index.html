@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.20 (2026-12-16) — 회원가입 2단계(일반회원·사업자회원) · 입력 규칙 검증 · 카카오 우편번호 -->
+<!-- 호텔잡 v2.21 (2026-12-16) — 커뮤니티 글쓰기 로그인 회원 전용 · 게시글 무조건 자동 익명(닉네임칸·익명 체크박스 제거) -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -479,6 +479,8 @@ a{color:inherit}
   .xbar-t{flex:1 1 200px}
 }
 .board-desc{margin:0 18px 8px;color:var(--muted);font-size:12.5px;line-height:1.5;word-break:keep-all}
+/* v2.21: 익명 커뮤니티 자동 익명 안내 */
+.community-anon-note{margin:0 18px 10px;padding:10px 12px;background:var(--gold-light);border:1px solid #E8D8B8;border-radius:10px;color:#6E5320;font-size:12.5px;line-height:1.5;font-weight:500}
 .board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 10px}
 .board-head span{color:var(--muted);font-size:12.5px}
 .post{background:var(--white);border:1px solid var(--line);border-radius:12px;margin:0 16px 10px;padding:14px;position:relative}
@@ -566,6 +568,10 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .pill.auth-pill{border-color:#5A6272;background:#39404D;color:#F0EBDF;max-width:138px;padding:0 10px;overflow:hidden}
 .pill.auth-pill.in{border-color:#B88E44;background:#3C3423;color:#F7F0E1}
 .pill.auth-pill .role-badge{flex:none}
+/* v2.21: 헤더 [회원가입] — 로그인 옆 골드 버튼(비로그인만) */
+.pill.join-pill{border-color:#C89A4C;background:var(--gold);color:#2B2318;font-weight:700;padding:0 10px;flex:0 1 auto;min-width:0;max-width:132px;overflow:hidden}
+.pill.join-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hd-actions{gap:5px;flex-wrap:nowrap}
 #authLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .role-badge{
   display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;
@@ -598,9 +604,10 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
   flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #5A6272;background:none;color:#E9E4D8;
   display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;padding:0;
 }
-/* v2.10: 로그인·회원가입 모달 언어 선택 */
-.auth-langrow{display:flex;justify-content:flex-end;margin:10px 16px 0}
-.auth-lang{max-width:200px;min-height:32px;font-size:11.5px;padding:0 22px 0 10px}
+/* v2.10: 로그인·회원가입 모달 언어 선택 — v2.21: 가로 전체 폭 */
+.auth-langrow{display:flex;margin:10px 16px 0}
+.auth-lang{width:100%;max-width:none;min-height:36px;font-size:12px;padding:0 30px 0 12px;background-color:var(--ivory)}
+.auth-lang.on{background-color:#FFFDF8}
 .auth-tabs{display:flex;gap:4px;padding:4px;margin:12px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:12px}
 .auth-tabs button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-size:14px;color:#5A5852;font-weight:500}
 .auth-tabs button[aria-selected="true"]{background:var(--charcoal);color:#fff;font-weight:600}
@@ -742,14 +749,17 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .gate .gate-note{margin-top:12px;font-size:12px;color:#8A857B}
 
 @media (max-width:380px){
-  .pill.auth-pill{max-width:112px}
+  .pill.auth-pill{max-width:104px}
+  .pill.join-pill{max-width:96px;padding:0 8px}
 }
 
 @media (max-width:360px){
-  .hd-inner{padding:14px 16px 12px;gap:8px}
-  .hd h1{font-size:22px}
+  .hd-inner{padding:14px 14px 12px;gap:6px;grid-template-columns:auto minmax(0,1fr) auto}
+  .hd h1{font-size:21px}
   .hd .kicker{font-size:9.5px;letter-spacing:.14em}
-  .hd-actions{gap:5px}
+  .hd-actions{gap:4px}
+  .pill.auth-pill{max-width:96px;padding:0 9px}
+  .pill.join-pill{max-width:84px;padding:0 8px;font-size:10.5px}
   .tab{font-size:11px}
   table.spec th{width:76px;font-size:12px}
   .switch button{font-size:12.5px}
@@ -782,6 +792,7 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
   .page-head{padding:24px 32px 2px}
   .switch,.seg{margin-left:24px;margin-right:24px}
   .board-desc{margin-left:26px;margin-right:26px}
+  .community-anon-note{margin-left:26px;margin-right:26px}
   .board-head{padding:10px 24px}
   #view-me,#view-community{max-width:980px;margin:0 auto}
   .gate{max-width:760px;margin:20px 26px 8px}
@@ -1161,6 +1172,10 @@ body.legal-page .tabbar{display:none}
 .drawer-panel{position:absolute;left:0;top:0;bottom:0;width:min(330px,88vw);background:var(--ivory);display:flex;flex-direction:column;box-shadow:22px 0 60px rgba(0,0,0,.28);transform:translateX(-102%);transition:transform .22s ease}
 .drawer.open .drawer-panel{transform:none}
 .drawer-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--charcoal);border-bottom:2px solid var(--gold);padding:10px 10px 9px 14px}
+/* v2.21: 드로어 맨 위 언어 선택 — 가로 꽉 차게(전체 폭) */
+.drawer-langrow{flex:none;display:flex;background:var(--charcoal);padding:0}
+.drawer-langrow .dr-lang{width:100%;max-width:none;min-height:42px;font-size:13px;border-radius:0;border:0;border-top:1px solid #3B4150;border-bottom:1px solid #3B4150;background-color:#39404D;color:#F0EBDF;padding:0 34px 0 14px;background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%}
+.drawer-langrow .dr-lang.on{background-color:#3C3423;border-color:#B88E44;color:#F7F0E1}
 .drawer-top .dr-title{margin:0;font-size:16px;font-weight:600;color:#F2EDE2;letter-spacing:.01em;font-family:"Noto Serif KR",Georgia,serif}
 .drawer-top .dr-x{flex:none;width:38px;height:38px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .drawer-top .dr-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
@@ -1255,6 +1270,14 @@ body.legal-page .tabbar{display:none}
 .post .post-adm .adm-mini{min-height:30px;font-size:11px;padding:0 9px}
 /* 비로그인 연락처 안내 */
 .contact-login-note{margin:8px 0 0;font-size:12px;line-height:1.55;color:#6E5320;background:#FBF4E6;border:1px solid #E8D5AE;border-radius:10px;padding:9px 11px}
+/* v2.21: 폰 5칸 하단 탭 — '익명 커뮤니티' 라벨이 줄바꿈·잘림 없이 들어가게 */
+.tab span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:899px){
+  .tab{font-size:10px;padding:0 1px;letter-spacing:-.01em}
+  .tab svg{width:19px;height:19px}
+}
+@media (max-width:380px){ .tab{font-size:9.5px} }
+@media (max-width:344px){ .tab{font-size:9px} }
 </style>
 </head>
 <body>
@@ -1273,6 +1296,7 @@ body.legal-page .tabbar{display:none}
       <button id="authBtn" class="pill auth-pill" type="button" aria-label="로그인 또는 회원가입">
         <span class="role-badge sm" id="authRole" hidden>사장님</span><span id="authLabel">로그인</span>
       </button>
+      <button id="joinBtn" class="pill join-pill" type="button" aria-label="회원가입"><span data-i18n="aJoin">회원가입</span></button>
     </div>
   </div>
   <!-- v2.16: 관리자 로그인 상태에서만 보이는 상시 바 (일반 회원·비로그인은 hidden) -->
@@ -1856,20 +1880,17 @@ body.legal-page .tabbar{display:none}
   <!-- 커뮤니티 -->
   <section id="view-community" class="view" hidden aria-labelledby="communityTitle">
     <div class="page-head" style="padding-bottom:0">
-      <p class="kicker">COMMUNITY</p>
-      <h2 id="communityTitle">커뮤니티</h2>
-      <p>사업자와 종사자가 따로 모여 이야기하는 공간입니다.</p>
+      <p class="kicker">ANONYMOUS COMMUNITY</p>
+      <h2 id="communityTitle" data-dt="uiCommunityTitle">익명 커뮤니티</h2>
+      <p>사업자와 종사자가 익명으로 모여 이야기하는 공간입니다.</p>
     </div>
     <div class="seg" role="tablist" aria-label="게시판 선택">
       <button type="button" role="tab" data-board="business" aria-selected="true" aria-controls="boardPanel" id="tab-business">사업자</button>
       <button type="button" role="tab" data-board="staff" aria-selected="false" aria-controls="boardPanel" id="tab-staff">종사자</button>
     </div>
-    <p class="board-desc" id="boardDesc">업주·지배인·운영자끼리 구인, 운영, 비품, 관리 노하우를 나눕니다.</p>
+    <!-- v2.21: 게시판 설명글·커뮤니티 전용 검색창 대신 자동 익명 안내 -->
+    <p class="community-anon-note" id="communityAnonNote">모든 게시글과 댓글의 작성자는 자동으로 익명 처리됩니다.</p>
     <div class="controls" style="padding-top:0">
-      <div class="search">
-        <label class="sr-only" for="cq">커뮤니티 글 검색</label>
-        <input id="cq" type="search" autocomplete="off" placeholder="제목·본문 검색">
-      </div>
       <div class="chips" id="topicChips" role="group" aria-label="말머리 필터">
         <button class="chip" type="button" data-ctopic="전체" aria-pressed="true">전체</button>
         <button class="chip" type="button" data-ctopic="질문" aria-pressed="false">질문</button>
@@ -2083,7 +2104,7 @@ body.legal-page .tabbar{display:none}
     </button>
     <button class="tab" type="button" data-tab="community" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-10.7 6.8L5 20l1.3-4A7.5 7.5 0 1 1 20 12z" stroke-linejoin="round"/></svg>
-      <span data-dt="uiNavCommunity">커뮤니티</span>
+      <span data-dt="uiNavCommunity">익명 커뮤니티</span>
     </button>
     <button class="tab" type="button" data-tab="me" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg>
@@ -2100,6 +2121,10 @@ body.legal-page .tabbar{display:none}
       <button class="dr-x" id="menuClose" type="button" aria-label="카테고리 닫기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
       </button>
+    </div>
+    <!-- v2.21: 드로어 맨 위 언어 선택(메인·모달과 양방향 동기화) -->
+    <div class="drawer-langrow">
+      <select class="langsel dr-lang" id="drawerLang" data-langsel aria-label="화면 언어"></select>
     </div>
     <div class="drawer-account">
       <button class="dr-acct" id="menuAcct" type="button" data-menu="auth">
@@ -2124,7 +2149,7 @@ body.legal-page .tabbar{display:none}
         </div>
       </div>
       <div class="dr-sec">
-        <p class="dr-lab">커뮤니티</p>
+        <p class="dr-lab">익명 커뮤니티</p>
         <div class="dr-grid">
           <button type="button" data-menu="community-business">사업자 게시판</button>
           <button type="button" data-menu="community-staff">종사자 게시판</button>
@@ -2300,8 +2325,8 @@ body.legal-page .tabbar{display:none}
               <button class="see" type="button" data-legal="privacy" data-agree="jgPrivacy" data-i18n="jSeeDoc">약관보기</button>
             </div>
             <div class="agree-row">
-              <label class="check" for="jgXfer"><input id="jgXfer" type="checkbox"><span class="txt" data-i18n="jXferDoc">[필수] 개인정보 국외 이전 동의 (Google 번역)</span></label>
-              <button class="see" type="button" data-legal="privacy" data-legal-anchor="7." data-agree="jgXfer" data-i18n="jSeeDoc">약관보기</button>
+              <label class="check" for="jgThird"><input id="jgThird" type="checkbox"><span class="txt" data-i18n="jThirdDoc">[필수] 개인정보의 제3자 제공 동의</span></label>
+              <button class="see" type="button" data-legal="privacy" data-legal-anchor="6." data-agree="jgThird" data-i18n="jSeeDoc">약관보기</button>
             </div>
           </div>
           <p class="jsec" data-i18n="jSecMember">회원정보</p>
@@ -2363,8 +2388,8 @@ body.legal-page .tabbar{display:none}
               <button class="see" type="button" data-legal="privacy" data-agree="jbPrivacy" data-i18n="jSeeDoc">약관보기</button>
             </div>
             <div class="agree-row">
-              <label class="check" for="jbXfer"><input id="jbXfer" type="checkbox"><span class="txt" data-i18n="jXferDoc">[필수] 개인정보 국외 이전 동의 (Google 번역)</span></label>
-              <button class="see" type="button" data-legal="privacy" data-legal-anchor="7." data-agree="jbXfer" data-i18n="jSeeDoc">약관보기</button>
+              <label class="check" for="jbThird"><input id="jbThird" type="checkbox"><span class="txt" data-i18n="jThirdDoc">[필수] 개인정보의 제3자 제공 동의</span></label>
+              <button class="see" type="button" data-legal="privacy" data-legal-anchor="6." data-agree="jbThird" data-i18n="jSeeDoc">약관보기</button>
             </div>
           </div>
           <p class="jsec" data-i18n="jSecMember">회원정보</p>
@@ -2598,12 +2623,7 @@ body.legal-page .tabbar{display:none}
         <input id="cTitle" type="text" placeholder="예: 야간 당번 구할 때 이렇게 합니다" aria-describedby="ce-title">
         <p class="err" id="ce-title" role="alert">제목을 2자 이상 적어 주세요.</p>
       </div>
-      <div class="field" id="cf-nick">
-        <label for="cNick">닉네임</label>
-        <input id="cNick" type="text" placeholder="예: 순천 업주" aria-describedby="ce-nick">
-        <p class="err" id="ce-nick" role="alert">닉네임을 적거나 익명을 선택해 주세요.</p>
-      </div>
-      <label class="anon-row" for="cAnon"><input id="cAnon" type="checkbox"> 익명으로 올리기 (닉네임 대신 ‘익명’으로 표시)</label>
+      <p class="subhint" id="composeAnonNote">작성자는 자동으로 <b>익명</b>으로 표시됩니다.</p>
       <div class="field" id="cf-body">
         <label for="cBody">본문</label>
         <textarea id="cBody" placeholder="현장 이야기, 노하우, 질문을 자유롭게 적어 주세요." style="min-height:180px" aria-describedby="ce-body"></textarea>
@@ -2844,6 +2864,7 @@ window.HJ_LEGAL = {
 (function(){
   "use strict";
   /* 호텔잡 v2.19 (2026-12-15) — 계정 탈취 차단·로그인 보안 강화(아이디 마스킹, 비번 재설정 차단, 로그인 문구 통일, 5회 실패 60초 잠금) */
+  /* 호텔잡 v2.21 (2026-12-16) — 커뮤니티 글쓰기는 로그인 회원만 · 게시글은 작성·수정 모두 자동 익명(nick="익명", authorId="anon") */
 
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
@@ -3107,40 +3128,40 @@ window.HJ_LEGAL = {
   /* ---------- 커뮤니티 샘플 ---------- */
   var COMMUNITY_SEEDS = [
     { id:"cs-b1", sample:true, board:"business", topic:"노하우", title:"야간 당번 구할 때 이렇게 쓰니 지원자가 늘더라",
-      nick:"순천 업주", body:"공고에 ‘격일 당번, 기숙사 1인실, 월 320’만 적으면 연락이 드문더라.\n\n요즘은 ① 실제 근무 시간표 ② 쉬는 날 ③ 기숙사 사진 ④ 첫 달 같이 근무하는 사람이 누구인지를 적어서 올린다. 이렇게 바꾸고 나서 지원 문자가 하루 두세 통은 온다.\n\n여러분은 공고에 뭘 꼭 넣는 편인가요?",
+      nick:"익명", body:"공고에 ‘격일 당번, 기숙사 1인실, 월 320’만 적으면 연락이 드문더라.\n\n요즘은 ① 실제 근무 시간표 ② 쉬는 날 ③ 기숙사 사진 ④ 첫 달 같이 근무하는 사람이 누구인지를 적어서 올린다. 이렇게 바꾸고 나서 지원 문자가 하루 두세 통은 온다.\n\n여러분은 공고에 뭘 꼭 넣는 편인가요?",
       createdAt:"2026-12-01T10:12:00+09:00" },
     { id:"cs-b2", sample:true, board:"business", topic:"질문", title:"린넨 업체 단가 어디가 괜찮나요? (여수/순천)",
-      nick:"여수 모텔 지배인", body:"객실 30실 정도 되는데 린넨 업체를 바꿀까 고민 중이다. 지금은 장당 단가가 조금 높은 것 같아서 여수·순천 쪽에 괜찮은 업체 있으면 소개 부탁한다.\n\n수거·배송 요일이랑 최소 수량도 같이 알려주시면 감사하겠습니다.",
+      nick:"익명", body:"객실 30실 정도 되는데 린넨 업체를 바꿀까 고민 중이다. 지금은 장당 단가가 조금 높은 것 같아서 여수·순천 쪽에 괜찮은 업체 있으면 소개 부탁한다.\n\n수거·배송 요일이랑 최소 수량도 같이 알려주시면 감사하겠습니다.",
       createdAt:"2026-11-30T19:40:00+09:00" },
     { id:"cs-b3", sample:true, board:"business", topic:"질문", title:"관광 특수 끝나고 인력 어떻게들 하세요?",
-      nick:"광양 호텔 운영자", body:"성수기에는 부부팀으로 돌리다가 비수기에는 당번만 남기는데, 매번 뽑고 내보내기가 쉽지 않네요.\n\n비수기에도 남아서 같이 일할 사람은 어떻게 잡아두시는지 궁금합니다.",
+      nick:"익명", body:"성수기에는 부부팀으로 돌리다가 비수기에는 당번만 남기는데, 매번 뽑고 내보내기가 쉽지 않네요.\n\n비수기에도 남아서 같이 일할 사람은 어떻게 잡아두시는지 궁금합니다.",
       createdAt:"2026-11-29T09:05:00+09:00" },
     { id:"cs-b4", sample:true, board:"business", topic:"정보", title:"겨울 보일러 점검 체크리스트 공유합니다",
-      nick:"순천 모텔 실장", body:"12월 들어 보일러 점검하면서 정리한 목록이다. 매년 같은 자리에서 사고가 나서 올려 둔다.\n\n① 실별 온도조절기 배터리 ② 보일러실 배관 보온재 ③ 객실 온수 온도(너무 뜨거우면 화상 클레임) ④ 야간 비상 연락처 게시 ⑤ 동파 대비 수도꼭지 물빼기 안내문\n\n객실 청소하면서 5분이면 돌 수 있는 분량이다.",
+      nick:"익명", body:"12월 들어 보일러 점검하면서 정리한 목록이다. 매년 같은 자리에서 사고가 나서 올려 둔다.\n\n① 실별 온도조절기 배터리 ② 보일러실 배관 보온재 ③ 객실 온수 온도(너무 뜨거우면 화상 클레임) ④ 야간 비상 연락처 게시 ⑤ 동파 대비 수도꼭지 물빼기 안내문\n\n객실 청소하면서 5분이면 돌 수 있는 분량이다.",
       createdAt:"2026-12-03T21:10:00+09:00" },
     { id:"cs-b5", sample:true, board:"business", topic:"질문", title:"OTA 수수료 협상해 보신 분 있나요?",
-      nick:"여수 호텔 지배인", body:"객실 40실 정도 운영하는데 예약의 절반 이상이 한 채널에서 들어온다. 물량이 있다 보니 수수료를 조금이라도 낮춰 볼 수 있을까 싶은데, 실제로 협상해서 낮춘 사례가 있는지 궁금하다.\n\n조건을 어떻게 제시했는지, 결과는 어땠는지 궁금합니다.",
+      nick:"익명", body:"객실 40실 정도 운영하는데 예약의 절반 이상이 한 채널에서 들어온다. 물량이 있다 보니 수수료를 조금이라도 낮춰 볼 수 있을까 싶은데, 실제로 협상해서 낮춘 사례가 있는지 궁금하다.\n\n조건을 어떻게 제시했는지, 결과는 어땠는지 궁금합니다.",
       createdAt:"2026-12-03T09:30:00+09:00" },
     { id:"cs-b6", sample:true, board:"business", topic:"노하우", title:"체크인 안내문 하나로 클레임이 줄었습니다",
-      nick:"광양 관광호텔 운영자", body:"키오스크 없이 프론트만 운영하는 처지라 체크인 시간대 문의가 많았다.\n\n문 앞과 엘리베이터에 붙인 안내문에 ① 체크인 가능 시간 ② 주차 등록 방법 ③ 조식 시간과 장소 ④ 늦은 체크인 연락처를 네 줄로 적었더니 전화 문의가 눈에 띄게 줄었다.\n\n비용은 종이와 테이프뿐입니다.",
+      nick:"익명", body:"키오스크 없이 프론트만 운영하는 처지라 체크인 시간대 문의가 많았다.\n\n문 앞과 엘리베이터에 붙인 안내문에 ① 체크인 가능 시간 ② 주차 등록 방법 ③ 조식 시간과 장소 ④ 늦은 체크인 연락처를 네 줄로 적었더니 전화 문의가 눈에 띄게 줄었다.\n\n비용은 종이와 테이프뿐입니다.",
       createdAt:"2026-12-02T18:05:00+09:00" },
     { id:"cs-b7", sample:true, board:"business", topic:"정보", title:"근로계약서 쓸 때 꼭 챙기는 항목",
-      nick:"남해 펜션 운영자", body:"단기로 사람을 쓰다 보면 계약서를 대충 쓰기 쉬운데, 나중에 서로 불편해진다.\n\n· 근무 장소와 업무 범위\n· 근무 시작·종료 시각과 휴게 시간\n· 급여와 지급일, 숙식 제공 여부\n· 휴무·연차 사용 방법\n\n이 네 가지는 글이 짧아도 꼭 적어 두는 편입니다.",
+      nick:"익명", body:"단기로 사람을 쓰다 보면 계약서를 대충 쓰기 쉬운데, 나중에 서로 불편해진다.\n\n· 근무 장소와 업무 범위\n· 근무 시작·종료 시각과 휴게 시간\n· 급여와 지급일, 숙식 제공 여부\n· 휴무·연차 사용 방법\n\n이 네 가지는 글이 짧아도 꼭 적어 두는 편입니다.",
       createdAt:"2026-12-02T09:15:00+09:00" },
     { id:"cs-b8", sample:true, board:"business", topic:"질문", title:"비수기 주말 요금 어떻게 잡으세요?",
-      nick:"보성 펜션 사장", body:"성수기는 경쟁 숙소 보고 맞추는데, 비수기 주말은 어디를 기준으로 잡아야 할지 늘 고민이다.\n\n너무 올리면 빈방이 남고, 내리면 단골이 생기긴 하는데 마진이 얇아진다. 요즘은 어떤 기준으로 정하시는지 궁금합니다.",
+      nick:"익명", body:"성수기는 경쟁 숙소 보고 맞추는데, 비수기 주말은 어디를 기준으로 잡아야 할지 늘 고민이다.\n\n너무 올리면 빈방이 남고, 내리면 단골이 생기긴 하는데 마진이 얇아진다. 요즘은 어떤 기준으로 정하시는지 궁금합니다.",
       createdAt:"2026-12-01T20:40:00+09:00" },
     { id:"cs-s1", sample:true, board:"staff", topic:"노하우", title:"당번 첫 달 경험담 — 괜찮았던 점과 힘든 점",
       nick:"익명", body:"지방 모텔 당번으로 들어와서 한 달 했다.\n\n괜찮았던 점: 기숙사가 생각보다 깔끔했고, 손님 적은 날은 진짜 편하다.\n힘든 점: 새벽 3~4시 체크인 몰릴 때 혼자라 정신없고, 다음 날 하루가 통째로 날아간다.\n\n초보가 격일 당번 들어갈 거면 첫 달은 체력만 믿지 말고 교대 방법을 꼭 물어보세요.",
       createdAt:"2026-12-01T08:02:00+09:00" },
     { id:"cs-s2", sample:true, board:"staff", topic:"질문", title:"룸메이드 초보인데 하루 객실 몇 개 하세요?",
-      nick:"진주 룸메", body:"퇴사한 사람 자리라 급하게 들어갔는데 하루 18~20실 정도 친다. 처음엔 12실도 벅차더니 이제는 익숙해졌다.\n\n다른 숙소는 하루에 몇 실 정도가 보통인가요? 숙식은 안 주는 곳이라 점심은 늘 도시락 싸다닙니다.",
+      nick:"익명", body:"퇴사한 사람 자리라 급하게 들어갔는데 하루 18~20실 정도 친다. 처음엔 12실도 벅차더니 이제는 익숙해졌다.\n\n다른 숙소는 하루에 몇 실 정도가 보통인가요? 숙식은 안 주는 곳이라 점심은 늘 도시락 싸다닙니다.",
       createdAt:"2026-11-30T13:20:00+09:00" },
     { id:"cs-s3", sample:true, board:"staff", topic:"정보", title:"부부팀 지원할 때 꼭 확인해야 하는 것",
-      nick:"경남 부부팀", body:"부부팀으로 두 곳 다녀봤다. 급여 합산 금액만 보고 가면 나중에 싸우는 경우 많다.\n\n① 사택이 방 하나인지 두 개인지 ② 부부가 같은 층에서 일하는지 ③ 휴무가 같이 주어지는지 이 세 개는 꼭 물어보세요.",
+      nick:"익명", body:"부부팀으로 두 곳 다녀봤다. 급여 합산 금액만 보고 가면 나중에 싸우는 경우 많다.\n\n① 사택이 방 하나인지 두 개인지 ② 부부가 같은 층에서 일하는지 ③ 휴무가 같이 주어지는지 이 세 개는 꼭 물어보세요.",
       createdAt:"2026-11-28T20:15:00+09:00" },
     { id:"cs-s4", sample:true, board:"staff", topic:"정보", title:"린넨 교체 동선 줄이는 순서 알려드려요",
-      nick:"순천 룸메", body:"객실 30실 하는 숙소에서 일하는데, 처음엔 같은 자리를 두 번씩 왔다갔다해서 발이 너무 아팠다.\n\n지금은 ① 문 열고 창문·환기 ② 쓰레기·타월 걷기 ③ 욕실부터 닦기 ④ 침구 갈기 ⑤ 마지막에 바닥 확인 순서로 한다. 짐은 방문 앞에 한 번에 모아 두고 나갈 때 같이 나른다.\n\n10실 정도 차이가 나요.",
+      nick:"익명", body:"객실 30실 하는 숙소에서 일하는데, 처음엔 같은 자리를 두 번씩 왔다갔다해서 발이 너무 아팠다.\n\n지금은 ① 문 열고 창문·환기 ② 쓰레기·타월 걷기 ③ 욕실부터 닦기 ④ 침구 갈기 ⑤ 마지막에 바닥 확인 순서로 한다. 짐은 방문 앞에 한 번에 모아 두고 나갈 때 같이 나른다.\n\n10실 정도 차이가 나요.",
       createdAt:"2026-12-04T10:20:00+09:00" },
     { id:"cs-s5", sample:true, board:"staff", topic:"질문", title:"숙식 제공인데 식사는 어떻게들 하세요?",
       nick:"익명", body:"숙식 제공 조건으로 들어왔는데 숙소에서 밥을 따로 챙겨주지는 않고, 주방을 같이 쓰는 구조다.\n\n다른 곳은 식사까지 제공되는지, 아니면 숙소만 주고 끼니다 해결하는지 궁금합니다. 한 달 식비가 생각보다 많이 나와서요.",
@@ -3152,26 +3173,26 @@ window.HJ_LEGAL = {
       nick:"익명", body:"부부팀으로 두 곳 다녔는데 둘 다 같이 쉬는 게 원칙이었다. 급한 일이 생겨도 같이 쉬어야 해서 늘 불편했다.\n\n휴무를 번갈아 받거나, 한 명만 하루 쉬는 곳도 있는지 궁금합니다. 있다면 면접 때 어떻게 이야기하셨는지도 알려주시면 좋겠어요.",
       createdAt:"2026-12-01T21:30:00+09:00" },
     { id:"cs-s8", sample:true, board:"staff", topic:"정보", title:"첫 근무지 고를 때 체크할 세 가지",
-      nick:"여수 당번", body:"처음 숙박업 들어갈 때 급여만 보고 갔다가 두 달 만에 나온 적이 있다. 지금은 면접에서 세 가지를 꼭 물어본다.\n\n① 야간에 혼자 근무하는 시간이 몇 시간인지 ② 숙소에서 식사를 주는지 ③ 교대 인원이 몇 명인지\n\n이 세 가지만 확인해도 첫 달 체감 난이도가 완전히 다르다.",
+      nick:"익명", body:"처음 숙박업 들어갈 때 급여만 보고 갔다가 두 달 만에 나온 적이 있다. 지금은 면접에서 세 가지를 꼭 물어본다.\n\n① 야간에 혼자 근무하는 시간이 몇 시간인지 ② 숙소에서 식사를 주는지 ③ 교대 인원이 몇 명인지\n\n이 세 가지만 확인해도 첫 달 체감 난이도가 완전히 다르다.",
       createdAt:"2026-11-29T16:10:00+09:00" }
   ];
   var COMMENT_SEEDS = {
     "cs-b1":[
-      { id:"cc-1", nick:"전주 한옥 업주", body:"기숙사 사진이 진짜 효과 크죠. 저도 넣고 나서 연락이 달라졌습니다.", createdAt:"2026-12-01T11:30:00+09:00", sample:true },
+      { id:"cc-1", nick:"익명", body:"기숙사 사진이 진짜 효과 크죠. 저도 넣고 나서 연락이 달라졌습니다.", createdAt:"2026-12-01T11:30:00+09:00", sample:true },
       { id:"cc-2", nick:"익명", body:"첫 달 같이 근무하는 사람 이야기는 처음 보네요. 좋은 방법인 것 같습니다.", createdAt:"2026-12-01T12:45:00+09:00", sample:true }
     ],
     "cs-s1":[
-      { id:"cc-3", nick:"순천 당번", body:"새벽 체크인 진짜 공감합니다. 교대 시간 꼭 물어봐야 해요.", createdAt:"2026-12-01T09:20:00+09:00", sample:true }
+      { id:"cc-3", nick:"익명", body:"새벽 체크인 진짜 공감합니다. 교대 시간 꼭 물어봐야 해요.", createdAt:"2026-12-01T09:20:00+09:00", sample:true }
     ],
     "cs-b4":[
-      { id:"cc-4", nick:"보성 펜션 사장", body:"동파 대비 항목이 제일 도움이 되네요. 저도 올해부터 챙깁니다.", createdAt:"2026-12-03T21:40:00+09:00", sample:true }
+      { id:"cc-4", nick:"익명", body:"동파 대비 항목이 제일 도움이 되네요. 저도 올해부터 챙깁니다.", createdAt:"2026-12-03T21:40:00+09:00", sample:true }
     ],
     "cs-b6":[
-      { id:"cc-5", nick:"남해 펜션 운영자", body:"안내문 위치가 중요하더라고요. 엘리베이터 앞이 확실히 효과 있습니다.", createdAt:"2026-12-02T19:10:00+09:00", sample:true },
+      { id:"cc-5", nick:"익명", body:"안내문 위치가 중요하더라고요. 엘리베이터 앞이 확실히 효과 있습니다.", createdAt:"2026-12-02T19:10:00+09:00", sample:true },
       { id:"cc-6", nick:"익명", body:"조식 시간을 미리 적어두면 아침 문의가 확 줄죠.", createdAt:"2026-12-02T20:05:00+09:00", sample:true }
     ],
     "cs-s6":[
-      { id:"cc-7", nick:"광양 당번", body:"현금 있을 땐 저도 메모부터 합니다. 손으로 적어야 기억에 남아요.", createdAt:"2026-12-02T12:30:00+09:00", sample:true }
+      { id:"cc-7", nick:"익명", body:"현금 있을 땐 저도 메모부터 합니다. 손으로 적어야 기억에 남아요.", createdAt:"2026-12-02T12:30:00+09:00", sample:true }
     ]
   };
 
@@ -4529,12 +4550,10 @@ window.HJ_LEGAL = {
   }
 
   /* ---------- 커뮤니티 ---------- */
-  var BOARD_DESC = {
-    business: "업주·지배인·운영자끼리 구인, 운영, 비품, 관리 노하우를 나눕니다.",
-    staff: "당번·캐셔·룸메이드·부부팀 현장 종사자들의 근무 후기와 팁, 익명 수다 공간입니다."
-  };
+  /* v2.21: 게시판 설명글·커뮤니티 검색창을 뺐다 — 자동 익명 안내만 남긴다 */
   function boardLabel(b){ return b === "business" ? "사업자" : "종사자"; }
-  /* v2.5: 회원 구분에 따른 커뮤니티 글쓰기 권한 (읽기는 두 게시판 모두 가능) */
+  /* v2.5: 회원 구분에 따른 커뮤니티 글쓰기 권한 (읽기는 두 게시판 모두 가능)
+     v2.21: 글쓰기는 로그인한 회원만 가능 — 비로그인은 버튼을 누르면 로그인 안내로 연결한다 */
   function updateCommunityWrite(){
     var btn = $("writeBtn"), note = $("boardWriteNote");
     if(!btn) return;
@@ -4543,7 +4562,7 @@ window.HJ_LEGAL = {
     if(!state.session){
       btn.disabled = false;
       btn.textContent = "글 쓰기";
-      if(note) note.textContent = "글쓰기는 로그인 후 회원 구분(사업자·구직자)에 맞는 게시판에서만 가능합니다. 읽기는 로그인 없이 두 게시판 모두 가능합니다.";
+      if(note) note.textContent = "글쓰기는 로그인한 회원만 가능합니다. 글 쓰기를 누르면 로그인 창이 열립니다. 읽기는 로그인 없이 두 게시판 모두 가능합니다.";
       return;
     }
     if(!kind){
@@ -4565,15 +4584,10 @@ window.HJ_LEGAL = {
   function communityMatches(p){
     if(p.board !== state.board) return false;
     if(state.ctopic !== "전체" && (p.topic || "") !== state.ctopic) return false;
-    if(state.cq){
-      var hay = [p.title, p.body, p.nick, p.topic].join(" ").toLowerCase();
-      if(hay.indexOf(state.cq) < 0) return false;
-    }
     return true;
   }
   function renderCommunity(){
     updateCommunityWrite();
-    $("boardDesc").textContent = BOARD_DESC[state.board];
     document.querySelectorAll(".seg button").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-board") === state.board ? "true" : "false");
     });
@@ -4684,7 +4698,7 @@ window.HJ_LEGAL = {
   function openComposeUI(editId){
     if(typeof editId !== "string") editId = null;
     if(!state.session){
-      toast("사업자·구직자 확인을 위해 로그인이 필요합니다.");
+      toast("커뮤니티 글쓰기는 로그인한 회원만 가능합니다.");
       openAuth("login", "community");
       return false;
     }
@@ -4714,20 +4728,14 @@ window.HJ_LEGAL = {
     if(edit){
       $("cTitle").value = edit.title || "";
       $("cBody").value = edit.body || "";
-      $("cAnon").checked = (edit.nick === "익명");
-      $("cNick").value = edit.nick === "익명" ? (state.session.nick || "") : (edit.nick || state.session.nick || "");
-      $("cNick").disabled = (edit.nick === "익명");
       var tp = ["질문","노하우","정보"].indexOf(edit.topic) >= 0 ? edit.topic : "질문";
       $("cTopic").value = tp;
     } else {
       $("cTitle").value = "";
       $("cBody").value = "";
-      $("cNick").value = state.session.nick || "";
-      $("cAnon").checked = false;
-      $("cNick").disabled = false;
       $("cTopic").value = state.ctopic === "전체" ? "질문" : state.ctopic;
     }
-    ["cf-title","cf-nick","cf-body"].forEach(function(id){ $(id).classList.remove("bad"); });
+    ["cf-title","cf-body"].forEach(function(id){ $(id).classList.remove("bad"); });
     var sheet = $("compose");
     lastFocus = document.activeElement;
     sheet.classList.add("open");
@@ -4769,7 +4777,7 @@ window.HJ_LEGAL = {
   function submitCompose(e){
     e.preventDefault();
     if(!state.session){
-      toast("사업자·구직자 확인을 위해 로그인이 필요합니다.");
+      toast("커뮤니티 글쓰기는 로그인한 회원만 가능합니다.");
       closeCompose();
       openAuth("login", "community");
       return;
@@ -4792,19 +4800,19 @@ window.HJ_LEGAL = {
     }
     var title = $("cTitle").value.trim();
     var body = $("cBody").value.trim();
-    var anon = $("cAnon").checked;
-    var nick = $("cNick").value.trim();
+    /* v2.21: 작성자는 무조건 자동 익명 — 닉네임 입력칸·익명 체크박스 없음 */
+    var nick = "익명";
     var topic = $("cTopic").value || "질문";
     var bad = false;
     if(title.length < 2){ $("cf-title").classList.add("bad"); bad = true; } else $("cf-title").classList.remove("bad");
     if(body.length < 5){ $("cf-body").classList.add("bad"); bad = true; } else $("cf-body").classList.remove("bad");
-    if(!anon && !nick){ $("cf-nick").classList.add("bad"); bad = true; } else $("cf-nick").classList.remove("bad");
-    if(bad){ toast("제목·닉네임·본문을 확인해 주세요."); return; }
+    if(bad){ toast("제목·본문을 확인해 주세요."); return; }
     if(editing){
       editing.topic = topic;
       editing.title = title;
       editing.body = body;
-      editing.nick = anon ? "익명" : nick;
+      editing.nick = nick;
+      editing.authorId = ANON_AUTHOR;
       editing.updatedAt = new Date().toISOString();
       editing.pending = true;
       saveLocal();
@@ -4822,9 +4830,10 @@ window.HJ_LEGAL = {
     }
     var post = {
       id: uid("cp"), board: state.board, topic: topic, title: title, body: body,
-      nick: anon ? "익명" : nick,
-      /* v2.19: 익명 글에는 서버에 기기 식별자(dev…)·계정 id 를 남기지 않는다 */
-      authorId: (anon || !state.session) ? ANON_AUTHOR : ("u:" + state.session.uid),
+      nick: nick,
+      /* v2.19: 서버에 기기 식별자(dev…)·계정 id 를 남기지 않는다
+         v2.21: 로그인 회원이 쓴 글도 무조건 익명 표시·익명 authorId */
+      authorId: ANON_AUTHOR,
       createdAt: new Date().toISOString(), pending: true
     };
     markMyCPost(post.id);
@@ -4968,17 +4977,10 @@ window.HJ_LEGAL = {
     navLayerClose("search", closeSearchUI);
   }
   /* 돋보기: 열려 있으면 닫고, 닫혀 있으면 현재 화면의 검색 바를 열고 히스토리에 쌓는다.
-     커뮤니티는 v2.6 상태 그대로라 화면에 있는 검색칸(#cq)으로 초점만 옮긴다. */
+     v2.21: 커뮤니티 전용 검색창은 없어졌으므로 커뮤니티 화면에서는 동작하지 않는다. */
   function openSearch(mode){
     if(state.searchOpen){ closeSearch(); return; }
-    if(curTab() === "community"){
-      var cq = $("cq");
-      if(cq){
-        try{ cq.focus({preventScroll:true}); }catch(e){ try{ cq.focus(); }catch(e2){} }
-        try{ cq.scrollIntoView({block:"center"}); }catch(e){}
-      }
-      return;
-    }
+    if(curTab() === "community") return;   /* v2.21: 커뮤니티는 검색창을 두지 않는다 */
     if(curTab() !== "list") setTab("list", { nav: true });
     openSearchUI(mode || state.lmode);
     navLayerOpen({ k: "search" });
@@ -6624,7 +6626,7 @@ window.HJ_LEGAL = {
     var note = $("lgNote"); if(note) note.hidden = true;
     if(changed && AUTH_FIND[m]) resetFindScreen(m);
     var first = m === "join"
-      ? (joinTypeCur === "biz" ? $("jbId") : joinTypeCur === "general" ? $("jnName") : null)
+      ? null   /* v2.21: 회원가입은 자동 포커스 없음 — 모바일 키보드가 바로 올라오지 않게 */
       : m === "findid" ? $("fiPhone") : m === "findpw" ? $("fpId") : $("lgId");
     if(first) setTimeout(function(){ try{ first.focus({preventScroll:true}); }catch(e){} }, 120);
   }
@@ -6971,8 +6973,7 @@ window.HJ_LEGAL = {
     if(b) b.hidden = joinTypeCur !== "biz";
     if(foot) foot.hidden = joinTypeCur === "";
     hideAuthErr();
-    if(joinTypeCur === "general"){ try{ $("jnName").focus({preventScroll:true}); }catch(e){} }
-    else if(joinTypeCur === "biz"){ try{ $("jbId").focus({preventScroll:true}); }catch(e){} }
+    /* v2.21: 회원가입 폼을 열 때는 자동 포커스를 주지 않는다(모바일 키보드가 올라오지 않게) */
   }
   function joinFieldsClear(){
     ["jnIdState","jnPhoneState","jbIdState","jbPhoneState"].forEach(function(id){ joinNote($(id), "", ""); });
@@ -6983,7 +6984,7 @@ window.HJ_LEGAL = {
     });
     ["jf-agree","jbf-agree"].forEach(function(id){ var a = $(id); if(a) a.classList.remove("bad"); });
     document.querySelectorAll("#joinForm .agreebox .agree-row").forEach(function(r){ r.classList.remove("bad"); });
-    ["jgAll","jgTerms","jgPrivacy","jgXfer","jbAll","jbTerms","jbPrivacy","jbXfer"].forEach(function(id){
+    ["jgAll","jgTerms","jgPrivacy","jgThird","jbAll","jbTerms","jbPrivacy","jbThird"].forEach(function(id){
       var b = $(id); if(b) b.checked = false;
     });
   }
@@ -7095,8 +7096,8 @@ window.HJ_LEGAL = {
   /* v2.20 약관 동의 박스(가입 폼 맨 위) — 일반 jg*, 사업자 jb* */
   function joinAgreeIds(){
     return joinTypeCur === "biz"
-      ? { all: "jbAll", boxes: ["jbTerms", "jbPrivacy", "jbXfer"], wrap: "jbf-agree" }
-      : { all: "jgAll", boxes: ["jgTerms", "jgPrivacy", "jgXfer"], wrap: "jf-agree" };
+      ? { all: "jbAll", boxes: ["jbTerms", "jbPrivacy", "jbThird"], wrap: "jbf-agree" }
+      : { all: "jgAll", boxes: ["jgTerms", "jgPrivacy", "jgThird"], wrap: "jf-agree" };
   }
   function joinAgreeSync(){
     var g = joinAgreeIds(), all = $(g.all), on = true;
@@ -7472,6 +7473,9 @@ window.HJ_LEGAL = {
     var lbl = $("authLabel"), rb = $("authRole");
     var sKind = s ? roleKind(s.role) : "";
     btn.classList.toggle("in", !!s);
+    /* v2.21: 회원가입 버튼은 비로그인일 때만 로그인 옆에 보인다 */
+    var jb = $("joinBtn");
+    if(jb) jb.hidden = !!s;
     if(s){
       lbl.textContent = s.nick;
       rb.hidden = false;
@@ -8229,7 +8233,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"대표자 성명", jBizNamePh:"상호명", jBizNoPh:"000-00-00000",
       jZipFail:"우편번호 검색을 열지 못했습니다. 우편번호와 기본 주소를 직접 입력해 주세요.",
       jAgreeAll:"전체 약관 동의", jTermsDoc:"[필수] 서비스 이용약관",
-      jPrivacyDoc:"[필수] 개인정보 수집·이용 동의", jXferDoc:"[필수] 개인정보 국외 이전 동의 (Google 번역)",
+      jPrivacyDoc:"[필수] 개인정보 수집·이용 동의", jThirdDoc:"[필수] 개인정보의 제3자 제공 동의",
       jSeeDoc:"약관보기", jAgreeNeed:"필수 약관에 동의해 주세요.",
       jOptEmail:"메일수신동의", jOptSms:"SMS수신동의", jOpt:"[선택]", jCancel:"취소"
     },
@@ -8279,7 +8283,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Representative name", jBizNamePh:"Business name", jBizNoPh:"000-00-00000",
       jZipFail:"Could not open the postcode search. Please type the postcode and address yourself.",
       jAgreeAll:"Agree to all", jTermsDoc:"[Required] Terms of service",
-      jPrivacyDoc:"[Required] Collection and use of personal data", jXferDoc:"[Required] Overseas transfer of personal data (Google Translate)",
+      jPrivacyDoc:"[Required] Collection and use of personal data", jThirdDoc:"[Required] Consent to provision of personal data to third parties",
       jSeeDoc:"View", jAgreeNeed:"Please agree to the required terms.",
       jOptEmail:"Email updates", jOptSms:"SMS updates", jOpt:"[optional]", jCancel:"Cancel"
     },
@@ -8329,7 +8333,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"代表人姓名", jBizNamePh:"商号名称", jBizNoPh:"000-00-00000",
       jZipFail:"无法打开邮编搜索，请直接输入邮编和基本地址。",
       jAgreeAll:"同意全部条款", jTermsDoc:"[必填] 服务使用条款",
-      jPrivacyDoc:"[必填] 个人信息收集·使用同意", jXferDoc:"[必填] 个人信息境外转移同意（Google 翻译）",
+      jPrivacyDoc:"[必填] 个人信息收集·使用同意", jThirdDoc:"[必填] 个人信息第三方提供同意",
       jSeeDoc:"查看条款", jAgreeNeed:"请同意必需条款。",
       jOptEmail:"同意接收邮件", jOptSms:"同意接收短信", jOpt:"[可选]", jCancel:"取消"
     },
@@ -8379,7 +8383,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Tên người đại diện", jBizNamePh:"Tên doanh nghiệp", jBizNoPh:"000-00-00000",
       jZipFail:"Không mở được tìm mã bưu điện. Hãy tự nhập mã bưu điện và địa chỉ.",
       jAgreeAll:"Đồng ý tất cả điều khoản", jTermsDoc:"[Bắt buộc] Điều khoản sử dụng dịch vụ",
-      jPrivacyDoc:"[Bắt buộc] Đồng ý thu thập·sử dụng thông tin cá nhân", jXferDoc:"[Bắt buộc] Đồng ý chuyển thông tin cá nhân ra nước ngoài (Google Dịch)",
+      jPrivacyDoc:"[Bắt buộc] Đồng ý thu thập·sử dụng thông tin cá nhân", jThirdDoc:"[Bắt buộc] Đồng ý cung cấp thông tin cá nhân cho bên thứ ba",
       jSeeDoc:"Xem điều khoản", jAgreeNeed:"Vui lòng đồng ý các điều khoản bắt buộc.",
       jOptEmail:"Đồng ý nhận email", jOptSms:"Đồng ý nhận SMS", jOpt:"[tùy chọn]", jCancel:"Hủy"
     },
@@ -8429,7 +8433,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"ชื่อผู้แทน", jBizNamePh:"ชื่อสถานประกอบการ", jBizNoPh:"000-00-00000",
       jZipFail:"เปิดค้นหารหัสไปรษณีย์ไม่ได้ กรุณากรอกรหัสไปรษณีย์และที่อยู่เอง",
       jAgreeAll:"ยอมรับข้อกำหนดทั้งหมด", jTermsDoc:"[จำเป็น] ข้อกำหนดการใช้บริการ",
-      jPrivacyDoc:"[จำเป็น] ยินยอมเก็บ·ใช้ข้อมูลส่วนบุคคล", jXferDoc:"[จำเป็น] ยินยอมส่งข้อมูลส่วนบุคคลไปต่างประเทศ (Google แปลภาษา)",
+      jPrivacyDoc:"[จำเป็น] ยินยอมเก็บ·ใช้ข้อมูลส่วนบุคคล", jThirdDoc:"[จำเป็น] ยินยอมเปิดเผยข้อมูลส่วนบุคคลแก่บุคคลที่สาม",
       jSeeDoc:"ดูข้อกำหนด", jAgreeNeed:"กรุณายอมรับข้อกำหนดที่จำเป็น",
       jOptEmail:"ยินยอมรับอีเมล", jOptSms:"ยินยอมรับ SMS", jOpt:"[ไม่บังคับ]", jCancel:"ยกเลิก"
     },
@@ -8479,7 +8483,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Төлөөлөгчийн нэр", jBizNamePh:"Байгууллагын нэр", jBizNoPh:"000-00-00000",
       jZipFail:"Шуудангийн код хайлт нээгдсэнгүй. Код, хаягаа өөрөө оруулна уу.",
       jAgreeAll:"Бүх нөхцөлийг зөвшөөрөх", jTermsDoc:"[Заавал] Үйлчилгээний нөхцөл",
-      jPrivacyDoc:"[Заавал] Хувийн мэдээлэл цуглуулах·ашиглахыг зөвшөөрөх", jXferDoc:"[Заавал] Хувийн мэдээллийг гадаад руу дамжуулахыг зөвшөөрөх (Google орчуулга)",
+      jPrivacyDoc:"[Заавал] Хувийн мэдээлэл цуглуулах·ашиглахыг зөвшөөрөх", jThirdDoc:"[Заавал] Хувийн мэдээллийг гуравдагч этгээдэд өгөхийг зөвшөөрөх",
       jSeeDoc:"Нөхцөл харах", jAgreeNeed:"Шаардлагатай нөхцөлийг зөвшөөрнө үү.",
       jOptEmail:"Имэйл хүлээн авахыг зөвшөөрөх", jOptSms:"SMS хүлээн авахыг зөвшөөрөх", jOpt:"[сонголтоор]", jCancel:"Болих"
     },
@@ -8529,7 +8533,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Rahbar ismi", jBizNamePh:"Korxona nomi", jBizNoPh:"000-00-00000",
       jZipFail:"Pochta indeksi qidiruvini ochib bo'lmadi. Indeks va manzilni o'zingiz kiriting.",
       jAgreeAll:"Barcha shartlarga roziman", jTermsDoc:"[Majburiy] Xizmat ko'rsatish shartlari",
-      jPrivacyDoc:"[Majburiy] Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik", jXferDoc:"[Majburiy] Shaxsiy ma'lumotlarni chet elga uzatishga rozilik (Google Translate)",
+      jPrivacyDoc:"[Majburiy] Shaxsiy ma'lumotlarni yig'ish va ishlatishga rozilik", jThirdDoc:"[Majburiy] Shaxsiy ma'lumotlarni uchinchi shaxsga taqdim etishga rozilik",
       jSeeDoc:"Shartlarni ko'rish", jAgreeNeed:"Iltimos, majburiy shartlarga rozilik bering.",
       jOptEmail:"Email olishga roziman", jOptSms:"SMS olishga roziman", jOpt:"[ixtiyoriy]", jCancel:"Bekor qilish"
     },
@@ -8579,7 +8583,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Имя представителя", jBizNamePh:"Название организации", jBizNoPh:"000-00-00000",
       jZipFail:"Не удалось открыть поиск индекса. Введите индекс и адрес вручную.",
       jAgreeAll:"Согласиться со всеми условиями", jTermsDoc:"[Обязательно] Условия использования сервиса",
-      jPrivacyDoc:"[Обязательно] Согласие на сбор и использование персональных данных", jXferDoc:"[Обязательно] Согласие на передачу персональных данных за рубеж (Google Переводчик)",
+      jPrivacyDoc:"[Обязательно] Согласие на сбор и использование персональных данных", jThirdDoc:"[Обязательно] Согласие на передачу персональных данных третьим лицам",
       jSeeDoc:"Смотреть условия", jAgreeNeed:"Пожалуйста, согласитесь с обязательными условиями.",
       jOptEmail:"Согласие на получение писем", jOptSms:"Согласие на получение SMS", jOpt:"[необязательно]", jCancel:"Отмена"
     },
@@ -8629,7 +8633,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Pangalan ng representante", jBizNamePh:"Pangalan ng negosyo", jBizNoPh:"000-00-00000",
       jZipFail:"Hindi mabuksan ang postcode search. I-type mismo ang postcode at address.",
       jAgreeAll:"Sumang-ayon sa lahat ng tuntunin", jTermsDoc:"[Kailangan] Mga tuntunin ng serbisyo",
-      jPrivacyDoc:"[Kailangan] Pahintulot sa pagkolekta at paggamit ng personal na datos", jXferDoc:"[Kailangan] Pahintulot sa paglilipat ng personal na datos sa ibang bansa (Google Translate)",
+      jPrivacyDoc:"[Kailangan] Pahintulot sa pagkolekta at paggamit ng personal na datos", jThirdDoc:"[Kailangan] Pahintulot sa pagbibigay ng personal na datos sa ikatlong partido",
       jSeeDoc:"Tingnan ang tuntunin", jAgreeNeed:"Pakisang-ayunan ang mga kailangang tuntunin.",
       jOptEmail:"Pumayag sa email updates", jOptSms:"Pumayag sa SMS updates", jOpt:"[opsyonal]", jCancel:"Kanselahin"
     },
@@ -8679,7 +8683,7 @@ window.HJ_LEGAL = {
       jEmailPh:"hoteljob@example.com", jCeoPh:"Өкіл аты", jBizNamePh:"Кәсіпорын атауы", jBizNoPh:"000-00-00000",
       jZipFail:"Пошта индексін іздеу ашылмады. Индекс пен мекенжайды өзіңіз енгізіңіз.",
       jAgreeAll:"Барлық шарттарға келісемін", jTermsDoc:"[Міндетті] Қызметті пайдалану шарттары",
-      jPrivacyDoc:"[Міндетті] Дербес деректерді жинауға және пайдалануға келісу", jXferDoc:"[Міндетті] Дербес деректерді шетелге беруге келісу (Google аударма)",
+      jPrivacyDoc:"[Міндетті] Дербес деректерді жинауға және пайдалануға келісу", jThirdDoc:"[Міндетті] Дербес деректерді үшінші тұлғаға беруге келісу",
       jSeeDoc:"Шарттарды көру", jAgreeNeed:"Қажетті шарттарға келісіңіз.",
       jOptEmail:"Хат алуға келісу", jOptSms:"SMS алуға келісу", jOpt:"[міндетті емес]", jCancel:"Болдырмау"
     }
@@ -8697,7 +8701,8 @@ window.HJ_LEGAL = {
     "uiNavList": ["채용·구직", "Jobs", "招聘·求职", "Việc làm", "งาน·หางาน", "Ажил·ажил хайлт", "Ish·ish qidirish", "Работа", "Trabaho", "Жұмыс"],
     "uiNavPost": ["글 올리기", "Post", "发布", "Đăng bài", "ลงประกาศ", "Зар оруулах", "E'lon joylash", "Разместить", "Mag-post", "Жариялау"],
     "uiNavSearch": ["검색", "Search", "搜索", "Tìm kiếm", "ค้นหา", "Хайх", "Qidirish", "Поиск", "Maghanap", "Іздеу"],
-    "uiNavCommunity": ["커뮤니티", "Community", "社区", "Cộng đồng", "คอมมูนิตี้", "Нийгэмлэг", "Hamjamiyat", "Сообщество", "Komunidad", "Қауымдастық"],
+    "uiNavCommunity": ["익명 커뮤니티", "Anonymous", "匿名社区", "Ẩn danh", "นิรนาม", "Аноним", "Anonim", "Анонимно", "Anonimo", "Анонимді"],
+    "uiCommunityTitle": ["익명 커뮤니티", "Anonymous community", "匿名社区", "Cộng đồng ẩn danh", "ชุมชนนิรนาม", "Аноним нийгэмлэг", "Anonim hamjamiyat", "Анонимное сообщество", "Anonymous community", "Анонимді қауымдастық"],
     "uiNavMe": ["내 정보", "My info", "我的信息", "Thông tin của tôi", "ข้อมูลของฉัน", "Миний мэдээлэл", "Mening ma'lumotim", "Мои данные", "Aking impormasyon", "Менің деректерім"],
     "uiAll": ["전체", "All", "全部", "Tất cả", "ทั้งหมด", "Бүгд", "Hammasi", "Все", "Lahat", "Барлығы"],
     "uiSortLatest": ["최신순", "Newest", "最新", "Mới nhất", "ล่าสุด", "Шинэ", "Eng yangi", "Сначала новые", "Pinakabago", "Жаңа"],
@@ -9129,7 +9134,6 @@ window.HJ_LEGAL = {
       renderSearch();
       renderSeekers();
     });
-    $("cq").addEventListener("input", function(e){ state.cq = e.target.value.trim().toLowerCase(); renderCommunity(); });
     $("jobSort").addEventListener("change", function(e){ state.sort = e.target.value; renderJobs(); });
     $("seekerSort").addEventListener("change", function(e){ state.sSort = e.target.value; renderSeekers(); });
 
@@ -9418,6 +9422,8 @@ window.HJ_LEGAL = {
       if(state.session){ setTab("me", {nav:true}); window.scrollTo(0,0); }
       else openAuth("login");
     });
+    /* v2.21: 헤더 [회원가입] → 바로 회원가입 유형 선택(1단계) */
+    if($("joinBtn")) $("joinBtn").addEventListener("click", function(){ openAuth("join"); });
     $("authClose").addEventListener("click", closeAuth);
     $("authSheet").addEventListener("click", function(e){ if(e.target === this) closeAuth(); });
     document.querySelectorAll("[data-authmode]").forEach(function(b){
@@ -9473,7 +9479,7 @@ window.HJ_LEGAL = {
       var slug = $("legalSheet").getAttribute("data-doc") || "terms";
       var box = legalAgreeTarget ? $(legalAgreeTarget) : null;
       if(!box){
-        var g = joinTypeCur === "biz" ? ["jbTerms","jbPrivacy","jbXfer"] : ["jgTerms","jgPrivacy","jgXfer"];
+        var g = joinTypeCur === "biz" ? ["jbTerms","jbPrivacy","jbThird"] : ["jgTerms","jgPrivacy","jgThird"];
         box = $(slug === "privacy" ? g[1] : (slug === "third" ? g[2] : g[0]));
       }
       if(box){
@@ -9485,7 +9491,8 @@ window.HJ_LEGAL = {
       var err = $("jnErr");
       if(err){ err.hidden = true; err.textContent = ""; }
       closeLegalModal();
-      var msg = legalAnchor ? "개인정보 국외 이전(Google 번역)에 동의했습니다."
+      var msg = legalAnchor
+        ? (isThirdAnchor() ? "개인정보의 제3자 제공에 동의했습니다." : "해당 조항에 동의했습니다.")
         : (slug === "privacy" ? "개인정보 수집·이용에 동의했습니다."
           : (slug === "third" ? "개인정보의 제3자 제공에 동의했습니다." : "서비스 이용약관에 동의했습니다."));
       legalAnchor = "";
@@ -9686,10 +9693,6 @@ window.HJ_LEGAL = {
     $("writeBtn").addEventListener("click", openCompose);
     $("composeClose").addEventListener("click", closeCompose);
     $("composeForm").addEventListener("submit", submitCompose);
-    $("cAnon").addEventListener("change", function(){
-      $("cNick").disabled = this.checked;
-      if(this.checked) $("cf-nick").classList.remove("bad");
-    });
     $("sheetClose").addEventListener("click", closeDetail);
     document.addEventListener("keydown", function(e){
       if(e.key !== "Escape") return;
@@ -9714,7 +9717,7 @@ window.HJ_LEGAL = {
   var LEGAL_DOCS = window.HJ_LEGAL || null;
   var legalLastFocus = null;
   var legalFromJoin = false;
-  var legalAnchor = "";        /* v2.20: 방침 7항(국외 이전)처럼 특정 항으로 이동 */
+  var legalAnchor = "";        /* v2.20: 방침 특정 항(예: 6. 제3자 제공)으로 이동 — v2.21 6항(제3자 제공) 사용 */
   var legalAgreeTarget = "";   /* v2.20: 약관을 연 버튼이 체크할 항목 id */
 
   function legalDocOf(slug){
@@ -9733,7 +9736,9 @@ window.HJ_LEGAL = {
       b.setAttribute("aria-selected", b.getAttribute("data-legal") === slug ? "true" : "false");
     });
   }
-  /* v2.20: 특정 항(예: 7. 국외 이전)으로 본문을 스크롤 */
+  /* v2.21: 가입 약관보기의 이동 항이 제3자 제공(6항)인지 */
+  function isThirdAnchor(){ return legalAnchor.indexOf("6.") === 0; }
+  /* v2.20: 특정 항(예: 6. 제3자 제공)으로 본문을 스크롤 */
   function legalScrollTo(headingPrefix){
     var body = $("legalBody");
     if(!body || !headingPrefix) return;
@@ -9759,13 +9764,14 @@ window.HJ_LEGAL = {
     renderLegalTabs(slug, "#legalSheet .legal-tabs");
     $("legalFull").href = "?page=" + slug;
     $("legalAgree").hidden = !fromJoin;
-    $("legalAgree").textContent = legalAnchor ? "국외 이전에 동의"
+    $("legalAgree").textContent = legalAnchor
+      ? (isThirdAnchor() ? "제3자 제공에 동의" : "해당 조항에 동의")
       : (slug === "privacy" ? "개인정보 수집·이용에 동의" : (slug === "third" ? "제3자 제공에 동의" : "이용약관에 동의"));
     var el = $("legalSheet");
     el.classList.add("open");
     el.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    /* v2.20: 화면에 붙은 뒤에야 7항 같은 위치로 스크롤할 수 있다 */
+    /* v2.20: 화면에 붙은 뒤에야 특정 항(6. 제3자 제공) 위치로 스크롤할 수 있다 */
     if(legalAnchor) setTimeout(function(){ legalScrollTo(legalAnchor); }, 20);
     try{ $("legalClose").focus({preventScroll:true}); }catch(e){}
     return true;
