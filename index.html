@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.23 (2026-12-16) — 관리자 비밀번호를 넣으면 관리자 창 대신 바로 메인 '채용·구직' 화면으로(👑 관리자 모드 ON · 카드 [마감][수정][삭제]) -->
+<!-- 호텔잡 v2.24 (2026-12-16) — 익명 커뮤니티에 관리자 댓글(작성자 [익명][👑 관리자] 선택 · 👑 관리자 배지) + Language 아이콘·영어 글씨 확대 -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -464,11 +464,11 @@ a{color:inherit}
 .xbar{display:flex;align-items:center;gap:8px;margin:10px 16px 0;flex-wrap:wrap}
 .xbar[hidden]{display:none}
 .xbar-t{flex:1 1 150px;min-width:0;margin:0;font-size:11.5px;color:#8A857B;line-height:1.45}
-.langsel{flex:none;max-width:212px;border:1px solid var(--line);background-color:var(--white);color:#3C3933;border-radius:999px;min-height:34px;padding:0 34px 0 11px;font-size:12px;appearance:none;-webkit-appearance:none;background-image:var(--arrow-dark);background-position:calc(100% - 11px) 50%;background-size:17px 17px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap}
-.langsel.on{border-color:#C7A86A;background-color:#FFFDF8;color:#6E5320;font-weight:600;background-image:var(--arrow-dark)}
+.langsel{flex:none;max-width:212px;border:1px solid var(--line);background-color:var(--white);color:#3C3933;border-radius:999px;min-height:40px;padding:0 40px 0 13px;font-size:14.5px;font-weight:600;appearance:none;-webkit-appearance:none;background-image:var(--arrow-dark);background-position:calc(100% - 13px) 50%;background-size:19px 19px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap}
+.langsel.on{border-color:#C7A86A;background-color:#FFFDF8;color:#6E5320;font-weight:700;background-image:var(--arrow-dark)}
 /* v2.12: 3탭 위 메인 언어 바 */
 .main-lang{display:flex;align-items:center;gap:8px;margin:10px 12px 2px;padding:5px 7px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
-.main-lang .langsel{flex:1 1 auto;width:100%;min-width:0;max-width:none;min-height:36px;padding:0 38px 0 13px;font-size:12.5px;background-color:var(--ivory);background-position:calc(100% - 13px) 50%;background-size:18px 18px}
+.main-lang .langsel{flex:1 1 auto;width:100%;min-width:0;max-width:none;min-height:44px;padding:0 44px 0 15px;font-size:16px;font-weight:600;background-color:var(--ivory);background-position:calc(100% - 15px) 50%;background-size:20px 20px}
 .main-lang .langsel.on{background-color:#FFFDF8}
 .xbar-acts{display:flex;align-items:center;gap:6px;flex:1 1 100%;margin:0;min-width:0}
 .xbar-t{flex:1 1 100%}
@@ -510,8 +510,19 @@ a{color:inherit}
 .comment .meta{display:flex;gap:8px;color:var(--muted);font-size:12px;align-items:center}
 .comment .body{margin:4px 0 0;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .comment .del{position:absolute;right:0;top:9px;background:none;border:0;color:#9A958C;font-size:12px;min-height:32px;padding:0 4px}
+/* v2.24: 관리자 댓글 — 익명과 구분되는 👑 관리자 골드·네이비 배지 */
+.comment.cmt-adm-row{background:linear-gradient(90deg,#FFFDF5 0%,rgba(255,253,245,0) 78%);border-radius:8px;padding-left:8px;margin-left:-8px}
+.comment .cmt-adm-badge{display:inline-flex;align-items:center;gap:3px;min-height:20px;padding:0 9px;border-radius:999px;border:1px solid #B88E44;background:linear-gradient(180deg,#3D4456,#2F3540);color:#F3DA9E;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+.comment .del.adm{color:#8C3325;font-weight:700}
 .cmt-empty{padding:14px 0 6px;color:var(--muted);font-size:13px}
-.cmt-form{position:sticky;bottom:0;background:var(--ivory);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.cmt-form{position:sticky;bottom:0;background:var(--ivory);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px}
+/* v2.24: 관리자 모드 댓글 작성자 선택(익명 / 👑 관리자) — 관리자에게만 보인다 */
+.cmt-role{flex:1 1 100%;display:flex;align-items:center;gap:6px;margin:-2px 0 2px;min-width:0}
+.cmt-role-t{flex:none;font-size:12.5px;font-weight:700;color:#7C776D;letter-spacing:-.01em}
+.cmt-form .cmt-role-btn{flex:none;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#5A564E;font-size:13.5px;font-weight:700}
+.cmt-form .cmt-role-btn[data-cmtrole="admin"]{padding:0 14px 0 12px}
+.cmt-form .cmt-role-btn.on{border-color:#B88E44;background:linear-gradient(180deg,#3D4456,#2F3540);color:#F3DA9E}
+.cmt-role-note{flex:1 1 auto;min-width:0;text-align:right;font-size:11.5px;color:#8A857B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmt-form input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}
 .cmt-form button{flex:none;min-height:46px;padding:0 16px;border-radius:10px;border:0;background:var(--charcoal);color:#fff;font-size:14px}
 .compose-body{padding:16px}
@@ -609,7 +620,7 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 }
 /* v2.10: 로그인·회원가입 모달 언어 선택 — v2.21: 가로 전체 폭 */
 .auth-langrow{display:flex;margin:10px 16px 0}
-.auth-lang{width:100%;max-width:none;min-height:36px;font-size:12px;padding:0 40px 0 12px;background-color:var(--ivory);background-position:calc(100% - 14px) 50%;background-size:18px 18px}
+.auth-lang{width:100%;max-width:none;min-height:40px;font-size:14.5px;font-weight:600;padding:0 40px 0 13px;background-color:var(--ivory);background-position:calc(100% - 14px) 50%;background-size:18px 18px}
 .auth-lang.on{background-color:#FFFDF8}
 .auth-tabs{display:flex;gap:4px;padding:4px;margin:12px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:12px}
 .auth-tabs button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-size:14px;color:#5A5852;font-weight:500}
@@ -1205,7 +1216,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
 .drawer-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--charcoal);border-bottom:2px solid var(--gold);padding:10px 10px 9px 14px}
 /* v2.21: 드로어 맨 위 언어 선택 — 가로 꽉 차게(전체 폭) */
 .drawer-langrow{flex:none;display:flex;background:var(--charcoal);padding:0}
-.drawer-langrow .dr-lang{width:100%;max-width:none;min-height:42px;font-size:13px;border-radius:0;border:0;border-top:1px solid #3B4150;border-bottom:1px solid #3B4150;background-color:#39404D;color:#F0EBDF;padding:0 42px 0 14px;background-image:var(--arrow-gold);background-position:calc(100% - 15px) 50%;background-size:18px 18px;background-repeat:no-repeat}
+.drawer-langrow .dr-lang{width:100%;max-width:none;min-height:44px;font-size:14.5px;font-weight:600;border-radius:0;border:0;border-top:1px solid #3B4150;border-bottom:1px solid #3B4150;background-color:#39404D;color:#F0EBDF;padding:0 42px 0 14px;background-image:var(--arrow-gold);background-position:calc(100% - 15px) 50%;background-size:18px 18px;background-repeat:no-repeat}
 .drawer-langrow .dr-lang.on{background-color:#3C3423;border-color:#B88E44;color:#F7F0E1;background-image:var(--arrow-gold);background-position:calc(100% - 15px) 50%;background-size:18px 18px;background-repeat:no-repeat}
 .drawer-top .dr-title{margin:0;font-size:16px;font-weight:600;color:#F2EDE2;letter-spacing:.01em;font-family:"Noto Serif KR",Georgia,serif}
 .drawer-top .dr-x{flex:none;width:38px;height:38px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
@@ -2912,6 +2923,7 @@ window.HJ_LEGAL = {
   /* 호텔잡 v2.19 (2026-12-15) — 계정 탈취 차단·로그인 보안 강화(아이디 마스킹, 비번 재설정 차단, 로그인 문구 통일, 5회 실패 60초 잠금) */
   /* 호텔잡 v2.21 (2026-12-16) — 커뮤니티 글쓰기는 로그인 회원만 · 게시글은 작성·수정 모두 자동 익명(nick="익명", authorId="anon") */
   /* 호텔잡 v2.23 (2026-12-16) — 관리자 비밀번호를 넣으면 관리자 창 대신 바로 메인 '채용·구직' 화면(👑 관리자 모드 ON + 카드 [마감][수정][삭제]) */
+  /* 호텔잡 v2.24 (2026-12-16) — 익명 커뮤니티에 관리자 댓글(작성자 [익명][👑 관리자] 선택 · 👑 관리자 배지 · 관리자는 모든 댓글 삭제) + Language 아이콘·영어 글씨 확대 */
 
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
@@ -2990,6 +3002,7 @@ window.HJ_LEGAL = {
     cposts: [], comments: {}, board: "business", ctopic: "전체", cq: "", cpage: 1,   /* v2.22: 커뮤니티 현재 페이지 */
     deviceId: "", remote: "pending", session: null,
     detailId: null, threadId: null, editCPost: null,
+    cmtRole: "admin",   /* v2.24: 관리자 모드 댓글 작성자 — "admin"(👑 관리자) | "anon"(익명) */
     searchOpen: false,
     editingJob: null, editingSeeker: null,
     adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
@@ -4761,18 +4774,56 @@ window.HJ_LEGAL = {
   function openThread(id){
     if(openThreadUI(id)) navLayerOpen({ k:"detail", kind:"thread", id:id });
   }
+  /* ---------- v2.24: 익명 커뮤니티의 관리자 댓글 ----------
+     · 👑 관리자 모드일 때만 댓글 입력창 위에 [익명] [👑 관리자] 선택이 뜨다(일반·비로그인 0건)
+     · 관리자로 쓴 댓글은 nick="관리자"·authorId="admin"·isAdmin=true 로 남고, 목록에서 👑 관리자 배지로 보인다
+     · 일반 회원 댓글은 그대로 nick="익명"·authorId=ANON_AUTHOR  */
+  function isAdminComment(c){
+    return !!c && (c.isAdmin === true || c.authorId === "admin" || c.nick === "관리자");
+  }
+  function cmtPlaceholder(){
+    return (isAdminOn() && state.cmtRole === "admin") ? "👑 관리자로 댓글을 남겨 보세요" : "댓글을 남겨 보세요";
+  }
+  function cmtRoleHTML(){
+    var a = state.cmtRole === "admin";
+    return '<div class="cmt-role" role="group" aria-label="댓글 작성자">' +
+      '<span class="cmt-role-t">작성자</span>' +
+      '<button type="button" class="cmt-role-btn'+(a?'':' on')+'" data-cmtrole="anon" aria-pressed="'+(a?'false':'true')+'">익명</button>' +
+      '<button type="button" class="cmt-role-btn'+(a?' on':'')+'" data-cmtrole="admin" aria-pressed="'+(a?'true':'false')+'">👑 관리자</button>' +
+      '<span class="cmt-role-note">'+esc(a ? "관리자로 표시" : "익명으로 표시")+'</span>' +
+    '</div>';
+  }
+  /* 입력 중에 작성자를 바꿔도 적은 댓글이 지워지지 않게 화면을 다시 그리지 않고 버튼만 바꿔 준다 */
+  function setCmtRole(role){
+    state.cmtRole = (role === "admin") ? "admin" : "anon";
+    document.querySelectorAll('.cmt-role-btn[data-cmtrole]').forEach(function(b){
+      var on = b.getAttribute("data-cmtrole") === state.cmtRole;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var note = document.querySelector(".cmt-role-note");
+    if(note) note.textContent = state.cmtRole === "admin" ? "관리자로 표시" : "익명으로 표시";
+    var inp = $("cmtInput");
+    if(inp) inp.setAttribute("placeholder", cmtPlaceholder());
+  }
   function renderThread(){
     var p = findCPost(state.threadId);
     if(!p) return;
     var cs = commentsOf(p.id).slice().sort(function(a,b){
       return (Date.parse(a.createdAt||0)||0) - (Date.parse(b.createdAt||0)||0);
     });
+    var admOn = isAdminOn();   /* v2.24: 관리자 모드면 작성자 [익명][👑 관리자] 선택 + 모든 댓글 삭제 */
     var cmtHtml = cs.length ? cs.map(function(c){
       var mine = !c.sample && ownsAuthor(c.authorId);
-      return '<div class="comment">' +
-        '<div class="meta"><span>'+esc(c.nick||"익명")+'</span><span>'+esc(ago(c.createdAt))+'</span></div>' +
+      var admC = isAdminComment(c);
+      var canDel = mine || admOn;
+      return '<div class="comment'+(admC?' cmt-adm-row':'')+'">' +
+        '<div class="meta">'+
+          (admC ? '<span class="cmt-adm-badge">👑 관리자</span>' : '<span>'+esc(c.nick||"익명")+'</span>') +
+          '<span>'+esc(ago(c.createdAt))+'</span>' +
+        '</div>' +
         '<p class="body">'+esc(c.body)+'</p>' +
-        (mine ? '<button class="del" type="button" data-cmt-del="'+esc(p.id)+'|'+esc(c.id)+'">삭제</button>' : '') +
+        (canDel ? '<button class="del'+(admOn && !mine ? ' adm' : '')+'" type="button" data-cmt-del="'+esc(p.id)+'|'+esc(c.id)+'">'+(admOn && !mine ? '🗑️ 삭제' : '삭제')+'</button>' : '') +
       '</div>';
     }).join("") : '<p class="cmt-empty">아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.</p>';
 
@@ -4792,8 +4843,9 @@ window.HJ_LEGAL = {
         '<div class="cmts"><h3>댓글 '+cs.length+'</h3>'+cmtHtml+'</div>' +
       '</div>' +
       '<div class="cmt-form">' +
+        (admOn ? cmtRoleHTML() : '') +
         '<label class="sr-only" for="cmtInput">댓글 입력</label>' +
-        '<input id="cmtInput" type="text" maxlength="400" placeholder="댓글을 남겨 보세요" autocomplete="off">' +
+        '<input id="cmtInput" type="text" maxlength="400" placeholder="'+esc(cmtPlaceholder())+'" autocomplete="off">' +
         '<button type="button" id="cmtSend">등록</button>' +
       '</div>';
     $("threadBack").addEventListener("click", closeDetail);
@@ -4806,9 +4858,14 @@ window.HJ_LEGAL = {
     var inp = $("cmtInput");
     var body = (inp.value || "").trim();
     if(!body){ toast("댓글 내용을 입력해 주세요."); inp.focus(); return; }
+    /* v2.24: 관리자 모드에서는 회원 로그인 없이도 댓글을 쓸 수 있고, 작성자를 [익명]·[👑 관리자] 중 고른다 */
+    var asAdmin = isAdminOn() && state.cmtRole === "admin";
     var c = {
       id: uid("c"), postId: p.id, body: body,
-      nick: "익명", authorId: ANON_AUTHOR, createdAt: new Date().toISOString(), pending: true
+      nick: asAdmin ? "관리자" : "익명",
+      authorId: asAdmin ? "admin" : ANON_AUTHOR,
+      isAdmin: asAdmin ? true : false,
+      createdAt: new Date().toISOString(), pending: true
     };
     if(!state.comments[p.id]) state.comments[p.id] = [];
     state.comments[p.id].push(c);
@@ -4819,7 +4876,7 @@ window.HJ_LEGAL = {
     if(box) box.focus();
     toast("댓글을 등록했습니다.");
     if(state.remote === "ok"){
-      var copy = {id:c.id, postId:c.postId, body:c.body, nick:c.nick, authorId:c.authorId, createdAt:c.createdAt};
+      var copy = {id:c.id, postId:c.postId, body:c.body, nick:c.nick, authorId:c.authorId, isAdmin:!!c.isAdmin, createdAt:c.createdAt};
       fbPut("/community/comments/" + encodeURIComponent(p.id) + "/" + encodeURIComponent(c.id), copy).then(function(){
         c.pending = false; saveLocal();
       }).catch(function(err){ c.pending = true; saveLocal(); markDenied(err); });
@@ -9397,7 +9454,7 @@ window.HJ_LEGAL = {
     });
 
     document.addEventListener("click", function(e){
-      var t = e.target.closest("[data-admclosed],[data-admedit],[data-admdel],[data-open],[data-save],[data-fav],[data-toggle],[data-del],[data-unsave],[data-edit],[data-edit-seeker],[data-jump],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave],[data-thread],[data-cpost-edit],[data-cpost-del],[data-cmt-del],[data-copy],[data-apply-del]");
+      var t = e.target.closest("[data-admclosed],[data-admedit],[data-admdel],[data-open],[data-save],[data-fav],[data-toggle],[data-del],[data-unsave],[data-edit],[data-edit-seeker],[data-jump],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave],[data-thread],[data-cpost-edit],[data-cpost-del],[data-cmt-del],[data-cmtrole],[data-copy],[data-apply-del]");
       if(!t) return;
 
       /* v2.16: 목록 카드·상세 화면의 관리 버튼(관리자 창 없이 바로 처리) */
@@ -9417,6 +9474,11 @@ window.HJ_LEGAL = {
       if(t.hasAttribute("data-thread")){ openThread(t.getAttribute("data-thread")); return; }
       if(t.hasAttribute("data-cpost-edit")){ openCompose(t.getAttribute("data-cpost-edit")); return; }
       if(t.hasAttribute("data-cpost-del")){ deleteCPost(t.getAttribute("data-cpost-del")); return; }
+      if(t.hasAttribute("data-cmtrole")){
+        e.stopPropagation();
+        setCmtRole(t.getAttribute("data-cmtrole"));
+        return;
+      }
       if(t.hasAttribute("data-cmt-del")){
         var pair = t.getAttribute("data-cmt-del").split("|");
         var pid = pair[0], cid = pair[1];

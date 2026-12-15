@@ -1,4 +1,4 @@
-const CACHE = "hoteljob-v2.23";
+const CACHE = "hoteljob-v2.24";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png"];
 
 self.addEventListener("install", (e) => {
