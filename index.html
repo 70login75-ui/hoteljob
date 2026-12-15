@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.21 (2026-12-16) — 커뮤니티 글쓰기 로그인 회원 전용 · 게시글 무조건 자동 익명(닉네임칸·익명 체크박스 제거) -->
+<!-- 호텔잡 v2.22 (2026-12-16) — 익명 커뮤니티 ✏️ 글쓰기 플로팅 버튼 · 목록 20개 단위 페이지네이션(‹ 1 2 3 ›) -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -28,6 +28,9 @@
   --sage-light:#EDF1EC;
   --radius:16px;
   --tab-h:64px;
+  /* v2.22: Language 선택 화살표 — 브라우저 기본 흰름 삼각형 대신 선명한 생생한 생생한 꾱쇠(18px) */
+  --arrow-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232F3540' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5l8 9 8-9'/%3E%3C/svg%3E");
+  --arrow-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23E3C070' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5l8 9 8-9'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -461,11 +464,11 @@ a{color:inherit}
 .xbar{display:flex;align-items:center;gap:8px;margin:10px 16px 0;flex-wrap:wrap}
 .xbar[hidden]{display:none}
 .xbar-t{flex:1 1 150px;min-width:0;margin:0;font-size:11.5px;color:#8A857B;line-height:1.45}
-.langsel{flex:none;max-width:212px;border:1px solid var(--line);background-color:var(--white);color:#3C3933;border-radius:999px;min-height:34px;padding:0 24px 0 11px;font-size:12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8A857B 50%),linear-gradient(135deg,#8A857B 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap}
-.langsel.on{border-color:#C7A86A;background-color:#FFFDF8;color:#6E5320;font-weight:600}
+.langsel{flex:none;max-width:212px;border:1px solid var(--line);background-color:var(--white);color:#3C3933;border-radius:999px;min-height:34px;padding:0 34px 0 11px;font-size:12px;appearance:none;-webkit-appearance:none;background-image:var(--arrow-dark);background-position:calc(100% - 11px) 50%;background-size:17px 17px;background-repeat:no-repeat;text-overflow:ellipsis;white-space:nowrap}
+.langsel.on{border-color:#C7A86A;background-color:#FFFDF8;color:#6E5320;font-weight:600;background-image:var(--arrow-dark)}
 /* v2.12: 3탭 위 메인 언어 바 */
 .main-lang{display:flex;align-items:center;gap:8px;margin:10px 12px 2px;padding:5px 7px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
-.main-lang .langsel{flex:1 1 auto;width:100%;min-width:0;max-width:none;min-height:36px;padding:0 26px 0 13px;font-size:12.5px;background-color:var(--ivory)}
+.main-lang .langsel{flex:1 1 auto;width:100%;min-width:0;max-width:none;min-height:36px;padding:0 38px 0 13px;font-size:12.5px;background-color:var(--ivory);background-position:calc(100% - 13px) 50%;background-size:18px 18px}
 .main-lang .langsel.on{background-color:#FFFDF8}
 .xbar-acts{display:flex;align-items:center;gap:6px;flex:1 1 100%;margin:0;min-width:0}
 .xbar-t{flex:1 1 100%}
@@ -606,7 +609,7 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 }
 /* v2.10: 로그인·회원가입 모달 언어 선택 — v2.21: 가로 전체 폭 */
 .auth-langrow{display:flex;margin:10px 16px 0}
-.auth-lang{width:100%;max-width:none;min-height:36px;font-size:12px;padding:0 30px 0 12px;background-color:var(--ivory)}
+.auth-lang{width:100%;max-width:none;min-height:36px;font-size:12px;padding:0 40px 0 12px;background-color:var(--ivory);background-position:calc(100% - 14px) 50%;background-size:18px 18px}
 .auth-lang.on{background-color:#FFFDF8}
 .auth-tabs{display:flex;gap:4px;padding:4px;margin:12px 16px 0;background:var(--white);border:1px solid var(--line);border-radius:12px}
 .auth-tabs button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-size:14px;color:#5A5852;font-weight:500}
@@ -1093,8 +1096,36 @@ body.legal-page .tabbar{display:none}
 /* ---------- v2.6 커뮤니티 목록 콤팩트: 말머리+제목 한 줄, 메타 한 줄 (본문 미리보기 없음) ---------- */
 .board-head{padding:5px 16px 5px;gap:8px}
 .board-head span{font-size:12px}
-.board-head #writeBtn{min-height:34px;font-size:12.5px;padding:0 14px}
 .board-write-note{padding:1px 16px 0;font-size:11px;line-height:1.45}
+/* ---------- v2.22: 익명 커뮤니티 ✏️ 글쓰기 플로팅 버튼 + 20개 단위 페이지 바 ---------- */
+.fab-write{
+  position:fixed;right:16px;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);
+  z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  width:66px;height:66px;padding:0;border-radius:50%;line-height:1;
+  border:1px solid #454C5C;background:var(--charcoal);color:#F3E7CB;
+  box-shadow:0 10px 24px rgba(28,32,40,.34),0 2px 6px rgba(28,32,40,.22);
+  transition:transform .12s ease;
+}
+body.fab-on .fab-write{display:flex}
+/* 모달·시트·드로어가 열려 있으면 절대 겹치지 않게 (JS syncFab 이 같은 일을 하고, 이 줄은 백업) */
+body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
+.fab-write .fab-ico{font-size:20px;line-height:1}
+.fab-write .fab-lab{font-size:11.5px;font-weight:600;letter-spacing:.01em;color:#EBD9AE}
+.fab-write.blocked .fab-lab{color:#C9C2B2}
+.fab-write:active{transform:scale(.96)}
+.fab-write:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 16px 2px}
+.pager[hidden]{display:none}
+.pager .pg{
+  min-width:34px;height:34px;padding:0 8px;border-radius:8px;border:1px solid var(--line);
+  background:var(--white);color:#4C4943;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.pager .pg.on{background:var(--charcoal);border-color:var(--charcoal);color:#F6F1E4;font-weight:700}
+.pager .pg.pg-nav{color:#6E6A61;font-size:16px}
+.pager .pg.pg-nav[disabled]{opacity:.38}
+.pager .pg-gap{min-width:18px;color:var(--muted);font-size:13px;text-align:center}
+#view-community{padding-bottom:80px}   /* 페이지 바가 플로팅 버튼·하단 탭바에 가리지 않도록 */
 .post{
   background:var(--white);border:1px solid var(--line);border-radius:8px;
   margin:0 12px 2px;padding:4px 9px;position:relative;
@@ -1174,8 +1205,8 @@ body.legal-page .tabbar{display:none}
 .drawer-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--charcoal);border-bottom:2px solid var(--gold);padding:10px 10px 9px 14px}
 /* v2.21: 드로어 맨 위 언어 선택 — 가로 꽉 차게(전체 폭) */
 .drawer-langrow{flex:none;display:flex;background:var(--charcoal);padding:0}
-.drawer-langrow .dr-lang{width:100%;max-width:none;min-height:42px;font-size:13px;border-radius:0;border:0;border-top:1px solid #3B4150;border-bottom:1px solid #3B4150;background-color:#39404D;color:#F0EBDF;padding:0 34px 0 14px;background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%}
-.drawer-langrow .dr-lang.on{background-color:#3C3423;border-color:#B88E44;color:#F7F0E1}
+.drawer-langrow .dr-lang{width:100%;max-width:none;min-height:42px;font-size:13px;border-radius:0;border:0;border-top:1px solid #3B4150;border-bottom:1px solid #3B4150;background-color:#39404D;color:#F0EBDF;padding:0 42px 0 14px;background-image:var(--arrow-gold);background-position:calc(100% - 15px) 50%;background-size:18px 18px;background-repeat:no-repeat}
+.drawer-langrow .dr-lang.on{background-color:#3C3423;border-color:#B88E44;color:#F7F0E1;background-image:var(--arrow-gold);background-position:calc(100% - 15px) 50%;background-size:18px 18px;background-repeat:no-repeat}
 .drawer-top .dr-title{margin:0;font-size:16px;font-weight:600;color:#F2EDE2;letter-spacing:.01em;font-family:"Noto Serif KR",Georgia,serif}
 .drawer-top .dr-x{flex:none;width:38px;height:38px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .drawer-top .dr-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
@@ -1278,6 +1309,15 @@ body.legal-page .tabbar{display:none}
 }
 @media (max-width:380px){ .tab{font-size:9.5px} }
 @media (max-width:344px){ .tab{font-size:9px} }
+/* v2.22: PC(≥900px) — 플로팅 ✏️ 글쓰기는 오른쪽 아래 안전 여백, 페이지 바는 가운데 */
+@media (min-width:900px){
+  .fab-write{right:32px;bottom:32px;width:72px;height:72px}
+  .fab-write .fab-ico{font-size:22px}
+  .fab-write .fab-lab{font-size:12px}
+  #view-community{padding-bottom:104px}
+  .pager{padding:14px 24px 6px;gap:8px}
+  .pager .pg{min-width:38px;height:38px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -1900,11 +1940,11 @@ body.legal-page .tabbar{display:none}
     </div>
     <div class="board-head">
       <span id="cCount">글 0개</span>
-      <button id="writeBtn" class="btn-dark" type="button">글 쓰기</button>
     </div>
     <p class="board-write-note" id="boardWriteNote"></p>
     <div id="boardPanel" role="tabpanel" aria-labelledby="tab-business">
       <div id="cPosts" aria-live="polite"></div>
+      <nav class="pager" id="cPager" aria-label="페이지 이동" hidden></nav>
     </div>
   </section>
 
@@ -2088,6 +2128,12 @@ body.legal-page .tabbar{display:none}
   </footer>
 </main>
 
+<!-- v2.22: 익명 커뮤니티 탭에서만 보이는 ✏️ 글쓰기 플로팅 버튼 (탭·모달이 바뀌면 숨김) -->
+<button class="fab-write" id="fabWrite" type="button" aria-label="글쓰기" aria-controls="compose">
+  <span class="fab-ico" aria-hidden="true">✏️</span>
+  <span class="fab-lab" data-dt="uiWrite">글쓰기</span>
+</button>
+
 <nav class="tabbar" aria-label="주요 메뉴">
   <div class="inner">
     <button class="tab" type="button" data-tab="list" aria-selected="true">
@@ -2153,7 +2199,7 @@ body.legal-page .tabbar{display:none}
         <div class="dr-grid">
           <button type="button" data-menu="community-business">사업자 게시판</button>
           <button type="button" data-menu="community-staff">종사자 게시판</button>
-          <button type="button" data-menu="community-write">글 쓰기</button>
+          <button type="button" data-menu="community-write">글쓰기</button>
         </div>
       </div>
       <div class="dr-sec">
@@ -2940,7 +2986,7 @@ window.HJ_LEGAL = {
     sAdvOpen: false, sCareerKind: "전체", sWorkKind: "전체", sNatKind: "전체", sAgeKind: "전체", sGenderKind: "전체",
     lang: "",   /* 고르기 전에는 한국어 화면 */
     posts: [], seekers: [], saved: [], ssaved: [], applies: [],
-    cposts: [], comments: {}, board: "business", ctopic: "전체", cq: "",
+    cposts: [], comments: {}, board: "business", ctopic: "전체", cq: "", cpage: 1,   /* v2.22: 커뮤니티 현재 페이지 */
     deviceId: "", remote: "pending", session: null,
     detailId: null, threadId: null, editCPost: null,
     searchOpen: false,
@@ -4554,32 +4600,106 @@ window.HJ_LEGAL = {
   function boardLabel(b){ return b === "business" ? "사업자" : "종사자"; }
   /* v2.5: 회원 구분에 따른 커뮤니티 글쓰기 권한 (읽기는 두 게시판 모두 가능)
      v2.21: 글쓰기는 로그인한 회원만 가능 — 비로그인은 버튼을 누르면 로그인 안내로 연결한다 */
+  /* v2.22: 목록 오른쪽 위 '글 쓰기' 대신 화면 오른쪽 아래 플로팅 ✏️ 글쓰기 버튼 하나로 쓴다.
+     버튼은 항상 눌리고, 권한·로그인 판단은 openCompose 가 그대로 맡는다(안내는 아래 한 줄). */
   function updateCommunityWrite(){
-    var btn = $("writeBtn"), note = $("boardWriteNote");
-    if(!btn) return;
+    var fab = $("fabWrite"), note = $("boardWriteNote");
     var kind = state.session ? roleKind(state.session.role) : "";
     var b = state.board;
+    if(fab){
+      fab.setAttribute("aria-label", dt("uiWrite"));
+      fab.classList.toggle("blocked", !!kind && kind !== b);
+    }
+    if(!note) return;
     if(!state.session){
-      btn.disabled = false;
-      btn.textContent = "글 쓰기";
-      if(note) note.textContent = "글쓰기는 로그인한 회원만 가능합니다. 글 쓰기를 누르면 로그인 창이 열립니다. 읽기는 로그인 없이 두 게시판 모두 가능합니다.";
+      note.textContent = "글쓰기는 로그인한 회원만 가능합니다. 오른쪽 아래 글쓰기를 누르면 로그인 창이 열립니다. 읽기는 로그인 없이 두 게시판 모두 가능합니다.";
+    } else if(!kind){
+      note.textContent = "회원 구분(사업자·구직자)을 선택하면 글을 쓸 수 있습니다.";
+    } else if(kind !== b){
+      note.textContent = roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다. 이 게시판은 읽기만 됩니다.";
+    } else {
+      note.textContent = roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에 글을 쓸 수 있습니다.";
+    }
+  }
+  /* ---------- v2.22: 커뮤니티 20개 단위 페이지네이션 ----------
+     · 한 페이지 20개(C_PAGE_SIZE), 목록 맨 아래 ‹ 1 2 3 › 바(현재 페이지 강조)
+     · 게시판·말머리를 바꾸면 1페이지로, 새 글을 쓰면 1페이지로 되돌린다 */
+  var C_PAGE_SIZE = 20;
+  function communityPagesFor(n){ return Math.max(1, Math.ceil(n / C_PAGE_SIZE)); }
+  function communityPageSeq(cur, pages){
+    var out = [], i;
+    if(pages <= 7){ for(i = 1; i <= pages; i++) out.push(i); return out; }
+    out.push(1);
+    var lo = Math.max(2, cur - 1), hi = Math.min(pages - 1, cur + 1);
+    if(lo > 2) out.push(0);              /* 0 = 말줄임표(…) */
+    for(i = lo; i <= hi; i++) out.push(i);
+    if(hi < pages - 1) out.push(0);
+    out.push(pages);
+    return out;
+  }
+  function renderCommunityPager(total, pages){
+    var bar = $("cPager");
+    if(!bar) return;
+    if(pages <= 1){
+      bar.hidden = true; bar.innerHTML = "";
+      bar.setAttribute("data-total", String(total));
+      bar.setAttribute("data-cur", "1");   /* 1페이지뿐 — 상태는 1로 남긴다 */
+      bar.removeAttribute("data-pages");
       return;
     }
-    if(!kind){
-      btn.disabled = false;
-      btn.textContent = "글 쓰기";
-      if(note) note.textContent = "회원 구분(사업자·구직자)을 선택하면 글을 쓸 수 있습니다.";
-      return;
+    var cur = state.cpage, h = "";
+    h += '<button class="pg pg-nav" type="button" data-cpage="' + (cur - 1) + '" aria-label="이전 페이지"' + (cur <= 1 ? " disabled" : "") + '>‹</button>';
+    communityPageSeq(cur, pages).forEach(function(n){
+      if(!n){ h += '<span class="pg pg-gap" aria-hidden="true">…</span>'; return; }
+      h += '<button class="pg' + (n === cur ? " on" : "") + '" type="button" data-cpage="' + n + '"' +
+           (n === cur ? ' aria-current="page"' : "") + ' aria-label="' + n + ' 페이지">' + n + '</button>';
+    });
+    h += '<button class="pg pg-nav" type="button" data-cpage="' + (cur + 1) + '" aria-label="다음 페이지"' + (cur >= pages ? " disabled" : "") + '>›</button>';
+    bar.innerHTML = h;
+    bar.hidden = false;
+    bar.setAttribute("data-pages", String(pages));
+    bar.setAttribute("data-total", String(total));
+    bar.setAttribute("data-cur", String(cur));
+  }  function scrollCommunityTop(){
+    var anchor = document.querySelector("#view-community .board-head") || $("boardPanel");
+    if(!anchor) return;
+    var hd = document.querySelector(".hd");
+    var off = (hd ? hd.getBoundingClientRect().height : 0) + 8;
+    var y = (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var top = Math.max(0, anchor.getBoundingClientRect().top + y - off);
+    try{ window.scrollTo({ top: top, behavior: "smooth" }); }
+    catch(e){ window.scrollTo(0, top); }
+  }
+  function gotoCommunityPage(n){
+    var pages = communityPagesFor(allCPosts().filter(communityMatches).length);
+    if(!isFinite(n) || n < 1 || n > pages) return;
+    state.cpage = n;
+    renderCommunity();
+    scrollCommunityTop();
+  }
+  /* ---------- v2.22: 익명 커뮤니티 ✏️ 글쓰기 플로팅 버튼 ----------
+     커뮤니티 탭이 열려 있을 때만, 모달·시트·드로어가 없을 때만 보인다. */
+  var FAB_OVERLAYS = ["sheet","compose","authSheet","menuDrawer","adminGate","adminSheet","legalSheet","roleSheet"];
+  function fabOverlayOpen(){
+    for(var i = 0; i < FAB_OVERLAYS.length; i++){
+      var n = $(FAB_OVERLAYS[i]);
+      if(n && n.classList.contains("open")) return true;
     }
-    if(kind !== b){
-      btn.disabled = true;
-      btn.textContent = boardLabel(kind) + " 게시판만 쓰기";
-      if(note) note.textContent = roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에만 글을 쓸 수 있습니다. 이 게시판은 읽기만 됩니다.";
-      return;
-    }
-    btn.disabled = false;
-    btn.textContent = "글 쓰기";
-    if(note) note.textContent = roleLabel(kind) + " 회원은 " + boardLabel(kind) + " 게시판에 글을 쓸 수 있습니다.";
+    return false;
+  }
+  function syncFab(){
+    var fab = $("fabWrite");
+    if(!fab) return;
+    var show = curTab() === "community" && !fabOverlayOpen();
+    document.body.classList.toggle("fab-on", show);
+  }
+  function watchFabOverlays(){
+    if(!window.MutationObserver) return;
+    var obs = new MutationObserver(function(){ syncFab(); });
+    FAB_OVERLAYS.forEach(function(id){
+      var n = $(id);
+      if(n) obs.observe(n, { attributes: true, attributeFilter: ["class"] });
+    });
   }
   function communityMatches(p){
     if(p.board !== state.board) return false;
@@ -4595,12 +4715,20 @@ window.HJ_LEGAL = {
     var list = allCPosts().filter(communityMatches).sort(function(a,b){
       return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
     });
+    var pages = communityPagesFor(list.length);
+    if(!(state.cpage >= 1)) state.cpage = 1;
+    if(state.cpage > pages) state.cpage = pages;
+    state.cpage = Math.floor(state.cpage);
     $("cCount").textContent = "글 " + list.length + "개";
+    renderCommunityPager(list.length, pages);
     if(!list.length){
       $("cPosts").innerHTML = '<div class="empty"><b>조건에 맞는 글이 없습니다</b>말머리나 검색어를 바꿔 보세요.</div>';
+      syncFab();
       return;
     }
-    $("cPosts").innerHTML = list.map(function(p){
+    var from = (state.cpage - 1) * C_PAGE_SIZE;
+    var page = list.slice(from, from + C_PAGE_SIZE);
+    $("cPosts").innerHTML = page.map(function(p){
       var cm = commentsOf(p.id).length;
       var adm = isAdminOn();   /* v2.18: 예시 글도 관리자면 바로 삭제 */
       return '<article class="post post-card'+(adm?' adm-on':'')+'" data-cid="'+esc(p.id)+'">' +
@@ -4618,6 +4746,7 @@ window.HJ_LEGAL = {
         (adm ? '<div class="adm-acts post-adm"><button type="button" class="adm-mini danger" data-admdel="thread|'+esc(p.id)+'">🗑️ 삭제</button></div>' : '') +
       '</article>';
     }).join("");
+    syncFab();
   }
   function openThreadUI(id){
     var p = findCPost(id);
@@ -4838,6 +4967,7 @@ window.HJ_LEGAL = {
     };
     markMyCPost(post.id);
     state.cposts.unshift(post);
+    state.cpage = 1;   /* v2.22: 새 글은 1페이지 맨 위에 보이게 */
     saveLocal();
     renderCommunity();
     closeCompose();
@@ -4919,6 +5049,7 @@ window.HJ_LEGAL = {
     }
     window.scrollTo(0, 0);
     if(location.hash !== "#" + name){ try{ history.replaceState(history.state, "", "#" + name); }catch(e){} }
+    syncFab();   /* v2.22: 커뮤니티 탭에서만 ✏️ 글쓰기 플로팅 버튼 */
   }
   /* 화면 전환을 히스토리에 남기는 경우(opts.nav)와 지우는 경우(내부 이동)를 구분 */
   function setTab(name, opts){
@@ -5098,10 +5229,11 @@ window.HJ_LEGAL = {
     "community-write": function(){
       state.board = state.session && state.session.role === "staff" ? "staff" : "business";
       menuRun(function(){
+        state.cpage = 1;
         setTabUI("community");
         renderCommunity();
-        var w = $("writeBtn");
-        if(w && !w.disabled) w.click();
+        var w = $("fabWrite");
+        if(w) w.click();
       });
     },
     "me": function(){ menuGoTab("me"); },
@@ -8704,6 +8836,7 @@ window.HJ_LEGAL = {
     "uiNavCommunity": ["익명 커뮤니티", "Anonymous", "匿名社区", "Ẩn danh", "นิรนาม", "Аноним", "Anonim", "Анонимно", "Anonimo", "Анонимді"],
     "uiCommunityTitle": ["익명 커뮤니티", "Anonymous community", "匿名社区", "Cộng đồng ẩn danh", "ชุมชนนิรนาม", "Аноним нийгэмлэг", "Anonim hamjamiyat", "Анонимное сообщество", "Anonymous community", "Анонимді қауымдастық"],
     "uiNavMe": ["내 정보", "My info", "我的信息", "Thông tin của tôi", "ข้อมูลของฉัน", "Миний мэдээлэл", "Mening ma'lumotim", "Мои данные", "Aking impormasyon", "Менің деректерім"],
+    "uiWrite": ["글쓰기", "Write", "写帖", "Viết bài", "เขียนโพสต์", "Бичих", "Yozish", "Написать", "Sumulat", "Жазу"],
     "uiAll": ["전체", "All", "全部", "Tất cả", "ทั้งหมด", "Бүгд", "Hammasi", "Все", "Lahat", "Барлығы"],
     "uiSortLatest": ["최신순", "Newest", "最新", "Mới nhất", "ล่าสุด", "Шинэ", "Eng yangi", "Сначала новые", "Pinakabago", "Жаңа"],
     "uiSortPay": ["급여 높은순", "Highest pay", "薪资最高", "Lương cao nhất", "เงินเดือนสูงสุด", "Хамгийн өндөр цалин", "Eng yuqori maosh", "Высокая оплата", "Pinakamataas na sahod", "Ең жоғары жалақы"],
@@ -9015,6 +9148,8 @@ window.HJ_LEGAL = {
     document.documentElement.setAttribute("lang", state.lang || "ko");
     var at = $("authTitle");
     if(at) at.textContent = authTitleOf(authCur || "login");   /* v2.10 로그인·회원가입 모달 제목 */
+    var fw = $("fabWrite");
+    if(fw) fw.setAttribute("aria-label", dt("uiWrite"));   /* v2.22: 플로팅 글쓰기 버튼 이름도 화면 언어로 */
     document.querySelectorAll("[data-langsel]").forEach(function(sel){
       sel.innerHTML = langOptionsHTML();
       sel.value = I18N[state.lang] ? state.lang : "";
@@ -9144,7 +9279,7 @@ window.HJ_LEGAL = {
       b.addEventListener("click", function(){ setPmode(b.getAttribute("data-pmode")); window.scrollTo(0,0); });
     });
     document.querySelectorAll(".seg button").forEach(function(b){
-      b.addEventListener("click", function(){ state.board = b.getAttribute("data-board"); renderCommunity(); });
+      b.addEventListener("click", function(){ state.board = b.getAttribute("data-board"); state.cpage = 1; renderCommunity(); });
     });
     document.querySelectorAll("[data-tog]").forEach(function(b){
       b.addEventListener("click", function(){
@@ -9172,6 +9307,7 @@ window.HJ_LEGAL = {
     document.querySelectorAll("#topicChips .chip").forEach(function(b){
       b.addEventListener("click", function(){
         state.ctopic = b.getAttribute("data-ctopic");
+        state.cpage = 1;   /* v2.22: 말머리를 바꾸면 1페이지로 */
         document.querySelectorAll("#topicChips .chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         renderCommunity();
       });
@@ -9690,7 +9826,16 @@ window.HJ_LEGAL = {
       toast("관리자 모드를 종료했습니다.");
     });
 
-    $("writeBtn").addEventListener("click", openCompose);
+    $("fabWrite").addEventListener("click", function(){ openCompose(); });
+    var pagerBar = $("cPager");
+    if(pagerBar){
+      pagerBar.addEventListener("click", function(e){
+        var b = e.target.closest ? e.target.closest("[data-cpage]") : null;
+        if(!b || b.disabled) return;
+        gotoCommunityPage(parseInt(b.getAttribute("data-cpage"), 10));
+      });
+    }
+    watchFabOverlays();
     $("composeClose").addEventListener("click", closeCompose);
     $("composeForm").addEventListener("submit", submitCompose);
     $("sheetClose").addEventListener("click", closeDetail);
