@@ -813,6 +813,9 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .arow-line .arow-t{flex:1 1 140px;min-width:0}
 .arow-post .arow-btns{max-width:none;flex:0 0 auto;margin-left:auto;align-self:flex-start}
 .arow-post .arow-s{margin-top:2px}
+/* v2.18: 게시글 관리 줄에 [수정]이 더해져 네 버튼(보기·수정·마감/모집중·삭제)이 한 줄에 서도록 조금 죈다 */
+.arow-post .arow-btns{gap:4px}
+.arow-post .arow-btns button{min-height:25px;padding:0 6px;font-size:11px}
 .arow-btns button.danger{border-color:#E4CFCA;background:#F4E7E4;color:#8C3325}
 .arow-btns button.gold{border-color:#D9C08C;background:var(--gold-light);color:#6E5320}
 .tag-susp{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:#F4E7E4;color:#8C3325;border:1px solid #E4CFCA;font-size:10.5px;font-weight:700}
@@ -2631,6 +2634,7 @@ window.HJ_LEGAL = {
   var LS_SESSION = "hoteljob_session_v1";
   var LS_LOCAL_USERS = "hoteljob_local_users_v1";
   var LS_TESTMINE = "hj_test_mine_v1";   /* v2.15: 이 기기에서 🧪 시험 등록한 글 id — 로그인 없이도 본인 글로 인식 */
+  var LS_SAMPLEOPS = "hoteljob_sample_ops_v1";   /* v2.18: 예시 글 시험(마감·수정·삭제) 결과 — 서버에 쓰지 않고 이 기기에만 */
   var AUTH_ROLES = ["business", "staff"];
   /* v2.5 회원 구분: 저장값은 business(사업자) / staff(구직자). 예전 계정의 한글 값도 함께 인식한다. */
   function roleKind(r){
@@ -3050,6 +3054,75 @@ window.HJ_LEGAL = {
       phone:"010-6612-3387", createdAt:"2026-12-09T07:30:00+09:00" }
   ];
 
+  /* ---------- v2.18: 예시 글 시험(마감·수정·삭제) — 서버 오염 방지 ----------
+     · 화면에 올라온 예시 글(SAMPLES · SEEKER_SAMPLES · COMMUNITY_SEEDS)은 서버 글이 아니라 앱 코드 안의 상수다.
+       관리자 모드에서 예시 글을 마감·수정·삭제하면 Firebase 에 PATCH/PUT/DELETE 하지 않고
+       이 기기의 localStorage(hoteljob_sample_ops_v1)에만 결과를 남긴다(다른 기기·실제 회원 글은 그대로).
+     · 저장 모양: { posts:{ "sample-1":{closed:true|false, patch:{...}, deleted:true} }, seekers:{...}, cposts:{...} }
+     · 앱을 열 때(loadLocal) 예시 상수에 이 값을 덮어써서, 새로고침해도 시험 결과가 그대로 보인다. */
+  var sampleOps = { posts: {}, seekers: {}, cposts: {} };
+  var SAMPLE_SEEDS = { posts: SAMPLES, seekers: SEEKER_SAMPLES, cposts: COMMUNITY_SEEDS };
+  function sampleOpsKey(kind){
+    if(kind === "seeker" || kind === "seekers") return "seekers";
+    if(kind === "thread" || kind === "cposts") return "cposts";
+    return "posts";
+  }
+  function loadSampleOps(){
+    var raw = readJSON(LS_SAMPLEOPS, null), out = { posts: {}, seekers: {}, cposts: {} };
+    if(raw && typeof raw === "object"){
+      ["posts","seekers","cposts"].forEach(function(k){
+        var v = raw[k];
+        if(!v || typeof v !== "object") return;
+        Object.keys(v).forEach(function(id){
+          var o = v[id];
+          if(!o || typeof o !== "object") return;
+          var keep = {};
+          if(o.deleted === true) keep.deleted = true;
+          if(o.closed === true || o.closed === false) keep.closed = o.closed;
+          if(o.patch && typeof o.patch === "object") keep.patch = o.patch;
+          if(keep.deleted || keep.closed != null || keep.patch) out[k][id] = keep;
+        });
+      });
+    }
+    sampleOps = out;
+    applySampleOps();
+  }
+  function applySampleOps(){
+    Object.keys(SAMPLE_SEEDS).forEach(function(k){
+      var seeds = SAMPLE_SEEDS[k] || [], ops = sampleOps[k] || {};
+      seeds.forEach(function(p){
+        delete p._deleted;
+        var o = ops[p.id];
+        if(!o) return;
+        if(o.patch) Object.keys(o.patch).forEach(function(f){
+          if(f !== "id" && f !== "sample") p[f] = o.patch[f];
+        });
+        if(o.closed != null) p.closed = o.closed;
+        if(o.deleted) p._deleted = true;
+      });
+    });
+  }
+  function saveSampleOps(){ writeJSON(LS_SAMPLEOPS, sampleOps); }
+  function setSampleOp(kind, id, op){
+    var k = sampleOpsKey(kind);
+    if(!sampleOps[k][id]) sampleOps[k][id] = {};
+    Object.assign(sampleOps[k][id], op || {});
+    saveSampleOps();
+    applySampleOps();
+    return sampleOps[k][id];
+  }
+  function isSampleItem(kind, id){
+    var seeds = SAMPLE_SEEDS[sampleOpsKey(kind)] || [];
+    for(var i = 0; i < seeds.length; i++){ if(seeds[i].id === id) return true; }
+    return false;
+  }
+  /* 관리자 창 '게시글 관리'에 함께 보여 줄 예시 글(삭제한 예시는 빠진다) */
+  function sampleItemsOf(kind){
+    var k = sampleOpsKey(kind);
+    return (SAMPLE_SEEDS[k] || []).filter(function(p){ return !p._deleted; })
+      .map(function(p){ return Object.assign({}, p, { id: p.id }); });
+  }
+
   /* ---------- 저장소 ---------- */
   function normalizePost(p){
     if(!p || !p.id) return p;
@@ -3070,6 +3143,7 @@ window.HJ_LEGAL = {
   }
   function loadLocal(){
     loadSession();
+    loadSampleOps();   /* v2.18: 이 기기에 남긴 예시 글 시험 결과(마감·수정·삭제)를 먼저 덮어쓴다 */
     var posts = readJSON(LS_POSTS, []);
     state.posts = Array.isArray(posts) ? posts.filter(function(p){ return p && p.id; }).map(normalizePost) : [];
     loadUserBuckets();
@@ -3282,7 +3356,7 @@ window.HJ_LEGAL = {
     });
   }
 
-  function allPosts(){ return SAMPLES.map(normalizePost).concat(state.posts); }
+  function allPosts(){ return SAMPLES.filter(function(p){ return !p._deleted; }).map(normalizePost).concat(state.posts); }
   function findPost(id){
     var list = allPosts();
     for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
@@ -3294,7 +3368,7 @@ window.HJ_LEGAL = {
     if(!p.authorId) return false;
     return ownsAuthor(p.authorId);
   }
-  function allSeekers(){ return SEEKER_SAMPLES.map(normalizeSeeker).concat(state.seekers); }
+  function allSeekers(){ return SEEKER_SAMPLES.filter(function(p){ return !p._deleted; }).map(normalizeSeeker).concat(state.seekers); }
   function findSeeker(id){
     var list = allSeekers();
     for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
@@ -3306,7 +3380,7 @@ window.HJ_LEGAL = {
     if(!p.authorId) return false;
     return ownsAuthor(p.authorId);
   }
-  function allCPosts(){ return COMMUNITY_SEEDS.concat(state.cposts); }
+  function allCPosts(){ return COMMUNITY_SEEDS.filter(function(p){ return !p._deleted; }).concat(state.cposts); }
   function findCPost(id){
     var list = allCPosts();
     for(var i=0;i<list.length;i++) if(list[i].id === id) return list[i];
@@ -3644,7 +3718,7 @@ window.HJ_LEGAL = {
         '<span class="pay">'+esc(payLine)+'</span><span class="sep">·</span>' +
         '<span class="jc-career">'+esc(xlateVal(career))+'</span></p></div>' +
       '<button class="jc-fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'" aria-label="'+esc(p.hotel)+' 관심 저장">'+(saved?"★":"☆")+'</button>' +
-      (p.sample ? '' : admCardActsHTML("job", p.id, p.closed)) +
+      admCardActsHTML("job", p.id, p.closed) +
     '</article>';
   }
   /* v2.13: 메인 목록 카드 번역 ------------------------------------------------------
@@ -3812,7 +3886,7 @@ window.HJ_LEGAL = {
         '<span class="pay" title="'+esc(String(p.pay || ""))+'">'+esc(seekerPayText(p))+'</span></div>' +
       '<div class="sc-foot"><p class="sc-tags">'+tagLine+'</p>' +
         '<button class="btn-dark sc-btn" type="button" data-seeker="'+esc(p.id)+'" data-sc="1">'+esc(dt("scDetail"))+'</button></div>' +
-      (p.sample ? '' : admCardActsHTML("seeker", p.id, p.closed)) +
+      admCardActsHTML("seeker", p.id, p.closed) +
     '</article>';
   }
   var skListSeq = 0;
@@ -4194,7 +4268,7 @@ window.HJ_LEGAL = {
     }
     $("cPosts").innerHTML = list.map(function(p){
       var cm = commentsOf(p.id).length;
-      var adm = isAdminOn() && !p.sample;
+      var adm = isAdminOn();   /* v2.18: 예시 글도 관리자면 바로 삭제 */
       return '<article class="post post-card'+(adm?' adm-on':'')+'" data-cid="'+esc(p.id)+'">' +
         '<button class="stretch" type="button" data-thread="'+esc(p.id)+'" aria-label="'+esc(p.title)+' 글 열기"></button>' +
         '<div class="prow">' +
@@ -4248,7 +4322,7 @@ window.HJ_LEGAL = {
             '<button class="btn-line" type="button" id="threadBack">목록으로</button>' +
             (isMyCPost(p) ? '<button class="btn-line" type="button" data-cpost-edit="'+esc(p.id)+'">수정</button>' : '') +
             (isMyCPost(p) ? '<button class="btn-line" type="button" data-cpost-del="'+esc(p.id)+'" style="color:#8C3325">내 글 삭제</button>' : '') +
-            ((isAdminOn() && !p.sample) ? '<button class="btn-line" type="button" data-admdel="thread|'+esc(p.id)+'" style="color:#8C3325">🗑️ 관리자 삭제</button>' : '') +
+            ((isAdminOn()) ? '<button class="btn-line" type="button" data-admdel="thread|'+esc(p.id)+'" style="color:#8C3325">🗑️ 관리자 삭제</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="cmts"><h3>댓글 '+cs.length+'</h3>'+cmtHtml+'</div>' +
@@ -5039,7 +5113,7 @@ window.HJ_LEGAL = {
           '<button class="btn-dark" type="button" id="applyBtn">'+esc(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply")))+'</button>' +
         '</div>' +
         (isMine(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditJob">✏️ 수정</button></div>' : '') +
-        (p.sample ? '' : admDetailActsHTML("job", p.id, p.closed, isMine(p))) +
+        admDetailActsHTML("job", p.id, p.closed, isMine(p)) +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.", p.sample) : '') +
         (applied && applyRec ? '<p class="applied-at">'+esc(dtf("dtAppliedAt", { time: fmtDateTime(applyRec.at) }))+'</p>' : '') +
       '</section>' +
@@ -5326,7 +5400,7 @@ window.HJ_LEGAL = {
           '<button class="btn-dark" type="button" id="sContactBtn">'+esc(revealed?dt("dtViewContactAgain"):dt("dtViewContact"))+'</button>' +
         '</div>' +
         (isMySeeker(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditSeeker">✏️ 수정</button></div>' : '') +
-        (p.sample ? '' : admDetailActsHTML("seeker", p.id, p.closed, isMySeeker(p))) +
+        admDetailActsHTML("seeker", p.id, p.closed, isMySeeker(p)) +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] 구직정보 보고 연락드립니다. " + p.position + " 자리 있습니다.", p.sample) : '') +
       '</div>' +
       '<div class="detail-body"><h3>'+esc(dt("sqAbout"))+'</h3><p class="text">'+esc(p.detail||"상세 내용은 연락처로 문의해 주세요.")+'</p>' +
@@ -5418,12 +5492,44 @@ window.HJ_LEGAL = {
       applyMethod: $("applyMethod").value
     };
   }
+  /* v2.18: 예시 공고 수정 저장 — Firebase PUT 없이 이 기기에만 반영한다 */
+  function saveSampleJobEdit(p){
+    var data = readJobForm();
+    var bad = validateJob(data);
+    if(bad.length){ focusField(bad[0]); toast("입력하지 않았거나 형식이 맞지 않는 항목이 있습니다."); return; }
+    setSampleOp("job", p.id, {patch: {
+      hotel: data.hotel, title: data.title, type: data.type, region: data.region, area: data.area,
+      position: data.position, workType: data.workType, stay: data.stay,
+      pay: data.pay, payValue: payValue(data.pay),
+      urgent: data.urgent, beginner: data.beginner,
+      work: data.work, summary: data.work || firstLine(data.detail),
+      detail: data.detail, phone: data.phone,
+      manager: data.manager, address: data.address, transport: data.transport, rooms: data.rooms,
+      hours: data.hours, duties: data.duties, breakTime: data.breakTime, benefits: data.benefits,
+      education: data.education, career: data.career, preferred: data.preferred,
+      language: data.language, headcount: data.headcount, applyMethod: data.applyMethod,
+      updatedAt: new Date().toISOString()
+    }});
+    resetJobEditUI();
+    $("postForm").reset();
+    clearErrors(["f-hotel","f-type","f-region","f-position","f-workType","f-pay","f-detail","f-phone"]);
+    setTab("list");
+    setLmode("jobs");
+    renderAll();
+    toast("예시 공고를 수정했습니다. 시험용이라 이 기기에만 저장됩니다.");
+    window.scrollTo(0, 0);
+  }
   function submitPost(e){
     e.preventDefault();
     if(jobSubmitting) return;
     var editingId = state.editingJob;
     var old = null;
     if(editingId) old = state.posts.filter(function(x){ return x.id === editingId; })[0] || null;
+    /* v2.18: 수정 중인 글이 앱 안의 예시 글(sample)이면 서버에 쓰지 않고 기기에만 저장한다 */
+    if(editingId && !old){
+      var samp = findPost(editingId);
+      if(samp && samp.sample && isAdminOn()){ saveSampleJobEdit(samp); return; }
+    }
     /* v2.15: 수정 중인 글이 🧪 시험 등록 글(admin-test)이면 로그인창 없이 그대로 저장한다
        v2.16: 관리자 모드에서는 로그인 없이도 남의 글을 **수정**해 저장한다(새 글 등록은 대상이 아니다) */
     if(!(old && (isAdminOn() || isTestMine(old))) && !requireLogin("post")) return;
@@ -5608,12 +5714,46 @@ window.HJ_LEGAL = {
     if(d.phone.length < 9 || d.phone.length > 11){ fieldError("sf-phone", true); bad.push("sf-phone"); } else fieldError("sf-phone", false);
     return bad;
   }
+  /* v2.18: 예시 이력서 수정 저장 — Firebase PUT 없이 이 기기에만 반영한다 */
+  function saveSampleSeekerEdit(p){
+    var data = readSeekerForm();
+    var bad = validateSeeker(data);
+    if(bad.length){ focusField(bad[0]); toast("입력하지 않았거나 형식이 맞지 않는 항목이 있습니다."); return; }
+    var rg = parseRegion(data.regionRaw);
+    setSampleOp("seeker", p.id, {patch: {
+      title: data.title, regionRaw: data.regionRaw, region: rg.region, area: rg.area,
+      position: data.position, workType: data.workType,
+      careerType: data.careerType, career: data.career,
+      nationality: data.nationality,
+      visa: data.nationality === "외국인" ? data.visa : "",
+      korean: data.nationality === "외국인" ? data.korean : "",
+      stay: data.stay, immediate: data.immediate,
+      age: data.age || "", gender: data.gender || "",
+      pay: data.pay, payValue: payValue(data.pay),
+      summary: firstLine(data.detail), detail: data.detail, phone: data.phone,
+      updatedAt: new Date().toISOString()
+    }});
+    resetSeekerEditUI();
+    $("seekerForm").reset();
+    toggleForeignFields();
+    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa"]);
+    setTab("list");
+    setLmode("seekers");
+    renderAll();
+    toast("예시 이력서를 수정했습니다. 시험용이라 이 기기에만 저장됩니다.");
+    window.scrollTo(0, 0);
+  }
   function submitSeeker(e){
     e.preventDefault();
     if(seekerSubmitting) return;
     var editingId = state.editingSeeker;
     var old = null;
     if(editingId) old = state.seekers.filter(function(x){ return x.id === editingId; })[0] || null;
+    /* v2.18: 수정 중인 이력서가 앱 안의 예시 글(sample)이면 서버에 쓰지 않고 기기에만 저장한다 */
+    if(editingId && !old){
+      var sampSk = findSeeker(editingId);
+      if(sampSk && sampSk.sample && isAdminOn()){ saveSampleSeekerEdit(sampSk); return; }
+    }
     /* v2.15: 수정 중인 이력서가 🧪 시험 등록 글이면 로그인창 없이 저장한다
        v2.16: 관리자 모드에서는 남의 이력서도 로그인 없이 수정해 저장한다 */
     if(!(old && (isAdminOn() || isTestMine(old))) && !requireLogin("post")) return;
@@ -6911,6 +7051,16 @@ window.HJ_LEGAL = {
     var p = findPost(id);
     var ap = adminListOf("posts").filter(function(x){ return x.id === id; })[0] || null;
     if(!p && !ap) return;
+    /* v2.18: 예시 글은 서버(PATCH) 대신 이 기기에만 마감·모집중을 남긴다 */
+    if(p && p.sample){
+      var snext = !p.closed;
+      setSampleOp("job", id, {closed: snext});
+      if(state.detailId === id && $("sheet").classList.contains("open")) openDetailUI(id, false);
+      renderAll();
+      if($("adminSheet").classList.contains("open")) renderAdmin();
+      toast((snext ? "예시 공고를 마감했습니다." : "예시 공고를 모집중으로 바꿨습니다.") + " 시험용이라 이 기기에만 저장됩니다.");
+      return;
+    }
     var next = !(p ? !!p.closed : !!ap.closed), now = new Date().toISOString();
     fbPatch("/posts/" + encodeURIComponent(id), {closed: next, updatedAt: now}).then(function(){
       if(adminState.data && adminState.data.posts && adminState.data.posts[id]) adminState.data.posts[id].closed = next;
@@ -6929,6 +7079,16 @@ window.HJ_LEGAL = {
   }
   function adminRemove(kind, id){
     var label = admLabelOf(kind);
+    /* v2.18: 예시 글 삭제는 서버(DELETE) 대신 이 기기에서만 숨긴다 — 실제 회원 글은 그대로 DELETE */
+    if(isSampleItem(kind, id)){
+      if(!confirm("예시 " + label + "을(를) 삭제할까요?\n시험용이라 서버는 바뀌지 않고 이 기기에서만 사라집니다(새로고침해도 그대로).")) return;
+      setSampleOp(kind, id, {deleted: true});
+      if(state.detailId === id || state.threadId === id) closeDetail();
+      renderAll();
+      if($("adminSheet").classList.contains("open")) renderAdmin();
+      toast("예시 " + label + "을(를) 삭제했습니다. 시험용이라 이 기기에만 반영됩니다.");
+      return;
+    }
     if(!confirm(label + "을(를) 삭제할까요? 되돌릴 수 없습니다.")) return;
     fbDelete(admPathOf(kind) + encodeURIComponent(id)).then(function(){
       if(kind === "job") state.posts = state.posts.filter(function(x){ return x.id !== id; });
@@ -6951,8 +7111,17 @@ window.HJ_LEGAL = {
     if(!isAdminOn() || !parts[1]) return;
     /* 상세(모달) 안에서 누른 경우 — 상세를 먼저 닫고 수정 폼으로 */
     if($("sheet").classList.contains("open")){ editFromDetail(kind, parts[1]); return; }
+    /* v2.18: 관리자 창의 [수정] — 관리자 창을 닫고 바로 그 글의 수정 폼을 연다 */
+    if($("adminSheet").classList.contains("open")) adminCloseForEdit();
     if(kind === "seeker") startEditSeeker(parts[1]);
     else startEditJob(parts[1]);
+  }
+  /* 관리자 창을 히스토리 층까지 정리해 닫는다(뒤로가기가 어긋나지 않게) */
+  function adminCloseForEdit(){
+    NAV.layers = NAV.layers.filter(function(x){ return x.k !== "admin" && x.k !== "adminGate"; });
+    if($("adminGate").classList.contains("open")) closeAdminGateUI();
+    if($("adminSheet").classList.contains("open")) closeAdminUI();
+    navReplace();
   }
   /* 관리자 창 '게시글 관리'의 [보기] — 관리자 창을 닫고 메인 화면에서 그 글 상세를 연다 */
   function adminViewPost(id){
@@ -7046,7 +7215,7 @@ window.HJ_LEGAL = {
           : "서버에 저장된 회원만 표시됩니다. 정지하면 로그인과 글 올리기가 막힙니다.";
         $("adminPostNote").textContent = failed
           ? "서버에 연결하지 못했습니다. 잠시 후 [새로고침]을 눌러 주세요."
-          : "서버에 저장된 글만 표시됩니다. 삭제는 되돌릴 수 없습니다.";
+          : "[예시] 는 앱에 들어 있는 예시 글입니다. 예시 글의 마감·수정·삭제는 이 기기에만 저장되고 서버는 바뀌지 않습니다. 서버 글 삭제는 되돌릴 수 없습니다.";
         renderAdmin();
       });
   }
@@ -7075,9 +7244,11 @@ window.HJ_LEGAL = {
     return out;
   }
   function adminPostItems(){
-    if(adminState.mode === "seekers") return adminListOf("seekers");
-    if(adminState.mode === "community") return adminListOf("cposts");
-    return adminListOf("posts");
+    var serverList = adminState.mode === "seekers" ? adminListOf("seekers")
+      : adminState.mode === "community" ? adminListOf("cposts") : adminListOf("posts");
+    /* v2.18: 앱에 들어 있는 예시 글도 함께 — 관리자 창에서 마감·수정·삭제를 바로 시험한다(서버는 건드리지 않는다) */
+    var kind = adminState.mode === "seekers" ? "seeker" : adminState.mode === "community" ? "thread" : "job";
+    return sampleItemsOf(kind).concat(serverList);
   }
   function koDate(iso){
     var t = Date.parse(iso || "");
@@ -7150,6 +7321,7 @@ window.HJ_LEGAL = {
       return;
     }
     list.innerHTML = items.map(function(p){
+      var isSample = !!p.sample;                 /* v2.18: 앱에 들어 있는 예시 글 */
       var title, meta;
       if(adminState.mode === "jobs"){
         title = p.hotel ? (p.hotel + " · " + (p.position || "채용")) : (p.title || "채용공고");
@@ -7161,12 +7333,19 @@ window.HJ_LEGAL = {
         title = p.title || "커뮤니티 글";
         meta = [p.board === "staff" ? "종사자" : (p.board === "business" ? "사업자" : ""), p.topic, p.createdAt ? koDate(p.createdAt) : ""].filter(Boolean).join(" · ");
       }
+      if(isSample){
+        title = "[예시] " + title;
+        meta = (meta ? meta + " · " : "") + "예시 글 · 이 기기에만 저장";
+      }
       var btns = '<button type="button" data-viewpost="' + esc(p.id) + '">보기</button>';
+      if(adminState.mode !== "community"){
+        btns += '<button type="button" data-editpost="' + esc(p.id) + '">수정</button>';
+      }
       if(adminState.mode === "jobs"){
         btns += '<button type="button" class="gold" data-closed="' + esc(p.id) + '">' + (p.closed ? "모집중으로" : "마감으로") + '</button>';
       }
       btns += '<button type="button" class="danger" data-delpost="' + esc(p.id) + '">삭제</button>';
-      return '<div class="arow arow-post">' +
+      return '<div class="arow arow-post' + (isSample ? ' arow-sample' : '') + '">' +
         '<div class="arow-line"><p class="arow-t">' + esc(title) + '</p>' +
           '<div class="arow-btns">' + btns + '</div></div>' +
         '<p class="arow-s">' + esc(meta) + '</p>' +
@@ -8530,6 +8709,12 @@ window.HJ_LEGAL = {
     $("adminPostList").addEventListener("click", function(e){
       var v = e.target.closest("[data-viewpost]");
       if(v){ adminViewPost(v.getAttribute("data-viewpost")); return; }
+      var ed = e.target.closest("[data-editpost]");
+      if(ed){
+        var ek = adminState.mode === "seekers" ? "seeker" : adminState.mode === "community" ? "thread" : "job";
+        adminEditTarget(ek + "|" + ed.getAttribute("data-editpost"));
+        return;
+      }
       var c = e.target.closest("[data-closed]");
       if(c){ adminToggleClosed(c.getAttribute("data-closed")); return; }
       var d = e.target.closest("[data-delpost]");
