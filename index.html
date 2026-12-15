@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
+<!-- 호텔잡 v2.19 (2026-12-15) — 아이디 찾기 마스킹 · 비밀번호 자동 재설정 차단 · 로그인 시도 제한 -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -627,6 +628,11 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 .auth-result .val{margin:5px 0 0;font-family:"Noto Serif KR",serif;font-size:22px;font-weight:600;color:#18181B;overflow-wrap:anywhere}
 .auth-result .note{margin:5px 0 10px;font-size:12px;color:#6E6A60;line-height:1.5}
 .auth-result .btn-line{width:100%;min-height:42px;font-size:13px;background:#fff;border:1px solid #E3D3AE;color:#6E5320;font-weight:600}
+/* v2.19: 비밀번호 찾기 — 본인인증 연동 전 자동 재설정 제한 안내 */
+.auth-block{margin:0 0 12px;padding:12px 13px;border-radius:12px;background:#FBF4E6;border:1px solid #E8D5AE}
+.auth-block[hidden]{display:none}
+.auth-block .lbl{margin:0 0 6px;font-size:10.5px;letter-spacing:.1em;color:#A9863F;font-weight:700}
+.auth-block p:last-child{margin:0;font-size:12.5px;line-height:1.62;color:#5B5142}
 .idrow{display:flex;gap:8px}
 .idrow input{flex:1;min-width:0}
 .idrow .idcheck{flex:none;min-height:48px;padding:0 12px;font-size:13px;border-radius:10px;align-self:stretch}
@@ -1160,6 +1166,46 @@ body.legal-page .tabbar{display:none}
   .resume-quick .rq{min-height:36px;font-size:12.5px}
   .sync-line{margin-left:26px;font-size:12px}
 }
+
+/* ---------- v2.19 D1·D3·D4·D10: 팔레트 통일 · 대비 상향 · 카드 뱃지 · 관리자 버튼 ---------- */
+/* D1: 구인 카드의 파란 계열을 웜 아이보리·차콜·골드로 */
+.job-card{background:#FDFAF4;border:1px solid #E7DDC8}
+.jc-name{color:#2F3540}
+/* D3: 지역·날짜·급여·건수·안내 글자 대비 4.5:1 이상 */
+.jc-meta{color:#55524B}
+.jc-meta .jc-loc{color:#55524B}
+.jc-meta .pay{color:#8A6A2F}
+.jc-meta .jc-career{color:#55524B}
+.jc-date{color:#9A6A12}
+.jc-date.plain{color:#5F5B53;font-weight:600}
+.jc-meta .sep{color:#B4AB99}
+.sortbar .count{color:#7A5B21}
+.sync-line{color:#5A564E}
+.note{color:#5A564E}
+.mini-mark{color:#5A564E}
+.list-head span{color:#55524B}
+.empty{color:#55524B}
+/* D4: 구인 카드의 숙식·근무형태 뱃지 */
+.jc-bdg{display:inline-block;border:1px solid #DFD2B5;background:#FBF3E2;color:#6E5320;border-radius:4px;
+  padding:0 4px;font-size:10.5px;font-weight:700;line-height:1.45;margin-left:2px;white-space:nowrap}
+.jc-bdg.on{background:#F2E5C8;border-color:#D6BC85;color:#5E4517}
+/* 정렬 줄의 새로고침 */
+.chip.refresh{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 9px;font-size:12px;
+  border:1px solid var(--line);background:var(--white);color:#4C4943;border-radius:9px;font-weight:600}
+.chip.refresh:active{background:#F2EBDD}
+@media (max-width:520px){ .chip.refresh .rf-t{display:none} .chip.refresh{min-width:40px;justify-content:center} }
+/* 빈 상태의 필터 초기화 */
+.empty-reset{display:block;width:auto;margin:14px auto 0;padding:0 20px;min-height:42px;font-size:13.5px;color:var(--ink);background:var(--white);border:1px solid var(--line)}
+/* D10: 관리자 삭제·수정 버튼 오탭 방지(높이 34px, 간격 확대, 삭제 버튼은 한 칸 띄움) */
+.adm-acts{gap:8px;margin-top:5px;padding-top:5px;border-top-color:#EAE1CE}
+.adm-mini{min-height:34px;padding:0 11px;font-size:11.5px;border-radius:8px;border-color:#DFD2B5;background:#fff;color:#4A4136}
+.adm-mini:hover{background:#FBF3E2}
+.adm-mini.on{color:#2E6A45;border-color:#BFDCC9;background:#F1F8F3}
+.adm-mini.danger{color:#8C3325;border-color:#E4CFCA;background:#FBF2F0;margin-left:6px}
+.adm-mini.danger:hover{background:#F6E3DF}
+.post .post-adm .adm-mini{min-height:30px;font-size:11px;padding:0 9px}
+/* 비로그인 연락처 안내 */
+.contact-login-note{margin:8px 0 0;font-size:12px;line-height:1.55;color:#6E5320;background:#FBF4E6;border:1px solid #E8D5AE;border-radius:10px;padding:9px 11px}
 </style>
 </head>
 <body>
@@ -1228,11 +1274,12 @@ body.legal-page .tabbar{display:none}
       <div class="sortbar">
         <p class="count" id="listCount">CURATED POSITIONS</p>
         <div class="sort-tools">
-          <button class="chip tog" type="button" data-tog="hideClosed" aria-pressed="true"><span class="bx" aria-hidden="true"></span>마감 제외</button>
+          <button class="chip refresh" type="button" data-resync="1" aria-label="새로고침" title="새로고침"><span aria-hidden="true">🔄</span><span class="rf-t" data-dt="uiRefresh">새로고침</span></button>
+          <button class="chip tog" type="button" data-tog="hideClosed" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span data-dt="uiHideClosed">마감 제외</span></button>
           <label class="sr-only" for="jobSort">채용공고 정렬</label>
           <select id="jobSort">
-            <option value="latest">최신순</option>
-            <option value="pay">급여 높은순</option>
+            <option value="latest" data-dt="uiSortLatest">최신순</option>
+            <option value="pay" data-dt="uiSortPay">급여 높은순</option>
           </select>
         </div>
       </div>
@@ -1323,11 +1370,12 @@ body.legal-page .tabbar{display:none}
       <div class="sortbar">
         <p class="count" id="seekerCount">TALENT POOL</p>
         <div class="sort-tools">
-          <button class="chip tog" type="button" data-stog="sHideClosed" aria-pressed="true"><span class="bx" aria-hidden="true"></span>마감 제외</button>
+          <button class="chip refresh" type="button" data-resync="1" aria-label="새로고침" title="새로고침"><span aria-hidden="true">🔄</span><span class="rf-t" data-dt="uiRefresh">새로고침</span></button>
+          <button class="chip tog" type="button" data-stog="sHideClosed" aria-pressed="true"><span class="bx" aria-hidden="true"></span><span data-dt="uiHideClosed">마감 제외</span></button>
           <label class="sr-only" for="seekerSort">구직정보 정렬</label>
           <select id="seekerSort">
-            <option value="latest">최신순</option>
-            <option value="pay">급여 높은순</option>
+            <option value="latest" data-dt="uiSortLatest">최신순</option>
+            <option value="pay" data-dt="uiSortPay">급여 높은순</option>
           </select>
         </div>
       </div>
@@ -1974,23 +2022,23 @@ body.legal-page .tabbar{display:none}
   <div class="inner">
     <button class="tab" type="button" data-tab="list" aria-selected="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.6"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></svg>
-      채용·구직
+      <span data-dt="uiNavList">채용·구직</span>
     </button>
     <button class="tab" type="button" data-tab="post" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7" stroke-linecap="round"/></svg>
-      글 올리기
+      <span data-dt="uiNavPost">글 올리기</span>
     </button>
     <button class="tab tab-search" type="button" id="searchTab" aria-label="검색" aria-controls="jobSearchBar" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20 20" stroke-linecap="round"/></svg>
-      검색
+      <span data-dt="uiNavSearch">검색</span>
     </button>
     <button class="tab" type="button" data-tab="community" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-10.7 6.8L5 20l1.3-4A7.5 7.5 0 1 1 20 12z" stroke-linejoin="round"/></svg>
-      커뮤니티
+      <span data-dt="uiNavCommunity">커뮤니티</span>
     </button>
     <button class="tab" type="button" data-tab="me" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg>
-      내 정보
+      <span data-dt="uiNavMe">내 정보</span>
     </button>
   </div>
 </nav>
@@ -2111,7 +2159,7 @@ body.legal-page .tabbar{display:none}
         </div>
       </form>
       <form id="findIdForm" novalidate hidden>
-        <p class="auth-lead">가입할 때 등록한 휴대폰 번호로 아이디를 찾습니다.</p>
+        <p class="auth-lead">가입할 때 등록한 휴대폰 번호로 아이디를 찾습니다. 보안을 위해 아이디는 일부만 보여 드립니다.</p>
         <div class="field" id="fif-phone">
           <label for="fiPhone">휴대폰 번호</label>
           <input id="fiPhone" type="tel" inputmode="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
@@ -2119,21 +2167,26 @@ body.legal-page .tabbar{display:none}
         </div>
         <div class="field" id="fif-nick">
           <label for="fiNick">닉네임<span class="hint">선택 · 가입할 때 쓴 닉네임</span></label>
-          <input id="fiNick" type="text" maxlength="12" autocomplete="nickname" placeholder="비우면 번호만으로 찾습니다">
+          <input id="fiNick" type="text" maxlength="12" autocomplete="nickname" placeholder="가입할 때 쓴 닉네임">
           <p class="err" role="alert">번호로 찾은 계정의 닉네임과 다릅니다.</p>
         </div>
         <p class="auth-err" id="fiErr" role="alert" hidden></p>
         <div class="auth-result" id="fiResult" hidden>
-          <p class="lbl">가입된 아이디</p>
+          <p class="lbl">가입된 아이디 · 일부 가림</p>
           <p class="val"><b id="fiFoundId">-</b></p>
-          <p class="note" id="fiFoundNote">이 아이디로 로그인해 주세요.</p>
-          <button class="btn-line" id="fiGoLogin" type="button">이 아이디로 로그인</button>
+          <p class="note" id="fiFoundNote">보안을 위해 아이디 일부만 표시합니다. 아이디가 기억나지 않으면 운영자에게 문의해 주세요.</p>
         </div>
         <button class="btn-gold" id="fiSubmit" type="submit">아이디 찾기</button>
         <p class="auth-switch"><button type="button" data-authmode="login">로그인으로 가기</button> · <button type="button" data-authmode="findpw">비밀번호 찾기</button></p>
       </form>
       <form id="findPwForm" novalidate hidden>
-        <p class="auth-lead">가입한 아이디와 등록한 휴대폰 번호가 같으면 새 비밀번호로 바꿀 수 있습니다.</p>
+        <p class="auth-lead">비밀번호를 잊으셨나요?</p>
+        <!-- v2.19: 아이디+전화번호 대조만으로 비밀번호를 덮어쓰던 경로를 막고, 본인인증 연동 전까지는 안내만 보여 준다 -->
+        <div class="auth-block" id="fpBlocked" role="status">
+          <p class="lbl">본인인증 연동 전 · 자동 재설정 제한</p>
+          <p id="fpBlockedText">보안을 위해 본인인증(이메일/문자) 연동 전까지 비밀번호 자동 재설정이 제한됩니다. 로그인 후 내 정보에서 비밀번호를 변경하거나 운영자에게 문의해 주세요.</p>
+        </div>
+        <div id="fpForm" hidden>
         <div class="field" id="fpf-id">
           <label for="fpId">아이디</label>
           <input id="fpId" type="text" autocomplete="username" spellcheck="false" maxlength="20" placeholder="가입한 아이디">
@@ -2160,6 +2213,7 @@ body.legal-page .tabbar{display:none}
           <button class="btn-gold" id="fpSubmit" type="submit">비밀번호 재설정</button>
         </div>
         <button class="btn-gold" id="fpCheck" type="button">계정 확인</button>
+        </div>
         <p class="auth-switch"><button type="button" data-authmode="login">로그인으로 가기</button> · <button type="button" data-authmode="findid">아이디 찾기</button></p>
       </form>
       <form id="joinForm" novalidate hidden>
@@ -2539,7 +2593,8 @@ window.HJ_LEGAL = {
 <h3>5. 파기 절차 및 방법</h3>
 <ol>
 <li>보유 기간이 끝나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다.</li>
-<li>삭제 요청은 이메일로 접수하며, 본인 확인 후 서버에 저장된 계정 정보와 게시물, 이용자 브라우저에 저장된 사본을 함께 삭제합니다.</li>
+<li>삭제 요청은 이메일로 접수하며, 본인 확인 후 서버에 저장된 계정 정보와 게시물을 지체 없이 파기합니다.</li>
+<li>이용자의 브라우저 저장소(localStorage)에 남는 로그인 상태·작성 중인 글 등의 사본은 운영자가 다른 기기에서 직접 지울 수 없습니다. 서버에서 파기된 내용은 앱에 다시 접속하거나(서버 조회 시 갱신) 브라우저 저장 데이터를 초기화하면 함께 사라집니다.</li>
 <li>전자적 파일은 복구할 수 없는 방법으로 삭제합니다. 서비스는 개인정보를 종이 문서로 보관하지 않습니다.</li>
 <li>이용자가 화면에서 따로 저장·기록한 내용은 이용자가 삭제해야 합니다.</li>
 </ol>
@@ -2549,14 +2604,16 @@ window.HJ_LEGAL = {
 <p class="legal-note">법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에만 그 밖의 제공을 할 수 있습니다. 회원이 구인·구직 공고에 직접 입력한 업체명·연락처 등은 구인자·구직자의 열람을 위해 게시물에 공개됩니다. 공개를 원하지 않는 정보는 입력하지 마세요.</p>
 
 <h3>7. 개인정보 처리의 위탁 및 국외 이전</h3>
-<p>서비스는 게시물과 계정 정보를 아래와 같이 클라우드 데이터베이스에 저장합니다.</p>
+<p>서비스는 게시물과 계정 정보를 아래와 같이 클라우드 데이터베이스에 저장하고, 외국어 화면의 게시물 본문 번역을 위해 Google 번역을 이용합니다.</p>
 <table>
 <thead><tr><th>이전받는 자</th><th>국가</th><th>항목</th><th>목적</th></tr></thead>
 <tbody>
 <tr><td>Google LLC<br>(Firebase Realtime Database)</td><td>미국 등 Google 클라우드 데이터센터</td><td>아이디·닉네임·휴대전화번호·비밀번호 해시·게시물</td><td>데이터 저장 및 기기 간 동기화</td></tr>
+<tr><td>Google LLC<br>(Google Translate)</td><td>미국</td><td>게시물 본문·목록 제목·요약 텍스트(외국어 화면에서 게시물을 열면 자동 전송)</td><td>외국어 화면 게시물 본문 번역</td></tr>
 </tbody>
 </table>
 <p>이전 방법은 서비스 이용 시 통신망을 통한 전송이며, 보유 기간은 위 4항과 같습니다.</p>
+<p class="legal-note">번역은 화면 언어를 외국어로 고른 이용자가 게시물을 열 때 자동으로 이루어지며, “Google 번역에서 열기”를 누르면 본문이 그 주소에 담겨 전송됩니다. 게시물 본문에 적힌 연락처가 함께 전송될 수 있습니다. 번역을 원하지 않으면 화면 언어를 한국어로 두시면 됩니다.</p>
 
 <h3>8. 정보주체와 법정대리인의 권리·행사 방법</h3>
 <ol>
@@ -2620,6 +2677,7 @@ window.HJ_LEGAL = {
 
 (function(){
   "use strict";
+  /* 호텔잡 v2.19 (2026-12-15) — 계정 탈취 차단·로그인 보안 강화(아이디 마스킹, 비번 재설정 차단, 로그인 문구 통일, 5회 실패 60초 잠금) */
 
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
@@ -2633,8 +2691,14 @@ window.HJ_LEGAL = {
   var LS_APPLIES = "hoteljob_applies_v1";
   var LS_SESSION = "hoteljob_session_v1";
   var LS_LOCAL_USERS = "hoteljob_local_users_v1";
-  var LS_TESTMINE = "hj_test_mine_v1";   /* v2.15: 이 기기에서 🧪 시험 등록한 글 id — 로그인 없이도 본인 글로 인식 */
+  var LS_TESTMINE = "hj_test_mine_v1";
+  var LS_MYCPOSTS = "hoteljob_mycposts_v1";   /* v2.19: 이 기기에서 쓴 커뮤니티 글 id — 익명 글의 내 글 판별 */
+  var ANON_AUTHOR = "anon";                  /* v2.19: 서버에 남기는 익명 고정 표시(기기·계정 id 대신) */   /* v2.15: 이 기기에서 🧪 시험 등록한 글 id — 로그인 없이도 본인 글로 인식 */
   var LS_SAMPLEOPS = "hoteljob_sample_ops_v1";   /* v2.18: 예시 글 시험(마감·수정·삭제) 결과 — 서버에 쓰지 않고 이 기기에만 */
+  var LS_LOGIN_GUARD = "hoteljob_login_guard_v1";   /* v2.19: 같은 기기의 연속 로그인 실패 횟수·잠금 시각 */
+  var LOGIN_MAX_FAIL = 5;        /* v2.19: 연속 5회 실패 → 60초 잠금 */
+  var LOGIN_LOCK_MS = 60000;
+  var loginLockTimer = null;     /* v2.19: 잠금 남은 초를 세는 타이머 */
   var AUTH_ROLES = ["business", "staff"];
   /* v2.5 회원 구분: 저장값은 business(사업자) / staff(구직자). 예전 계정의 한글 값도 함께 인식한다. */
   function roleKind(r){
@@ -2676,7 +2740,8 @@ window.HJ_LEGAL = {
     "부산": ["중구","서구","동구","영도구","부산진구","동래구","남구","북구","해운대구","사하구","금정구","강서구","연제구","수영구","사상구","기장군"],
     "제주": ["제주시","서귀포시"]
   };
-  var JOB_POS = ["프론트","당번","룸메이드·청소","보조","지배인·관리자","부부팀","기타"];
+  /* v2.19(B5): 등록 폼의 포지션 8개(프론트·당번·룸메이드·보조·지배인·관리자·부부팀·캐셔·기타)와 필터를 맞춘다 */
+  var JOB_POS = ["프론트","캐셔","당번","룸메이드·청소","보조","지배인·관리자","부부팀","기타"];
 
   var state = {
     lmode: "jobs", pmode: "jobs",
@@ -3196,6 +3261,20 @@ window.HJ_LEGAL = {
   function unmarkTestMine(id){
     writeJSON(LS_TESTMINE, testMineIds().filter(function(x){ return x !== id; }));
   }
+  /* v2.19: 익명 글의 '내 글' 판별은 서버 authorId 대신 이 기기의 글 id 목록으로 한다 */
+  function myCPostIds(){
+    var v = readJSON(LS_MYCPOSTS, []);
+    if(!Array.isArray(v)) return [];
+    return v.filter(function(x){ return typeof x === "string" && !!x; });
+  }
+  function markMyCPost(id){
+    if(!id) return;
+    var v = myCPostIds();
+    if(v.indexOf(id) < 0){ v.push(id); writeJSON(LS_MYCPOSTS, v); }
+  }
+  function unmarkMyCPost(id){
+    writeJSON(LS_MYCPOSTS, myCPostIds().filter(function(x){ return x !== id; }));
+  }
   function isTestMine(p){
     if(!p || !p.id) return false;
     return isTestAuthor(p.authorId) || testMineIds().indexOf(p.id) >= 0;
@@ -3264,9 +3343,21 @@ window.HJ_LEGAL = {
       return p;
     }).filter(function(p){ return p.id && (p.hotel || p.title); });
   }
+  /* v2.19(B1): 서버 목록에 없는 글은 이 기기 목록에서도 뺀다(다른 기기·관리자가 지운 글).
+     아직 서버에 못 올린 글(pending)과 🧪 시험 등록 글은 서버 정리 대상에서 빼 둔다. */
+  function pruneByRemote(list, remote){
+    var keep = {};
+    remote.forEach(function(rp){ if(rp && rp.id) keep[rp.id] = 1; });
+    return list.filter(function(p){
+      if(!p || !p.id) return false;
+      if(keep[p.id]) return true;
+      if(p.pending) return true;
+      return isTestMine(p);
+    });
+  }
   function mergePosts(remote){
     var byId = {};
-    state.posts.forEach(function(p){ byId[p.id] = p; });
+    pruneByRemote(state.posts, remote).forEach(function(p){ byId[p.id] = p; });
     remote.forEach(function(rp){
       var local = byId[rp.id];
       if(!local){ byId[rp.id] = normalizePost(Object.assign({}, rp, {pending:false})); return; }
@@ -3278,7 +3369,7 @@ window.HJ_LEGAL = {
   }
   function mergeCPosts(remote){
     var byId = {};
-    state.cposts.forEach(function(p){ byId[p.id] = p; });
+    pruneByRemote(state.cposts, remote).forEach(function(p){ byId[p.id] = p; });
     remote.forEach(function(rp){
       var local = byId[rp.id];
       if(!local){ byId[rp.id] = Object.assign({}, rp, {pending:false}); return; }
@@ -3288,7 +3379,7 @@ window.HJ_LEGAL = {
   }
   function mergeSeekers(remote){
     var byId = {};
-    state.seekers.forEach(function(p){ byId[p.id] = p; });
+    pruneByRemote(state.seekers, remote).forEach(function(p){ byId[p.id] = p; });
     remote.forEach(function(rp){
       var local = byId[rp.id];
       if(!local){ byId[rp.id] = normalizeSeeker(Object.assign({}, rp, {pending:false})); return; }
@@ -3312,6 +3403,25 @@ window.HJ_LEGAL = {
       state.comments[pid] = Object.keys(byId).map(function(k){ return byId[k]; });
     });
   }
+  /* v2.19(B2): 새로고침 버튼과 탭 전환(60초에 한 번)으로 서버에서 다시 받아 온다 */
+  var SYNC_EVERY_MS = 60000;
+  var lastSyncAt = 0;
+  function maybeResync(force){
+    if(state.remote === "denied") return;
+    var now = Date.now();
+    if(!force && lastSyncAt && now - lastSyncAt < SYNC_EVERY_MS) return;
+    lastSyncAt = now;
+    syncRemote();
+  }
+  function refreshNow(){
+    if(state.remote === "denied"){
+      toast("서버 읽기 권한이 없어 이 기기 내용만 보입니다.");
+      return;
+    }
+    lastSyncAt = Date.now();
+    syncRemote();
+    toast("새로고침했습니다.");
+  }
   function syncRemote(){
     renderSync();
     return Promise.all([
@@ -3321,6 +3431,7 @@ window.HJ_LEGAL = {
       fbGet("/seekers").catch(function(){ return null; })
     ]).then(function(res){
       state.remote = "ok";
+      lastSyncAt = Date.now();
       mergePosts(remoteList(res[0]));
       if(res[1]) mergeCPosts(remoteList(res[1]));
       if(res[2]) mergeComments(res[2]);
@@ -3356,6 +3467,26 @@ window.HJ_LEGAL = {
     });
   }
 
+  /* v2.19: 빈 상태의 [필터 초기화] — 검색어·3단 필터·상세검색·빠른 조건을 한 번에 되돌린다 */
+  function resetJobFilters(){
+    state.jobSido = "전체"; state.jobSigungu = "전체"; state.jobPos = "전체"; state.q = "";
+    var q = $("q"); if(q) q.value = "";
+    ["fSido","fSigungu","fPos"].forEach(function(id){ var s = $(id); if(s){ s.value = "전체"; s.classList.remove("on"); } });
+    renderSigunguOptions();
+    renderSearch(); renderJobs();
+    toast("필터를 초기화했습니다.");
+  }
+  function resetSeekerFilters(){
+    state.sfSido = "전체"; state.sfSigungu = "전체"; state.sfPos = "전체"; state.sq = "";
+    state.sStayOnly = false; state.sNowOnly = false; state.sBeginnerOnly = false; state.sForeignOnly = false;
+    state.sCareerKind = "전체"; state.sWorkKind = "전체"; state.sNatKind = "전체";
+    state.sAgeKind = "전체"; state.sGenderKind = "전체"; state.sNowOnly = false;
+    var sq = $("sq"); if(sq) sq.value = "";
+    ["sfSido","sfSigungu","sfPos"].forEach(function(id){ var s = $(id); if(s){ s.value = "전체"; s.classList.remove("on"); } });
+    syncAdvSelects(); syncSeekerChips(); renderSeekerSigunguOptions(); renderAdvUI();
+    renderSearch(); renderSeekers();
+    toast("필터를 초기화했습니다.");
+  }
   function allPosts(){ return SAMPLES.filter(function(p){ return !p._deleted; }).map(normalizePost).concat(state.posts); }
   function findPost(id){
     var list = allPosts();
@@ -3389,7 +3520,8 @@ window.HJ_LEGAL = {
   function commentsOf(id){ return (COMMENT_SEEDS[id] || []).concat(state.comments[id] || []); }
   function isMyCPost(p){
     if(p.sample || !p.authorId) return false;
-    return ownsAuthor(p.authorId);
+    if(p.id && myCPostIds().indexOf(p.id) >= 0) return true;   /* v2.19: 이 기기에서 쓴 익명 글 */
+    return ownsAuthor(p.authorId);                             /* v2.19 이전 글(기기·계정 id) 호환 */
   }
 
   /* ---------- 지원 내역 ---------- */
@@ -3449,6 +3581,8 @@ window.HJ_LEGAL = {
   function posGroup(pos){
     var s = String(pos||"");
     if(!s) return "기타";
+    /* v2.19(B5): '캐셔'만 적은 글은 캐셔로, '프론트/캐셔'처럼 겹쳐 적은 글은 프론트로 묶는다 */
+    if(/캐셔/.test(s) && !/프론트|프런트|리셉션/.test(s)) return "캐셔";
     if(/프론트|프런트|캐셔|리셉션/.test(s)) return "프론트";
     if(/룸메이드|청소|하우스키핑/.test(s)) return "룸메이드·청소";
     if(/지배인|관리자|관리|매니저/.test(s)) return "지배인·관리자";
@@ -3501,11 +3635,26 @@ window.HJ_LEGAL = {
     if(s === "수도권") return "수도권";
     var i;
     for(i=0;i<SIDO.length;i++){ if(s === SIDO[i]) return SIDO[i]; }
+    /* v2.19(B4): '광주시'처럼 한 도에만 있는 시·군 이름은 그 도로 먼저 본다(경기 광주시 → 광주광역시 오분류 방지).
+       '동구·서구'처럼 여러 도에 있는 이름은 세지 않는다. */
+    var us = uniqueSigunguSido(s);
+    if(us) return us;
     for(i=0;i<SIDO.length;i++){
       var sd = SIDO[i];
       if(s.length > sd.length && s.indexOf(sd) === 0) return sd; /* 전남순천 */
     }
     return "";
+  }
+  /* 한 도에만 있는 시·군 이름이면 그 도를 돌려준다(없거나 여러 도에 있으면 "") */
+  function uniqueSigunguSido(s){
+    var hit = "", n = 0, i, j, list;
+    for(i=0;i<SIDO.length;i++){
+      list = SIGUNGU[SIDO[i]] || [];
+      for(j=0;j<list.length;j++){
+        if(compactArea(list[j]) === s){ n++; hit = SIDO[i]; }
+      }
+    }
+    return n === 1 ? hit : "";
   }
   function sigunguOfAreaToken(t){
     var s = compactArea(t);
@@ -3716,7 +3865,9 @@ window.HJ_LEGAL = {
         '<span class="jc-loc">'+esc(locLine)+'</span><span class="sep">·</span>' +
         '<b>'+esc(xlateVal(p.position || "직책 협의"))+'</b><span class="sep">·</span>' +
         '<span class="pay">'+esc(payLine)+'</span><span class="sep">·</span>' +
-        '<span class="jc-career">'+esc(xlateVal(career))+'</span></p></div>' +
+        '<span class="jc-career">'+esc(xlateVal(career))+'</span>' +
+        (p.stay ? '<span class="jc-bdg'+(/숙식|숙소|사택/.test(String(p.stay)) ? " on" : "")+'">'+esc(xlateVal(p.stay))+'</span>' : '') +
+        (p.workType ? '<span class="jc-bdg">'+esc(xlateVal(p.workType))+'</span>' : '') + '</p></div>' +
       '<button class="jc-fav" type="button" data-fav="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'" aria-label="'+esc(p.hotel)+' 관심 저장">'+(saved?"★":"☆")+'</button>' +
       admCardActsHTML("job", p.id, p.closed) +
     '</article>';
@@ -3970,8 +4121,9 @@ window.HJ_LEGAL = {
     var box = $("cards");
     box.innerHTML = list.length
       ? list.map(cardHTML).join("")
-      : '<div class="empty"><b>조건에 맞는 공고가 없습니다</b>검색어나 필터를 바꿔 보시거나, 첫 공고를 직접 등록해 보세요.</div>';
-    $("listCount").textContent = "CURATED POSITIONS · " + list.length + "건";
+      : '<div class="empty"><b>조건에 맞는 공고가 없습니다</b>검색어나 필터를 바꿔 보시거나, 첫 공고를 직접 등록해 보세요.'
+        + '<button class="btn-line empty-reset" type="button" data-resetfilters="jobs">' + esc(dt("uiResetFilters")) + '</button></div>';
+    $("listCount").textContent = "CURATED POSITIONS · " + dtf("uiCount", { n: list.length });
     runListTranslate(list);   /* v2.13: 외국어 화면이면 카드의 업체명·제목·지역을 자동 번역 */
   }
   function isForeignSeeker(p){ return p.nationality === "외국인" || !!p.visa; }
@@ -3983,9 +4135,11 @@ window.HJ_LEGAL = {
     box.innerHTML = list.length
       ? list.map(seekerCardHTML).join("")
       : (foreign
-          ? '<div class="empty"><b>조건에 맞는 외국인 구직자가 없습니다</b>상세검색이나 검색어를 바꾸거나, 글 올리기의 ‘이력서(구직 글)’에서 국적 구분을 ‘외국인’으로 골라 등록해 보세요.</div>'
-          : '<div class="empty"><b>조건에 맞는 구직자가 없습니다</b>검색어나 필터를 바꾸거나, 글 올리기에서 첫 구직 글을 남겨 보세요.</div>');
-    $("seekerCount").textContent = (foreign ? "FOREIGN TALENT · " : "TALENT POOL · ") + list.length + "건";
+          ? '<div class="empty"><b>조건에 맞는 외국인 구직자가 없습니다</b>상세검색이나 검색어를 바꾸거나, 글 올리기의 ‘이력서(구직 글)’에서 국적 구분을 ‘외국인’으로 골라 등록해 보세요.'
+            + '<button class="btn-line empty-reset" type="button" data-resetfilters="seekers">' + esc(dt("uiResetFilters")) + '</button></div>'
+          : '<div class="empty"><b>조건에 맞는 구직자가 없습니다</b>검색어나 필터를 바꾸거나, 글 올리기에서 첫 구직 글을 남겨 보세요.'
+            + '<button class="btn-line empty-reset" type="button" data-resetfilters="seekers">' + esc(dt("uiResetFilters")) + '</button></div>');
+    $("seekerCount").textContent = (foreign ? "FOREIGN TALENT · " : "TALENT POOL · ") + dtf("uiCount", { n: list.length });
     runSeekerListTranslate(list);   /* v2.14: 제목·지역 자동 번역(사전·배지·급여는 카드에서 바로) */
   }
 
@@ -4344,7 +4498,7 @@ window.HJ_LEGAL = {
     if(!body){ toast("댓글 내용을 입력해 주세요."); inp.focus(); return; }
     var c = {
       id: uid("c"), postId: p.id, body: body,
-      nick: "익명", authorId: myId(), createdAt: new Date().toISOString(), pending: true
+      nick: "익명", authorId: ANON_AUTHOR, createdAt: new Date().toISOString(), pending: true
     };
     if(!state.comments[p.id]) state.comments[p.id] = [];
     state.comments[p.id].push(c);
@@ -4503,8 +4657,11 @@ window.HJ_LEGAL = {
     var post = {
       id: uid("cp"), board: state.board, topic: topic, title: title, body: body,
       nick: anon ? "익명" : nick,
-      authorId: myId(), createdAt: new Date().toISOString(), pending: true
+      /* v2.19: 익명 글에는 서버에 기기 식별자(dev…)·계정 id 를 남기지 않는다 */
+      authorId: (anon || !state.session) ? ANON_AUTHOR : ("u:" + state.session.uid),
+      createdAt: new Date().toISOString(), pending: true
     };
+    markMyCPost(post.id);
     state.cposts.unshift(post);
     saveLocal();
     renderCommunity();
@@ -4524,6 +4681,7 @@ window.HJ_LEGAL = {
     if(!confirm("‘" + p.title + "’ 글을 삭제할까요? 댓글도 함께 사라집니다.")) return;
     var cmtIds = (state.comments[id] || []).map(function(c){ return c.id; });
     state.cposts = state.cposts.filter(function(x){ return x.id !== id; });
+    unmarkMyCPost(id);   /* v2.19: 이 기기의 내 글 목록에서도 지운다 */
     delete state.comments[id];
     saveLocal();
     closeDetail();
@@ -4589,6 +4747,7 @@ window.HJ_LEGAL = {
   }
   /* 화면 전환을 히스토리에 남기는 경우(opts.nav)와 지우는 경우(내부 이동)를 구분 */
   function setTab(name, opts){
+    if(name === "list" && !(opts && opts.nav === false)) setTimeout(function(){ maybeResync(false); }, 40);
     var before = curTab() + "|" + (document.body.classList.contains("legal-page") ? "legal" : "app");
     setTabUI(name);
     if(!NAV.on || NAV.applying) return;
@@ -5077,7 +5236,9 @@ window.HJ_LEGAL = {
       state.reveal[id] = true;
       recordApply(p);
     }
-    var revealed = !!state.reveal[id] || isApplied(id);
+    /* v2.19: 연락처·간편지원은 로그인한 회원에게만 — 비로그인은 마스킹만 보이고 로그인창이 열린다 */
+    var canContact = !!state.session;
+    var revealed = canContact && (!!state.reveal[id] || isApplied(id));
     var saved = state.saved.indexOf(id) >= 0;
     var applied = isApplied(id);
     var applyRec = findApply(id);
@@ -5110,7 +5271,7 @@ window.HJ_LEGAL = {
         ]) +
         '<div class="cta">' +
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
-          '<button class="btn-dark" type="button" id="applyBtn">'+esc(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply")))+'</button>' +
+          '<button class="btn-dark" type="button" id="applyBtn">'+esc(!canContact?dt("uiLoginContact"):(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply"))))+'</button>' +
         '</div>' +
         (isMine(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditJob">✏️ 수정</button></div>' : '') +
         admDetailActsHTML("job", p.id, p.closed, isMine(p)) +
@@ -5145,8 +5306,8 @@ window.HJ_LEGAL = {
         '<div class="xl-box" id="jobXlateBox" hidden></div>' +
       '</section>' +
       '<section class="dt-card"><h3>'+esc(dt("dtPlace"))+'</h3>' +
+        /* v2.19(D6): 연락처는 '업체 정보' 표에만 한 번 — 위치 표에서 중복 표시를 뺀다 */
         specTable([
-          [dt("dtPhone"), phoneShown],
           [dt("dtPlace"), tvCell(sp.addr, false) + mapButtons(sp.addr)]
         ]) +
       '</section>' +
@@ -5159,6 +5320,11 @@ window.HJ_LEGAL = {
     runDetailTranslate("job");   /* v2.12: 버튼 없이 상세를 열면 자동 번역 */
     runCellTranslate("job");     /* v2.13: 표의 자유 입력 값도 자동 번역 */
     $("applyBtn").addEventListener("click", function(){
+      if(!state.session){   /* v2.19: 로그인 없이는 연락처를 열지 않는다 */
+        toast(dt("uiLoginNeeded"));
+        openAuth("login", "detail:job:" + p.id);
+        return;
+      }
       if(!revealed){
         state.reveal[p.id] = true;
         recordApply(p);
@@ -5368,7 +5534,9 @@ window.HJ_LEGAL = {
     if(!p) return false;
     state.detailId = id;
     if(contact) state.sreveal[id] = true;
-    var revealed = !!state.sreveal[id];
+    /* v2.19: 구직 상세 연락처도 로그인한 회원에게만 */
+    var canContact = !!state.session;
+    var revealed = canContact && !!state.sreveal[id];
     var saved = state.ssaved.indexOf(id) >= 0;
     var phoneShown = revealed
       ? esc(fmtPhone(p.phone))
@@ -5397,7 +5565,7 @@ window.HJ_LEGAL = {
         '</dl>' +
         '<div class="cta">' +
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
-          '<button class="btn-dark" type="button" id="sContactBtn">'+esc(revealed?dt("dtViewContactAgain"):dt("dtViewContact"))+'</button>' +
+          '<button class="btn-dark" type="button" id="sContactBtn">'+esc(!canContact?dt("uiLoginContact"):(revealed?dt("dtViewContactAgain"):dt("dtViewContact")))+'</button>' +
         '</div>' +
         (isMySeeker(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditSeeker">✏️ 수정</button></div>' : '') +
         admDetailActsHTML("seeker", p.id, p.closed, isMySeeker(p)) +
@@ -5413,6 +5581,11 @@ window.HJ_LEGAL = {
     runDetailTranslate("seeker");   /* v2.12: 버튼 없이 상세를 열면 자동 번역 */
     runCellTranslate("seeker");     /* v2.13: 표의 자유 입력 값도 자동 번역 */
     $("sContactBtn").addEventListener("click", function(){
+      if(!state.session){   /* v2.19: 로그인 없이는 연락처를 열지 않는다 */
+        toast(dt("uiLoginNeeded"));
+        openAuth("login", "detail:seeker:" + p.id);
+        return;
+      }
       if(!revealed){
         state.sreveal[p.id] = true;
         openSeekerDetail(p.id, false);
@@ -5900,10 +6073,50 @@ window.HJ_LEGAL = {
     window.crypto.getRandomValues(a);
     return toHex(a.buffer);
   }
+  /* v2.19: 비밀번호 해시를 PBKDF2-SHA256(100,000회, 256bit)로 올린다.
+     비밀번호를 키 재료로, 계정마다 다른 솔트를 PBKDF2 salt 로 쓴다(무염 SHA-256 → 솔트+반복). */
+  var PW_ALGO = "PBKDF2-SHA256-100000";
+  var PBKDF2_ITER = 100000;
   function hashPassword(pw, salt){
+    if(!hasCrypto() || !window.crypto.subtle.importKey) return Promise.reject(new Error("nocrypto"));
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey("raw", enc.encode(String(pw)), { name: "PBKDF2" }, false, ["deriveBits"])
+      .then(function(key){
+        return window.crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: enc.encode(String(salt)), iterations: PBKDF2_ITER, hash: "SHA-256" }, key, 256);
+      })
+      .then(function(bits){ return toHex(bits); });
+  }
+  /* v2.18 이하 계정(algo "SHA-256") 검증용 — 로그인에 성공하면 PBKDF2 로 다시 저장한다 */
+  function legacyHashPassword(pw, salt){
     if(!hasCrypto()) return Promise.reject(new Error("nocrypto"));
     var data = new TextEncoder().encode(salt + ":" + pw);
     return window.crypto.subtle.digest("SHA-256", data).then(function(buf){ return toHex(buf); });
+  }
+  function needsRehash(u){ return !!(u && u.salt && u.pwHash && u.algo !== PW_ALGO); }
+  /* 저장된 algo 에 맞는 방식으로만 비교한다(예전 계정은 예전 방식으로 통과시킨 뒤 새 방식으로 바꾼다) */
+  function verifyPassword(pw, u){
+    if(!u || !u.salt || !u.pwHash) return Promise.resolve(false);
+    var h = (u.algo === PW_ALGO) ? hashPassword(pw, u.salt) : legacyHashPassword(pw, u.salt);
+    return h.then(function(x){ return x === u.pwHash; }).catch(function(){ return false; });
+  }
+  /* 로그인에 성공한 예전 계정을 새 해시로 바꾼다(기기 + 서버). 실패해도 로그인은 계속된다. */
+  function upgradePasswordHash(found, pw){
+    var u = found.user;
+    var salt = makeSalt();
+    return hashPassword(pw, salt).then(function(h){
+      var now = new Date().toISOString();
+      var local = {};
+      Object.keys(u).forEach(function(k){ if(k !== "local") local[k] = u[k]; });
+      local.salt = salt; local.pwHash = h; local.algo = PW_ALGO; local.updatedAt = now;
+      putLocalUser(local);
+      u.salt = salt; u.pwHash = h; u.algo = PW_ALGO; u.updatedAt = now;
+      if(found.source === "local" || state.remote === "denied") return { local: true };
+      var body = {};
+      Object.keys(u).forEach(function(k){ if(k !== "local" && u[k] !== undefined) body[k] = u[k]; });
+      return fbPut("/users/" + encodeURIComponent(u.uid), body).then(function(){ return { server: true }; })
+        .catch(function(){ return { failed: true }; });
+    }).catch(function(){ return { failed: true }; });
   }
   function validUserId(v){ return /^[A-Za-z0-9]{4,20}$/.test(String(v||"")); }
   function validNick(v){ var s = String(v||"").trim(); return s.length >= 2 && s.length <= 12; }
@@ -6010,10 +6223,12 @@ window.HJ_LEGAL = {
       if(!found) throw new Error("nouser");
       var u = found.user;
       if(!u.salt || !u.pwHash) throw new Error("nouser");
-      return hashPassword(pw, u.salt).then(function(h){
-        if(h !== u.pwHash) throw new Error("badpw");
+      return verifyPassword(pw, u).then(function(ok){
+        if(!ok) throw new Error("badpw");
         if(u.suspended) throw new Error("suspended");
-        return u;
+        /* v2.19: 예전 SHA-256 계정은 이때 새 PBKDF2 해시로 바꿔 다시 저장한다 */
+        if(!needsRehash(u)) return u;
+        return upgradePasswordHash(found, pw).then(function(){ return u; });
       });
     });
   }
@@ -6031,7 +6246,7 @@ window.HJ_LEGAL = {
         var now = new Date().toISOString();
         var rec = {
           uid: uid("u"), userId: data.userId, userIdLower: idl, nick: data.nick,
-          role: data.role, phone: data.phone || "", salt: salt, pwHash: h, algo: "SHA-256",
+          role: data.role, phone: data.phone || "", salt: salt, pwHash: h, algo: PW_ALGO,
           createdAt: now, updatedAt: now
         };
         var keepLocal = function(){ putLocalUser(rec); return {user: rec, local: true}; };
@@ -6114,6 +6329,15 @@ window.HJ_LEGAL = {
     renderAll();
     syncAccountData();
     if(!localOnly && u.phone && state.remote !== "denied") ensurePhoneIndex(u.phone, u.uid);
+    /* v2.19: 상세의 연락처를 누르다 로그인한 경우, 그 글 상세를 이어서 연다 */
+    if(nextTab && nextTab.indexOf("detail:") === 0){
+      var dp = nextTab.split(":");
+      if(dp[2]){
+        if(dp[1] === "seeker") openSeekerDetail(dp[2], true);
+        else openDetail(dp[2], true);
+      }
+      return;
+    }
     /* v2.9: 이력서 관리·점프로 들어온 로그인은 내 정보의 내 이력서 관리 칸으로 이어진다 */
     if(nextTab === "mySeekers"){
       setTab("me");
@@ -6220,6 +6444,8 @@ window.HJ_LEGAL = {
     });
     $("authTitle").textContent = authTitleOf(m);
     hideAuthErr();
+    /* v2.19: 잠긴 상태로 로그인 창을 열면 남은 초부터 보여 준다 */
+    if(m === "login"){ var lk = loginLockRemain(); if(lk > 0) showLoginLock(lk); else loginLockStop(); }
     var note = $("lgNote"); if(note) note.hidden = true;
     if(changed && AUTH_FIND[m]) resetFindScreen(m);
     var first = m === "join" ? $("jnId") : m === "findid" ? $("fiPhone") : m === "findpw" ? $("fpId") : $("lgId");
@@ -6282,6 +6508,71 @@ window.HJ_LEGAL = {
     if(navLayerIndex("authFind") >= 0) NAV.layers = NAV.layers.filter(function(L){ return L.k !== "authFind"; });
     navLayerClose("auth", closeAuthUI);
   }
+  /* ---------- v2.19 보안: 아이디 마스킹 · 로그인 시도 제한 ---------- */
+  /* 전화번호만으로 아이디 전체를 가져가지 못하게 일부만 보여 준다.
+     6자 이상: 앞 2글자 + *** + 뒤 2글자 / 4~5자: 앞 2글자 + *** + 뒤 1글자 / 3자 이하: 앞 1글자 + *** */
+  function maskUserId(idv){
+    var s = String(idv || "");
+    if(s.length >= 6) return s.slice(0, 2) + "***" + s.slice(-2);
+    if(s.length >= 4) return s.slice(0, 2) + "***" + s.slice(-1);
+    if(s.length >= 1) return s.slice(0, 1) + "***";
+    return "***";
+  }
+  function loginGuard(){
+    var g = readJSON(LS_LOGIN_GUARD, null);
+    if(!g || typeof g !== "object") return { n: 0, until: 0 };
+    return { n: Math.max(0, Number(g.n) || 0), until: Number(g.until) || 0 };
+  }
+  function loginGuardSave(g){
+    try{ writeJSON(LS_LOGIN_GUARD, { n: Math.max(0, Number(g.n) || 0), until: Number(g.until) || 0 }); }catch(e){}
+  }
+  /* 잠금이 남아 있으면 남은 초, 없으면 0. 잠금이 끝났으면 실패 횟수도 함께 비운다. */
+  function loginLockRemain(){
+    var g = loginGuard();
+    if(!g.until) return 0;
+    var left = g.until - Date.now();
+    if(left <= 0){ loginGuardSave({ n: 0, until: 0 }); return 0; }
+    return Math.ceil(left / 1000);
+  }
+  function loginLockStop(){
+    if(loginLockTimer){ clearInterval(loginLockTimer); loginLockTimer = null; }
+  }
+  function loginGuardClear(){
+    try{ localStorage.removeItem(LS_LOGIN_GUARD); }catch(e){}
+    loginLockStop();
+  }
+  /* 실패 1회 누적 — 5회가 되면 60초 잠근다(잠금 중에는 세지 않는다). */
+  function loginGuardFail(){
+    var g = loginGuard();
+    g.n = (g.n || 0) + 1;
+    if(g.n >= LOGIN_MAX_FAIL){ g.n = 0; g.until = Date.now() + LOGIN_LOCK_MS; }
+    loginGuardSave(g);
+    return g;
+  }
+  function loginLockText(sec){
+    return "로그인 시도가 많아 잠시 잠겼습니다. " + sec + "초 뒤에 다시 시도해 주세요.";
+  }
+  /* 잠금 안내 + 남은 초를 1초마다 줄이고, 끝나면 로그인 버튼을 되살린다. */
+  function showLoginLock(sec){
+    var btn = $("lgSubmit");
+    loginLockStop();
+    var paint = function(s){
+      showAuthErr("lgErr", loginLockText(s));
+      if(btn){ btn.disabled = true; btn.textContent = "잠시 후 다시 (" + s + "초)"; }
+    };
+    paint(sec);
+    loginLockTimer = setInterval(function(){
+      var r = loginLockRemain();
+      if(r <= 0){
+        loginLockStop();
+        var el = $("lgErr");
+        if(el){ el.hidden = true; el.textContent = ""; }
+        if(btn){ btn.disabled = false; btn.textContent = (I18N[state.lang] || I18N.ko).aLoginSubmit; }
+        return;
+      }
+      paint(r);
+    }, 1000);
+  }
   /* ---------- v2.7 아이디 찾기 · 비밀번호 찾기 ---------- */
   /* 찾기 화면을 처음 열 때 입력·결과·오류를 비운다 */
   function resetFindScreen(m){
@@ -6295,9 +6586,11 @@ window.HJ_LEGAL = {
       var b = $("fiFoundId"); if(b){ b.textContent = "-"; b.removeAttribute("data-find-id"); }
       var sb = $("fiSubmit"); if(sb){ sb.disabled = false; sb.textContent = "아이디 찾기"; }
     } else {
+      /* v2.19: 본인인증 연동 전까지 입력·계정 확인·재설정을 모두 감추고 안내만 보여 준다 */
       var rs = $("fpReset"); if(rs) rs.hidden = true;
-      var ck = $("fpCheck"); if(ck){ ck.hidden = false; ck.disabled = false; ck.textContent = "계정 확인"; }
+      var ck = $("fpCheck"); if(ck){ ck.hidden = true; ck.disabled = false; ck.textContent = "계정 확인"; }
       var sp = $("fpSubmit"); if(sp){ sp.disabled = false; sp.textContent = "비밀번호 재설정"; }
+      var fb = $("fpBlocked"); if(fb) fb.hidden = false;
       fpTarget = null;
     }
   }
@@ -6345,7 +6638,7 @@ window.HJ_LEGAL = {
       if(hit && hit.mismatch){
         $("fiResult").hidden = true;
         setBadField("fif-nick", true);
-        showAuthErr("fiErr", "이 번호로 가입한 계정의 닉네임과 다릅니다. 닉네임을 비우고 번호만으로 다시 찾아 보세요.");
+        showAuthErr("fiErr", "이 번호로 가입한 계정의 닉네임과 다릅니다. 닉네임 표기를 확인해 주세요.");
         return;
       }
       if(!hit){
@@ -6353,9 +6646,12 @@ window.HJ_LEGAL = {
         showAuthErr("fiErr", "이 번호로 가입한 계정을 찾지 못했습니다. 번호를 확인하거나 회원가입해 주세요.");
         return;
       }
-      $("fiFoundId").textContent = hit.userId;
-      $("fiFoundId").setAttribute("data-find-id", hit.userId);
-      $("fiFoundNote").textContent = (hit.nick ? hit.nick + "님 · " : "") + "이 아이디로 로그인해 주세요.";
+      /* v2.19: 아이디 전체를 화면에도 DOM(data-find-id)에도 남기지 않는다 */
+      var masked = maskUserId(hit.userId);
+      $("fiFoundId").textContent = masked;
+      $("fiFoundId").setAttribute("data-find-id", masked);
+      $("fiFoundNote").textContent = (hit.nick ? hit.nick + "님으로 가입된 계정입니다. " : "")
+        + "보안을 위해 아이디 일부만 표시합니다. 아이디가 기억나지 않으면 운영자에게 문의해 주세요.";
       err.textContent = "";
       err.hidden = true;
       $("fiResult").hidden = false;
@@ -6365,49 +6661,22 @@ window.HJ_LEGAL = {
       btn.disabled = false; btn.textContent = "아이디 찾기";
     });
   }
-  /* 비밀번호 찾기 1단계 — 아이디 + 가입 번호 확인 */
-  function checkFindPwAccount(){
-    var err = $("fpErr");
-    err.hidden = true; err.textContent = "";
-    var id = $("fpId").value.trim(), phone = digits($("fpPhone").value);
-    var badId = !id, badPh = !validPhone(phone);
-    setBadField("fpf-id", badId);
-    setBadField("fpf-phone", badPh);
-    if(badId || badPh){
-      showAuthErr("fpErr", badId && badPh ? "아이디와 휴대폰 번호를 모두 입력해 주세요."
-        : badId ? "아이디를 입력해 주세요."
-        : "휴대폰 번호를 010-0000-0000 형식으로 정확히 입력해 주세요.");
-      return Promise.resolve(false);
-    }
-    var btn = $("fpCheck");
-    btn.disabled = true; btn.textContent = "확인 중...";
-    return findAccount(id.toLowerCase()).then(function(found){
-      if(!found) throw new Error("nouser");
-      var u = found.user;
-      if(!u.salt || !u.pwHash) throw new Error("nouser");
-      if(!u.phone || digits(u.phone) !== phone) throw new Error("badphone");
-      if(u.suspended) throw new Error("suspended");
-      fpTarget = { found: found, user: u };
-      $("fpOk").textContent = (u.nick || u.userId) + "님 확인되었습니다. 새 비밀번호를 입력해 주세요.";
-      $("fpReset").hidden = false;
-      btn.hidden = true;
-      try{ $("fpPw").focus({preventScroll:true}); }catch(e){}
-      return true;
-    }).catch(function(e){
-      var code = e && e.message;
-      showAuthErr("fpErr", code === "badphone"
-        ? "아이디는 맞지만 등록된 휴대폰 번호가 다릅니다. 가입할 때 쓴 번호를 입력해 주세요."
-        : code === "suspended"
-          ? "관리자에 의해 이용이 정지된 계정이에요. 호텔잡 관리자에게 문의해 주세요."
-          : "아이디와 휴대폰 번호가 맞는 계정을 찾지 못했습니다.");
-      return false;
-    }).then(function(ok){
-      btn.disabled = false; btn.textContent = "계정 확인";
-      return ok;
-    });
+  /* ---------- v2.19: 비밀번호 찾기 — 본인인증 연동 전 자동 재설정 차단 ----------
+     예전에는 아이디 + 가입 전화번호가 맞으면 문자·이메일 인증 없이 서버(/users/{uid})의 비밀번호 해시를
+     새 값으로 덮어썼다. 번호만 아는 사람이 남의 계정을 가져갈 수 있어 그 경로를 없앴다. */
+  function pwResetBlockedNote(){
+    var b = $("fpBlocked"); if(b) b.hidden = false;
+    var e = $("fpErr"); if(e){ e.hidden = true; e.textContent = ""; }
   }
-  /* 새 비밀번호 저장 — salt·pwHash를 새로 만들어 서버(/users/{uid})와 기기 계정을 함께 갱신한다 */
-  function saveNewPassword(target, pw){
+  function checkFindPwAccount(){
+    pwResetBlockedNote();
+    return Promise.resolve(false);   /* 계정 대조 자체를 하지 않는다 — 아이디·번호가 맞는지도 알려 주지 않는다 */
+  }
+  /* 새 비밀번호 저장 — salt·pwHash를 새로 만들어 서버(/users/{uid})와 기기 계정을 함께 갱신한다.
+     v2.19: 본인인증 없는 '비밀번호 찾기' 경로는 없앴다. 로그인한 본인이 내 정보에서 현재 비밀번호를
+     확인한 경우(via="self")에만 쓰고, 그 밖의 호출은 아무것도 쓰지 않고 {blocked:true}를 돌려준다. */
+  function saveNewPassword(target, pw, via){
+    if(via !== "self" || !target || !target.user) return Promise.resolve({ blocked: true });
     var u = target.user, found = target.found;
     var salt = makeSalt();
     return hashPassword(pw, salt).then(function(h){
@@ -6415,14 +6684,14 @@ window.HJ_LEGAL = {
       var local = {
         uid: u.uid, userId: u.userId || "", userIdLower: String(u.userId || "").toLowerCase(),
         nick: u.nick || "", role: u.role || "", phone: u.phone || "",
-        salt: salt, pwHash: h, algo: "SHA-256",
+        salt: salt, pwHash: h, algo: PW_ALGO,
         createdAt: u.createdAt || now, updatedAt: now
       };
       putLocalUser(local);
       if(found.source === "local" || state.remote === "denied") return { local: true, server: false };
       var body = {};
       Object.keys(u).forEach(function(k){ if(k !== "local" && u[k] !== undefined) body[k] = u[k]; });
-      body.uid = u.uid; body.salt = salt; body.pwHash = h; body.algo = "SHA-256"; body.updatedAt = now;
+      body.uid = u.uid; body.salt = salt; body.pwHash = h; body.algo = PW_ALGO; body.updatedAt = now;
       return fbPut("/users/" + encodeURIComponent(u.uid), body).then(function(){
         return { local: false, server: true };
       }).catch(function(){ return { local: true, server: false, failed: true }; });
@@ -6436,48 +6705,19 @@ window.HJ_LEGAL = {
     var t = id ? $("lgPw") : $("lgId");
     if(t) setTimeout(function(){ try{ t.focus({preventScroll:true}); }catch(e){} }, 160);
   }
-  /* 비밀번호 찾기 2단계 — 새 비밀번호 입력·재설정 */
+  /* 비밀번호 찾기 2단계 — v2.19: 안내만 남기고 재설정·서버 쓰기를 하지 않는다 */
   function submitFindPw(e){
     if(e) e.preventDefault();
-    if($("fpReset").hidden) return checkFindPwAccount();
-    var err = $("fpErr");
-    err.hidden = true; err.textContent = "";
-    if(!fpTarget){ showAuthErr("fpErr", "계정 확인을 먼저 해 주세요."); return; }
-    var pw = $("fpPw").value, pw2 = $("fpPw2").value;
-    var badPw = !validPw(pw), badPw2 = !pw2 || pw2 !== pw;
-    setBadField("fpf-pw", badPw);
-    setBadField("fpf-pw2", badPw2);
-    if(badPw || badPw2){
-      showAuthErr("fpErr", (pw && pw2 && pw !== pw2)
-        ? "새 비밀번호 확인이 일치하지 않습니다."
-        : "새 비밀번호를 6자 이상 입력해 주세요.");
-      try{ (badPw ? $("fpPw") : $("fpPw2")).focus({preventScroll:true}); }catch(e2){}
-      return;
-    }
-    if(!hasCrypto()){
-      showAuthErr("fpErr", "이 브라우저에서는 보안 저장소를 쓸 수 없습니다. https 주소나 최신 브라우저에서 다시 시도해 주세요.");
-      return;
-    }
-    var btn = $("fpSubmit"), userId = fpTarget.user.userId, nick = fpTarget.user.nick || "";
-    btn.disabled = true; btn.textContent = "바꾸는 중...";
-    saveNewPassword(fpTarget, pw).then(function(res){
-      fpTarget = null;
-      if(res.failed){
-        showAuthErr("fpErr", "서버에 저장하지 못해 이 기기에만 새 비밀번호를 저장했습니다. 잠시 후 다른 기기에서도 다시 시도해 주세요.");
-        return;
-      }
-      backToLoginWithId(userId, (nick || userId) + "님 비밀번호를 바꿨습니다. 새 비밀번호로 로그인해 주세요.");
-      toast("비밀번호를 바꿨습니다. 새 비밀번호로 로그인해 주세요.");
-    }).catch(function(){
-      showAuthErr("fpErr", "비밀번호를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
-    }).then(function(){
-      btn.disabled = false; btn.textContent = "비밀번호 재설정";
-    });
+    pwResetBlockedNote();
+    return false;
   }
 
   function submitLogin(e){
     e.preventDefault();
     hideAuthErr();
+    /* v2.19: 5회 실패 뒤 60초 잠금 — 남은 초를 안내하고 그동안은 시도하지 않는다 */
+    var locked = loginLockRemain();
+    if(locked > 0){ showLoginLock(locked); return; }
     var id = $("lgId").value.trim(), pw = $("lgPw").value;
     var missId = !id, missPw = !pw;
     $("lf-id").classList.toggle("bad", missId);
@@ -6490,6 +6730,7 @@ window.HJ_LEGAL = {
     var btn = $("lgSubmit"), next = authNext;
     btn.disabled = true; btn.textContent = "확인 중...";
     loginAccount(id, pw).then(function(u){
+      loginGuardClear();   /* v2.19: 성공하면 실패 횟수·잠금을 비운다 */
       closeAuth();
       $("loginForm").reset();
       startSession(u, !!u.local, next);
@@ -6497,12 +6738,12 @@ window.HJ_LEGAL = {
       if(next === "community") setTimeout(function(){ openCompose(); }, 220);
     }).catch(function(err){
       var code = err && err.message;
-      if(code === "badpw"){
-        $("lf-pw").classList.add("bad");
-        showAuthErr("lgErr", "비밀번호가 맞지 않습니다. 다시 확인해 주세요.");
-      } else if(code === "nouser"){
-        $("lf-id").classList.add("bad");
-        showAuthErr("lgErr", "등록된 아이디가 없습니다. 아이디를 확인하거나 회원가입해 주세요.");
+      if(code === "badpw" || code === "nouser"){
+        /* v2.19: 아이디가 있는지·비밀번호가 틀렸는지 알려 주지 않는다 — 한 문구로 통일하고 실패로 센다 */
+        $("lf-id").classList.remove("bad");
+        $("lf-pw").classList.remove("bad");
+        showAuthErr("lgErr", "아이디 또는 비밀번호가 맞지 않습니다.");
+        loginGuardFail();
       } else if(code === "suspended"){
         showAuthErr("lgErr", "관리자에 의해 이용이 정지된 계정이에요. 호텔잡 관리자에게 문의해 주세요.");
       } else if(code === "nocrypto"){
@@ -6511,6 +6752,8 @@ window.HJ_LEGAL = {
         showAuthErr("lgErr", "로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.");
       }
     }).then(function(){
+      var left = loginLockRemain();
+      if(left > 0){ showLoginLock(left); return; }   /* v2.19: 잠긴 동안에는 버튼을 되살리지 않는다 */
       btn.disabled = false; btn.textContent = (I18N[state.lang] || I18N.ko).aLoginSubmit;
     });
   }
@@ -6805,7 +7048,7 @@ window.HJ_LEGAL = {
       var u = found.user;
       return hashPassword(cur, u.salt).then(function(h){
         if(h !== u.pwHash) throw new Error("badpw");
-        return saveNewPassword({ found: found, user: u }, pw);
+        return saveNewPassword({ found: found, user: u }, pw, "self");   /* v2.19: 로그인한 본인·현재 비밀번호 확인 뒤 */
       });
     }).then(function(res){
       if(res && res.failed){
@@ -6878,7 +7121,7 @@ window.HJ_LEGAL = {
       rb.className = "role-badge sm " + (sKind === "staff" ? "seeker" : "owner");
       btn.setAttribute("aria-label", s.nick + " " + roleLabel(s.role) + " @" + s.userId + " · 내 정보로 이동");
     } else {
-      lbl.textContent = "로그인";
+      lbl.textContent = dt("uiLogin");
       rb.hidden = true;
       btn.setAttribute("aria-label", "로그인 또는 회원가입");
     }
@@ -6927,16 +7170,76 @@ window.HJ_LEGAL = {
   }
 
   /* ---------- v2.4 관리자 모드 (회원·게시글 관리) ---------- */
-  var ADMIN_HASH = "2605c56a96d607bb9085bba5f8950d2cab0a650d21d2c78b1cd89507fc57184c";
+  /* v2.19: 관리자 비밀번호도 솔트 + PBKDF2 로 검증한다. 비밀번호 값 자체는 바꾸지 않았고,
+     예전 무염 SHA-256 해시(ADMIN_LEGACY_SHA)도 통과시켜 기존 동작을 유지한다. */
+  var ADMIN_SALT = "d54e42652771113e1327e1691e556f4c";
+  var ADMIN_PBKDF2 = "b1c314b921d709409ef86a0cd5ebe3d661b55f48674bd322be66b1495f2fb993";
+  var ADMIN_LEGACY_SHA = "2605c56a96d607bb9085bba5f8950d2cab0a650d21d2c78b1cd89507fc57184c";
   var ADMIN_KEY = "hoteljob_admin_v1";
+  var LS_ADMIN_GUARD = "hoteljob_admin_guard_v1";   /* v2.19: 관리자 비밀번호 연속 실패·잠금 */
+  var ADMIN_MAX_FAIL = 5, ADMIN_LOCK_MS = 60000;
+  var adminTok = "", adminTokSig = "";              /* v2.19: 랜덤 세션 토큰(메모리) + 서명 */
   var adminState = { tab: "members", mode: "jobs", q: "", data: null, loading: false, loaded: false };
 
+  /* v2.19: sessionStorage 의 "1" 만 보고 관리자로 인정하던 것을, 메모리에 들고 있는
+     랜덤 토큰과 그 서명이 맞을 때만 인정하도록 바꾼다(값을 손으로 넣어도 통과하지 않는다). */
   function isAdminOn(){
-    try{ return sessionStorage.getItem(ADMIN_KEY) === "1"; }catch(e){ return false; }
+    try{
+      var raw = sessionStorage.getItem(ADMIN_KEY) || "";
+      if(!raw || !adminTok || !adminTokSig) return false;
+      var o = JSON.parse(raw);
+      return !!(o && o.tok === adminTok && o.sig === adminTokSig);
+    }catch(e){ return false; }
   }
-  function setAdminOn(on){
-    try{ if(on) sessionStorage.setItem(ADMIN_KEY, "1"); else sessionStorage.removeItem(ADMIN_KEY); }catch(e){}
+  function setAdminOn(on, tok, sig){
+    try{
+      if(on && tok){
+        adminTok = tok; adminTokSig = sig || "";
+        sessionStorage.setItem(ADMIN_KEY, JSON.stringify({ tok: tok, sig: sig || "" }));
+      } else {
+        adminTok = ""; adminTokSig = "";
+        sessionStorage.removeItem(ADMIN_KEY);
+      }
+    }catch(e){}
   }
+  /* 새로고침해도 관리자 모드를 이어 가되, 토큰 서명이 맞을 때만 되살린다 */
+  function restoreAdminSession(){
+    var raw = "";
+    try{ raw = sessionStorage.getItem(ADMIN_KEY) || ""; }catch(e){ return; }
+    if(!raw || raw.charAt(0) !== "{") { try{ sessionStorage.removeItem(ADMIN_KEY); }catch(e){} return; }
+    var o = null;
+    try{ o = JSON.parse(raw); }catch(e){ return; }
+    if(!o || typeof o.tok !== "string" || o.tok.length < 16 || typeof o.sig !== "string" || !o.sig) return;
+    hashPassword(o.tok, ADMIN_SALT).then(function(h){
+      if(h !== o.sig){ try{ sessionStorage.removeItem(ADMIN_KEY); }catch(e){} return; }
+      adminTok = o.tok; adminTokSig = o.sig;
+      renderAdminModeBar();
+      renderAll();
+    }).catch(function(){});
+  }
+  function adminGuard(){
+    var g = readJSON(LS_ADMIN_GUARD, null);
+    if(!g || typeof g !== "object") return { n: 0, until: 0 };
+    return { n: Math.max(0, Number(g.n) || 0), until: Number(g.until) || 0 };
+  }
+  function adminGuardSave(g){
+    try{ writeJSON(LS_ADMIN_GUARD, { n: Math.max(0, Number(g.n) || 0), until: Number(g.until) || 0 }); }catch(e){}
+  }
+  function adminLockRemain(){
+    var g = adminGuard();
+    if(!g.until) return 0;
+    var left = g.until - Date.now();
+    if(left <= 0){ adminGuardSave({ n: 0, until: 0 }); return 0; }
+    return Math.ceil(left / 1000);
+  }
+  function adminGuardFail(){
+    var g = adminGuard();
+    g.n = (g.n || 0) + 1;
+    if(g.n >= ADMIN_MAX_FAIL){ g.n = 0; g.until = Date.now() + ADMIN_LOCK_MS; }
+    adminGuardSave(g);
+    return g;
+  }
+  function adminLockMsg(sec){ return "관리자 비밀번호를 5회 틀려 잠시 잠겼습니다. " + sec + "초 뒤에 다시 시도해 주세요."; }
   function hashPlain(txt){
     if(!hasCrypto()) return Promise.reject(new Error("nocrypto"));
     return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(function(buf){ return toHex(buf); });
@@ -6962,18 +7265,29 @@ window.HJ_LEGAL = {
     var pin = $("adminPin").value.trim();
     var err = $("adminGateErr");
     err.hidden = true;
+    /* v2.19: 5회 실패 → 60초 잠금(남은 초 안내) */
+    var locked = adminLockRemain();
+    if(locked > 0){ err.textContent = adminLockMsg(locked); err.hidden = false; return; }
     if(!pin){ err.textContent = "관리자 비밀번호를 입력해 주세요."; err.hidden = false; return; }
     var btn = $("adminGateSubmit");
     btn.disabled = true; btn.textContent = "확인 중...";
-    hashPlain(pin).then(function(h){
-      if(h !== ADMIN_HASH){
-        err.textContent = "관리자 비밀번호가 맞지 않습니다.";
+    Promise.all([hashPassword(pin, ADMIN_SALT), hashPlain(pin)]).then(function(r){
+      var ok = (r[0] === ADMIN_PBKDF2) || (r[1] === ADMIN_LEGACY_SHA);
+      if(!ok){
+        var g = adminGuardFail();
+        var left = adminLockRemain();
+        err.textContent = left > 0 ? adminLockMsg(left)
+          : ("관리자 비밀번호가 맞지 않습니다. " + (ADMIN_MAX_FAIL - g.n) + "회 더 틀리면 60초 동안 잠깁니다.");
         err.hidden = false;
         return;
       }
-      setAdminOn(true);
-      renderAdminModeBar();
-      openAdmin();
+      adminGuardSave({ n: 0, until: 0 });
+      var tok = makeSalt();
+      return hashPassword(tok, ADMIN_SALT).then(function(sig){
+        setAdminOn(true, tok, sig);
+        renderAdminModeBar();
+        openAdmin();
+      });
     }).catch(function(){
       err.textContent = "이 브라우저에서는 확인할 수 없습니다. https 주소에서 다시 시도해 주세요.";
       err.hidden = false;
@@ -7840,7 +8154,24 @@ window.HJ_LEGAL = {
      한 번에 모아 자동 번역한다(runCellTranslate). 저장되는 값은 한국어 그대로다. */
   var DT_LANGS = ["ko","en","zh","vi","th","mn","uz","ru","fil","kk"];
   /*DT-RAW-START*/
+  /* v2.19: 하단 내비·필터·정렬·건수·새로고침·필터 초기화·로그인 안내 라벨을 더했다(10개 언어) */
   var DT_RAW = {
+    "uiNavList": ["채용·구직", "Jobs", "招聘·求职", "Việc làm", "งาน·หางาน", "Ажил·ажил хайлт", "Ish·ish qidirish", "Работа", "Trabaho", "Жұмыс"],
+    "uiNavPost": ["글 올리기", "Post", "发布", "Đăng bài", "ลงประกาศ", "Зар оруулах", "E'lon joylash", "Разместить", "Mag-post", "Жариялау"],
+    "uiNavSearch": ["검색", "Search", "搜索", "Tìm kiếm", "ค้นหา", "Хайх", "Qidirish", "Поиск", "Maghanap", "Іздеу"],
+    "uiNavCommunity": ["커뮤니티", "Community", "社区", "Cộng đồng", "คอมมูนิตี้", "Нийгэмлэг", "Hamjamiyat", "Сообщество", "Komunidad", "Қауымдастық"],
+    "uiNavMe": ["내 정보", "My info", "我的信息", "Thông tin của tôi", "ข้อมูลของฉัน", "Миний мэдээлэл", "Mening ma'lumotim", "Мои данные", "Aking impormasyon", "Менің деректерім"],
+    "uiAll": ["전체", "All", "全部", "Tất cả", "ทั้งหมด", "Бүгд", "Hammasi", "Все", "Lahat", "Барлығы"],
+    "uiSortLatest": ["최신순", "Newest", "最新", "Mới nhất", "ล่าสุด", "Шинэ", "Eng yangi", "Сначала новые", "Pinakabago", "Жаңа"],
+    "uiSortPay": ["급여 높은순", "Highest pay", "薪资最高", "Lương cao nhất", "เงินเดือนสูงสุด", "Хамгийн өндөр цалин", "Eng yuqori maosh", "Высокая оплата", "Pinakamataas na sahod", "Ең жоғары жалақы"],
+    "uiHideClosed": ["마감 제외", "Hide closed", "隐藏已结束", "Ẩn tin đã đóng", "ซ่อนที่ปิดรับ", "Хаагдсаныг нуух", "Yopilganini yashirish", "Скрыть закрытые", "Itago ang sarado", "Жабылғанды жасыру"],
+    "uiCount": ["{n}건", "{n} jobs", "{n} 条", "{n} tin", "{n} รายการ", "{n} зар", "{n} ta", "{n} вакансий", "{n} post", "{n} хабарландыру"],
+    "uiRefresh": ["새로고침", "Refresh", "刷新", "Làm mới", "รีเฟรช", "Сэргээх", "Yangilash", "Обновить", "I-refresh", "Жаңарту"],
+    "uiResetFilters": ["필터 초기화", "Reset filters", "重置筛选", "Đặt lại bộ lọc", "ล้างตัวกรอง", "Шүүлтүүр цэвэрлэх", "Filtrlarni tozalash", "Сбросить фильтры", "I-reset ang filter", "Сүзгіні тазалау"],
+    "uiLogin": ["로그인", "Log in", "登录", "Đăng nhập", "เข้าสู่ระบบ", "Нэвтрэх", "Kirish", "Войти", "Mag-log in", "Кіру"],
+    "uiLoginContact": ["로그인하고 연락처 보기", "Log in to see contact", "登录后查看联系方式", "Đăng nhập để xem liên hệ", "เข้าสู่ระบบเพื่อดูเบอร์", "Нэвтэрч утас харах", "Kirib kontaktni ko'rish", "Войти и увидеть контакты", "Mag-log in para makita ang kontak", "Кіріп байланысты көру"],
+    "uiLoginNeeded": ["연락처는 로그인한 회원에게만 열립니다.", "Contact is shown to signed-in members only.", "联系方式仅对登录会员公开。", "Liên hệ chỉ mở cho thành viên đã đăng nhập.", "เบอร์ติดต่อแสดงเฉพาะสมาชิกที่เข้าสู่ระบบ", "Утас зөвхөн нэвтэрсэн гишүүдэд харагдана.", "Kontakt faqat kirgan a'zolarga ko'rinadi.", "Контакты видны только вошедшим.", "Kontak para sa naka-log in lang.", "Байланыс тек кірген мүшелерге көрінеді."],
+    "uiEmptyJob": ["조건에 맞는 공고가 없습니다", "No jobs match your filters", "没有符合条件的招聘", "Không có tin phù hợp", "ไม่มีประกาศที่ตรงเงื่อนไข", "Тохирох зар алга", "Mos e'lon yo'q", "Нет подходящих вакансий", "Walang tugmang trabaho", "Сәйкес хабарландыру жоқ"],
     "dtBiz": ["업체 정보", "Business info", "机构信息", "Thông tin cơ sở", "ข้อมูลสถานประกอบการ", "Байгууллагын мэдээлэл", "Muassasa ma'lumoti", "Сведения об объекте", "Impormasyon ng establisyemento", "Мекеме мәліметі"],
     "dtWorkTbl": ["근무 조건", "Working conditions", "工作条件", "Điều kiện làm việc", "สภาพการทำงาน", "Ажлын нөхцөл", "Ish sharoiti", "Условия работы", "Kundisyon sa trabaho", "Жұмыс шарттары"],
     "dtRecruit": ["모집 조건", "Hiring requirements", "招聘条件", "Điều kiện tuyển dụng", "คุณสมบัติผู้สมัคร", "Ажилд авах нөхцөл", "Ishga qabul sharti", "Требования к кандидату", "Rekisito sa pag-hire", "Жалдау талаптары"],
@@ -7881,8 +8212,8 @@ window.HJ_LEGAL = {
     "dtViewContact": ["연락처 보기", "Show contact", "查看联系方式", "Xem liên hệ", "ดูเบอร์ติดต่อ", "Утас харах", "Kontaktni ko'rish", "Показать контакты", "Tingnan ang kontak", "Байланысты көру"],
     "dtViewContactAgain": ["연락처 다시 보기", "Show contact again", "再次查看联系方式", "Xem lại liên hệ", "ดูเบอร์อีกครั้ง", "Дахин харах", "Yana ko'rish", "Показать снова", "Tingnan muli", "Қайта көру"],
     "dtAppliedContact": ["지원 완료 · 연락처", "Applied · contact", "已投递 · 联系方式", "Đã ứng tuyển · liên hệ", "สมัครแล้ว · เบอร์ติดต่อ", "Хүсэлт илгээсэн · утас", "Yuborildi · kontakt", "Отклик отправлен · контакты", "Nag-apply · kontak", "Өтініш берілді · байланыс"],
-    "dtHiddenJob": ["간편지원 시 공개", "shown after quick apply", "应聘后公开", "hiện sau khi ứng tuyển", "แสดงเมื่อสมัคร", "хүсэлт гаргасны дараа", "ariza so'ng ko'rinadi", "откроется после отклика", "makikita pagkatapos mag-apply", "өтініштен кейін ашылады"],
-    "dtHiddenSeeker": ["연락처 보기 시 공개", "shown when you view contact", "点击查看后公开", "hiện khi xem liên hệ", "แสดงเมื่อกดดูเบอร์", "харах үед нээгдэнэ", "ko'rishda ochiladi", "откроется при просмотре", "makikita kapag tinignan", "көргенде ашылады"],
+    "dtHiddenJob": ["로그인 후 공개", "shown after log in", "登录后公开", "hiện sau khi đăng nhập", "แสดงหลังเข้าสู่ระบบ", "нэвтэрсний дараа", "kirgandan keyin ochiladi", "откроется после входа", "makikita pagkatapos mag-log in", "кіргеннен кейін ашылады"],
+    "dtHiddenSeeker": ["로그인 후 공개", "shown after log in", "登录后公开", "hiện sau khi đăng nhập", "แสดงหลังเข้าสู่ระบบ", "нэвтэрсний дараа", "kirgandan keyin ochiladi", "откроется после входа", "makikita pagkatapos mag-log in", "кіргеннен кейін ашылады"],
     "dtAppliedAt": ["{time} 간편지원했습니다 · 내 정보 > 내 지원 내역", "Quick-applied {time} · My info > My applications", "{time} 已快速应聘 · 我的信息 > 我的应聘记录", "Đã ứng tuyển nhanh {time} · Thông tin của tôi > Lịch sử ứng tuyển", "สมัครด่วนเมื่อ {time} · ข้อมูลของฉัน > ประวัติการสมัคร", "{time} хурдан хүсэлт илгээсэн · Миний мэдээлэл > Миний хүсэлтүүд", "{time} tez ariza yuborildi · Mening ma'lumotlarim > Arizalarim", "Быстрый отклик {time} · Мои данные > Мои отклики", "Mabilis na nag-apply {time} · Aking impormasyon > Aking mga apply", "{time} жылдам өтініш берілді · Менің деректерім > Өтініштерім"],
     "dtJobSheet": ["채용정보 상세 · 호텔잡", "Job details · HotelJob", "招聘详情 · HotelJob", "Chi tiết việc làm · HotelJob", "รายละเอียดงาน · HotelJob", "Ажлын дэлгэрэнгүй · HotelJob", "Ish tafsiloti · HotelJob", "Вакансия · HotelJob", "Detalye ng trabaho · HotelJob", "Жұмыс толығырақ · HotelJob"],
     "dtSeekerSheet": ["구직 상세 · 구직정보", "Resume details · HotelJob", "求职详情 · HotelJob", "Chi tiết hồ sơ · HotelJob", "รายละเอียดประวัติ · HotelJob", "Анкетын дэлгэрэнгүй · HotelJob", "Rezyume tafsiloti · HotelJob", "Резюме · HotelJob", "Detalye ng resume · HotelJob", "Түйіндеме толығырақ · HotelJob"],
@@ -8108,8 +8439,26 @@ window.HJ_LEGAL = {
       return '<option value="' + l[0] + '">' + esc(l[1]) + '</option>';
     }).join("");
   }
+  /* v2.19: 필터 select 의 '전체'·직책·시/군/구 라벨을 화면 언어로 바꾼다(값은 한국어 그대로) */
+  function relabelFilterOptions(){
+    var all = ALL_LABEL[state.lang] || "전체";
+    document.querySelectorAll("#fSido,#fSigungu,#fPos,#sfSido,#sfSigungu,#sfPos,#sdPos,#seekerAdvPanel select").forEach(function(sel){
+      [].forEach.call(sel.options, function(o){
+        if(!o.getAttribute("data-ko")) o.setAttribute("data-ko", o.textContent);
+        var ko = o.getAttribute("data-ko");
+        var label = (ko === "전체") ? all : xlateVal(ko);
+        if(label) o.textContent = label;
+      });
+    });
+  }
   function applyLang(){
     var d = I18N[state.lang] || I18N.ko;
+    /* v2.19: 하단 내비·정렬·마감 제외·건수 같은 UI 라벨(10개 언어 사전 DT_RAW) */
+    document.querySelectorAll("[data-dt]").forEach(function(el){
+      var v = dt(el.getAttribute("data-dt"));
+      if(v) el.textContent = v;
+    });
+    relabelFilterOptions();
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var k = el.getAttribute("data-i18n");
       var v = d[k] != null ? d[k] : (I18N.ko[k] || "");
@@ -8137,6 +8486,7 @@ window.HJ_LEGAL = {
     applyLang();
     renderSeekers();
     renderJobs();          /* v2.13: 메인 채용공고 카드도 새 언어로(업체명·제목·지역은 자동 번역) */
+    renderAuth();          /* v2.19: 헤더 '로그인' 버튼도 화면 언어로 */
     refreshOpenDetail();   /* v2.13: 상세를 열어 둔 채 언어를 바꾸면 그 자리에서 새 언어로 */
   }
   /* v2.13: 열려 있는 상세 시트(구인·구직)를 지금 화면 언어로 다시 그린다.
@@ -8539,13 +8889,23 @@ window.HJ_LEGAL = {
     $("joinForm").addEventListener("submit", submitJoin);
     /* v2.7 아이디 찾기 · 비밀번호 찾기 */
     $("findIdForm").addEventListener("submit", submitFindId);
-    $("fiGoLogin").addEventListener("click", function(){
-      var found = $("fiFoundId").getAttribute("data-find-id") || "";
-      backToLoginWithId(found, found ? "찾은 아이디로 로그인해 주세요." : "");
-    });
+    /* v2.19: 아이디를 일부만 보여 주므로 '찾은 아이디 채우기'는 하지 않는다(버튼도 화면에서 뺐다) */
+    var fiGo = $("fiGoLogin");
+    if(fiGo) fiGo.addEventListener("click", function(){ backToLoginWithId("", ""); });
     $("findPwForm").addEventListener("submit", submitFindPw);
     $("fpCheck").addEventListener("click", function(){ checkFindPwAccount(); });
 
+    /* v2.19: 빈 상태의 [필터 초기화]·정렬 줄의 [🔄 새로고침] */
+    document.addEventListener("click", function(e){
+      var rf = e.target && e.target.closest ? e.target.closest("[data-resetfilters]") : null;
+      if(rf){
+        if(rf.getAttribute("data-resetfilters") === "seekers") resetSeekerFilters();
+        else resetJobFilters();
+        return;
+      }
+      var rn = e.target && e.target.closest ? e.target.closest("[data-resync]") : null;
+      if(rn){ refreshNow(); }
+    });
     /* ---------- v2.5 약관·정책 ---------- */
     document.addEventListener("click", function(e){
       var t = e.target && e.target.closest ? e.target.closest("[data-legal]") : null;
@@ -8901,6 +9261,7 @@ window.HJ_LEGAL = {
   /* ---------- 시작 ---------- */
   function boot(){
     loadLocal();
+    restoreAdminSession();   /* v2.19: 랜덤 토큰 서명이 맞을 때만 관리자 모드 복원 */
     bind();
     setLmode("jobs");
     setPmode("jobs");
