@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.25 (2026-12-16) — 새로고침 버튼을 선명한 SVG 아이콘 + 고대비(네이비·골드)로 교체(채용공고·구직정보·관리자 창) -->
+<!-- 호텔잡 v2.26 (2026-12-16) — 새로고침 버튼 높이를 마감 제외·최신순과 정확히 맞춤 · '내 정보'를 '마이페이지'로 통일 · 삼선 카테고리 중복 정리(4섹션 17개) · 회원 유형별(사업자/구직자) 마이페이지 분리와 내 글 수정·삭제 버튼 노출 · 본인 글 상세에도 [✏️ 수정][마감하기/해제][🗑️ 삭제] -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -187,6 +187,7 @@ a{color:inherit}
 .mini .row.acts button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;font-size:12.5px;border-radius:8px}
 .mini .jump-btn{border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320;font-weight:700}
 .mini .jump-btn[disabled]{border-color:var(--line);background:var(--ivory);color:#A9A49A;font-weight:500}
+.mini .row.acts .mini-del{color:#8C3325;border-color:#E4C9C2}
 .mini .jump-note{margin:8px 0 0;font-size:11.5px;color:#8A857B;line-height:1.45}
 .mini .jump-note b{color:#7A5B21;font-weight:600}
 /* ---------- v2.12 인앱 자동 번역 박스 (출발 → 도착 언어 고정) ---------- */
@@ -751,6 +752,43 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
 /* v2.7: 비로그인 내 정보는 계정 칸(타일·내 공고·지원·관심)을 숨기고 기기·보관·약관·관리자만 남긴다 */
 #view-me.guest .member-only{display:none}
 
+/* v2.26: 회원 유형별 마이페이지 — 사업자는 '내가 올린 공고·관심 저장 구직', 구직자는 '내 이력서·내 지원·관심 저장 공고'만.
+   role-all(비로그인·회원 구분 미선택 구계정)은 예전처럼 모두 보여 준다(호환). */
+#view-me.role-business .me-staff-only,#view-me.role-staff .me-biz-only{display:none}
+#view-me.role-business .me-all-only,#view-me.role-staff .me-all-only{display:none}
+#view-me.role-business .quick-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#view-me.role-staff .quick-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#view-me.role-business .quick-links,#view-me.role-staff .quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+#view-me.role-business .quick-links button:nth-child(3),#view-me.role-staff .quick-links button:nth-child(4){border-right:0}
+/* 삼선 메뉴(카테고리) 마이페이지 섹션도 같은 규칙으로 거른다(숨은 칸은 자리를 차지하지 않는다)
+   사업자 = 계정 정보·내 공고·관심 구직 3개(3열 1줄) / 구직자 = 계정 정보·내 이력서·내 지원·관심 공고 4개(2열 2줄) */
+#menuDrawer.role-business .me-staff-only,#menuDrawer.role-staff .me-biz-only{display:none}
+#menuDrawer.role-business .dr-sec.me-sec .dr-grid button:nth-child(3){border-right:1px solid #EFE9DD}
+#menuDrawer.role-staff .dr-sec.me-sec .dr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#menuDrawer.role-staff .dr-sec.me-sec .dr-grid button[data-menu="me-seekers"]{order:1;border-right:0}
+#menuDrawer.role-staff .dr-sec.me-sec .dr-grid button[data-menu="me-applies"]{order:2}
+#menuDrawer.role-staff .dr-sec.me-sec .dr-grid button[data-menu="me-saved"]{order:3;border-right:0}
+/* '내가 올린 공고' 머리 오른쪽의 + 공고 올리기 */
+.list-head .lh-acts{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}
+.list-head .lh-btn{flex:none;min-height:34px;padding:0 11px;font-size:12.3px;border-radius:9px;border:1px solid #D9C08C;background:var(--gold-light);color:#6E5320;font-weight:700}
+.list-head .lh-btn:active{background:#F3E4BE}
+/* v2.26: 마이페이지 퀵 타일을 한 줄로 낮춰 바로 아래 내 글 카드의 [수정][삭제]가 첫 화면에 들어오게 */
+#view-me .quick-tiles button{min-height:76px;padding:8px 4px}
+#view-me .quick-tiles .qt-l{min-height:0}
+/* 내가 올린 공고 카드 — 버튼 네 개([공고 보기][✏️ 수정][마감][🗑️ 삭제])를 한 줄에 */
+.mini .row.acts.four button{font-size:12px;padding:0 4px;white-space:nowrap}
+@media (max-width:360px){
+  .mini .row.acts.four button{font-size:11px;padding:0 2px}
+}
+/* v2.26+: 상세 모달의 내 글 관리 줄 — [✏️ 수정][마감하기/해제][🗑️ 삭제]를 한 줄에, 누를 수 있는 높이 46px */
+.cta.mine.three{gap:7px}
+.cta.mine.three .btn-line{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:0 6px;font-size:13.5px;white-space:nowrap}
+.cta.mine.three .btn-line.mini-del{color:#8C3325;border-color:#E4C9C2;background:#FDF6F4}
+@media (max-width:360px){
+  .cta.mine.three{gap:5px}
+  .cta.mine.three .btn-line{font-size:12.5px;padding:0 3px}
+}
+
 /* 글 올리기 회원 전용 안내 */
 .gate{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin:16px 16px 8px;padding:20px 18px;position:relative;overflow:hidden}
 .gate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
@@ -1295,15 +1333,20 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
 .jc-bdg{display:inline-block;border:1px solid #DFD2B5;background:#FBF3E2;color:#6E5320;border-radius:4px;
   padding:0 4px;font-size:10.5px;font-weight:700;line-height:1.45;margin-left:2px;white-space:nowrap}
 .jc-bdg.on{background:#F2E5C8;border-color:#D6BC85;color:#5E4517}
-/* 정렬 줄의 새로고침 — v2.25: 아이콘 20px · 고대비(네이비 바탕 #2B3446 / 골드 #F7DFA0) */
-.chip.refresh{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:40px;padding:0 12px;
+/* 정렬 줄의 새로고침 — v2.25: 아이콘 고대비(네이비 바탕 #2B3446 / 골드 #F7DFA0) · v2.26: 높이를 마감 제외·최신순과 1px 오차 없이 맞춤 */
+.chip.refresh{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:38px;height:38px;padding:0 12px;
   font-size:13px;font-weight:700;border:1.5px solid #222B3A;background:#2B3446;color:#F7DFA0;border-radius:10px;
   transition:background .15s ease,filter .12s ease,transform .12s ease}
-.chip.refresh svg{width:20px;height:20px;stroke:#F7DFA0;flex:none;display:block}
+.chip.refresh svg{width:18px;height:18px;stroke:#F7DFA0;flex:none;display:block}
 .chip.refresh:hover{background:#35405A;border-color:#2B3446}
 .chip.refresh:active{background:#2B3446;filter:brightness(1.12);transform:scale(.97)}
 .chip.refresh:focus-visible{outline:2px solid #F7DFA0;outline-offset:2px}
-@media (max-width:520px){ .chip.refresh .rf-t{display:none} .chip.refresh{min-width:44px;min-height:40px;padding:0 11px;justify-content:center} }
+@media (max-width:520px){ .chip.refresh .rf-t{display:none} .chip.refresh{justify-content:center} }
+/* v2.26: 폰(≤899px)에서는 정렬 줄의 '마감 제외'·'최신순'과 같은 32px 높이로 — 세 버튼이 한 줄에 딱 맞는다 */
+@media (max-width:899px){
+  .sort-tools .chip.refresh{min-width:38px;min-height:32px;height:32px;padding:0 9px;gap:5px;font-size:11px}
+  .sort-tools .chip.refresh svg{width:17px;height:17px}
+}
 /* v2.25: 관리자 창 머리(다크 차콜)의 새로고침 — 골드 바탕 + 차콜 글자·아이콘으로 또렷하게 */
 #adminReload.admin-reload{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:9px;
   border:1.5px solid #F7DFA0;background:#F7DFA0;color:#22293A;font-size:12.5px;font-weight:800;
@@ -1340,6 +1383,20 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
   #view-community{padding-bottom:104px}
   .pager{padding:14px 24px 6px;gap:8px}
   .pager .pg{min-width:38px;height:38px;font-size:13.5px}
+}
+/* ---------- v2.27: 하단 탭바·PC 사이드바의 검색 탭(#searchTab)을 큰 돋보기 + 시그니처 골드로 눈에 띄게 ---------- */
+.tab.tab-search{color:#F7DFA0}
+.tab.tab-search svg{width:25px;height:25px;stroke:#F7DFA0;stroke-width:2.3}
+.tab.tab-search span{color:#F7DFA0;font-weight:600}
+.tab.tab-search[aria-pressed="true"]{color:#2B2318;background:#F0DCA8;border-radius:12px;box-shadow:inset 0 0 0 1.5px #C9A45C}
+.tab.tab-search[aria-pressed="true"] svg{stroke:#2B2318}
+.tab.tab-search[aria-pressed="true"] span{color:#2B2318}
+.tab-search.on::after{background:#F7DFA0}
+@media (min-width:900px){
+  .tab.tab-search svg{width:26px;height:26px}
+  .tab.tab-search[aria-pressed="true"]{background:#4A3D24;box-shadow:inset 0 0 0 1.5px #C9A45C}
+  .tab.tab-search[aria-pressed="true"] svg{stroke:#F7DFA0}
+  .tab.tab-search[aria-pressed="true"] span{color:#F7DFA0}
 }
 </style>
 </head>
@@ -1933,7 +1990,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
         </div>
         <div class="form-foot">
           <button class="btn-gold" type="submit" id="seekerSubmitBtn" data-i18n="btnSubmit">이력서 등록하기</button>
-          <p class="note" id="seekerSubmitNote" data-i18n="noteSubmit">등록한 이력서는 내 정보 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.</p>
+          <p class="note" id="seekerSubmitNote" data-i18n="noteSubmit">등록한 이력서는 마이페이지 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.</p>
         </div>
       </form>
     </div>
@@ -1971,15 +2028,15 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     </div>
   </section>
 
-  <!-- 내 정보 -->
+  <!-- 마이페이지 -->
   <section id="view-me" class="view" hidden aria-labelledby="meTitle">
     <div class="page-head" style="padding-bottom:0">
       <p class="kicker">MY CONCIERGE</p>
-      <h2 id="meTitle">내 정보</h2>
+      <h2 id="meTitle" data-dt="uiNavMe">마이페이지</h2>
     </div>
 
-    <!-- v2.7: 비로그인 계정 배너·로그인/회원가입 버튼을 내 정보에서 없앴다.
-         내 정보 탭은 비로그인 상태에서 로그인창을 먼저 연다(로그인하면 내 정보로 이어진다). -->
+    <!-- v2.7: 비로그인 계정 배너·로그인/회원가입 버튼을 마이페이지에서 없앴다.
+         마이페이지 탭은 비로그인 상태에서 로그인창을 먼저 연다(로그인하면 마이페이지로 이어진다). -->
     <div class="acct acct-me" id="meAcctCard" hidden>
       <div id="acctMember">
         <div class="acct-top">
@@ -1988,7 +2045,6 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             <p class="kicker">MY ACCOUNT</p>
             <div class="acct-name-row">
               <h3 id="acctNick">닉네임</h3>
-              <button class="acct-nick-btn" id="acctNickEdit" type="button">닉네임 변경</button>
             </div>
             <p class="acct-meta"><span class="role-badge" id="acctRole">사장님</span><span class="uid" id="acctId">아이디 @id</span></p>
           </div>
@@ -1996,21 +2052,10 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
         <p class="acct-line" id="acctPhoneLine">연락처 미등록</p>
         <p class="acct-line" id="acctRoleLine">커뮤니티 글쓰기 전에 회원 구분을 선택해 주세요.</p>
         <div class="acct-btns">
-          <button class="btn-line" id="acctEdit" type="button">내 정보 수정</button>
+          <button class="btn-line" id="acctEdit" type="button">회원정보 수정</button>
           <button class="btn-line dark-line" id="acctPwChange" type="button">비밀번호 변경</button>
           <button class="btn-line dark-line" id="acctLogout" type="button">로그아웃</button>
         </div>
-        <form class="acct-edit" id="nickChangeForm" hidden novalidate>
-          <div class="field" id="ncf-nick">
-            <label for="nickNew">새 닉네임<span class="hint">2~12자</span></label>
-            <input id="nickNew" type="text" maxlength="12" autocomplete="nickname" placeholder="게시판에 표시됩니다">
-            <p class="err" role="alert">닉네임을 2~12자로 적어 주세요.</p>
-          </div>
-          <div class="acct-btns">
-            <button class="btn-gold" id="nickSave" type="submit">닉네임 저장</button>
-            <button class="btn-line dark-line" id="nickCancel" type="button">취소</button>
-          </div>
-        </form>
         <p class="sub" id="acctSyncNote"></p>
         <div class="role-prompt" id="rolePrompt" hidden>
           <p class="kicker">MEMBER TYPE</p>
@@ -2059,51 +2104,50 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     </div>
 
     <div class="quick-tiles member-only" role="group" aria-label="내 활동 바로가기">
-      <button type="button" data-goto="appliesSec">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.6L5 20V6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
-        <span class="qt-l">내 지원 내역</span><span class="qt-n" id="tileApplies">0</span>
-      </button>
-      <button type="button" data-goto="myPostsSec">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
-        <span class="qt-l">내가 올린 공고</span><span class="qt-n" id="tileMyPosts">0</span>
-      </button>
-      <button type="button" data-goto="mySeekersSec">
+      <button class="me-staff-only" type="button" data-goto="mySeekersSec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.3"/><path d="M5.5 20c0-3.5 2.9-5.8 6.5-5.8s6.5 2.3 6.5 5.8" stroke-linecap="round"/></svg>
         <span class="qt-l">내 이력서</span><span class="qt-n" id="tileMySeekers">0</span>
       </button>
-      <button type="button" data-goto="savedPostsSec">
+      <button class="me-biz-only" type="button" data-goto="myPostsSec">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
+        <span class="qt-l">내가 올린 공고</span><span class="qt-n" id="tileMyPosts">0</span>
+      </button>
+      <button class="me-staff-only" type="button" data-goto="appliesSec">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.6L5 20V6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+        <span class="qt-l">내 지원 내역</span><span class="qt-n" id="tileApplies">0</span>
+      </button>
+      <button class="me-staff-only" type="button" data-goto="savedPostsSec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1L4.5 10l5.2-.8z" stroke-linejoin="round"/></svg>
         <span class="qt-l">관심 저장 공고</span><span class="qt-n" id="tileSaved">0</span>
       </button>
-      <button type="button" data-goto="savedSeekersSec">
+      <button class="me-biz-only" type="button" data-goto="savedSeekersSec">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.3" cy="9.3" r="3.1"/><path d="M4.6 19.6c0-3.1 2.6-5.2 5.7-5.2 1 0 2 .2 2.8.6" stroke-linecap="round"/><path d="M17.9 12.6l1 2 2.1.3-1.5 1.5.4 2.1-2-1.1-1.9 1.1.3-2.1-1.5-1.5 2.1-.3z" stroke-linejoin="round"/></svg>
         <span class="qt-l">관심 저장 구직</span><span class="qt-n" id="tileSavedSeeker">0</span>
       </button>
     </div>
+    <!-- v2.26: 바로가기도 회원 유형에 맞춰 두 칸으로 — 사업자는 구직정보 보기·구인글 올리기, 구직자는 채용공고 보기·이력서 올리기 -->
     <div class="quick-links member-only" role="group" aria-label="화면 바로가기">
-      <button type="button" data-menu="jobs">채용공고 보기</button>
-      <button type="button" data-menu="seekers">구직정보 보기</button>
-      <button type="button" data-menu="post-job">글 올리기</button>
+      <button class="me-staff-only" type="button" data-menu="jobs">채용공고 보기</button>
+      <button class="me-biz-only" type="button" data-menu="seekers">구직정보 보기</button>
+      <button class="me-biz-only" type="button" data-menu="post-job">구인글 올리기</button>
+      <button class="me-staff-only" type="button" data-menu="post-seeker">이력서 올리기</button>
+      <button class="me-all-only" type="button" data-menu="post-job">글 올리기</button>
     </div>
 
-    <div class="list-head sec-anchor member-only" id="mySeekersSec"><h3>내 이력서 관리</h3><span id="mySeekerCount">0건</span></div>
-    <div class="resume-bar member-only">
-      <p>이력서(구직 글)를 수정·마감하고 <b>🚀 등록글 점프</b>로 구직정보 맨 위로 끌어올릴 수 있습니다. 점프는 이력서마다 하루 3회입니다.</p>
-      <button class="btn-line" id="myResumeAdd" type="button">+ 이력서 등록</button>
-    </div>
-    <div id="mySeekers" class="member-only"></div>
+    <div class="list-head sec-anchor member-only me-staff-only" id="mySeekersSec"><h3>내 이력서 관리</h3><span class="lh-acts"><span id="mySeekerCount">0건</span><button class="lh-btn" id="myResumeAdd" type="button">+ 이력서 등록</button></span></div>
+    <div id="mySeekers" class="member-only me-staff-only"></div>
 
-    <div class="list-head sec-anchor member-only" id="myPostsSec"><h3>내가 올린 공고</h3><span id="myCount">0건</span></div>
-    <div id="myPosts" class="member-only"></div>
+    <div class="list-head sec-anchor member-only me-biz-only" id="myPostsSec"><h3>내가 올린 공고</h3><span class="lh-acts"><span id="myCount">0건</span><button class="lh-btn" id="myPostAdd" type="button">+ 공고 올리기</button></span></div>
+    <div id="myPosts" class="member-only me-biz-only"></div>
 
-    <div class="list-head sec-anchor member-only" id="appliesSec"><h3>내 지원 내역</h3><span id="appliesCount">0건</span></div>
-    <div id="applies" class="member-only"></div>
+    <div class="list-head sec-anchor member-only me-staff-only" id="appliesSec"><h3>내 지원 내역</h3><span id="appliesCount">0건</span></div>
+    <div id="applies" class="member-only me-staff-only"></div>
 
-    <div class="list-head sec-anchor member-only" id="savedPostsSec"><h3>관심 저장한 공고</h3><span id="savedCount">0건</span></div>
-    <div id="savedPosts" class="member-only"></div>
+    <div class="list-head sec-anchor member-only me-staff-only" id="savedPostsSec"><h3>관심 저장한 공고</h3><span id="savedCount">0건</span></div>
+    <div id="savedPosts" class="member-only me-staff-only"></div>
 
-    <div class="list-head sec-anchor member-only" id="savedSeekersSec"><h3>관심 저장한 구직</h3><span id="savedSeekerCount">0건</span></div>
-    <div id="savedSeekers" class="member-only"></div>
+    <div class="list-head sec-anchor member-only me-biz-only" id="savedSeekersSec"><h3>관심 저장한 구직</h3><span id="savedSeekerCount">0건</span></div>
+    <div id="savedSeekers" class="member-only me-biz-only"></div>
 
     <p class="sync-line" id="meSync">서버와 동기화되었습니다.</p>
 
@@ -2177,7 +2221,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     </button>
     <button class="tab" type="button" data-tab="me" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg>
-      <span data-dt="uiNavMe">내 정보</span>
+      <span data-dt="uiNavMe">마이페이지</span>
     </button>
   </div>
 </nav>
@@ -2204,17 +2248,12 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     <div class="drawer-body" id="menuBody">
       <div class="dr-sec">
         <p class="dr-lab">구인 · 구직</p>
-        <div class="dr-grid nine">
+        <div class="dr-grid">
           <button type="button" data-menu="jobs">채용공고</button>
           <button type="button" data-menu="seekers">구직정보</button>
           <button type="button" data-menu="foreign">외국인 구직</button>
-          <button type="button" data-menu="search">검색</button>
-          <button type="button" data-menu="post-job">구인 등록</button>
-          <button type="button" data-menu="post-seeker">구직 등록</button>
-          <button type="button" data-menu="resume-post">이력서 등록</button>
-          <button type="button" data-menu="resume-manage">이력서 관리</button>
-          <button type="button" data-menu="resume-jump">🚀 이력서 점프</button>
-          <button class="wide3" type="button" data-menu="write-job">글 올리기</button>
+          <button type="button" data-menu="post-job">구인글 올리기</button>
+          <button type="button" data-menu="post-seeker">구직글 올리기</button>
         </div>
       </div>
       <div class="dr-sec">
@@ -2225,22 +2264,24 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
           <button type="button" data-menu="community-write">글쓰기</button>
         </div>
       </div>
-      <div class="dr-sec">
-        <p class="dr-lab">내 정보</p>
+      <!-- v2.26: 로그인 역할에 맞춰 사업자(계정 정보·내 공고·관심 구직) / 구직자(계정 정보·내 이력서·내 지원·관심 공고)만 보인다.
+           비로그인·구계정은 6개 모두 보이고, 누르면 로그인창으로 이어진다. -->
+      <div class="dr-sec me-sec">
+        <p class="dr-lab">마이페이지</p>
         <div class="dr-grid">
-          <button type="button" data-menu="me">내 정보</button>
-          <button type="button" data-menu="me-applies">내 지원</button>
-          <button type="button" data-menu="me-posts">내 공고</button>
-          <button type="button" data-menu="me-seekers">내 이력서</button>
-          <button type="button" data-menu="me-saved">관심 공고</button>
-          <button type="button" data-menu="me-savedseeker">관심 구직</button>
+          <button type="button" data-menu="me">계정 정보</button>
+          <button class="me-staff-only" type="button" data-menu="me-applies">내 지원</button>
+          <button class="me-biz-only" type="button" data-menu="me-posts">내 공고</button>
+          <button class="me-staff-only" type="button" data-menu="me-seekers">내 이력서</button>
+          <button class="me-staff-only" type="button" data-menu="me-saved">관심 공고</button>
+          <button class="me-biz-only" type="button" data-menu="me-savedseeker">관심 구직</button>
         </div>
       </div>
       <div class="dr-sec">
         <p class="dr-lab">약관 · 운영</p>
         <div class="dr-grid">
           <button type="button" data-menu="terms">이용약관</button>
-          <button type="button" data-menu="privacy">개인정보</button>
+          <button type="button" data-menu="privacy">개인정보방침</button>
           <button type="button" data-menu="admin">관리자</button>
         </div>
       </div>
@@ -2327,7 +2368,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
         <!-- v2.19: 아이디+전화번호 대조만으로 비밀번호를 덮어쓰던 경로를 막고, 본인인증 연동 전까지는 안내만 보여 준다 -->
         <div class="auth-block" id="fpBlocked" role="status">
           <p class="lbl">본인인증 연동 전 · 자동 재설정 제한</p>
-          <p id="fpBlockedText">보안을 위해 본인인증(이메일/문자) 연동 전까지 비밀번호 자동 재설정이 제한됩니다. 로그인 후 내 정보에서 비밀번호를 변경하거나 운영자에게 문의해 주세요.</p>
+          <p id="fpBlockedText">보안을 위해 본인인증(이메일/문자) 연동 전까지 비밀번호 자동 재설정이 제한됩니다. 로그인 후 마이페이지에서 비밀번호를 변경하거나 운영자에게 문의해 주세요.</p>
         </div>
         <div id="fpForm" hidden>
         <div class="field" id="fpf-id">
@@ -2937,6 +2978,11 @@ window.HJ_LEGAL = {
   /* 호텔잡 v2.23 (2026-12-16) — 관리자 비밀번호를 넣으면 관리자 창 대신 바로 메인 '채용·구직' 화면(👑 관리자 모드 ON + 카드 [마감][수정][삭제]) */
   /* 호텔잡 v2.24 (2026-12-16) — 익명 커뮤니티에 관리자 댓글(작성자 [익명][👑 관리자] 선택 · 👑 관리자 배지 · 관리자는 모든 댓글 삭제) + Language 아이콘·영어 글씨 확대 */
   /* 호텔잡 v2.25 (2026-12-16) — 새로고침 버튼(채용공고·구직정보·관리자 창)의 🔄 이모지를 선명한 SVG 아이콘(20px/17px)으로 바꾸고 네이비·골드 고대비 색상 적용 */
+  /* 호텔잡 v2.26 (2026-12-16) — 새로고침 버튼을 마감 제외·최신순과 같은 높이(38px·폰 32px)로 맞추고, '내 정보'를 '마이페이지'로 통일, 삼선 카테고리의 중복 버튼을 정리(4섹션 17개 — 구인·구직에서 검색 제외) */
+  /* 호텔잡 v2.26+ (2026-12-16) — 마이페이지를 회원 유형별로 분리(사업자: 내가 올린 공고·관심 저장 구직 / 구직자: 내 이력서·내 지원·관심 저장 공고)하고
+     내 글의 [✏️ 수정]·[🗑️ 삭제] 버튼을 카드마다 또렷하게 둔다. 삼선 메뉴 마이페이지 6개도 로그인 역할에 맞추고, 계정 카드의 작은 [닉네임 변경]은 [회원정보 수정]에 합쳤다. */
+  /* 호텔잡 v2.26++ (2026-12-16) — 본인 글 상세(구인 openDetailUI · 구직 openSeekerDetail)에도 [✏️ 수정][마감하기/마감 해제][🗑️ 삭제]를 한 줄에 둔다.
+     관리자 모드에서도 같은 버튼이 두 번 그려지지 않도록 admDetailActsHTML()은 본인 글일 때 그리지 않는다. */
 
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
@@ -4409,10 +4455,11 @@ window.HJ_LEGAL = {
     return '<div class="mini">' +
       '<div class="top"><div><h4>'+esc(p.hotel)+'</h4><p class="meta">'+esc(loc)+' · '+esc(p.pay||"급여 협의")+'</p></div>' +
       (p.closed ? '<span class="closed-tag">마감</span>' : '') + '</div>' +
-      '<div class="row"><button class="open" type="button" data-open="'+esc(p.id)+'">공고 보기</button>' +
-        '<button class="btn-line" type="button" data-edit="'+esc(p.id)+'" style="flex:1;min-height:40px;padding:0 10px;font-size:13px">수정</button></div>' +
-      '<div class="row"><button class="btn-line" type="button" data-toggle="'+esc(p.id)+'" style="flex:1;min-height:40px;padding:0 10px;font-size:13px">'+(p.closed ? "마감 해제" : "마감하기")+'</button>' +
-        '<button class="btn-line" type="button" data-del="'+esc(p.id)+'" style="flex:1;min-height:40px;padding:0 10px;font-size:13px;color:#8C3325">삭제</button></div>' +
+      /* v2.26: 내가 올린 공고는 [공고 보기] [✏️ 수정] [마감하기/해제] [🗑️ 삭제] 네 버튼을 한 줄로 또렷하게 */
+      '<div class="row acts four"><button class="open" type="button" data-open="'+esc(p.id)+'">공고 보기</button>' +
+        '<button class="btn-line" type="button" data-edit="'+esc(p.id)+'">✏️ 수정</button>' +
+        '<button class="btn-line" type="button" data-toggle="'+esc(p.id)+'">'+(p.closed ? "마감 해제" : "마감하기")+'</button>' +
+        '<button class="btn-line mini-del" type="button" data-del="'+esc(p.id)+'">🗑️ 삭제</button></div>' +
     '</div>';
   }
   /* ---------- v2.8 이력서 점프 (구직정보 맨 위로) ---------- */
@@ -4438,14 +4485,14 @@ window.HJ_LEGAL = {
           : '오늘 점프 <b>' + used + '/' + JUMP_LIMIT + '회</b> 사용 · <b>' + left + '회</b> 남았습니다.');
     return '<div class="mini" data-mysid="'+esc(p.id)+'">' +
       '<div class="top"><div><h4>'+esc(p.title)+'</h4><p class="meta">'+esc(meta)+'</p></div>' + status + '</div>' +
-      '<div class="row"><button class="open" type="button" data-seeker="'+esc(p.id)+'">이력서 보기</button>' +
-        '<button class="btn-line" type="button" data-edit-seeker="'+esc(p.id)+'" style="flex:1;min-height:40px;padding:0 10px;font-size:13px">수정</button></div>' +
+      '<div class="row acts"><button class="open" type="button" data-seeker="'+esc(p.id)+'">이력서 보기</button>' +
+        '<button class="btn-line" type="button" data-edit-seeker="'+esc(p.id)+'">✏️ 수정</button></div>' +
       '<div class="row acts">' +
         '<button class="jump-btn" type="button" data-jump="'+esc(p.id)+'"' +
           (p.closed ? ' disabled aria-disabled="true"' : '') +
           ' title="'+(p.closed ? '마감된 이력서는 먼저 마감을 해제해 주세요' : (left <= 0 ? '오늘 점프를 모두 사용했습니다' : '구직정보 맨 위로 끌어올리기'))+'">🚀 등록글 점프</button>' +
         '<button class="btn-line" type="button" data-stoggle="'+esc(p.id)+'">'+(p.closed ? "마감 해제" : "마감하기")+'</button>' +
-        '<button class="btn-line" type="button" data-sdel="'+esc(p.id)+'" style="color:#8C3325">삭제</button>' +
+        '<button class="btn-line mini-del" type="button" data-sdel="'+esc(p.id)+'">🗑️ 삭제</button>' +
       '</div>' +
       '<p class="jump-note">'+note+'</p>' +
     '</div>';
@@ -4566,6 +4613,14 @@ window.HJ_LEGAL = {
     }).join("");
   }
   function renderMe(){
+    /* v2.26: 회원 유형별 마이페이지 — 사업자(business)?구직자(staff)?회원 구분 미선택 구계정(role-all)을 #view-me 클래스로 가른다 */
+    var meKind = state.session ? roleKind(state.session.role) : "";
+    var meView = $("view-me");
+    if(meView){
+      meView.classList.toggle("role-business", meKind === "business");
+      meView.classList.toggle("role-staff", meKind === "staff");
+      meView.classList.toggle("role-all", !meKind);
+    }
     var mine = state.posts.filter(isMine).sort(function(a,b){
       return (Date.parse(b.createdAt||0)||0) - (Date.parse(a.createdAt||0)||0);
     });
@@ -5197,9 +5252,16 @@ window.HJ_LEGAL = {
     var s = state.session;
     var t = $("menuTitle"), sub = $("menuAcctSub"), acct = $("menuAcct"), join = $("menuJoin");
     if(!t) return;
+    /* v2.26: 삼선 메뉴의 마이페이지 섹션도 로그인 역할에 맞춘다 — 사업자 3개(홍·내 공고·관심 구직) / 구직자 4개(홍·내 이력서·내 지원·관심 공고) / 비교로그인 6개 */
+    var drw = $("menuDrawer"), mk = s ? roleKind(s.role) : "";
+    if(drw){
+      drw.classList.toggle("role-business", mk === "business");
+      drw.classList.toggle("role-staff", mk === "staff");
+      drw.classList.toggle("role-all", !mk);
+    }
     if(s){
       t.textContent = s.nick || s.uid || "내 계정";
-      sub.textContent = (s.role === "business" ? "사장님" : s.role === "staff" ? "구직자" : "회원") + " · 내 정보로 이동";
+      sub.textContent = (s.role === "business" ? "사장님" : s.role === "staff" ? "구직자" : "회원") + " · 마이페이지로 이동";
       if(acct) acct.setAttribute("data-menu", "me");
       if(join) join.hidden = true;
     } else {
@@ -5644,7 +5706,12 @@ window.HJ_LEGAL = {
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-save="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
           '<button class="btn-dark" type="button" id="applyBtn">'+esc(!canContact?dt("uiLoginContact"):(applied?dt("dtAppliedContact"):(revealed?dt("dtViewContact"):dt("dtQuickApply"))))+'</button>' +
         '</div>' +
-        (isMine(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditJob">✏️ 수정</button></div>' : '') +
+        /* v2.26+: 본인 공고 상세 — [✏️ 수정][마감하기/마감 해제][🗑️ 삭제] 세 버튼을 한 줄에 */
+        (isMine(p) ? '<div class="cta mine three">' +
+          '<button class="btn-line" type="button" id="dtEditJob">✏️ 수정</button>' +
+          '<button class="btn-line" type="button" data-toggle="'+esc(p.id)+'">'+(p.closed ? "마감 해제" : "마감하기")+'</button>' +
+          '<button class="btn-line mini-del" type="button" data-del="'+esc(p.id)+'">🗑️ 삭제</button>' +
+        '</div>' : '') +
         admDetailActsHTML("job", p.id, p.closed, isMine(p)) +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] " + p.hotel + " " + p.position + " 공고 보고 지원합니다.", p.sample) : '') +
         (applied && applyRec ? '<p class="applied-at">'+esc(dtf("dtAppliedAt", { time: fmtDateTime(applyRec.at) }))+'</p>' : '') +
@@ -5938,7 +6005,12 @@ window.HJ_LEGAL = {
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
           '<button class="btn-dark" type="button" id="sContactBtn">'+esc(!canContact?dt("uiLoginContact"):(revealed?dt("dtViewContactAgain"):dt("dtViewContact")))+'</button>' +
         '</div>' +
-        (isMySeeker(p) ? '<div class="cta mine"><button class="btn-line" type="button" id="dtEditSeeker">✏️ 수정</button></div>' : '') +
+        /* v2.26+: 본인 구직글 상세 — [✏️ 수정][마감하기/마감 해제][🗑️ 삭제] 세 버튼을 한 줄에 */
+        (isMySeeker(p) ? '<div class="cta mine three">' +
+          '<button class="btn-line" type="button" id="dtEditSeeker">✏️ 수정</button>' +
+          '<button class="btn-line" type="button" data-stoggle="'+esc(p.id)+'">'+(p.closed ? "마감 해제" : "마감하기")+'</button>' +
+          '<button class="btn-line mini-del" type="button" data-sdel="'+esc(p.id)+'">🗑️ 삭제</button>' +
+        '</div>' : '') +
         admDetailActsHTML("seeker", p.id, p.closed, isMySeeker(p)) +
         (revealed ? contactBoxHTML(p.phone, "[호텔잡] 구직정보 보고 연락드립니다. " + p.position + " 자리 있습니다.", p.sample) : '') +
       '</div>' +
@@ -6186,7 +6258,7 @@ window.HJ_LEGAL = {
     $("postTitle").textContent = "공고 수정";
     $("postSub").textContent = "고친 내용을 저장하면 목록과 상세에 바로 반영됩니다.";
     $("submitBtn").textContent = "수정 저장하기";
-    $("submitNote").textContent = "수정한 내용은 내 정보 > 내가 올린 공고에서 다시 고칠 수 있습니다.";
+    $("submitNote").textContent = "수정한 내용은 마이페이지 > 내가 올린 공고에서 다시 고칠 수 있습니다.";
     setPmode("jobs");
     setTab("post");
     window.scrollTo(0, 0);
@@ -6419,7 +6491,7 @@ window.HJ_LEGAL = {
     $("editBarSeeker").hidden = true;
     $("seekerPostTitle").textContent = "이력서(구직 글) 등록";
     $("seekerSubmitBtn").textContent = "이력서 등록하기";
-    $("seekerSubmitNote").textContent = "등록한 이력서는 내 정보 > 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.";
+    $("seekerSubmitNote").textContent = "등록한 이력서는 마이페이지 > 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.";
   }
   function cancelEditSeeker(){
     resetSeekerEditUI();
@@ -7494,7 +7566,7 @@ window.HJ_LEGAL = {
       writeJSON(LS_SESSION, state.session);
       renderAll();
       $("acctEditForm").hidden = true;
-      toast(res.local ? "내 정보를 이 기기에 저장했습니다. 서버에는 반영하지 못했습니다." : "내 정보를 수정했습니다.");
+      toast(res.local ? "회원정보를 이 기기에 저장했습니다. 서버에는 반영하지 못했습니다." : "회원정보를 수정했습니다.");
     }).catch(function(err){
       if(err && err.message === "phonetaken"){
         $("aef-phone").classList.add("bad");
@@ -7502,56 +7574,20 @@ window.HJ_LEGAL = {
         toast("이미 가입된 전화번호예요. 다른 번호를 입력해 주세요.");
         return;
       }
-      toast("내 정보를 저장하지 못했습니다.");
+      toast("회원정보를 저장하지 못했습니다.");
     }).then(function(){
       if(btn){ btn.disabled = false; btn.textContent = "저장"; }
     });
   }
-  /* ---------- v2.7 닉네임 변경 (계정 카드에서 바로) ---------- */
-  function openNickChangeForm(){
-    if(!state.session) return;
-    closePwChangeForm();
-    $("acctEditForm").hidden = true;
-    $("nickChangeForm").hidden = false;
-    $("nickNew").value = state.session.nick || "";
-    $("ncf-nick").classList.remove("bad");
-    try{ $("nickNew").focus({preventScroll:true}); $("nickNew").select(); }catch(e){}
-  }
+  /* ---------- v2.7 닉네임 변경(간편) ----------
+     v2.26: 계정 카드의 작은 [닉네임 변경] 버튼은 [회원정보 수정]과 헷갈린다는 지시로 없앴다.
+     닉네임은 [회원정보 수정]에서 휴대폰과 함께 바꾼다(닉네임을 다루는 폼은 #acctEditForm 하나). */
   function closeNickChangeForm(){
     var f = $("nickChangeForm");
     if(!f || f.hidden) return;
     f.hidden = true;
-    $("ncf-nick").classList.remove("bad");
-    if(state.session) $("nickNew").value = state.session.nick || "";
-  }
-  function submitNickChange(e){
-    e.preventDefault();
-    if(!state.session) return;
-    var nick = $("nickNew").value.trim();
-    $("ncf-nick").classList.toggle("bad", !validNick(nick));
-    if(!validNick(nick)){
-      try{ $("nickNew").focus({preventScroll:true}); }catch(e2){}
-      return;
-    }
-    if(nick === state.session.nick){ closeNickChangeForm(); toast("지금 쓰는 닉네임과 같습니다."); return; }
-    var btn = $("nickSave");
-    btn.disabled = true; btn.textContent = "저장 중...";
-    updateAccount({ nick: nick }).then(function(res){
-      var u = res.user;
-      state.session.nick = u.nick;
-      state.session.phone = u.phone || state.session.phone || "";
-      state.session.local = !!res.local;
-      writeJSON(LS_SESSION, state.session);
-      closeNickChangeForm();
-      renderAll();
-      toast(res.local
-        ? "닉네임을 ‘" + u.nick + "’(으)로 바꿨습니다. 서버에는 저장하지 못해 이 기기에만 반영했습니다."
-        : "닉네임을 ‘" + u.nick + "’(으)로 바꿨습니다.");
-    }).catch(function(){
-      toast("닉네임을 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
-    }).then(function(){
-      btn.disabled = false; btn.textContent = "닉네임 저장";
-    });
+    var bad = $("ncf-nick"); if(bad) bad.classList.remove("bad");
+    var inp = $("nickNew"); if(inp && state.session) inp.value = state.session.nick || "";
   }
 
   /* ---------- v2.7 로그인 상태 비밀번호 변경 ---------- */
@@ -7684,7 +7720,7 @@ window.HJ_LEGAL = {
       rb.hidden = false;
       rb.textContent = roleLabel(s.role);
       rb.className = "role-badge sm " + (sKind === "staff" ? "seeker" : "owner");
-      btn.setAttribute("aria-label", s.nick + " " + roleLabel(s.role) + " @" + s.userId + " · 내 정보로 이동");
+      btn.setAttribute("aria-label", s.nick + " " + roleLabel(s.role) + " @" + s.userId + " · 마이페이지로 이동");
     } else {
       lbl.textContent = dt("uiLogin");
       rb.hidden = true;
@@ -7703,19 +7739,23 @@ window.HJ_LEGAL = {
       $("acctId").textContent = "아이디 @" + s.userId;
       $("acctPhoneLine").textContent = s.phone
         ? "휴대폰 " + fmtPhone(s.phone)
-        : "휴대폰 미등록 · 내 정보 수정에서 추가할 수 있습니다.";
-      $("acctRoleLine").textContent = sKind
-        ? "커뮤니티 " + boardLabel(sKind) + " 게시판에 글을 쓸 수 있습니다. 읽기는 두 게시판 모두 가능합니다."
-        : "커뮤니티 글쓰기 전에 회원 구분(사업자·구직자)을 선택해 주세요.";
+        : "휴대폰 미등록 · 회원정보 수정에서 추가할 수 있습니다.";
+      /* v2.26: 회원 구분이 정해졌으면 안내줄은 접는다(역할 배지·커뮤니티 안내가 이미 있음) — 첫 화면에 내 글 카드가 들어오게 */
+      if(sKind){
+        $("acctRoleLine").hidden = true;
+      } else {
+        $("acctRoleLine").hidden = false;
+        $("acctRoleLine").textContent = "커뮤니티에 글을 쓰려면 회원 구분(사업자·구직자)을 선택해 주세요.";
+      }
       $("rolePrompt").hidden = !!sKind;
+      /* v2.26: 계정 카드의 안내문은 한 줄로 — 폰 첫 화면에 내 글 카드의 수정·삭제 버튼이 들어오게 */
       $("acctSyncNote").textContent = s.local
-        ? "이 기기에만 저장된 계정입니다. 서버 저장이 열리면 다른 기기에서도 같은 아이디로 로그인할 수 있습니다."
-        : "같은 아이디로 로그인하면 다른 기기에서도 내 공고·지원 내역·관심 저장을 볼 수 있습니다.";
+        ? "이 기기에만 저장된 계정입니다."
+        : "다른 기기에서도 내 글을 볼 수 있습니다.";
       if($("acctEditForm").hidden){
         $("acctNickInput").value = s.nick || "";
         $("acctPhoneInput").value = s.phone ? fmtPhone(s.phone) : "";
       }
-      if($("nickChangeForm").hidden) $("nickNew").value = s.nick || "";
     } else {
       $("acctEditForm").hidden = true;
       closePwChangeForm();
@@ -7935,6 +7975,8 @@ window.HJ_LEGAL = {
   /* 상세 화면의 관리 버튼 줄 (관리자만) */
   function admDetailActsHTML(kind, id, closed, mine){
     if(!isAdminOn()) return "";
+    /* v2.26+: 본인 글은 위 '내 글 관리' 줄에서 수정·마감·삭제를 모두 하므로 관리자 줄을 겹쳐 그리지 않는다 */
+    if(mine) return "";
     var b = "";
     if(kind === "job") b += '<button class="adm-gold" type="button" data-admclosed="' + esc(id) + '">' + (closed ? "모집중으로" : "마감하기") + '</button>';
     if(!mine) b += '<button class="adm-plain" type="button" data-admedit="' + esc(kind) + '|' + esc(id) + '">✏️ 수정</button>';
@@ -8312,7 +8354,7 @@ window.HJ_LEGAL = {
     }
     renderMe();
     queueAccountPush();
-    toast(on ? "관심 저장했습니다. 내 정보에서 모아 볼 수 있습니다." : "관심 저장을 해제했습니다.");
+    toast(on ? "관심 저장했습니다. 마이페이지에서 모아 볼 수 있습니다." : "관심 저장을 해제했습니다.");
   }
   function renderSigunguOptions(){
     var sel = $("fSigungu");
@@ -8418,7 +8460,7 @@ window.HJ_LEGAL = {
       lbNat:"국적 구분", lbVisa:"체류자격 / 비자", lbKorean:"한국어 소통",
       lbPay:"희망 급여", lbPhone:"연락처", lbDetail:"자기소개 · 상세내용", lbNow:"즉시 출근 가능",
       btnSubmit:"이력서 등록하기",
-      noteSubmit:"등록한 이력서는 내 정보 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.",
+      noteSubmit:"등록한 이력서는 마이페이지 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.",
       phTitle:"예: 30대 남 · 순천 당번 경력 3년 (즉시 출근)",
       phRegion:"예: 전남 순천·여수",
       phDetail:"어떤 일을 할 수 있는지, 근무 가능한 시간, 희망하는 숙소 분위기 등을 자세히 적어 주세요.",
@@ -8467,7 +8509,7 @@ window.HJ_LEGAL = {
       lbNat:"Nationality", lbVisa:"Visa / stay status", lbKorean:"Korean level",
       lbPay:"Expected pay", lbPhone:"Phone number", lbDetail:"About you", lbNow:"Available immediately",
       btnSubmit:"Post my resume",
-      noteSubmit:"You can edit, close or 🚀 bump your resume anytime in My info &gt; My resume.",
+      noteSubmit:"You can edit, close or 🚀 bump your resume anytime in My Page &gt; My resume.",
       phTitle:"e.g. Male, 30s · night shift 3 years",
       phRegion:"e.g. Suncheon · Yeosu, Jeonnam",
       phDetail:"Tell us what you can do, when you can work, and what housing you need.",
@@ -8517,7 +8559,7 @@ window.HJ_LEGAL = {
       lbNat:"国籍", lbVisa:"签证 / 居留资格", lbKorean:"韩语水平",
       lbPay:"期望薪资", lbPhone:"联系电话", lbDetail:"自我介绍", lbNow:"可立即上班",
       btnSubmit:"登记简历",
-      noteSubmit:"登记后可在 我的信息 &gt; 我的简历 中随时修改、结束或🚀置顶。",
+      noteSubmit:"登记后可在 我的主页 &gt; 我的简历 中随时修改、结束或🚀置顶。",
       phTitle:"例：30多岁 男性 · 三年夜班经验",
       phRegion:"例：全南 顺天·丽水",
       phDetail:"请写下您能做的工作、可以工作的时间和希望的宿舍条件。",
@@ -8567,7 +8609,7 @@ window.HJ_LEGAL = {
       lbNat:"Quốc tịch", lbVisa:"Visa / tình trạng cư trú", lbKorean:"Trình độ tiếng Hàn",
       lbPay:"Mức lương mong muốn", lbPhone:"Số điện thoại", lbDetail:"Giới thiệu bản thân", lbNow:"Có thể đi làm ngay",
       btnSubmit:"Đăng hồ sơ",
-      noteSubmit:"Bạn có thể sửa, đóng hoặc 🚀 đẩy hồ sơ lên đầu trong Thông tin của tôi &gt; Hồ sơ của tôi.",
+      noteSubmit:"Bạn có thể sửa, đóng hoặc 🚀 đẩy hồ sơ lên đầu trong Trang cá nhân &gt; Hồ sơ của tôi.",
       phTitle:"Ví dụ: Nam 30 tuổi · ca đêm 3 năm",
       phRegion:"Ví dụ: Suncheon · Yeosu",
       phDetail:"Hãy viết bạn làm được việc gì, thời gian làm việc và chỗ ở mong muốn.",
@@ -8617,7 +8659,7 @@ window.HJ_LEGAL = {
       lbNat:"สัญชาติ", lbVisa:"วีซ่า / สถานะการพำนัก", lbKorean:"ระดับภาษาเกาหลี",
       lbPay:"เงินเดือนที่ต้องการ", lbPhone:"เบอร์ติดต่อ", lbDetail:"แนะนำตัว", lbNow:"เริ่มงานได้ทันที",
       btnSubmit:"ลงประวัติ",
-      noteSubmit:"แก้ไข ปิดประกาศ หรือ 🚀 ดันขึ้นบนสุดได้ที่ ข้อมูลของฉัน &gt; ประวัติของฉัน",
+      noteSubmit:"แก้ไข ปิดประกาศ หรือ 🚀 ดันขึ้นบนสุดได้ที่ หน้าของฉัน &gt; ประวัติของฉัน",
       phTitle:"เช่น ชาย อายุ 30 กว่า · กะกลางคืน 3 ปี",
       phRegion:"เช่น ซุนชอน · ยอซู",
       phDetail:"เขียนว่าคุณทำอะไรได้ เวลาทำงาน และที่พักที่ต้องการ",
@@ -8667,7 +8709,7 @@ window.HJ_LEGAL = {
       lbNat:"Иргэншил", lbVisa:"Виз / оршин суух зөвшөөрөл", lbKorean:"Солонгос хэлний түвшин",
       lbPay:"Хүссэн цалин", lbPhone:"Утасны дугаар", lbDetail:"Өөрийн танилцуулга", lbNow:"Шууд ажилд орох боломжтой",
       btnSubmit:"Анкет илгээх",
-      noteSubmit:"Бүртгэсэн анкетаа Миний мэдээлэл &gt; Миний анкет хэсэгт засах, хаах, 🚀 дээшлүүлэх боломжтой.",
+      noteSubmit:"Бүртгэсэн анкетаа Миний хуудас &gt; Миний анкет хэсэгт засах, хаах, 🚀 дээшлүүлэх боломжтой.",
       phTitle:"Жишээ: 30-аад эрэгтэй · шөнийн ээлж 3 жил",
       phRegion:"Жишээ: Сунчон · Ёсу",
       phDetail:"Юу хийж чадах, хэзээ ажиллах боломжтой, ямар байр хүсэж байгаагаа бичнэ үү.",
@@ -8717,7 +8759,7 @@ window.HJ_LEGAL = {
       lbNat:"Fuqarolik", lbVisa:"Viza / yashash ruxsati", lbKorean:"Koreys tili darajasi",
       lbPay:"Kutilayotgan maosh", lbPhone:"Telefon raqami", lbDetail:"O'zingiz haqingizda", lbNow:"Darhol ishga chiqish mumkin",
       btnSubmit:"Rezyumeni joylash",
-      noteSubmit:"Rezyumeni Mening ma'lumotlarim &gt; Mening rezyumem bo'limida tahrirlash, yopish yoki 🚀 yuqoriga chiqarish mumkin.",
+      noteSubmit:"Rezyumeni Mening sahifam &gt; Mening rezyumem bo'limida tahrirlash, yopish yoki 🚀 yuqoriga chiqarish mumkin.",
       phTitle:"Masalan: 30 yoshli erkak · tungi smena 3 yil",
       phRegion:"Masalan: Sunchxon · Yosu",
       phDetail:"Nima ish qila olishingiz, qachon ishlashingiz va qanday turar joy kerakligini yozing.",
@@ -8767,7 +8809,7 @@ window.HJ_LEGAL = {
       lbNat:"Гражданство", lbVisa:"Виза / статус пребывания", lbKorean:"Уровень корейского",
       lbPay:"Желаемая зарплата", lbPhone:"Телефон", lbDetail:"О себе", lbNow:"Могу выйти сразу",
       btnSubmit:"Разместить резюме",
-      noteSubmit:"Резюме можно изменить, закрыть или 🚀 поднять в разделе Мои данные &gt; Моё резюме.",
+      noteSubmit:"Резюме можно изменить, закрыть или 🚀 поднять в разделе Моя страница &gt; Моё резюме.",
       phTitle:"Напр.: мужчина 30+ · ночные смены 3 года",
       phRegion:"Напр.: Сунчхон · Ёсу",
       phDetail:"Напишите, что вы умеете, когда можете работать и какое жильё нужно.",
@@ -8817,7 +8859,7 @@ window.HJ_LEGAL = {
       lbNat:"Nasyonalidad", lbVisa:"Visa / katayuan sa paninirahan", lbKorean:"Antas ng Korean",
       lbPay:"Gustong sahod", lbPhone:"Numero ng telepono", lbDetail:"Tungkol sa iyo", lbNow:"Puwedeng magsimula agad",
       btnSubmit:"I-post ang resume ko",
-      noteSubmit:"Maaari mong i-edit, isara o 🚀 iangat ang resume anumang oras sa Aking impormasyon &gt; Aking resume.",
+      noteSubmit:"Maaari mong i-edit, isara o 🚀 iangat ang resume anumang oras sa Aking Pahina &gt; Aking resume.",
       phTitle:"Hal.: Lalaki, 30s · night shift 3 taon",
       phRegion:"Hal.: Suncheon · Yeosu",
       phDetail:"Isulat kung ano ang kaya mong gawin, kailan ka puwedeng magtrabaho at anong tirahan ang kailangan.",
@@ -8867,7 +8909,7 @@ window.HJ_LEGAL = {
       lbNat:"Азаматтығы", lbVisa:"Виза / тұру мәртебесі", lbKorean:"Корей тілі деңгейі",
       lbPay:"Қалаған жалақы", lbPhone:"Телефон нөмірі", lbDetail:"Өзіңіз туралы", lbNow:"Дереу жұмысқа шыға аламын",
       btnSubmit:"Түйіндемені орналастыру",
-      noteSubmit:"Түйіндемені Менің деректерім &gt; Менің түйіндемем бөлімінде өңдеуге, жабуға немесе 🚀 жоғары көтеруге болады.",
+      noteSubmit:"Түйіндемені Менің парақшам &gt; Менің түйіндемем бөлімінде өңдеуге, жабуға немесе 🚀 жоғары көтеруге болады.",
       phTitle:"Мысалы: 30 жастағы ер · түнгі ауысым 3 жыл",
       phRegion:"Мысалы: Сунчхон · Ёсу",
       phDetail:"Не істей алатыныңызды, қашан жұмыс істей алатыныңызды және қандай тұрғын үй қажет екенін жазыңыз.",
@@ -8921,7 +8963,7 @@ window.HJ_LEGAL = {
     "uiNavSearch": ["검색", "Search", "搜索", "Tìm kiếm", "ค้นหา", "Хайх", "Qidirish", "Поиск", "Maghanap", "Іздеу"],
     "uiNavCommunity": ["익명 커뮤니티", "Anonymous", "匿名社区", "Ẩn danh", "นิรนาม", "Аноним", "Anonim", "Анонимно", "Anonimo", "Анонимді"],
     "uiCommunityTitle": ["익명 커뮤니티", "Anonymous community", "匿名社区", "Cộng đồng ẩn danh", "ชุมชนนิรนาม", "Аноним нийгэмлэг", "Anonim hamjamiyat", "Анонимное сообщество", "Anonymous community", "Анонимді қауымдастық"],
-    "uiNavMe": ["내 정보", "My info", "我的信息", "Thông tin của tôi", "ข้อมูลของฉัน", "Миний мэдээлэл", "Mening ma'lumotim", "Мои данные", "Aking impormasyon", "Менің деректерім"],
+    "uiNavMe": ["마이페이지", "My Page", "我的主页", "Trang cá nhân", "หน้าของฉัน", "Миний хуудас", "Mening sahifam", "Моя страница", "Aking Pahina", "Менің парақшам"],
     "uiWrite": ["글쓰기", "Write", "写帖", "Viết bài", "เขียนโพสต์", "Бичих", "Yozish", "Написать", "Sumulat", "Жазу"],
     "uiAll": ["전체", "All", "全部", "Tất cả", "ทั้งหมด", "Бүгд", "Hammasi", "Все", "Lahat", "Барлығы"],
     "uiSortLatest": ["최신순", "Newest", "最新", "Mới nhất", "ล่าสุด", "Шинэ", "Eng yangi", "Сначала новые", "Pinakabago", "Жаңа"],
@@ -8976,7 +9018,7 @@ window.HJ_LEGAL = {
     "dtAppliedContact": ["지원 완료 · 연락처", "Applied · contact", "已投递 · 联系方式", "Đã ứng tuyển · liên hệ", "สมัครแล้ว · เบอร์ติดต่อ", "Хүсэлт илгээсэн · утас", "Yuborildi · kontakt", "Отклик отправлен · контакты", "Nag-apply · kontak", "Өтініш берілді · байланыс"],
     "dtHiddenJob": ["로그인 후 공개", "shown after log in", "登录后公开", "hiện sau khi đăng nhập", "แสดงหลังเข้าสู่ระบบ", "нэвтэрсний дараа", "kirgandan keyin ochiladi", "откроется после входа", "makikita pagkatapos mag-log in", "кіргеннен кейін ашылады"],
     "dtHiddenSeeker": ["로그인 후 공개", "shown after log in", "登录后公开", "hiện sau khi đăng nhập", "แสดงหลังเข้าสู่ระบบ", "нэвтэрсний дараа", "kirgandan keyin ochiladi", "откроется после входа", "makikita pagkatapos mag-log in", "кіргеннен кейін ашылады"],
-    "dtAppliedAt": ["{time} 간편지원했습니다 · 내 정보 > 내 지원 내역", "Quick-applied {time} · My info > My applications", "{time} 已快速应聘 · 我的信息 > 我的应聘记录", "Đã ứng tuyển nhanh {time} · Thông tin của tôi > Lịch sử ứng tuyển", "สมัครด่วนเมื่อ {time} · ข้อมูลของฉัน > ประวัติการสมัคร", "{time} хурдан хүсэлт илгээсэн · Миний мэдээлэл > Миний хүсэлтүүд", "{time} tez ariza yuborildi · Mening ma'lumotlarim > Arizalarim", "Быстрый отклик {time} · Мои данные > Мои отклики", "Mabilis na nag-apply {time} · Aking impormasyon > Aking mga apply", "{time} жылдам өтініш берілді · Менің деректерім > Өтініштерім"],
+    "dtAppliedAt": ["{time} 간편지원했습니다 · 마이페이지 > 내 지원 내역", "Quick-applied {time} · My Page > My applications", "{time} 已快速应聘 · 我的主页 > 我的应聘记录", "Đã ứng tuyển nhanh {time} · Trang cá nhân > Lịch sử ứng tuyển", "สมัครด่วนเมื่อ {time} · หน้าของฉัน > ประวัติการสมัคร", "{time} хурдан хүсэлт илгээсэн · Миний хуудас > Миний хүсэлтүүд", "{time} tez ariza yuborildi · Mening sahifam > Arizalarim", "Быстрый отклик {time} · Моя страница > Мои отклики", "Mabilis na nag-apply {time} · Aking Pahina > Aking mga apply", "{time} жылдам өтініш берілді · Менің парақшам > Өтініштерім"],
     "dtJobSheet": ["채용정보 상세 · 호텔잡", "Job details · HotelJob", "招聘详情 · HotelJob", "Chi tiết việc làm · HotelJob", "รายละเอียดงาน · HotelJob", "Ажлын дэлгэрэнгүй · HotelJob", "Ish tafsiloti · HotelJob", "Вакансия · HotelJob", "Detalye ng trabaho · HotelJob", "Жұмыс толығырақ · HotelJob"],
     "dtSeekerSheet": ["구직 상세 · 구직정보", "Resume details · HotelJob", "求职详情 · HotelJob", "Chi tiết hồ sơ · HotelJob", "รายละเอียดประวัติ · HotelJob", "Анкетын дэлгэрэнгүй · HotelJob", "Rezyume tafsiloti · HotelJob", "Резюме · HotelJob", "Detalye ng resume · HotelJob", "Түйіндеме толығырақ · HotelJob"],
     "sqWork": ["희망 형태", "Work type wanted", "希望工作形式", "Hình thức mong muốn", "รูปแบบที่ต้องการ", "Хүссэн ажлын хэлбэр", "Xohlagan ish shakli", "Желаемый формат", "Uri ng gustong trabaho", "Қалаған жұмыс түрі"],
@@ -9448,6 +9490,9 @@ window.HJ_LEGAL = {
     });
     var mra = $("myResumeAdd");
     if(mra) mra.addEventListener("click", function(){ quickResumeAdd(false); });
+    /* v2.26: '내가 올린 공고' 머리 오른쪽 + 공고 올리기 → 글 올리기(구인공고) */
+    var mpa = $("myPostAdd");
+    if(mpa) mpa.addEventListener("click", function(){ runMenu("post-job"); });
     var qra = $("quickResumeAdd");
     if(qra) qra.addEventListener("click", function(){ quickResumeAdd(false); });
     var qrm = $("quickResumeManage");
@@ -9531,7 +9576,7 @@ window.HJ_LEGAL = {
         } else {
           state.ssaved.push(ssid);
           t.classList.add("saved-on"); t.textContent = "관심 저장됨"; t.setAttribute("aria-pressed","true");
-          toast("구직을 관심 저장했습니다. 내 정보에서 모아 볼 수 있습니다.");
+          toast("구직을 관심 저장했습니다. 마이페이지에서 모아 볼 수 있습니다.");
         }
         saveLocal(); renderMe(); queueAccountPush();
         return;
@@ -9588,7 +9633,7 @@ window.HJ_LEGAL = {
         } else {
           state.saved.push(id);
           t.classList.add("saved-on"); t.textContent = "관심 저장됨"; t.setAttribute("aria-pressed","true");
-          toast("관심 저장했습니다. 내 정보에서 모아 볼 수 있습니다.");
+          toast("관심 저장했습니다. 마이페이지에서 모아 볼 수 있습니다.");
         }
         saveLocal(); renderMe(); queueAccountPush();
         return;
@@ -9831,10 +9876,6 @@ window.HJ_LEGAL = {
       renderAuth();
     });
     $("acctEditForm").addEventListener("submit", submitAcctEdit);
-    /* v2.7 닉네임 변경(간편) */
-    $("acctNickEdit").addEventListener("click", function(){ openNickChangeForm(); });
-    $("nickCancel").addEventListener("click", function(){ closeNickChangeForm(); });
-    $("nickChangeForm").addEventListener("submit", submitNickChange);
     /* v2.7 비밀번호 변경 */
     $("acctPwChange").addEventListener("click", function(){ openPwChangeForm(); });
     $("pwCancel").addEventListener("click", function(){ closePwChangeForm(); });
