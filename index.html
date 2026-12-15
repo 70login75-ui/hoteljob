@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔잡 · 숙박업 구인구직</title>
-<!-- 호텔잡 v2.26 (2026-12-16) — 새로고침 버튼 높이를 마감 제외·최신순과 정확히 맞춤 · '내 정보'를 '마이페이지'로 통일 · 삼선 카테고리 중복 정리(4섹션 17개) · 회원 유형별(사업자/구직자) 마이페이지 분리와 내 글 수정·삭제 버튼 노출 · 본인 글 상세에도 [✏️ 수정][마감하기/해제][🗑️ 삭제] -->
+<!-- 호텔잡 v2.27 (2026-12-16) — 글 올리기를 구인글 올리기·구직글 올리기·외국인 구직등록 3개로 나눔 · 구직정보 탭은 내국인 구직글만, 외국인 구직 탭은 외국인 구직글만 노출 · 구직글에 이력서 파일 첨부(이미지 자동 축소·PDF 1MB 이하)와 상세 미리보기/다운로드 · 개인정보처리방침 '내 정보 수정'→'회원정보 수정' -->
 <meta name="description" content="호텔·모텔·펜션·게스트하우스 구인구직. 업소 유형·근무 형태·급구·초보가능까지 한눈에 보고 간편지원하세요. 채용공고·구직정보 무료 등록.">
 <meta name="theme-color" content="#2F3540">
 <link rel="manifest" href="manifest.json">
@@ -789,6 +789,37 @@ html:not([lang="ko"]) #cards .jc-meta .sep{margin:0 2px}
   .cta.mine.three .btn-line{font-size:12.5px;padding:0 3px}
 }
 
+/* v2.27: 구직글 이력서 파일 첨부 · 상세 첨부 카드 · 미리보기 창 */
+.resume-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.resume-pick .rp-btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid #CFC3AC;border-radius:10px;background:#FFFFFF;color:#2D3139;font-size:13px;font-weight:600;cursor:pointer}
+.resume-pick .rp-btn:hover{background:#FBF7EF}
+.resume-pick .rp-hint{font-size:12.5px;color:#8A857B;overflow-wrap:anywhere;min-width:0}
+#resumeField input#sResume.sr-only{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;margin:-1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+.resume-box.locked .rb-lock{margin:8px 0 0;font-size:12.5px;color:#6B665C;line-height:1.5}
+.resume-box.locked .rb-login{margin-top:10px;min-height:44px;font-size:13px;width:100%}
+#resumeHint{margin-top:6px}
+.resume-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid #E3D8C4;border-radius:10px;background:#FFFDF8}
+.resume-file .rf-badge{font-size:15px;line-height:1}
+.resume-file .rf-name{font-size:13px;font-weight:600;color:#2D3139;overflow-wrap:anywhere;min-width:0}
+.resume-file .rf-meta{font-size:11.5px;color:#8A857B}
+.resume-file .rf-del{margin-left:auto;border:1px solid #D9C9AE;background:#FFF;border-radius:8px;min-height:32px;padding:0 11px;font-size:12px;font-weight:600;color:#8A4A2F;font-family:inherit;cursor:pointer}
+.resume-box{margin-top:14px;padding:12px 14px;border:1px solid #E3D8C4;border-radius:14px;background:#FFFDF8}
+.resume-box .rb-head{margin:0;font-size:12.5px;font-weight:700;color:#7A6533;letter-spacing:.02em}
+.resume-box .rb-file{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:7px}
+.resume-box .rb-file b{font-size:13.5px;color:#2D3139;overflow-wrap:anywhere}
+.resume-box .rb-file span{font-size:11.5px;color:#8A857B}
+.resume-box .rb-thumb{display:block;width:100%;max-height:240px;object-fit:contain;background:#F6F1E7;border:1px solid #E9E0CE;border-radius:10px;margin-top:9px}
+.resume-box .rb-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.resume-box .rb-acts button{flex:1 1 130px;min-height:44px;font-size:13px}
+.rv{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(24,26,32,.72)}
+.rv[hidden]{display:none}
+.rv-card{width:min(520px,100%);max-height:88vh;display:flex;flex-direction:column;background:#FFFDF8;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.rv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #E9E0CE}
+.rv-hd b{font-size:13.5px;color:#2D3139;overflow-wrap:anywhere}
+.rv-hd button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #E3D8C4;border-radius:10px;background:#FFF;color:#2D3139;cursor:pointer}
+.rv-body{padding:10px;overflow:auto;background:#F6F1E7}
+.rv-body img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+
 /* 글 올리기 회원 전용 안내 */
 .gate{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin:16px 16px 8px;padding:20px 18px;position:relative;overflow:hidden}
 .gate::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
@@ -1384,16 +1415,26 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
   .pager{padding:14px 24px 6px;gap:8px}
   .pager .pg{min-width:38px;height:38px;font-size:13.5px}
 }
-/* ---------- v2.27: 하단 탭바·PC 사이드바의 검색 탭(#searchTab)을 큰 돋보기 + 시그니처 골드로 눈에 띄게 ---------- */
+/* ---------- v2.27: 하단 탭바·PC 사이드바 — 검색 돋보기를 키우고, 같은 줄 아이콘·글씨는 크기 그대로 색만 시그니처 골드로 ---------- */
+.tabbar .tab{position:relative;color:#F7DFA0}
+.tabbar .tab svg{stroke:#F7DFA0}
+.tabbar .tab[aria-selected="true"]{color:#F7DFA0;font-weight:700}
 .tab.tab-search{color:#F7DFA0}
-.tab.tab-search svg{width:25px;height:25px;stroke:#F7DFA0;stroke-width:2.3}
+.tab.tab-search svg{width:36px;height:36px;stroke:#F7DFA0;stroke-width:2.4}
 .tab.tab-search span{color:#F7DFA0;font-weight:600}
 .tab.tab-search[aria-pressed="true"]{color:#2B2318;background:#F0DCA8;border-radius:12px;box-shadow:inset 0 0 0 1.5px #C9A45C}
 .tab.tab-search[aria-pressed="true"] svg{stroke:#2B2318}
 .tab.tab-search[aria-pressed="true"] span{color:#2B2318}
 .tab-search.on::after{background:#F7DFA0}
+@media (max-width:899px){
+  /* 활성 탭은 아래 짧은 골드 밑줄로 구분(배경은 그대로 둔다) */
+  .tabbar .tab[aria-selected="true"]::before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:5px;width:16px;height:2.5px;border-radius:2px;background:#F7DFA0}
+  /* 아이콘 칸을 36px 로 고정해, 큰 돋보기와 작은 아이콘의 라벨 줄이 나란히 맞게 */
+  .tabbar .tab{display:grid;grid-template-rows:36px auto;grid-auto-rows:auto;justify-items:center;align-content:center;row-gap:2px}
+  .tabbar .tab svg{align-self:center}
+}
 @media (min-width:900px){
-  .tab.tab-search svg{width:26px;height:26px}
+  .tab.tab-search svg{width:36px;height:36px;stroke-width:2.3}
   .tab.tab-search[aria-pressed="true"]{background:#4A3D24;box-shadow:inset 0 0 0 1.5px #C9A45C}
   .tab.tab-search[aria-pressed="true"] svg{stroke:#F7DFA0}
   .tab.tab-search[aria-pressed="true"] span{color:#F7DFA0}
@@ -1515,7 +1556,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             <span data-i18n="adv">상세검색</span><span class="nn" id="seekerAdvCount" hidden>0</span>
             <svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="adv-hint" id="seekerAdvHint" data-i18n="advHint">경력·근무형태·국적·직종·연령·성별</p>
+          <p class="adv-hint" id="seekerAdvHint" data-i18n="advHint">경력·근무형태·직종·연령·성별</p>
         </div>
         <div class="adv-panel" id="seekerAdvPanel" hidden>
           <div class="adv-grid">
@@ -1527,11 +1568,6 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             <label class="adv-f" for="sdWork"><span data-i18n="advWork">근무형태</span>
               <select id="sdWork">
                 <option value="전체">전체</option><option value="상주">상주</option><option value="출퇴근">출퇴근</option><option value="교대">교대</option><option value="단기">단기</option><option value="알바">알바</option>
-              </select>
-            </label>
-            <label class="adv-f" for="sdNat"><span data-i18n="advNat">국적</span>
-              <select id="sdNat">
-                <option value="전체">전체</option><option value="내국인">내국인</option><option value="외국인">외국인</option>
               </select>
             </label>
             <label class="adv-f" for="sdPos"><span data-i18n="advPos">직종</span>
@@ -1557,7 +1593,6 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
           <button class="chip tog" type="button" data-stog="sStayOnly" aria-pressed="false"><span class="bx" aria-hidden="true"></span>숙식 희망만</button>
           <button class="chip tog" type="button" data-stog="sNowOnly" aria-pressed="false"><span class="bx" aria-hidden="true"></span>즉시출근만</button>
           <button class="chip tog" type="button" data-stog="sBeginnerOnly" aria-pressed="false"><span class="bx" aria-hidden="true"></span>초보만</button>
-          <button class="chip tog" type="button" data-stog="sForeignOnly" aria-pressed="false"><span class="bx" aria-hidden="true"></span>외국인 청소</button>
         </div>
       </div>
       <div class="sortbar">
@@ -1593,9 +1628,11 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
       <p class="gate-note">로그인하면 이 기기에서 먼저 올려 둔 공고·이력서(구직 글)도 내 계정으로 이어집니다.</p>
     </div>
     <div id="postBox" hidden>
-    <div class="switch" role="tablist" aria-label="구인공고와 구직 글 선택">
-      <button type="button" role="tab" data-pmode="jobs" aria-selected="true">구인공고 올리기</button>
-      <button type="button" role="tab" data-pmode="seekers" aria-selected="false">이력서(구직 글)</button>
+    <!-- v2.27: 글 올리기를 셋으로 나눈다 — 구인글 올리기 / 구직글 올리기(내국인) / 외국인 구직등록 -->
+    <div class="switch three" role="tablist" aria-label="구인글·구직글·외국인 구직등록 선택">
+      <button type="button" role="tab" data-pmode="jobs" aria-selected="true" data-dt="postTabJob">구인글 올리기</button>
+      <button type="button" role="tab" data-pmode="seekers" aria-selected="false" data-dt="postTabSeeker">구직글 올리기</button>
+      <button type="button" role="tab" data-pmode="foreign" aria-selected="false" data-dt="postTabForeign">외국인 구직등록</button>
     </div>
     <div id="editBarJob" class="edit-bar" hidden>
       <p id="editBarJobText">공고를 수정 중입니다.</p>
@@ -1843,14 +1880,15 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     </div>
 
     <div id="seekerPostPane" hidden>
-      <div class="xbar" id="postLangBar">
+      <!-- v2.27: 화면 언어 고르기는 외국인 구직등록 폼에서만 보인다 -->
+      <div class="xbar" id="postLangBar" hidden>
         <select class="langsel" id="postLang" data-langsel aria-label="화면 언어"></select>
-        <p class="xbar-t" id="postLangNote" data-i18n="postLangNote">외국인 구직자도 자기 나라 말로 보고 이력서를 등록할 수 있습니다.</p>
+        <p class="xbar-t" id="postLangNote" data-i18n="postLangNote">외국인 구직자도 자기 나라 말로 보고 등록할 수 있습니다.</p>
       </div>
       <div class="page-head">
-        <p class="kicker">TALENT DESK</p>
-        <h2 id="seekerPostTitle" data-i18n="formTitle">이력서(구직 글) 등록</h2>
-        <p data-i18n="formLead">사장님이 먼저 연락하는 구직정보입니다. 이력서를 등록하면 구직정보 목록에 노출되고, 등록 후 <b>내 이력서 관리</b>에서 수정·마감·🚀 점프할 수 있습니다.</p>
+        <p class="kicker" id="seekerPostKicker">TALENT DESK</p>
+        <h2 id="seekerPostTitle" data-dt="postSeekerTitle">구직글 올리기</h2>
+        <p id="seekerPostLead" data-dt="postSeekerLead">구직정보 탭에만 올라갑니다. 사장님이 먼저 연락하는 자리이고, 등록 후 마이페이지 &gt; 내 이력서 관리에서 수정·마감·🚀 점프할 수 있습니다.</p>
       </div>
       <form id="seekerForm" novalidate>
         <div class="panel">
@@ -1938,29 +1976,36 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             </div>
           </div>
           <p class="note" style="padding:0;margin:-2px 0 12px">연령대·성별은 선택 입력입니다. 적어 두면 구직정보 상세검색의 연령·성별 조건에 잡히고, 비워 두면 제목·소개에 적은 내용으로만 걸립니다.</p>
-          <div class="field" id="sf-nationality">
-            <label for="sNationality" data-i18n="lbNat">국적 구분</label>
-            <select id="sNationality">
-              <option>내국인</option>
-              <option>외국인</option>
-            </select>
-            <span class="subhint">외국인 청소·룸메이드 구직자는 ‘외국인’을 고르면 구직정보 ‘외국인 청소’ 필터에 잡힙니다.</span>
-          </div>
+          <!-- v2.27: 국적 구분 셀렉트를 없앴다. 구직글 올리기 = 내국인 글, 외국인 구직등록 = 외국인 글(국적·비자·한국어 필수) -->
           <div id="foreignFields" hidden>
             <div class="two">
+              <div class="field" id="sf-nation">
+                <label for="sNation" data-i18n="lbNation">국적 (국가)</label>
+                <input id="sNation" type="text" list="nationList" data-i18n-ph="phNation" placeholder="예: 베트남" aria-describedby="se-nation">
+                <datalist id="nationList">
+                  <option value="베트남"></option><option value="중국"></option><option value="태국"></option>
+                  <option value="몽골"></option><option value="필리핀"></option><option value="우즈베키스탄"></option>
+                  <option value="러시아"></option><option value="카자흐스탄"></option><option value="네팔"></option>
+                  <option value="미얀마"></option><option value="캄보디아"></option><option value="인도네시아"></option>
+                  <option value="미국"></option><option value="일본"></option>
+                </datalist>
+                <p class="err" id="se-nation" role="alert">국적(국가)을 적어 주세요.</p>
+              </div>
               <div class="field" id="sf-visa">
                 <label for="sVisa" data-i18n="lbVisa">체류자격 / 비자</label>
                 <input id="sVisa" type="text" placeholder="예: F-4 재외동포" aria-describedby="se-visa">
                 <p class="err" id="se-visa" role="alert">체류자격(비자)을 적어 주세요.</p>
               </div>
-              <div class="field" id="sf-korean">
-                <label for="sKorean" data-i18n="lbKorean">한국어 소통</label>
-                <select id="sKorean">
-                  <option>기본</option>
-                  <option>일상</option>
-                  <option>능숙</option>
-                </select>
-              </div>
+            </div>
+            <div class="field" id="sf-korean">
+              <label for="sKorean" data-i18n="lbKorean">한국어 소통</label>
+              <select id="sKorean" aria-describedby="se-korean">
+                <option value="">선택</option>
+                <option>기본</option>
+                <option>일상</option>
+                <option>능숙</option>
+              </select>
+              <p class="err" id="se-korean" role="alert">한국어 소통 수준을 골라 주세요.</p>
             </div>
           </div>
           <div class="field">
@@ -1986,11 +2031,27 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
             <textarea id="sDetail" data-i18n-ph="phDetail" placeholder="어떤 일을 할 수 있는지, 근무 가능한 시간, 희망하는 숙소 분위기 등을 자세히 적어 주세요." aria-describedby="se-detail"></textarea>
             <p class="err" id="se-detail" role="alert">자기소개를 10자 이상 적어 주세요.</p>
           </div>
+          <!-- v2.27: 이력서 파일 첨부 — 구직글(내국인)에서만 보이고, 외국인 구직등록에는 없다 -->
+          <div class="field" id="resumeField">
+            <label for="sResume">이력서 파일 첨부<span class="hint" data-dt="postOpt">선택</span></label>
+            <div class="resume-pick">
+              <label class="rp-btn" for="sResume">파일 선택</label>
+              <span class="rp-hint" id="resumePickHint">선택한 파일 없음</span>
+            </div>
+            <input id="sResume" type="file" class="sr-only" accept="image/jpeg,image/png,image/webp,application/pdf">
+            <p class="subhint" id="resumeHint">이미지(JPG·PNG·WEBP)는 자동으로 줄여 저장하고, PDF는 1MB 이하만 첨부할 수 있습니다. 첨부한 파일은 로그인한 사업자 회원과 본인·관리자만 열어 볼 수 있습니다.</p>
+            <div class="resume-file" id="resumeFileBox" hidden>
+              <span class="rf-badge" id="resumeFileBadge" aria-hidden="true">📎</span>
+              <span class="rf-name" id="resumeFileName"></span>
+              <span class="rf-meta" id="resumeFileMeta"></span>
+              <button class="rf-del" type="button" id="resumeFileDel">첨부 삭제</button>
+            </div>
+          </div>
           <p class="note" style="padding:0">연락처는 상세에서 ‘연락처 보기’를 누른 사장님에게만 공개됩니다.</p>
         </div>
         <div class="form-foot">
-          <button class="btn-gold" type="submit" id="seekerSubmitBtn" data-i18n="btnSubmit">이력서 등록하기</button>
-          <p class="note" id="seekerSubmitNote" data-i18n="noteSubmit">등록한 이력서는 마이페이지 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.</p>
+          <button class="btn-gold" type="submit" id="seekerSubmitBtn" data-dt="postSubmitSeeker">구직글 등록하기</button>
+          <p class="note" id="seekerSubmitNote" data-dt="postSeekerNote">등록한 구직글은 구직정보 탭에만 올라가고, 마이페이지 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.</p>
         </div>
       </form>
     </div>
@@ -2254,6 +2315,7 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
           <button type="button" data-menu="foreign">외국인 구직</button>
           <button type="button" data-menu="post-job">구인글 올리기</button>
           <button type="button" data-menu="post-seeker">구직글 올리기</button>
+          <button type="button" data-menu="post-foreign">외국인 구직등록</button>
         </div>
       </div>
       <div class="dr-sec">
@@ -2298,6 +2360,19 @@ body:has([role="dialog"][aria-modal="true"].open) .fab-write{display:none}
     </button>
   </div>
   <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<!-- v2.27: 구직글에 첨부한 이력서 사진 미리보기 (상세 화면 위에 띄우는 조그만 창) -->
+<div class="rv" id="resumeViewer" role="dialog" aria-modal="true" aria-label="이력서 미리보기" hidden>
+  <div class="rv-card">
+    <div class="rv-hd">
+      <b id="resumeViewerName">이력서</b>
+      <button type="button" id="resumeViewerClose" aria-label="미리보기 닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="rv-body" id="resumeViewerBody"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2913,7 +2988,7 @@ window.HJ_LEGAL = {
 
 <h3>8. 정보주체와 법정대리인의 권리·행사 방법</h3>
 <ol>
-<li>이용자는 자신의 개인정보를 조회·수정할 수 있으며, 닉네임과 휴대전화번호는 서비스의 ‘내 정보 수정’에서 직접 변경할 수 있습니다.</li>
+<li>이용자는 자신의 개인정보를 조회·수정할 수 있으며, 닉네임과 휴대전화번호는 서비스의 ‘회원정보 수정’에서 직접 변경할 수 있습니다.</li>
 <li>개인정보의 열람·삭제(회원 탈퇴 포함)는 이메일(70login75@gmail.com)로 요청할 수 있습니다.</li>
 <li>법정대리인은 만 14세 미만 아동의 개인정보에 대해 열람·정정·삭제를 요청할 수 있습니다. 서비스는 만 14세 미만 아동의 가입을 받지 않습니다.</li>
 <li>대리인이 요청하는 경우 본인 확인을 위한 자료를 요청할 수 있습니다.</li>
@@ -2984,6 +3059,9 @@ window.HJ_LEGAL = {
   /* 호텔잡 v2.26++ (2026-12-16) — 본인 글 상세(구인 openDetailUI · 구직 openSeekerDetail)에도 [✏️ 수정][마감하기/마감 해제][🗑️ 삭제]를 한 줄에 둔다.
      관리자 모드에서도 같은 버튼이 두 번 그려지지 않도록 admDetailActsHTML()은 본인 글일 때 그리지 않는다. */
 
+  /* 호텔잡 v2.27 (2026-12-16) — 글 올리기를 ‘구인글 올리기·구직글 올리기·외국인 구직등록’ 셋으로 분리,
+     구직정보 탭은 내국인 구직글만 / 외국인 구직 탭은 외국인 구직글만 노출, 구직글에 이력서 파일 첨부(이미지 자동 축소·PDF 1MB 이하)와
+     상세에서 [열기/미리보기][다운로드]. 개인정보처리방침의 '내 정보 수정'을 '회원정보 수정'으로 고침. */
   var FB_DB = "https://tonghap-calc-default-rtdb.firebaseio.com";
   var FB_ROOT = "/hoteljob";
   var LS_POSTS = "hoteljob_posts_v1";
@@ -3064,6 +3142,7 @@ window.HJ_LEGAL = {
     cmtRole: "admin",   /* v2.24: 관리자 모드 댓글 작성자 — "admin"(👑 관리자) | "anon"(익명) */
     searchOpen: false,
     editingJob: null, editingSeeker: null,
+    resumeDraft: null,   /* v2.27: 구직글에 첨부하려고 고른 이력서 파일(이미지 축소본·PDF DataURL) */
     adminTest: "",   /* v2.11: "jobs"|"seekers" — 관리자 시험 등록(로그인 없이 글 올리기) 모드 */
     reveal: {}, sreveal: {},
     xlateCache: {}   /* v2.12: 자동 인앱 번역 결과 캐시 — 키: 글 id + "_" + 도착 언어 */,
@@ -3928,7 +4007,7 @@ window.HJ_LEGAL = {
   function seekerHay(p){
     var g = seekerGeo(p);
     return [p.title,p.regionRaw,p.region,p.area,g.sido.join(" "),g.sigungu.join(" "),p.position,p.careerType,p.career,p.workType,p.stay,p.pay,p.detail,p.summary,
-      p.nationality,p.visa,p.korean,p.nick,p.name,p.age,p.gender,p.nation,"외국인 청소",p.immediate ? "즉시출근" : "",
+      p.nationality,p.visa,p.korean,p.nick,p.name,p.age,p.gender,p.nation,p.immediate ? "즉시출근" : "",
       p.nationality === "외국인" ? "외국인" : "내국인"].join(" ").toLowerCase();
   }
   /* 구직 지역: 자유롭게 적은 regionRaw·region·area를 도/시로 풀어 낸다 */
@@ -4023,10 +4102,8 @@ window.HJ_LEGAL = {
     if(state.sStayOnly && !/숙식|숙소/.test(p.stay||"")) return false;
     if(state.sNowOnly && !p.immediate) return false;
     if(state.sBeginnerOnly && p.careerType !== "초보") return false;
-    if(state.sForeignOnly && p.nationality !== "외국인") return false;
     if(state.sCareerKind !== "전체" && careerKindOf(p) !== state.sCareerKind) return false;
     if(!workKindMatches(p, state.sWorkKind)) return false;
-    if(state.sNatKind !== "전체" && nationalityKindOf(p) !== state.sNatKind) return false;
     if(state.sAgeKind !== "전체" && ageKindOf(p) !== state.sAgeKind) return false;
     if(state.sGenderKind !== "전체" && genderKindOf(p) !== state.sGenderKind) return false;
     if(state.sq && !hayMatch(seekerHay(p), state.sq)) return false;
@@ -4073,7 +4150,6 @@ window.HJ_LEGAL = {
     var n = 0;
     if(state.sCareerKind !== "전체") n++;
     if(state.sWorkKind !== "전체") n++;
-    if(state.sNatKind !== "전체") n++;
     if(state.sfPos !== "전체") n++;
     if(state.sAgeKind !== "전체") n++;
     if(state.sGenderKind !== "전체") n++;
@@ -4081,7 +4157,7 @@ window.HJ_LEGAL = {
     return n;
   }
   var ADV_FIELDS = [
-    ["sdCareer","sCareerKind"],["sdWork","sWorkKind"],["sdNat","sNatKind"],
+    ["sdCareer","sCareerKind"],["sdWork","sWorkKind"],
     ["sdPos","sfPos"],["sdAge","sAgeKind"],["sdGender","sGenderKind"]
   ];
   function syncAdvSelects(){
@@ -4315,7 +4391,7 @@ window.HJ_LEGAL = {
     if(p.careerType === "초보") out.push(dt("vBeginner"));
     else if(p.careerType) out.push(p.career ? dtf("scCareerN", { v: xlateVal(p.career) }) : dt("vExperienced"));
     if(p.stay) out.push(xlateVal(p.stay));
-    if(p.nationality === "외국인") out.push(dt("scForeignClean"));
+    if(p.nationality === "외국인") out.push(p.nation ? xlateVal(p.nation) : dt("scForeignClean"));
     if(p.nationality === "외국인" && p.korean) out.push(dtf("scKoreanLevel", { v: xlateVal(p.korean) }));
     var seen = {}, res = [];
     out.forEach(function(t){ t = String(t || "").trim(); if(t && !seen[t]){ seen[t] = 1; res.push(t); } });
@@ -4435,15 +4511,16 @@ window.HJ_LEGAL = {
   function isForeignSeeker(p){ return p.nationality === "외국인" || !!p.visa; }
   function renderSeekers(){
     var foreign = state.lmode === "foreign";
-    var base = allSeekers().filter(function(p){ return !foreign || isForeignSeeker(p); });
+    /* v2.27: 두 탭을 철저히 가른다 — 구직정보 탭은 내국인 구직글만, 외국인 구직 탭은 외국인 구직글만 */
+    var base = allSeekers().filter(function(p){ return foreign ? isForeignSeeker(p) : !isForeignSeeker(p); });
     var list = sortList(base.filter(seekerMatches), state.sSort);
     var box = $("seekerCards");
     box.innerHTML = list.length
       ? list.map(seekerCardHTML).join("")
       : (foreign
-          ? '<div class="empty"><b>조건에 맞는 외국인 구직자가 없습니다</b>상세검색이나 검색어를 바꾸거나, 글 올리기의 ‘이력서(구직 글)’에서 국적 구분을 ‘외국인’으로 골라 등록해 보세요.'
+          ? '<div class="empty"><b>조건에 맞는 외국인 구직자가 없습니다</b>상세검색이나 검색어를 바꾸거나, 글 올리기의 ‘외국인 구직등록’으로 첫 글을 올려 보세요.'
             + '<button class="btn-line empty-reset" type="button" data-resetfilters="seekers">' + esc(dt("uiResetFilters")) + '</button></div>'
-          : '<div class="empty"><b>조건에 맞는 구직자가 없습니다</b>검색어나 필터를 바꾸거나, 글 올리기에서 첫 구직 글을 남겨 보세요.'
+          : '<div class="empty"><b>조건에 맞는 구직자가 없습니다</b>검색어나 필터를 바꾸거나, 글 올리기의 ‘구직글 올리기’로 첫 구직 글을 남겨 보세요.'
             + '<button class="btn-line empty-reset" type="button" data-resetfilters="seekers">' + esc(dt("uiResetFilters")) + '</button></div>');
     $("seekerCount").textContent = (foreign ? "FOREIGN TALENT · " : "TALENT POOL · ") + dtf("uiCount", { n: list.length });
     runSeekerListTranslate(list);   /* v2.14: 제목·지역 자동 번역(사전·배지·급여는 카드에서 바로) */
@@ -4526,16 +4603,15 @@ window.HJ_LEGAL = {
     setTab("me", {nav:true});
     setTimeout(function(){ meSectionUI(id); }, 90);
   }
-  /* v2.10: 외국인 구직 탭의 '구직등록'으로 들어오면 국적 구분을 '외국인'으로 미리 골라 둔다.
+  /* v2.27: 외국인 구직 탭의 '구직등록'·삼선 메뉴의 '외국인 구직등록'은 외국인 구직등록 폼으로 연다.
      로그인을 먼저 하는 경우에는 로그인 뒤에 이어질 목적지(nextTab "postForeign")로 전달해,
-     중간에 로그인창을 그냥 닫아도 다른 경로의 이력서 폼에 남지 않게 한다. */
+     중간에 로그인창을 그냥 닫아도 다른 경로의 폼에 남지 않게 한다. */
   function markForeignForm(){
-    var sel = $("sNationality");
-    if(sel) sel.value = "외국인";
-    toggleForeignFields();
+    setPmode("foreign");
+    syncPostHead();
   }
   function quickResumeAdd(foreign){
-    setPmode("seekers");
+    setPmode(foreign ? "foreign" : "seekers");
     if(!state.session){
       if(isSuspendedSession()){ toast("관리자에 의해 이용이 정지된 계정이에요."); return; }
       openAuth("login", foreign ? "postForeign" : "post");
@@ -4543,11 +4619,11 @@ window.HJ_LEGAL = {
     }
     openResumeForm(foreign);
   }
-  /* 이력서 등록 화면으로 이동(외국인 구직 탭에서 들어오면 국적=외국인 자동 선택) */
+  /* 글 올리기 화면으로 이동(외국인 구직 탭에서 들어오면 외국인 구직등록 폼) */
   function openResumeForm(foreign){
+    setPmode(foreign ? "foreign" : "seekers");
     setTab("post", {nav:true});
     window.scrollTo(0, 0);
-    if(foreign) markForeignForm();
   }
   /* 이력서 관리: 비로그인이면 로그인 후 #mySeekersSec, 로그인 상태면 바로 그 칸으로 */
   function quickResumeManage(){
@@ -4562,7 +4638,9 @@ window.HJ_LEGAL = {
     var open = mine.filter(function(p){ return !p.closed; });
     if(open.length === 1 && jumpLeft(open[0]) > 0){
       if(jumpSeeker(open[0].id)){
-        if(state.lmode !== "seekers") setLmode("seekers");
+        /* v2.27: 올린 글이 외국인 구직등록이면 외국인 구직 탭으로 보낸다 */
+        var jm = isForeignSeeker(open[0]) ? "foreign" : "seekers";
+        if(state.lmode !== jm) setLmode(jm);
         window.scrollTo(0, 0);
       }
       return;
@@ -5145,13 +5223,44 @@ window.HJ_LEGAL = {
     });
     renderSeekers();   /* 외국인 구직 탭은 같은 구직정보를 외국인만 걸러 보여준다 */
   }
+  /* ---------- v2.27: 글 올리기 3모드 (구인글 / 구직글(내국인) / 외국인 구직등록) ----------
+     같은 구직 폼을 쓰지만 모드에 따라 필드와 제목·버튼·안내가 바뀐다.
+     · 구직글: 국적=내국인 고정 · 이력서 파일 첨부 있음 · 비자/국적 칸 없음 · 구직정보 탭으로만
+     · 외국인 구직등록: 국적=외국인 고정 · 국적(국가)·비자·한국어 필수 · 이력서 첨부 없음 · 외국인 구직 탭으로만 */
+  function postModeOf(mode){ return mode === "foreign" ? "foreign" : (mode === "seekers" ? "seekers" : "jobs"); }
   function setPmode(mode){
-    state.pmode = (mode === "seekers") ? "seekers" : "jobs";
+    state.pmode = postModeOf(mode);
+    var foreign = state.pmode === "foreign";
     $("jobPostPane").hidden = state.pmode !== "jobs";
-    $("seekerPostPane").hidden = state.pmode !== "seekers";
+    $("seekerPostPane").hidden = state.pmode === "jobs";
     document.querySelectorAll(".switch [data-pmode]").forEach(function(b){
       b.setAttribute("aria-selected", b.getAttribute("data-pmode") === state.pmode ? "true" : "false");
     });
+    var bar = $("postLangBar"); if(bar) bar.hidden = !foreign;      /* 화면 언어 고르기는 외국인 폼에서만 */
+    var ff = $("foreignFields"); if(ff) ff.hidden = !foreign;       /* 국적(국가)·비자·한국어 */
+    var rf = $("resumeField"); if(rf) rf.hidden = foreign;          /* 외국인은 이력서 첨부 없이 */
+    if(foreign && state.resumeDraft){ state.resumeDraft = null; var ri = $("sResume"); if(ri) ri.value = ""; }
+    if(!foreign){ fieldError("sf-nation", false); fieldError("sf-korean", false); fieldError("sf-visa", false); }
+    renderResumePreview();
+    syncPostHead();
+  }
+  /* 지금 모드(그리고 수정 중인지)에 맞는 제목·안내·버튼 문구 */
+  function syncPostHead(){
+    if(state.pmode === "jobs") return;
+    var foreign = state.pmode === "foreign";
+    var editing = !!state.editingSeeker;
+    var titleKey = editing ? (foreign ? "postForeignEditTitle" : "postSeekerEditTitle")
+                           : (foreign ? "postForeignTitle" : "postSeekerTitle");
+    var leadKey = foreign ? "postForeignLead" : "postSeekerLead";
+    var noteKey = foreign ? "postForeignNote" : "postSeekerNote";
+    var btnKey = editing ? "postSubmitEdit" : (foreign ? "postSubmitForeign" : "postSubmitSeeker");
+    var t = $("seekerPostTitle"), l = $("seekerPostLead"), n = $("seekerSubmitNote"), b = $("seekerSubmitBtn");
+    if(t){ t.setAttribute("data-dt", titleKey); t.textContent = dt(titleKey); }
+    if(l){ l.setAttribute("data-dt", leadKey); l.textContent = dt(leadKey); }
+    if(n){ n.setAttribute("data-dt", noteKey); n.textContent = dt(noteKey); }
+    if(b){ b.setAttribute("data-dt", btnKey); b.textContent = dt(btnKey); }
+    var k = $("seekerPostKicker");
+    if(k) k.textContent = foreign ? "FOREIGN TALENT DESK" : "TALENT DESK";
   }
   function setTabUI(name){
     if(name !== "post" && state.adminTest) clearAdminTest(true);
@@ -5354,6 +5463,7 @@ window.HJ_LEGAL = {
     },
     "post-job": function(){ menuRun(function(){ if(postEntry("jobs")){ setTabUI("post"); window.scrollTo(0,0); } }); },
     "post-seeker": function(){ menuRun(function(){ if(postEntry("seekers")){ setTabUI("post"); window.scrollTo(0,0); } }); },
+    "post-foreign": function(){ menuRun(function(){ if(postEntry("foreign")){ setTabUI("post"); window.scrollTo(0,0); } }); },
     "resume-post": function(){ menuRun(function(){ if(postEntry("seekers")){ setTabUI("post"); window.scrollTo(0,0); } }); },
     "resume-manage": function(){ menuGoSection("mySeekersSec"); },
     "write-job": function(){ menuRun(function(){ if(postEntry()){ setTabUI("post"); window.scrollTo(0,0); } }); },
@@ -5967,7 +6077,47 @@ window.HJ_LEGAL = {
     if(ti) return GT_CODE[ti] || "ko";
     return "ko";
   }
+  /* v2.27: 첨부 이력서 열람 권한 — 작성자 본인 · 관리자 · 로그인한 사업자 회원만
+     (비로그인 방문자·다른 일반 구직자에게는 파일명·썸네일·버튼을 내려보내지 않는다) */
+  function canViewResume(p){
+    if(!p || !p.resumeFile || !p.resumeFile.data) return false;
+    if(p.sample) return false;
+    if(isMySeeker(p)) return true;
+    if(isAdminOn()) return true;
+    var s = state.session;
+    return !!(s && roleKind(s.role) === "business");
+  }
+  /* v2.27: 구직 상세의 첨부 이력서 카드 — 내국인 구직글에만 그린다(외국인 구직글에는 첨부 자체가 없다) */
+  function resumeBoxHTML(p){
+    if(!canViewResume(p)){
+      /* 잠금 안내만 — 파일명·DataURL·버튼은 아예 그리지 않는다 */
+      return '<div class="resume-box locked">' +
+        '<p class="rb-head">📎 첨부 이력서</p>' +
+        '<p class="rb-lock">🔒 로그인한 사업자 회원만 열람할 수 있습니다.</p>' +
+        (state.session ? '' : '<button class="btn-line rb-login" type="button" id="resumeLoginBtn">사업자 로그인</button>') +
+      '</div>';
+    }
+    var f = p.resumeFile || {};
+    var kindT = f.kind === "image" ? "이미지" : "PDF";
+    var big = f.kind === "image";
+    return '<div class="resume-box">' +
+      '<p class="rb-head">📎 첨부 이력서</p>' +
+      '<div class="rb-file"><b>' + esc(f.name || "이력서") + '</b><span>' + esc(kindT + " · " + fileKB(f.size) + "KB") + '</span></div>' +
+      (big && f.data ? '<img class="rb-thumb" alt="이력서 미리보기" src="' + String(f.data).replace(/"/g, "&quot;") + '">' : '') +
+      '<div class="rb-acts">' +
+        '<button class="btn-line" type="button" data-resume="' + esc(p.id) + '" data-resume-mode="open">열기 / 미리보기</button>' +
+        '<button class="btn-dark" type="button" data-resume="' + esc(p.id) + '" data-resume-mode="down">다운로드</button>' +
+      '</div>' +
+    '</div>';
+  }
   function openSeekerDetailUI(id, contact){
+    /* v2.27: 구직정보·외국인 구직 상세는 로그인한 회원(또는 관리자)만 연다.
+       목록 카드는 비로그인도 그대로 보이고, 채용공고 상세는 예전처럼 누구나 열린다. */
+    if(!state.session && !isAdminOn()){
+      toast("로그인 후 구직 상세정보를 확인할 수 있습니다.");
+      openAuth("login", "seekerDetail:" + id);
+      return false;
+    }
     var p = findSeeker(id);
     if(!p) return false;
     state.detailId = id;
@@ -5994,13 +6144,14 @@ window.HJ_LEGAL = {
           '<div><dt>'+esc(dt("dtCareer"))+'</dt><dd>'+esc(carD ? carT + " · " + carD : carT)+'</dd></div>' +
           '<div><dt>'+esc(dt("sqStay"))+'</dt><dd>'+tvCell(p.stay || "협의", true)+'</dd></div>' +
           '<div><dt>'+esc(dt("sqStart"))+'</dt><dd>'+esc(p.immediate ? dt("sqStartNow") : dt("sqStartTalk"))+'</dd></div>' +
-          '<div><dt>'+esc(dt("sqNat"))+'</dt><dd>'+tvCell(p.nationality || "내국인", false)+'</dd></div>' +
+          '<div><dt>'+esc(dt("sqNat"))+'</dt><dd>'+tvCell(p.nationality === "외국인" ? (p.nation || "외국인") : "내국인", false)+'</dd></div>' +
           (p.age ? '<div><dt>'+esc(dt("sqAge"))+'</dt><dd>'+tvCell(p.age, true)+'</dd></div>' : '') +
           (p.gender ? '<div><dt>'+esc(dt("sqGender"))+'</dt><dd>'+tvCell(p.gender, true)+'</dd></div>' : '') +
           (p.nationality === "외국인" ? '<div><dt>'+esc(dt("sqVisa"))+'</dt><dd>'+tvCell(p.visa||"미기재", true)+'</dd></div>' : '') +
           (p.nationality === "외국인" ? '<div><dt>'+esc(dt("sqKorean"))+'</dt><dd>'+tvCell(p.korean||"기본", true)+'</dd></div>' : '') +
           '<div><dt>'+esc(dt("dtPhone"))+'</dt><dd>'+phoneShown+'</dd></div>' +
         '</dl>' +
+        (p.resumeFile && !isForeignSeeker(p) ? resumeBoxHTML(p) : '') +
         '<div class="cta">' +
           '<button class="btn-line'+(saved?' saved-on':'')+'" type="button" data-ssave="'+esc(p.id)+'" aria-pressed="'+(saved?"true":"false")+'">'+esc(saved?dt("dtSaved"):dt("dtSave"))+'</button>' +
           '<button class="btn-dark" type="button" id="sContactBtn">'+esc(!canContact?dt("uiLoginContact"):(revealed?dt("dtViewContactAgain"):dt("dtViewContact")))+'</button>' +
@@ -6042,6 +6193,9 @@ window.HJ_LEGAL = {
     });
     var ds = $("dtEditSeeker");
     if(ds) ds.addEventListener("click", function(){ editFromDetail("seeker", p.id); });
+    /* v2.27: 잠긴 이력서 카드의 [사업자 로그인] */
+    var rlb = $("resumeLoginBtn");
+    if(rlb) rlb.addEventListener("click", function(){ openAuth("login", "detail:seeker:" + p.id); });
     return true;
   }
   function openSeekerDetail(id, contact){
@@ -6292,7 +6446,156 @@ window.HJ_LEGAL = {
     if(token) area = s.replace(token, "").replace(/[()\uff08\uff09]/g, "").replace(/^[\s·,\-\/]+|[\s·,\-\/]+$/g, "").trim();
     return {region:token, area:area, raw:s};
   }
+  /* ---------- v2.27: 이력서 파일 첨부 (서버 비용 0원 — 무료 Firebase RTDB에 맞춘 크기) ----------
+     · 이미지: <canvas>로 가로 1200px·JPEG 0.78로 줄여 DataURL 저장
+     · PDF: 1MB 이하만 받고 넘으면 친절하게 경고만 한다(저장하지 않음)
+     · 첨부한 파일은 구직글 상세에서 [열기/미리보기][다운로드]로 열고, 외국인 구직글에는 절대 넣지 않는다 */
+  var RESUME_MAX_PDF = 1024 * 1024;   /* 1MB */
+  var RESUME_MAX_PX = 1200;
+  var RESUME_QUALITY = 0.78;
+  function fileKB(n){ return Math.max(1, Math.round((n || 0) / 1024)); }
+  function clearResumeDraft(){
+    state.resumeDraft = null;
+    var inp = $("sResume"); if(inp){ try{ inp.value = ""; }catch(e){} }
+    renderResumePreview();
+  }
+  function renderResumePreview(){
+    var box = $("resumeFileBox");
+    if(!box) return;
+    var d = state.resumeDraft;
+    var hint = $("resumePickHint");
+    if(hint) hint.textContent = d ? (d.name || "이력서") : "선택한 파일 없음";
+    box.hidden = !d;
+    if(!d) return;
+    var badge = $("resumeFileBadge"), nm = $("resumeFileName"), mt = $("resumeFileMeta");
+    if(badge) badge.textContent = d.kind === "image" ? "🖼️" : "📎";
+    if(nm) nm.textContent = d.name || "이력서";
+    if(mt) mt.textContent = (d.kind === "image" ? "이미지" : "PDF") + " · " + fileKB(d.size) + "KB" + (d.resized ? " · 자동 축소" : "");
+  }
+  function readFileDataURL(f){
+    return new Promise(function(res, rej){
+      var r = new FileReader();
+      r.onload = function(){ res(String(r.result || "")); };
+      r.onerror = function(){ rej(new Error("read")); };
+      r.readAsDataURL(f);
+    });
+  }
+  function shrinkImage(dataUrl){
+    return new Promise(function(res){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+        if(!w || !h) return res({ data: dataUrl, w: 0, h: 0, resized: false });
+        var scale = Math.min(1, RESUME_MAX_PX / w);
+        if(scale >= 1 && dataUrl.length < 300000) return res({ data: dataUrl, w: w, h: h, resized: false });
+        try{
+          var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+          var c = document.createElement("canvas");
+          c.width = tw; c.height = th;
+          var ctx = c.getContext("2d");
+          if(!ctx) return res({ data: dataUrl, w: w, h: h, resized: false });
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, tw, th);
+          ctx.drawImage(img, 0, 0, tw, th);
+          var out = c.toDataURL("image/jpeg", RESUME_QUALITY);
+          res({ data: out, w: tw, h: th, resized: true });
+        }catch(e){ res({ data: dataUrl, w: w, h: h, resized: false }); }
+      };
+      img.onerror = function(){ res({ data: dataUrl, w: 0, h: 0, resized: false }); };
+      img.src = dataUrl;
+    });
+  }
+  function acceptResumeFile(f){
+    if(!f) return;
+    var name = String(f.name || "이력서"), type = String(f.type || "");
+    var isImg = /^image\/(jpeg|jpg|png|webp)$/i.test(type) || /\.(jpe?g|png|webp)$/i.test(name);
+    var isPdf = /^application\/pdf$/i.test(type) || /\.pdf$/i.test(name);
+    if(!isImg && !isPdf){
+      toast("이미지(JPG·PNG·WEBP) 또는 PDF 파일만 첨부할 수 있습니다.");
+      clearResumeDraft();
+      return;
+    }
+    if(isPdf && f.size > RESUME_MAX_PDF){
+      toast("PDF는 1MB 이하만 첨부할 수 있습니다. 고른 파일은 " + fileKB(f.size) + "KB입니다. 파일을 줄여 다시 올려 주세요.");
+      clearResumeDraft();
+      return;
+    }
+    readFileDataURL(f).then(function(dataUrl){
+      if(isImg){
+        return shrinkImage(dataUrl).then(function(r){
+          state.resumeDraft = {
+            name: name, kind: "image", type: r.resized ? "image/jpeg" : (type || "image/png"),
+            size: Math.round((r.data.length || 0) * 3 / 4), bytes: f.size,
+            w: r.w || 0, h: r.h || 0, resized: !!r.resized, data: r.data
+          };
+          renderResumePreview();
+          toast(r.resized ? "이미지를 자동으로 줄여 첨부했습니다. (" + fileKB(state.resumeDraft.size) + "KB)" : "이미지를 첨부했습니다.");
+        });
+      }
+      state.resumeDraft = {
+        name: name, kind: "pdf", type: "application/pdf",
+        size: f.size, bytes: f.size, w: 0, h: 0, resized: false, data: dataUrl
+      };
+      renderResumePreview();
+      toast("PDF 이력서를 첨부했습니다. (" + fileKB(f.size) + "KB)");
+    }).catch(function(){
+      toast("파일을 읽지 못했습니다. 다시 시도해 주세요.");
+      clearResumeDraft();
+    });
+  }
+  function dataUrlToBlob(d){
+    var s = String(d || ""), i = s.indexOf(",");
+    var head = i >= 0 ? s.slice(0, i) : "", body = i >= 0 ? s.slice(i + 1) : s;
+    var m = head.match(/data:([^;]+)/), mime = m ? m[1] : "application/octet-stream";
+    var bin;
+    try{ bin = atob(body); }catch(e){ return null; }
+    var u8 = new Uint8Array(bin.length);
+    for(var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+    return new Blob([u8], { type: mime });
+  }
+  function resumeDownload(name, url){
+    var a = document.createElement("a");
+    a.href = url; a.download = name || "resume";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+  }
+  function openResumeFile(p, mode){
+    if(!canViewResume(p)){
+      toast(p && p.resumeFile ? "🔒 이력서는 로그인한 사업자 회원만 열람할 수 있습니다." : "첨부한 이력서가 없습니다.");
+      return false;
+    }
+    var f = p && p.resumeFile;
+    if(!f || !f.data){ toast("첨부한 이력서가 없습니다."); return false; }
+    var blob = dataUrlToBlob(f.data);
+    if(!blob){ toast("이력서 파일을 열지 못했습니다."); return false; }
+    var url = URL.createObjectURL(blob);
+    if(mode === "down"){ resumeDownload(f.name || "이력서", url); toast("이력서 다운로드를 시작했습니다."); return true; }
+    if(f.kind === "image"){
+      var v = $("resumeViewer");
+      if(v){
+        $("resumeViewerName").textContent = f.name || "이력서";
+        $("resumeViewerBody").innerHTML = '<img alt="이력서 미리보기" src="' + url + '">';
+        v.hidden = false;
+        return true;
+      }
+      resumeDownload(f.name || "이력서", url);
+      return true;
+    }
+    var w = null;
+    try{ w = window.open(url, "_blank"); }catch(e){}
+    if(!w) resumeDownload(f.name || "이력서", url);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    return true;
+  }
+  function closeResumeViewer(){
+    var v = $("resumeViewer");
+    if(!v) return;
+    v.hidden = true;
+    var b = $("resumeViewerBody");
+    if(b) b.innerHTML = "";
+  }
+
   function readSeekerForm(){
+    var foreign = state.pmode === "foreign";
     return {
       title: $("sTitle").value.trim(),
       regionRaw: $("sRegion").value.trim(),
@@ -6304,19 +6607,17 @@ window.HJ_LEGAL = {
       immediate: $("sNow").checked,
       age: $("sAge").value,
       gender: $("sGender").value,
-      nationality: $("sNationality").value || "내국인",
-      visa: $("sVisa").value.trim(),
-      korean: $("sKorean").value,
+      nationality: foreign ? "외국인" : "내국인",
+      nation: foreign ? $("sNation").value.trim() : "",
+      visa: foreign ? $("sVisa").value.trim() : "",
+      korean: foreign ? $("sKorean").value : "",
       pay: $("sPay").value.trim(),
       phone: digits($("sPhone").value),
       detail: $("sDetail").value.trim()
     };
   }
-  function toggleForeignFields(){
-    var isForeign = $("sNationality").value === "외국인";
-    $("foreignFields").hidden = !isForeign;
-    if(!isForeign) fieldError("sf-visa", false);
-  }
+  /* v2.27: 옛 이름 호환 — 국적 셀렉트 대신 지금 글 올리기 모드로 필드를 다시 그린다 */
+  function toggleForeignFields(){ setPmode(state.pmode); }
   function validateSeeker(d){
     var bad = [];
     if(d.title.length < 2){ fieldError("sf-title", true); bad.push("sf-title"); } else fieldError("sf-title", false);
@@ -6324,7 +6625,13 @@ window.HJ_LEGAL = {
     if(!d.position){ fieldError("sf-position", true); bad.push("sf-position"); } else fieldError("sf-position", false);
     if(!d.workType){ fieldError("sf-workType", true); bad.push("sf-workType"); } else fieldError("sf-workType", false);
     if(!d.careerType){ fieldError("sf-careerType", true); bad.push("sf-careerType"); } else fieldError("sf-careerType", false);
-    if(d.nationality === "외국인" && !d.visa){ fieldError("sf-visa", true); bad.push("sf-visa"); } else fieldError("sf-visa", false);
+    if(d.nationality === "외국인"){
+      if(!d.nation){ fieldError("sf-nation", true); bad.push("sf-nation"); } else fieldError("sf-nation", false);
+      if(!d.visa){ fieldError("sf-visa", true); bad.push("sf-visa"); } else fieldError("sf-visa", false);
+      if(!d.korean){ fieldError("sf-korean", true); bad.push("sf-korean"); } else fieldError("sf-korean", false);
+    } else {
+      fieldError("sf-nation", false); fieldError("sf-visa", false); fieldError("sf-korean", false);
+    }
     if(!d.pay){ fieldError("sf-pay", true); bad.push("sf-pay"); } else fieldError("sf-pay", false);
     if(d.detail.length < 10){ fieldError("sf-detail", true); bad.push("sf-detail"); } else fieldError("sf-detail", false);
     if(d.phone.length < 9 || d.phone.length > 11){ fieldError("sf-phone", true); bad.push("sf-phone"); } else fieldError("sf-phone", false);
@@ -6341,8 +6648,10 @@ window.HJ_LEGAL = {
       position: data.position, workType: data.workType,
       careerType: data.careerType, career: data.career,
       nationality: data.nationality,
+      nation: data.nationality === "외국인" ? data.nation : "",
       visa: data.nationality === "외국인" ? data.visa : "",
       korean: data.nationality === "외국인" ? data.korean : "",
+      resumeFile: data.nationality === "외국인" ? null : (state.resumeDraft || p.resumeFile || null),
       stay: data.stay, immediate: data.immediate,
       age: data.age || "", gender: data.gender || "",
       pay: data.pay, payValue: payValue(data.pay),
@@ -6351,10 +6660,11 @@ window.HJ_LEGAL = {
     }});
     resetSeekerEditUI();
     $("seekerForm").reset();
+    clearResumeDraft();
     toggleForeignFields();
-    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa"]);
+    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa","sf-nation","sf-korean"]);
     setTab("list");
-    setLmode("seekers");
+    setLmode(data.nationality === "외국인" ? "foreign" : "seekers");
     renderAll();
     toast("예시 이력서를 수정했습니다. 시험용이라 이 기기에만 저장됩니다.");
     window.scrollTo(0, 0);
@@ -6392,8 +6702,11 @@ window.HJ_LEGAL = {
       position: data.position, workType: data.workType,
       careerType: data.careerType, career: data.career,
       nationality: data.nationality,
+      nation: data.nationality === "외국인" ? data.nation : "",
       visa: data.nationality === "외국인" ? data.visa : "",
       korean: data.nationality === "외국인" ? data.korean : "",
+      /* v2.27: 외국인 구직등록에는 이력서 첨부가 없고, 내국인 구직글만 새로 고른 파일이나 원래 파일을 남긴다 */
+      resumeFile: data.nationality === "외국인" ? null : (state.resumeDraft || (old && old.resumeFile) || null),
       stay: data.stay, immediate: data.immediate,
       age: data.age || "", gender: data.gender || "",
       jumpAt: old ? (old.jumpAt || "") : "",
@@ -6426,14 +6739,18 @@ window.HJ_LEGAL = {
       seekerSubmitting = false;
       btn.disabled = false;
       $("seekerForm").reset();
+      clearResumeDraft();
       toggleForeignFields();
-      clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa"]);
-      if(editingId){ resetSeekerEditUI(); } else { btn.textContent = "이력서 등록하기"; }
+      clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa","sf-nation","sf-korean"]);
+      if(editingId){ resetSeekerEditUI(); }
+      var isForeignPost = data.nationality === "외국인";
       toast(ok
-        ? (editingId ? "이력서를 수정했습니다." : "이력서를 등록했습니다. 구직정보에 노출됩니다.")
+        ? (editingId ? (isForeignPost ? "외국인 구직등록을 수정했습니다." : "구직글을 수정했습니다.")
+                     : (isForeignPost ? "외국인 구직등록을 올렸습니다. 외국인 구직 탭에만 노출됩니다."
+                                      : "구직글을 등록했습니다. 구직정보 탭에만 노출됩니다."))
         : failNote("이력서"));
       if(editingId){ setTab("me"); }
-      else { setLmode("seekers"); setTab("list"); }
+      else { setLmode(isForeignPost ? "foreign" : "seekers"); setTab("list"); }
       window.scrollTo(0, 0);
     };
     if(state.remote === "ok"){
@@ -6458,14 +6775,15 @@ window.HJ_LEGAL = {
     $("sNow").checked = !!p.immediate;
     $("sAge").value = p.age || "";
     $("sGender").value = p.gender || "";
-    $("sNationality").value = p.nationality || "내국인";
+    $("sNation").value = p.nation || "";
     $("sVisa").value = p.visa || "";
-    $("sKorean").value = p.korean || "기본";
+    $("sKorean").value = p.korean || "";
+    state.resumeDraft = (p.resumeFile && !isForeignSeeker(p)) ? p.resumeFile : null;
     toggleForeignFields();
     $("sPay").value = p.pay || "";
     $("sPhone").value = fmtPhone(p.phone);
     $("sDetail").value = p.detail || "";
-    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa"]);
+    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa","sf-nation","sf-korean"]);
   }
   function startEditSeeker(id){
     var p = findSeeker(id);
@@ -6474,13 +6792,12 @@ window.HJ_LEGAL = {
     if(!isAdminOn() && !isTestMine(p) && !requireLogin("post")) return;
     state.editingSeeker = id;
     renderAuth();
+    /* v2.27: 고치는 글의 종류에 맞는 폼(구직글 vs 외국인 구직등록)으로 연다 */
+    setPmode(isForeignSeeker(p) ? "foreign" : "seekers");
     fillSeekerForm(p);
     $("editBarSeeker").hidden = false;
-    $("editBarSeekerText").textContent = "‘" + p.title + "’ 이력서를 수정 중입니다.";
-    $("seekerPostTitle").textContent = "이력서(구직 글) 수정";
-    $("seekerSubmitBtn").textContent = "수정 저장하기";
-    $("seekerSubmitNote").textContent = "수정한 내용은 구직정보와 내 이력서 관리에 바로 반영됩니다.";
-    setPmode("seekers");
+    $("editBarSeekerText").textContent = "‘" + p.title + "’ " + (isForeignSeeker(p) ? "외국인 구직등록" : "구직글") + "을 수정 중입니다.";
+    syncPostHead();
     setTab("post");
     window.scrollTo(0, 0);
     $("sTitle").focus();
@@ -6489,15 +6806,14 @@ window.HJ_LEGAL = {
     state.editingSeeker = null;
     renderAuth();
     $("editBarSeeker").hidden = true;
-    $("seekerPostTitle").textContent = "이력서(구직 글) 등록";
-    $("seekerSubmitBtn").textContent = "이력서 등록하기";
-    $("seekerSubmitNote").textContent = "등록한 이력서는 마이페이지 > 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.";
+    syncPostHead();
   }
   function cancelEditSeeker(){
     resetSeekerEditUI();
     $("seekerForm").reset();
+    clearResumeDraft();
     toggleForeignFields();
-    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa"]);
+    clearErrors(["sf-title","sf-region","sf-position","sf-workType","sf-careerType","sf-pay","sf-detail","sf-phone","sf-visa","sf-nation","sf-korean"]);
     setTab("me");
     toast("수정을 취소했습니다.");
   }
@@ -6778,6 +7094,12 @@ window.HJ_LEGAL = {
     renderAll();
     syncAccountData();
     if(!localOnly && u.phone && state.remote !== "denied") ensurePhoneIndex(u.phone, u.uid);
+    /* v2.27: 구직 상세를 보려고 로그인한 경우 — 상세만 열고 연락처는 자동 공개하지 않는다 */
+    if(nextTab && nextTab.indexOf("seekerDetail:") === 0){
+      var sd0 = nextTab.split(":")[1];
+      if(sd0) openSeekerDetail(sd0, false);
+      return;
+    }
     /* v2.19: 상세의 연락처를 누르다 로그인한 경우, 그 글 상세를 이어서 연다 */
     if(nextTab && nextTab.indexOf("detail:") === 0){
       var dp = nextTab.split(":");
@@ -6793,9 +7115,9 @@ window.HJ_LEGAL = {
       setTimeout(function(){ meSectionUI("mySeekersSec"); }, 120);
       return;
     }
-    /* v2.10: 외국인 구직 탭 '구직등록'으로 로그인한 경우 이력서 폼의 국적을 '외국인'으로 */
+    /* v2.10: 외국인 구직 탭 '구직등록'으로 로그인한 경우 외국인 구직등록 폼으로 */
     if(nextTab === "postForeign"){
-      setPmode("seekers");
+      setPmode("foreign");
       setTab("post");
       window.scrollTo(0, 0);
       setTimeout(markForeignForm, 60);
@@ -8451,20 +8773,20 @@ window.HJ_LEGAL = {
     ko: {
       tabJobs:"채용공고", tabSeekers:"구직정보", tabForeign:"외국인 구직", postResume:"구직등록",
       foreignNote:"비자 정보가 있는 외국인 구직자만 모아 봅니다.",
-      postLangNote:"외국인 구직자도 자기 나라 말로 보고 이력서를 등록할 수 있습니다.",
+      postLangNote:"외국인 구직자도 자기 나라 말로 보고 등록할 수 있습니다.",
       formTitle:"이력서(구직 글) 등록",
       formLead:"사장님이 먼저 연락하는 구직정보입니다. 이력서를 등록하면 구직정보 목록에 노출되고, 등록 후 <b>내 이력서 관리</b>에서 수정·마감·🚀 점프할 수 있습니다.",
       lbTitle:"제목 / 한 줄 소개", lbRegion:"희망 지역", lbPosition:"희망 직무", lbWork:"희망 근무 형태",
       lbCareer:"경력 구분", lbCareerDetail:'경력 상세<span class="hint">선택</span>', lbStay:"숙식 조건",
       lbAge:'연령대<span class="hint">선택</span>', lbGender:'성별<span class="hint">선택</span>',
-      lbNat:"국적 구분", lbVisa:"체류자격 / 비자", lbKorean:"한국어 소통",
+      lbNat:"국적 구분", lbNation:"국적 (국가)", phNation:"예: 베트남", lbVisa:"체류자격 / 비자", lbKorean:"한국어 소통",
       lbPay:"희망 급여", lbPhone:"연락처", lbDetail:"자기소개 · 상세내용", lbNow:"즉시 출근 가능",
       btnSubmit:"이력서 등록하기",
       noteSubmit:"등록한 이력서는 마이페이지 &gt; 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.",
       phTitle:"예: 30대 남 · 순천 당번 경력 3년 (즉시 출근)",
       phRegion:"예: 전남 순천·여수",
       phDetail:"어떤 일을 할 수 있는지, 근무 가능한 시간, 희망하는 숙소 분위기 등을 자세히 적어 주세요.",
-      adv:"상세검색", advHint:"경력·근무형태·국적·직종·연령·성별",
+      adv:"상세검색", advHint:"경력·근무형태·직종·연령·성별",
       advCareer:"경력", advWork:"근무형태", advNat:"국적", advPos:"직종", advAge:"연령", advGender:"성별",
       advNow:"즉시 출근 가능만", advReset:"초기화",
       xlateOpen:"Google 번역에서 열기 ↗", xlateLoading:"번역 중…", xlateFail:"번역을 불러오지 못했습니다. 아래 링크로 Google 번역에서 열 수 있습니다.",
@@ -8506,14 +8828,14 @@ window.HJ_LEGAL = {
       lbTitle:"Title / one-line intro", lbRegion:"Preferred area", lbPosition:"Preferred position", lbWork:"Work type",
       lbCareer:"Experience", lbCareerDetail:'Experience detail<span class="hint">optional</span>', lbStay:"Housing & meals",
       lbAge:'Age group<span class="hint">optional</span>', lbGender:'Gender<span class="hint">optional</span>',
-      lbNat:"Nationality", lbVisa:"Visa / stay status", lbKorean:"Korean level",
+      lbNat:"Nationality", lbNation:"Nationality (country)", phNation:"e.g. Vietnam", lbVisa:"Visa / stay status", lbKorean:"Korean level",
       lbPay:"Expected pay", lbPhone:"Phone number", lbDetail:"About you", lbNow:"Available immediately",
       btnSubmit:"Post my resume",
       noteSubmit:"You can edit, close or 🚀 bump your resume anytime in My Page &gt; My resume.",
       phTitle:"e.g. Male, 30s · night shift 3 years",
       phRegion:"e.g. Suncheon · Yeosu, Jeonnam",
       phDetail:"Tell us what you can do, when you can work, and what housing you need.",
-      adv:"More filters", advHint:"experience · work type · nationality · position · age · gender",
+      adv:"More filters", advHint:"experience · work type · position · age · gender",
       advCareer:"Experience", advWork:"Work type", advNat:"Nationality", advPos:"Position", advAge:"Age", advGender:"Gender",
       advNow:"Available immediately only", advReset:"Reset",
       xlateOpen:"Open in Google Translate ↗", xlateLoading:"Translating…", xlateFail:"Could not load the translation. You can open it in Google Translate with the link below.",
@@ -8556,14 +8878,14 @@ window.HJ_LEGAL = {
       lbTitle:"标题 / 一句话介绍", lbRegion:"希望地区", lbPosition:"希望职位", lbWork:"工作形式",
       lbCareer:"经历", lbCareerDetail:'经历详情<span class="hint">可选</span>', lbStay:"食宿条件",
       lbAge:'年龄段<span class="hint">可选</span>', lbGender:'性别<span class="hint">可选</span>',
-      lbNat:"国籍", lbVisa:"签证 / 居留资格", lbKorean:"韩语水平",
+      lbNat:"国籍", lbNation:"国籍（国家）", phNation:"例：越南", lbVisa:"签证 / 居留资格", lbKorean:"韩语水平",
       lbPay:"期望薪资", lbPhone:"联系电话", lbDetail:"自我介绍", lbNow:"可立即上班",
       btnSubmit:"登记简历",
       noteSubmit:"登记后可在 我的主页 &gt; 我的简历 中随时修改、结束或🚀置顶。",
       phTitle:"例：30多岁 男性 · 三年夜班经验",
       phRegion:"例：全南 顺天·丽水",
       phDetail:"请写下您能做的工作、可以工作的时间和希望的宿舍条件。",
-      adv:"详细搜索", advHint:"经历·工作形式·国籍·职位·年龄·性别",
+      adv:"详细搜索", advHint:"经历·工作形式·职位·年龄·性别",
       advCareer:"经历", advWork:"工作形式", advNat:"国籍", advPos:"职位", advAge:"年龄", advGender:"性别",
       advNow:"仅可立即上班", advReset:"重置",
       xlateOpen:"在谷歌翻译中打开 ↗", xlateLoading:"正在翻译…", xlateFail:"无法加载翻译。可以点下面的链接在谷歌翻译中打开。",
@@ -8606,14 +8928,14 @@ window.HJ_LEGAL = {
       lbTitle:"Tiêu đề / giới thiệu ngắn", lbRegion:"Khu vực mong muốn", lbPosition:"Vị trí mong muốn", lbWork:"Hình thức làm việc",
       lbCareer:"Kinh nghiệm", lbCareerDetail:'Chi tiết kinh nghiệm<span class="hint">không bắt buộc</span>', lbStay:"Ăn ở",
       lbAge:'Độ tuổi<span class="hint">không bắt buộc</span>', lbGender:'Giới tính<span class="hint">không bắt buộc</span>',
-      lbNat:"Quốc tịch", lbVisa:"Visa / tình trạng cư trú", lbKorean:"Trình độ tiếng Hàn",
+      lbNat:"Quốc tịch", lbNation:"Quốc tịch (nước)", phNation:"Ví dụ: Việt Nam", lbVisa:"Visa / tình trạng cư trú", lbKorean:"Trình độ tiếng Hàn",
       lbPay:"Mức lương mong muốn", lbPhone:"Số điện thoại", lbDetail:"Giới thiệu bản thân", lbNow:"Có thể đi làm ngay",
       btnSubmit:"Đăng hồ sơ",
       noteSubmit:"Bạn có thể sửa, đóng hoặc 🚀 đẩy hồ sơ lên đầu trong Trang cá nhân &gt; Hồ sơ của tôi.",
       phTitle:"Ví dụ: Nam 30 tuổi · ca đêm 3 năm",
       phRegion:"Ví dụ: Suncheon · Yeosu",
       phDetail:"Hãy viết bạn làm được việc gì, thời gian làm việc và chỗ ở mong muốn.",
-      adv:"Tìm chi tiết", advHint:"kinh nghiệm · hình thức · quốc tịch · vị trí · tuổi · giới tính",
+      adv:"Tìm chi tiết", advHint:"kinh nghiệm · hình thức · vị trí · tuổi · giới tính",
       advCareer:"Kinh nghiệm", advWork:"Hình thức", advNat:"Quốc tịch", advPos:"Vị trí", advAge:"Tuổi", advGender:"Giới tính",
       advNow:"Chỉ người đi làm ngay", advReset:"Đặt lại",
       xlateOpen:"Mở trong Google Dịch ↗", xlateLoading:"Đang dịch…", xlateFail:"Không tải được bản dịch. Bạn có thể mở bằng liên kết bên dưới trong Google Dịch.",
@@ -8656,14 +8978,14 @@ window.HJ_LEGAL = {
       lbTitle:"หัวข้อ / แนะนำตัวสั้น ๆ", lbRegion:"พื้นที่ที่ต้องการ", lbPosition:"ตำแหน่งที่ต้องการ", lbWork:"รูปแบบการทำงาน",
       lbCareer:"ประสบการณ์", lbCareerDetail:'รายละเอียดประสบการณ์<span class="hint">ไม่บังคับ</span>', lbStay:"ที่พักและอาหาร",
       lbAge:'ช่วงอายุ<span class="hint">ไม่บังคับ</span>', lbGender:'เพศ<span class="hint">ไม่บังคับ</span>',
-      lbNat:"สัญชาติ", lbVisa:"วีซ่า / สถานะการพำนัก", lbKorean:"ระดับภาษาเกาหลี",
+      lbNat:"สัญชาติ", lbNation:"สัญชาติ (ประเทศ)", phNation:"เช่น เวียดนาม", lbVisa:"วีซ่า / สถานะการพำนัก", lbKorean:"ระดับภาษาเกาหลี",
       lbPay:"เงินเดือนที่ต้องการ", lbPhone:"เบอร์ติดต่อ", lbDetail:"แนะนำตัว", lbNow:"เริ่มงานได้ทันที",
       btnSubmit:"ลงประวัติ",
       noteSubmit:"แก้ไข ปิดประกาศ หรือ 🚀 ดันขึ้นบนสุดได้ที่ หน้าของฉัน &gt; ประวัติของฉัน",
       phTitle:"เช่น ชาย อายุ 30 กว่า · กะกลางคืน 3 ปี",
       phRegion:"เช่น ซุนชอน · ยอซู",
       phDetail:"เขียนว่าคุณทำอะไรได้ เวลาทำงาน และที่พักที่ต้องการ",
-      adv:"ค้นหาละเอียด", advHint:"ประสบการณ์ · รูปแบบงาน · สัญชาติ · ตำแหน่ง · อายุ · เพศ",
+      adv:"ค้นหาละเอียด", advHint:"ประสบการณ์ · รูปแบบงาน · ตำแหน่ง · อายุ · เพศ",
       advCareer:"ประสบการณ์", advWork:"รูปแบบงาน", advNat:"สัญชาติ", advPos:"ตำแหน่ง", advAge:"อายุ", advGender:"เพศ",
       advNow:"เฉพาะเริ่มงานทันที", advReset:"รีเซ็ต",
       xlateOpen:"เปิดใน Google แปลภาษา ↗", xlateLoading:"กำลังแปล…", xlateFail:"โหลดคำแปลไม่สำเร็จ เปิดผ่านลิงก์ด้านล่างใน Google แปลภาษาได้",
@@ -8706,14 +9028,14 @@ window.HJ_LEGAL = {
       lbTitle:"Гарчиг / нэг мөрийн танилцуулга", lbRegion:"Хүссэн бүс", lbPosition:"Хүссэн албан тушаал", lbWork:"Ажлын хэлбэр",
       lbCareer:"Туршлага", lbCareerDetail:'Туршлагын дэлгэрэнгүй<span class="hint">сонголтоор</span>', lbStay:"Орц, хоол",
       lbAge:'Насны бүлэг<span class="hint">сонголтоор</span>', lbGender:'Хүйс<span class="hint">сонголтоор</span>',
-      lbNat:"Иргэншил", lbVisa:"Виз / оршин суух зөвшөөрөл", lbKorean:"Солонгос хэлний түвшин",
+      lbNat:"Иргэншил", lbNation:"Иргэншил (улс)", phNation:"Жишээ: Вьетнам", lbVisa:"Виз / оршин суух зөвшөөрөл", lbKorean:"Солонгос хэлний түвшин",
       lbPay:"Хүссэн цалин", lbPhone:"Утасны дугаар", lbDetail:"Өөрийн танилцуулга", lbNow:"Шууд ажилд орох боломжтой",
       btnSubmit:"Анкет илгээх",
       noteSubmit:"Бүртгэсэн анкетаа Миний хуудас &gt; Миний анкет хэсэгт засах, хаах, 🚀 дээшлүүлэх боломжтой.",
       phTitle:"Жишээ: 30-аад эрэгтэй · шөнийн ээлж 3 жил",
       phRegion:"Жишээ: Сунчон · Ёсу",
       phDetail:"Юу хийж чадах, хэзээ ажиллах боломжтой, ямар байр хүсэж байгаагаа бичнэ үү.",
-      adv:"Нарийвчилсан хайлт", advHint:"туршлага · ажлын хэлбэр · иргэншил · албан тушаал · нас · хүйс",
+      adv:"Нарийвчилсан хайлт", advHint:"туршлага · ажлын хэлбэр · албан тушаал · нас · хүйс",
       advCareer:"Туршлага", advWork:"Ажлын хэлбэр", advNat:"Иргэншил", advPos:"Албан тушаал", advAge:"Нас", advGender:"Хүйс",
       advNow:"Зөвхөн шууд ажилд орох", advReset:"Цэвэрлэх",
       xlateOpen:"Google Орчуулагчаар нээх ↗", xlateLoading:"Орчуулж байна…", xlateFail:"Орчуулгыг ачаалж чадсангүй. Доорх холбоосоор Google Орчуулагчаар нээж болно.",
@@ -8756,14 +9078,14 @@ window.HJ_LEGAL = {
       lbTitle:"Sarlavha / qisqa tanishuv", lbRegion:"Istalgan hudud", lbPosition:"Istalgan lavozim", lbWork:"Ish shakli",
       lbCareer:"Tajriba", lbCareerDetail:'Tajriba tafsiloti<span class="hint">ixtiyoriy</span>', lbStay:"Turar joy va ovqat",
       lbAge:'Yosh toifasi<span class="hint">ixtiyoriy</span>', lbGender:'Jinsi<span class="hint">ixtiyoriy</span>',
-      lbNat:"Fuqarolik", lbVisa:"Viza / yashash ruxsati", lbKorean:"Koreys tili darajasi",
+      lbNat:"Fuqarolik", lbNation:"Fuqarolik (davlat)", phNation:"Masalan: Vyetnam", lbVisa:"Viza / yashash ruxsati", lbKorean:"Koreys tili darajasi",
       lbPay:"Kutilayotgan maosh", lbPhone:"Telefon raqami", lbDetail:"O'zingiz haqingizda", lbNow:"Darhol ishga chiqish mumkin",
       btnSubmit:"Rezyumeni joylash",
       noteSubmit:"Rezyumeni Mening sahifam &gt; Mening rezyumem bo'limida tahrirlash, yopish yoki 🚀 yuqoriga chiqarish mumkin.",
       phTitle:"Masalan: 30 yoshli erkak · tungi smena 3 yil",
       phRegion:"Masalan: Sunchxon · Yosu",
       phDetail:"Nima ish qila olishingiz, qachon ishlashingiz va qanday turar joy kerakligini yozing.",
-      adv:"Batafsil qidiruv", advHint:"tajriba · ish shakli · fuqarolik · lavozim · yosh · jins",
+      adv:"Batafsil qidiruv", advHint:"tajriba · ish shakli · lavozim · yosh · jins",
       advCareer:"Tajriba", advWork:"Ish shakli", advNat:"Fuqarolik", advPos:"Lavozim", advAge:"Yosh", advGender:"Jins",
       advNow:"Faqat darhol ishga chiqadiganlar", advReset:"Tozalash",
       xlateOpen:"Google Tarjimonda ochish ↗", xlateLoading:"Tarjima qilinmoqda…", xlateFail:"Tarjimani yuklab bo'lmadi. Pastdagi havola orqali Google Tarjimonda ochishingiz mumkin.",
@@ -8806,14 +9128,14 @@ window.HJ_LEGAL = {
       lbTitle:"Заголовок / краткое описание", lbRegion:"Желаемый район", lbPosition:"Желаемая должность", lbWork:"Формат работы",
       lbCareer:"Опыт", lbCareerDetail:'Подробнее об опыте<span class="hint">необязательно</span>', lbStay:"Жильё и питание",
       lbAge:'Возраст<span class="hint">необязательно</span>', lbGender:'Пол<span class="hint">необязательно</span>',
-      lbNat:"Гражданство", lbVisa:"Виза / статус пребывания", lbKorean:"Уровень корейского",
+      lbNat:"Гражданство", lbNation:"Гражданство (страна)", phNation:"Например: Вьетнам", lbVisa:"Виза / статус пребывания", lbKorean:"Уровень корейского",
       lbPay:"Желаемая зарплата", lbPhone:"Телефон", lbDetail:"О себе", lbNow:"Могу выйти сразу",
       btnSubmit:"Разместить резюме",
       noteSubmit:"Резюме можно изменить, закрыть или 🚀 поднять в разделе Моя страница &gt; Моё резюме.",
       phTitle:"Напр.: мужчина 30+ · ночные смены 3 года",
       phRegion:"Напр.: Сунчхон · Ёсу",
       phDetail:"Напишите, что вы умеете, когда можете работать и какое жильё нужно.",
-      adv:"Расширенный поиск", advHint:"опыт · формат работы · гражданство · должность · возраст · пол",
+      adv:"Расширенный поиск", advHint:"опыт · формат работы · должность · возраст · пол",
       advCareer:"Опыт", advWork:"Формат", advNat:"Гражданство", advPos:"Должность", advAge:"Возраст", advGender:"Пол",
       advNow:"Только с готовностью выйти сразу", advReset:"Сбросить",
       xlateOpen:"Открыть в Google Переводе ↗", xlateLoading:"Переводим…", xlateFail:"Не удалось загрузить перевод. Откройте его в Google Переводе по ссылке ниже.",
@@ -8856,14 +9178,14 @@ window.HJ_LEGAL = {
       lbTitle:"Pamagat / maikling pagpapakilala", lbRegion:"Gustong lugar", lbPosition:"Gustong posisyon", lbWork:"Uri ng trabaho",
       lbCareer:"Karanasan", lbCareerDetail:'Detalye ng karanasan<span class="hint">opsyonal</span>', lbStay:"Tirahan at pagkain",
       lbAge:'Edad<span class="hint">opsyonal</span>', lbGender:'Kasarian<span class="hint">opsyonal</span>',
-      lbNat:"Nasyonalidad", lbVisa:"Visa / katayuan sa paninirahan", lbKorean:"Antas ng Korean",
+      lbNat:"Nasyonalidad", lbNation:"Nasyonalidad (bansa)", phNation:"Hal.: Vietnam", lbVisa:"Visa / katayuan sa paninirahan", lbKorean:"Antas ng Korean",
       lbPay:"Gustong sahod", lbPhone:"Numero ng telepono", lbDetail:"Tungkol sa iyo", lbNow:"Puwedeng magsimula agad",
       btnSubmit:"I-post ang resume ko",
       noteSubmit:"Maaari mong i-edit, isara o 🚀 iangat ang resume anumang oras sa Aking Pahina &gt; Aking resume.",
       phTitle:"Hal.: Lalaki, 30s · night shift 3 taon",
       phRegion:"Hal.: Suncheon · Yeosu",
       phDetail:"Isulat kung ano ang kaya mong gawin, kailan ka puwedeng magtrabaho at anong tirahan ang kailangan.",
-      adv:"Karagdagang filter", advHint:"karanasan · uri ng trabaho · nasyonalidad · posisyon · edad · kasarian",
+      adv:"Karagdagang filter", advHint:"karanasan · uri ng trabaho · posisyon · edad · kasarian",
       advCareer:"Karanasan", advWork:"Uri ng trabaho", advNat:"Nasyonalidad", advPos:"Posisyon", advAge:"Edad", advGender:"Kasarian",
       advNow:"Agad makakapagsimula lang", advReset:"I-reset",
       xlateOpen:"Buksan sa Google Translate ↗", xlateLoading:"Isinasalin…", xlateFail:"Hindi ma-load ang salin. Maaari mong buksan sa Google Translate gamit ang link sa ibaba.",
@@ -8906,14 +9228,14 @@ window.HJ_LEGAL = {
       lbTitle:"Тақырып / қысқаша таныстыру", lbRegion:"Қалаған аймақ", lbPosition:"Қалаған лауазым", lbWork:"Жұмыс түрі",
       lbCareer:"Тәжірибе", lbCareerDetail:'Тәжірибе туралы<span class="hint">міндетті емес</span>', lbStay:"Тұрғын үй және тамақ",
       lbAge:'Жас тобы<span class="hint">міндетті емес</span>', lbGender:'Жынысы<span class="hint">міндетті емес</span>',
-      lbNat:"Азаматтығы", lbVisa:"Виза / тұру мәртебесі", lbKorean:"Корей тілі деңгейі",
+      lbNat:"Азаматтығы", lbNation:"Азаматтығы (ел)", phNation:"Мысалы: Вьетнам", lbVisa:"Виза / тұру мәртебесі", lbKorean:"Корей тілі деңгейі",
       lbPay:"Қалаған жалақы", lbPhone:"Телефон нөмірі", lbDetail:"Өзіңіз туралы", lbNow:"Дереу жұмысқа шыға аламын",
       btnSubmit:"Түйіндемені орналастыру",
       noteSubmit:"Түйіндемені Менің парақшам &gt; Менің түйіндемем бөлімінде өңдеуге, жабуға немесе 🚀 жоғары көтеруге болады.",
       phTitle:"Мысалы: 30 жастағы ер · түнгі ауысым 3 жыл",
       phRegion:"Мысалы: Сунчхон · Ёсу",
       phDetail:"Не істей алатыныңызды, қашан жұмыс істей алатыныңызды және қандай тұрғын үй қажет екенін жазыңыз.",
-      adv:"Кеңейтілген іздеу", advHint:"тәжірибе · жұмыс түрі · азаматтық · лауазым · жас · жыныс",
+      adv:"Кеңейтілген іздеу", advHint:"тәжірибе · жұмыс түрі · лауазым · жас · жыныс",
       advCareer:"Тәжірибе", advWork:"Жұмыс түрі", advNat:"Азаматтық", advPos:"Лауазым", advAge:"Жас", advGender:"Жыныс",
       advNow:"Тек дереу шыға алатындар", advReset:"Тазалау",
       xlateOpen:"Google Аудармашыда ашу ↗", xlateLoading:"Аударылып жатыр…", xlateFail:"Аударма жүктелмеді. Төмендегі сілтеме арқылы Google Аудармашыда аша аласыз.",
@@ -8974,6 +9296,58 @@ window.HJ_LEGAL = {
     "uiResetFilters": ["필터 초기화", "Reset filters", "重置筛选", "Đặt lại bộ lọc", "ล้างตัวกรอง", "Шүүлтүүр цэвэрлэх", "Filtrlarni tozalash", "Сбросить фильтры", "I-reset ang filter", "Сүзгіні тазалау"],
     "uiLogin": ["로그인", "Log in", "登录", "Đăng nhập", "เข้าสู่ระบบ", "Нэвтрэх", "Kirish", "Войти", "Mag-log in", "Кіру"],
     "uiLoginContact": ["로그인하고 연락처 보기", "Log in to see contact", "登录后查看联系方式", "Đăng nhập để xem liên hệ", "เข้าสู่ระบบเพื่อดูเบอร์", "Нэвтэрч утас харах", "Kirib kontaktni ko'rish", "Войти и увидеть контакты", "Mag-log in para makita ang kontak", "Кіріп байланысты көру"],
+    /* v2.27: 글 올리기 3모드(구인글·구직글·외국인 구직등록) 라벨 */
+    "postTabJob": ["구인글 올리기", "Post a job", "发布招聘", "Đăng tin tuyển dụng", "ลงประกาศรับสมัคร", "Ажилд авах зар", "Ish e'loni", "Разместить вакансию", "Mag-post ng trabaho", "Жұмыс жариялау"],
+    "postTabSeeker": ["구직글 올리기", "Post a resume", "发布求职", "Đăng tin tìm việc", "ลงประกาศหางาน", "Ажил хайх зар", "Ish qidirish e'loni", "Разместить резюме", "Mag-post ng resume", "Жұмыс іздеу жариялау"],
+    "postTabForeign": ["외국인 구직등록", "Foreign resume", "外籍求职登记", "Đăng ký việc làm nước ngoài", "ลงทะเบียนหางานต่างชาติ", "Гадаад ажил хайгчийн бүртгэл", "Chet ellik ish ro'yxati", "Резюме иностранца", "Rehistro ng dayuhang aplikante", "Шетелдік жұмыс іздеуші"],
+    "postSeekerTitle": ["구직글 올리기", "Post a job-seeking post", "发布求职帖", "Đăng tin tìm việc", "ลงประกาศหางาน", "Ажил хайж буй зар", "Ish qidiruv e'loni", "Объявление о поиске работы", "Mag-post ng paghahanap ng trabaho", "Жұмыс іздеу туралы жариялау"],
+    "postSeekerEditTitle": ["구직글 수정", "Edit job-seeking post", "修改求职帖", "Sửa tin tìm việc", "แก้ไขประกาศหางาน", "Ажил хайх зарыг засах", "E'lonni tahrirlash", "Изменить объявление", "I-edit ang post", "Жариялауды өңдеу"],
+    "postSeekerLead": ["구직정보 탭에만 올라갑니다. 사장님이 먼저 연락하는 자리이고, 이력서 파일을 첨부하면 상세에서 바로 열어 볼 수 있습니다.",
+      "Shown only in the Resumes tab. Owners contact you first, and an attached resume file opens right in the post.",
+      "仅在求职信息中显示。老板会先联系您，附上的简历文件可在详情中直接打开。",
+      "Chỉ hiển thị ở tab Tìm việc. Chủ sẽ liên hệ trước, tệp CV đính kèm mở được ngay trong chi tiết.",
+      "แสดงเฉพาะแท็บหางาน เจ้าของจะติดต่อคุณก่อน และเปิดไฟล์เรซูเม่ที่แนบได้ในรายละเอียด",
+      "Зөвхөн ажил хайгчийн хэсэгт харагдана. Ажил олгогч эхлээд холбогдох бөгөөд хавсаргасан CV-г дэлгэрэнгүйгээс шууд нээж болно.",
+      "Faqat ish qidiruvchilar bo'limida ko'rinadi. Ish beruvchi birinchi bo'lib bog'lanadi, ilova qilingan rezyume faylini batafsilda ochish mumkin.",
+      "Показывается только во вкладке «Резюме». Работодатель свяжется первым, вложенный файл резюме можно открыть сразу в объявлении.",
+      "Makikita lamang sa tab ng Resume. Ang may-ari ang unang kokontak, at mabubuksan agad sa detalye ang nakalakip na resume.",
+      "Тек «Жұмыс іздеу» бөлімінде көрінеді. Жұмыс беруші бірінші хабарласады, тіркелген түйіндеме файлын толығырақ бөлімінде ашуға болады."],
+    "postSeekerNote": ["등록한 구직글은 구직정보 탭에만 올라가고, 마이페이지 > 내 이력서 관리에서 언제든 수정·마감·🚀 점프·삭제할 수 있습니다.",
+      "Your post goes only to the Resumes tab. You can edit, close, 🚀 bump or delete it anytime in My Page > My resume.",
+      "求职帖仅在求职信息中显示。可随时在「我的主页 > 我的简历」修改、关闭、🚀 置顶或删除。",
+      "Tin của bạn chỉ hiển thị ở tab Tìm việc. Có thể sửa, đóng, 🚀 đẩy lên hoặc xóa bất cứ lúc nào trong Trang cá nhân > CV của tôi.",
+      "ประกาศของคุณจะแสดงเฉพาะแท็บหางาน แก้ไข ปิด 🚀 ดันขึ้น หรือลบได้ทุกเมื่อในหน้าของฉัน > เรซูเม่ของฉัน",
+      "Таны зар зөвхөн ажил хайгчийн хэсэгт гарна. Миний хуудас > Миний CV хэсэгт хэзээ ч засах, хаах, 🚀 дээшлүүлэх, устгах боломжтой.",
+      "E'loningiz faqat ish qidiruvchilar bo'limida chiqadi. Mening sahifam > Rezyumeni istalgan vaqtda tahrirlash, yopish, 🚀 yuqoriga chiqarish yoki o'chirish mumkin.",
+      "Объявление видно только во вкладке «Резюме». Изменить, закрыть, 🚀 поднять или удалить можно в «Моя страница» > «Моё резюме».",
+      "Sa tab ng Resume lang lalabas ang post mo. Maaari mong i-edit, isara, 🚀 i-angat o i-delete anumang oras sa Aking Pahina > Aking resume.",
+      "Жариялауыңыз тек «Жұмыс іздеу» бөлімінде көрінеді. «Менің парақшам» > «Менің түйіндемем» бөлімінде кез келген уақытта өңдеуге, жабуға, 🚀 көтеруге немесе жоюға болады."],
+    "postSubmitSeeker": ["구직글 등록하기", "Post", "发布求职帖", "Đăng tin", "ลงประกาศ", "Зар оруулах", "E'lon joylash", "Опубликовать", "I-post", "Жариялау"],
+    "postForeignTitle": ["외국인 구직등록", "Foreign job seeker registration", "外籍求职登记", "Đăng ký việc làm cho người nước ngoài", "ลงทะเบียนหางานต่างชาติ", "Гадаад ажил хайгчийн бүртгэл", "Chet ellik ish qidiruvchi ro'yxati", "Регистрация иностранного соискателя", "Rehistro ng dayuhang aplikante", "Шетелдік жұмыс іздеуші тіркелу"],
+    "postForeignEditTitle": ["외국인 구직등록 수정", "Edit foreign registration", "修改外籍求职登记", "Sửa đăng ký việc làm", "แก้ไขการลงทะเบียน", "Бүртгэл засах", "Ro'yxatni tahrirlash", "Изменить регистрацию", "I-edit ang rehistro", "Тіркелуді өңдеу"],
+    "postForeignLead": ["외국인 구직 탭에만 올라갑니다. 국적(국가)·비자·한국어 수준을 꼭 적어 주세요. 이력서 첨부는 없습니다.",
+      "Shown only in the Foreign resumes tab. Nationality, visa and Korean level are required — no resume file needed.",
+      "仅在外国求职中显示。请务必填写国籍（国家）、签证和韩语水平，不需要附简历文件。",
+      "Chỉ hiển thị ở tab Người nước ngoài. Bắt buộc điền quốc tịch, visa và trình độ tiếng Hàn — không cần tệp CV.",
+      "แสดงเฉพาะแท็บหางานต่างชาติ ต้องกรอกสัญชาติ วีซ่า และระดับภาษาเกาหลี ไม่ต้องแนบไฟล์เรซูเม่",
+      "Зөвхөн гадаад ажил хайгчийн хэсэгт харагдана. Иргэншил, виз, солонгос хэлний түвшинг заавал бичнэ. CV хавсаргахгүй.",
+      "Faqat chet ellik ish qidiruvchilar bo'limida ko'rinadi. Fuqarolik, viza va koreys tili darajasi majburiy — rezyume fayli shart emas.",
+      "Показывается только во вкладке «Иностранцы». Обязательно укажите гражданство, визу и уровень корейского — файл резюме не нужен.",
+      "Makikita lamang sa tab ng Foreign resumes. Kailangan ang nasyonalidad, visa at antas ng Korean — walang resume file.",
+      "Тек «Шетелдіктер» бөлімінде көрінеді. Азаматтығы, визасы және корей тілі деңгейі міндетті — түйіндеме файлы қажет емес."],
+    "postForeignNote": ["등록한 글은 외국인 구직 탭에만 올라가고, 마이페이지 > 내 이력서 관리에서 수정·마감·🚀 점프·삭제할 수 있습니다.",
+      "Your post goes only to the Foreign resumes tab. Edit, close, 🚀 bump or delete it in My Page > My resume.",
+      "登记内容仅在外国求职中显示。可在「我的主页 > 我的简历」修改、关闭、🚀 置顶或删除。",
+      "Tin của bạn chỉ hiển thị ở tab Người nước ngoài. Có thể sửa, đóng, 🚀 đẩy lên hoặc xóa trong Trang cá nhân > CV của tôi.",
+      "ประกาศจะแสดงเฉพาะแท็บหางานต่างชาติ แก้ไข ปิด 🚀 ดันขึ้น หรือลบได้ในหน้าของฉัน > เรซูเม่ของฉัน",
+      "Таны зар зөвхөн гадаад ажил хайгчийн хэсэгт гарна. Миний хуудас > Миний CV хэсэгт засах, хаах, 🚀 дээшлүүлэх, устгах боломжтой.",
+      "E'loningiz faqat chet ellik ish qidiruvchilar bo'limida chiqadi. Mening sahifam > Rezyume bo'limida tahrirlash, yopish, 🚀 yuqoriga chiqarish yoki o'chirish mumkin.",
+      "Объявление видно только во вкладке «Иностранцы». Изменить, закрыть, 🚀 поднять или удалить можно в «Моя страница» > «Моё резюме».",
+      "Sa tab ng Foreign resumes lang lalabas ang post. I-edit, isara, 🚀 i-angat o i-delete sa Aking Pahina > Aking resume.",
+      "Жариялауыңыз тек «Шетелдіктер» бөлімінде көрінеді. «Менің парақшам» > «Менің түйіндемем» бөлімінде өңдеуге, жабуға, 🚀 көтеруге, жоюға болады."],
+    "postSubmitForeign": ["외국인 구직 등록하기", "Register", "登记", "Đăng ký", "ลงทะเบียน", "Бүртгүүлэх", "Ro'yxatdan o'tish", "Зарегистрироваться", "Magrehistro", "Тіркелу"],
+    "postSubmitEdit": ["수정 저장하기", "Save changes", "保存修改", "Lưu thay đổi", "บันทึกการแก้ไข", "Өөрчлөлт хадгалах", "Saqlash", "Сохранить", "I-save", "Сақтау"],
+    "postOpt": ["선택", "optional", "可选", "không bắt buộc", "ไม่บังคับ", "сонголтоор", "ixtiyoriy", "необязательно", "opsyonal", "міндетті емес"],
     "uiLoginNeeded": ["연락처는 로그인한 회원에게만 열립니다.", "Contact is shown to signed-in members only.", "联系方式仅对登录会员公开。", "Liên hệ chỉ mở cho thành viên đã đăng nhập.", "เบอร์ติดต่อแสดงเฉพาะสมาชิกที่เข้าสู่ระบบ", "Утас зөвхөн нэвтэрсэн гишүүдэд харагдана.", "Kontakt faqat kirgan a'zolarga ko'rinadi.", "Контакты видны только вошедшим.", "Kontak para sa naka-log in lang.", "Байланыс тек кірген мүшелерге көрінеді."],
     "uiEmptyJob": ["조건에 맞는 공고가 없습니다", "No jobs match your filters", "没有符合条件的招聘", "Không có tin phù hợp", "ไม่มีประกาศที่ตรงเงื่อนไข", "Тохирох зар алга", "Mos e'lon yo'q", "Нет подходящих вакансий", "Walang tugmang trabaho", "Сәйкес хабарландыру жоқ"],
     "dtBiz": ["업체 정보", "Business info", "机构信息", "Thông tin cơ sở", "ข้อมูลสถานประกอบการ", "Байгууллагын мэдээлэл", "Muassasa ma'lumoti", "Сведения об объекте", "Impormasyon ng establisyemento", "Мекеме мәліметі"],
@@ -9512,8 +9886,16 @@ window.HJ_LEGAL = {
     });
 
     document.addEventListener("click", function(e){
-      var t = e.target.closest("[data-admclosed],[data-admedit],[data-admdel],[data-open],[data-save],[data-fav],[data-toggle],[data-del],[data-unsave],[data-edit],[data-edit-seeker],[data-jump],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave],[data-thread],[data-cpost-edit],[data-cpost-del],[data-cmt-del],[data-cmtrole],[data-copy],[data-apply-del]");
+      var t = e.target.closest("[data-admclosed],[data-admedit],[data-admdel],[data-open],[data-save],[data-fav],[data-toggle],[data-del],[data-unsave],[data-edit],[data-edit-seeker],[data-jump],[data-seeker],[data-ssave],[data-stoggle],[data-sdel],[data-sunsave],[data-thread],[data-cpost-edit],[data-cpost-del],[data-cmt-del],[data-cmtrole],[data-copy],[data-apply-del],[data-resume]");
       if(!t) return;
+
+      /* v2.27: 구직 상세의 첨부 이력서 [열기/미리보기]·[다운로드] */
+      if(t.hasAttribute("data-resume")){
+        e.stopPropagation();
+        var rp = findSeeker(t.getAttribute("data-resume"));
+        if(rp) openResumeFile(rp, t.getAttribute("data-resume-mode"));
+        return;
+      }
 
       /* v2.16: 목록 카드·상세 화면의 관리 버튼(관리자 창 없이 바로 처리) */
       if(t.hasAttribute("data-admclosed")){ e.stopPropagation(); adminSetClosed(t.getAttribute("data-admclosed")); return; }
@@ -9679,7 +10061,19 @@ window.HJ_LEGAL = {
 
     $("postForm").addEventListener("submit", submitPost);
     $("seekerForm").addEventListener("submit", submitSeeker);
-    $("sNationality").addEventListener("change", toggleForeignFields);
+    /* v2.27: 이력서 파일 고르기·첨부 삭제·미리보기 닫기 */
+    if($("sResume")) $("sResume").addEventListener("change", function(e){
+      var f = e.target.files && e.target.files[0];
+      if(f) acceptResumeFile(f);
+    });
+    if($("resumeFileDel")) $("resumeFileDel").addEventListener("click", function(){
+      clearResumeDraft();
+      toast("첨부를 삭제했습니다.");
+    });
+    if($("resumeViewerClose")) $("resumeViewerClose").addEventListener("click", closeResumeViewer);
+    if($("resumeViewer")) $("resumeViewer").addEventListener("click", function(e){
+      if(e.target === $("resumeViewer")) closeResumeViewer();
+    });
     $("editCancelJob").addEventListener("click", cancelEditJob);
     $("editCancelSeeker").addEventListener("click", cancelEditSeeker);
     ["phone","sPhone","fiPhone","fpPhone"].forEach(function(id){
